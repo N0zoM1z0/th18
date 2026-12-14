@@ -100,7 +100,10 @@ struct AnmVm {
     int interrupt; // +0x494
     unsigned char unknown498[0x4A0 - 0x498];
     short scriptId; // +0x4A0
-    unsigned char unknown4A2[0x4D8 - 0x4A2];
+    unsigned char unknown4A2[2];
+    int intVariables[4]; // +0x4A4
+    float floatVariables[7]; // +0x4B4
+    int additionalIntVariables[2]; // +0x4D0
     float randomScaleOne; // +0x4D8
     float randomScalePi;
     int textureCycles;

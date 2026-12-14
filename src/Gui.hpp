@@ -10,6 +10,8 @@ struct AsciiManager {
 };
 extern AsciiManager* g_AsciiManager; // 0x004CF2AC
 
+struct GuiDialogue;
+
 struct Gui {
     unsigned char unknown000[0x4C];
     AnmVm* lifeIcons[7]; // +0x4C
@@ -27,7 +29,9 @@ struct Gui {
     int spellBonusShown; // +0x134
     unsigned char unknown138[0x160 - 0x138];
     AnmLoaded* stageLogoAnm; // +0x160
-    unsigned char unknown164[0x2C0 - 0x164];
+    unsigned char unknown164[0x1B0 - 0x164];
+    GuiDialogue* dialogue; // +0x1B0
+    unsigned char unknown1B4[0x2C0 - 0x1B4];
     AnmLoaded* frontAnm; // +0x2C0
 
     void UpdateBombs(int bombs, int fragments, unsigned int capacity); // 0x004420E0

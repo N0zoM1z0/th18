@@ -34,6 +34,7 @@ struct AnmId {
     unsigned int value;
     AnmId() : value(0) {}
     explicit AnmId(unsigned int id) : value(id) {}
+    AnmVm* FindChild(int script, int occurrence); // 0x00489230
     AnmVm* Resolve(); // 0x00488E30
     void EnableHierarchy(); // 0x00488E70
     void DisableHierarchy(); // 0x00488EB0

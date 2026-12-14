@@ -24,7 +24,7 @@ struct GuiDialogue {
     void Hide(); // 0x004412B0
     void Show(); // 0x004414C0
     void SetTextbox(float x, float y, float width, int kind); // 0x004416D0
-    void SetTextboxWidth(float width); // 0x00441900
+    void SetTextboxWidth(float width, int kind); // 0x00441900
 };
 
 static_assert(offsetof(GuiDialogue, textbox) == 0x78, "Dialogue textbox offset");

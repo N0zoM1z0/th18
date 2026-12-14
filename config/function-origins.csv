@@ -820,11 +820,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0043D720,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0043E360,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0043E550,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00441130,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00441130,authored_game,GuiDialogue,authored,high,dialogue-00441130-2026-12-14
 0x004412B0,authored_game,GuiDialogue,authored,high,canonical-gui-dialogue-hide-2026-12-14
 0x004414C0,authored_game,GuiDialogue,authored,high,canonical-gui-dialogue-show-2026-12-14
-0x004416D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00441900,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004416D0,authored_game,GuiDialogue,authored,high,dialogue-004416D0-2026-12-14
+0x00441900,authored_game,GuiDialogue,authored,high,dialogue-00441900-2026-12-14
 0x004419F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00441A50,authored_game,Gui,authored,high,gui-00441A50-2026-12-14
 0x00441ED0,authored_game,Gui,authored,high,gui-00441ED0-2026-12-14
@@ -1378,7 +1378,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00489030,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004890B0,authored_game,AnmManager,authored,high,anm-handles-004890B0-2026-12-14
 0x00489140,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00489230,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00489230,authored_game,AnmManager,authored,high,dialogue-00489230-2026-12-14
 0x004892E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004892F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00489320,authored_game,AnmManager,authored,high,anm-create-00489320-2026-12-14
