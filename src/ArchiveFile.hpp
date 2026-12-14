@@ -61,9 +61,13 @@ struct Archive {
     unsigned char* ReadEntry(const char* name, unsigned char* destination); // 0x0046ED10
 };
 extern Archive g_Archive; // 0x005217C0
+bool __stdcall ReadArchiveDirectory(const char* unused); // 0x0046EE90
+bool __stdcall OpenGameArchive(const char* unused); // 0x0046EB80
 
 char* __stdcall DuplicateArchiveString(const char* text); // 0x0046F150
 void ArchiveLog(const char* format, ...); // 0x0046F1D0
 unsigned char* __fastcall DecodeResourceBlock(unsigned char* data, int size, unsigned char key, unsigned char step, int block, int limit); // 0x00401E40
+
+unsigned char* __fastcall EncodeResourceBlock(unsigned char* data, int size, unsigned char key, unsigned char step, int block, int limit); // 0x00401F50
 
 } // namespace th18

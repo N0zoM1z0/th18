@@ -1871,6 +1871,7 @@ linkages = [
 [units.archive-read-entry]
 artifact_kind = "linked-pe"
 source = "src/ArchiveRead.cpp"
+support_sources = ["src/LzssDecode.cpp"]
 profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
 entry_symbol = "?ReadEntry@Archive@th18@@QAEPAEPBDPAE@Z"
 output_dir = "build/match/archive-read-entry"
@@ -1895,4 +1896,40 @@ linkages = [
   { offset = 0x14A, type = "DIR32", symbol = "??_C@_0BC@MEMJKKEL@info?5?3?5?$CFs?5error?$AN?6@", target = 0x004B7B8C },
   { offset = 0x14F, type = "REL32", symbol = "?ArchiveLog@th18@@YAXPBDZZ", target = 0x0046F1D0 },
   { offset = 0x160, type = "REL32", symbol = "_free", target = 0x00491A3F },
+]
+
+[units.resource-block-decode]
+artifact_kind = "linked-pe"
+source = "src/ResourceBlock.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?DecodeResourceBlock@th18@@YIPAEPAEHEEHH@Z"
+output_dir = "build/match/resource-block-decode"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::DecodeResourceBlock"]
+symbol = "?DecodeResourceBlock@th18@@YIPAEPAEHEEHH@Z"
+target_address = 0x00401E40
+size = 272
+linkages = [
+  { offset = 0x37, type = "REL32", symbol = "_malloc", target = 0x00491A34 },
+  { offset = 0x63, type = "REL32", symbol = "_memcpy", target = 0x004914C0 },
+  { offset = 0xFD, type = "REL32", symbol = "_free", target = 0x00491A3F },
+]
+
+[units.resource-block-encode]
+artifact_kind = "linked-pe"
+source = "src/ResourceBlock.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?EncodeResourceBlock@th18@@YIPAEPAEHEEHH@Z"
+output_dir = "build/match/resource-block-encode"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::EncodeResourceBlock"]
+symbol = "?EncodeResourceBlock@th18@@YIPAEPAEHEEHH@Z"
+target_address = 0x00401F50
+size = 271
+linkages = [
+  { offset = 0x34, type = "REL32", symbol = "_malloc", target = 0x00491A34 },
+  { offset = 0x66, type = "REL32", symbol = "_memcpy", target = 0x004914C0 },
+  { offset = 0xFC, type = "REL32", symbol = "_free", target = 0x00491A3F },
 ]

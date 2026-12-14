@@ -516,3 +516,39 @@ the `t81r` magic (0x72383174) and version 6, and closes through 0x00402500.
   24 bytes of alignment, so the inventory has been split accordingly.
   Decoder and compression remain open; no claim of full archive
   compatibility or malformed-stream safety.
+
+
+### Archive file interface and resource block transforms
+
+- The 0x005217C0 archive contains a directory pointer, count, path,
+  and IFile pointer at +0xC. A directory entry has name, offset,
+  unpacked size and reserved word at stride 16; the sentinel entry
+  supplies the directory start offset. IFile virtual order is open,
+  close, read, write, tell, size, seek, deleting destructor. The File
+  implementation adds the whole-file read slot and has handle at +4,
+  access at +8. All eight operational methods are exact. File::Open
+  requires the append flag, access write, and disposition assignment
+  in that order. This fixes 14 otherwise differing bytes.
+- Archive::ReadEntry is exact at 370 bytes, including 14 resolved
+  fields. It is still exact with the real LZSS decoder in the graph.
+  Inlining the resource block transform expands the caller, so the
+  current canonical unit retains that callee as a link binding.
+  The uncompressed branch and failure path retain original ownership
+  behavior, including the apparent freed-result case when no output
+  buffer was supplied. Runtime equivalence and input safety have not
+  been established.
+- DecodeResourceBlock (272 bytes) and EncodeResourceBlock (271)
+  each match all three CRT links. The separate tail conditional,
+  initialized cursor, and per-block end pointer yield natural
+  compiler scheduling in both directions. The two-pass loops do
+  not require a volatile cursor. The archive directory candidate
+  includes the real header fields and 16-byte directory entry
+  allocation; it has size 708 against 704, and the startup opener
+  has size 208 against 195. The remaining constructor, unwind and
+  virtual-table context needs additional real callers.
+- The preceding checkpoint 052fc6a matched LZSS decompression
+  (486 bytes). Compression is still the 634/646-byte candidate:
+  repeated changes to loop spelling, declaration order, signedness
+  and the initialization traversal did not solve its frame/register
+  allocation. Keep the existing implementation until a better
+  caller graph is recovered.

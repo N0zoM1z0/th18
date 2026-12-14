@@ -264,6 +264,35 @@ scripts/repo-python scripts/probe-linked.py src/GameWindow.cpp \
   Prefer connecting it to these real tree owners and refining the
   decoder bit-reader lowering rather than inserting artificial code.
 
+## Latest archive reconstruction checkpoint
+
+The starting checkpoint for this pass was 052fc6a (486-byte LZSS
+decompression already exact). The compression entry remains a
+634-byte candidate against 646 target bytes. Eight natural source
+variants changed register allocation and dictionary initialization but
+did not improve the retained candidate enough to replace it.
+
+- All eight Pbg::File virtual operations now have exact owners:
+  Open/Close/Read/Write/Tell/Size/Seek/ReadWhole (420/34/58/64/25/21/38/122).
+  The append-mode assignment order resolves the last 14 bytes in Open.
+- Archive::ReadEntry (370), DuplicateArchiveString (68), and
+  ArchiveEntry destructor (26) are exact. ReadEntry now includes actual
+  LzssDecode.cpp support in its canonical graph; adding ResourceBlock.cpp
+  causes over-inlining, so product-level closure remains open.
+- The two resource block transforms at 0x00401E40 and 0x00401F50 are
+  exact at 272 and 271 bytes. Compute tail with a separate conditional
+  before allocation and retain the block-end pointer. No volatile,
+  assembly, synthetic frame or padding is required.
+- Archive::Close (187/182), ReadArchiveDirectory (708/704), and
+  OpenGameArchive (208/195) remain source-present candidates. Array
+  delete lowering, exception frame layout and unused argument slots
+  are the main observed codegen differences. ArchiveLog and the full
+  vtable/global definition graph are still unresolved. The current
+  archive routines mirror original trusted-input assumptions, not a
+  hardened general-purpose parser. ReadEntry's uncompressed/no-dest
+  ownership behavior and failure cleanup must not be treated as a
+  validated safe API.
+
 ## Next useful work
 
 1. **Whole-program inlining.** Read "Inlining depends on the whole program" in
