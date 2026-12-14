@@ -223,3 +223,6 @@ address,name,size,status,match_percent,unit,evidence
 0x00462C30,th18::ReplayAuxiliaryTick,29,exact,100.00,replay-auxiliary-tick,Complete canonical contribution and two linkages; two scoped strict replays passed.
 0x00457740,th18::PauseController::SetState,130,exact,100.00,pause-state,Complete canonical contribution and all linkages; two strict scoped cold replays passed.
 0x00444D80,th18::SuspendSoundEffects,76,exact,100.00,sound-suspend,Complete canonical contribution and all linkages; two strict scoped cold replays passed.
+0x004577D0,th18::PauseController::SetSubstate,57,exact,100.00,pause-substate,Complete canonical contribution; two strict scoped cold replays passed.
+0x0041B2D0,th18::MenuCursor::IsDisabled,61,exact,100.00,menu-disabled,Complete canonical contribution; two strict scoped cold replays passed.
+0x0045A4D0,th18::MenuCursor::Disable,121,exact,100.00,menu-disable,Complete canonical contribution; two strict scoped cold replays passed.

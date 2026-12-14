@@ -502,7 +502,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0041A180,291,0x0041A2A2,FUN_0041a180,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041A2B0,3702,0x0041B125,FUN_0041a2b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041B1C0,271,0x0041B2CE,FUN_0041b1c0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0041B2D0,61,0x0041B30C,FUN_0041b2d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0041B2D0,61,0x0041B30C,FUN_0041b2d0,th18::MenuCursor::IsDisabled,MenuCursor,exact,100.00,__thiscall / RET 4,int (int),false,src/MenuCursorDisable.cpp,Tests the disabled-option list for an index.,authored,Complete canonical contribution; two strict scoped cold replays passed.
 0x0041B310,24,0x0041B327,FUN_0041b310,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041B330,127,0x0041B3AE,FUN_0041b330,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041B3B0,113,0x0041B420,FUN_0041b3b0,th18::SetGameAreaCamera,AnmManager,exact,100.00,__stdcall / RET 4,void (void*),false,src/AnmGameAreaCamera.cpp,Selects full-screen camera game-area viewport and converts integer clipping offsets. Native caller references include 0x00487BC5.,authored,Complete canonical contribution and two scoped strict cold replays passed.
@@ -1030,9 +1030,9 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00457690,75,0x004576DA,FUN_00457690,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004576E0,91,0x0045773A,FUN_004576e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00457740,130,0x004577C1,FUN_00457740,th18::PauseController::SetState,PauseController,exact,100.00,__thiscall / RET 4,void (int),false,src/PauseState.cpp,"Saves the previous pause state, sets the new state and resets both frame timers, substate and selection.",authored,Complete canonical contribution; two strict scoped cold replays passed.
-0x004577D0,57,0x00457808,FUN_004577d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x004577D0,57,0x00457808,FUN_004577d0,th18::PauseController::SetSubstate,PauseController,exact,100.00,__thiscall / RET 4,void (int),false,src/PauseSubstate.cpp,Sets the pause substate and resets its FrameTimer.,authored,Complete canonical contribution; two strict scoped cold replays passed.
 0x00457810,88,0x00457867,FUN_00457810,th18::HidePauseGui,Gui,unclassified,0.00,__cdecl / RET,void (),false,src/PauseHideGui.cpp,Disables the two GUI VM hierarchies when the pause overlay is opened.,authored,"86/88-byte isolated candidate, 71 masked differences; real AnmHandles support inlines recursion and gives 137 bytes. Original private register preservation remains unresolved."
-0x00457870,235,0x0045795A,FUN_00457870,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00457870,235,0x0045795A,FUN_00457870,th18::CharacterScores::InsertCurrentScore,ScoreData,unclassified,0.00,__thiscall / RET,int (),false,src/ScoreInsert.cpp,"Inserts a qualifying score in the ranked table, shifts lower entries and records the run metadata.",authored,214/235-byte natural candidate; aggregate copy and global reload schedule differ.
 0x00457960,247,0x00457A56,FUN_00457960,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00457A60,383,0x00457BDE,FUN_00457a60,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00457BF0,394,0x00457D79,FUN_00457bf0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -1046,8 +1046,8 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00458A30,415,0x00458BCE,FUN_00458a30,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00458BD0,615,0x00458E36,FUN_00458bd0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00458E40,5615,0x0045A42E,FUN_00458e40,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0045A4A0,47,0x0045A4CE,FUN_0045a4a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0045A4D0,121,0x0045A548,FUN_0045a4d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0045A4A0,47,0x0045A4CE,FUN_0045a4a0,th18::ResumeSoundEffects,SoundManager,unclassified,0.00,__cdecl / RET,void (),false,src/SoundResume.cpp,Restarts each previously playing sound buffer with its recorded effect play flags.,authored,"47-byte natural candidate, 14 masked differences. An interior data-member traversal experiment gives one remaining branch operand difference; retain the clearer record traversal."
+0x0045A4D0,121,0x0045A548,FUN_0045a4d0,th18::MenuCursor::Disable,MenuCursor,exact,100.00,__thiscall / RET 4,void (int),false,src/MenuCursorDisable.cpp,Appends a previously enabled index and advances selection past disabled entries.,authored,Complete canonical contribution; two strict scoped cold replays passed.
 0x0045A550,67,0x0045A592,FUN_0045a550,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0045A5A0,89,0x0045A5F8,FUN_0045a5a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0045A600,84,0x0045A653,FUN_0045a600,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

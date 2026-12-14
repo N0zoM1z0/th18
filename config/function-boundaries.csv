@@ -502,7 +502,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0041A180,0x0041A2A2,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0041A2B0,0x0041B125,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0041B1C0,0x0041B2CE,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x0041B2D0,0x0041B30C,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x0041B2D0,0x0041B30C,reviewed,high,pause-menu-helper-0x0041B2D0-2026-12-14,Complete 61-byte native extent through return.
 0x0041B310,0x0041B327,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0041B330,0x0041B3AE,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0041B3B0,0x0041B420,reviewed,high,anm-camera-callback-0x0041B3B0-2026-12-14,Complete 113-byte extent through native RET; Native caller references include 0x00487BC5.
@@ -1030,9 +1030,9 @@ address,span_end,state,confidence,evidence_id,notes
 0x00457690,0x004576DA,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004576E0,0x0045773A,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00457740,0x004577C1,reviewed,high,pause-entry-0x00457740-2026-12-14,Complete 130-byte native extent through return.
-0x004577D0,0x00457808,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x004577D0,0x00457808,reviewed,high,pause-menu-helper-0x004577D0-2026-12-14,Complete 57-byte native extent through return.
 0x00457810,0x00457867,reviewed,high,pause-entry-0x00457810-2026-12-14,Complete 88-byte native extent through return.
-0x00457870,0x0045795A,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00457870,0x0045795A,reviewed,high,pause-menu-helper-0x00457870-2026-12-14,Complete 235-byte native extent through return.
 0x00457960,0x00457A56,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00457A60,0x00457BDE,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00457BF0,0x00457D79,provisional,unknown,ghidra-12.1.3-initial-inventory,
@@ -1046,8 +1046,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x00458A30,0x00458BCE,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00458BD0,0x00458E36,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00458E40,0x0045A42E,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x0045A4A0,0x0045A4CE,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x0045A4D0,0x0045A548,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x0045A4A0,0x0045A4CE,reviewed,high,pause-menu-helper-0x0045A4A0-2026-12-14,Complete 47-byte native extent through return.
+0x0045A4D0,0x0045A548,reviewed,high,pause-menu-helper-0x0045A4D0-2026-12-14,Complete 121-byte native extent through return.
 0x0045A550,0x0045A592,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0045A5A0,0x0045A5F8,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0045A600,0x0045A653,provisional,unknown,ghidra-12.1.3-initial-inventory,

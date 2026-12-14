@@ -1925,3 +1925,22 @@ support graph gives 158 bytes with 107 masked differences.
 The private double return ABI and stack/register scheduling
 remain unresolved. Ten selected score, shop, replay and pause
 exact owners passed regression after the layout changes.
+
+### Pause menu cursor and score helpers
+
+SetSubstate (0x004577D0, 57 bytes), MenuCursor::IsDisabled
+(0x0041B2D0, 61 bytes), and MenuCursor::Disable (0x0045A4D0,
+121 bytes) are exact after two strict scoped replays. The actual
+pause cursors are at +0x34 and +0x10C, each of size 0xD8. The
+store at +0x108 in SetState clears the command cursor's disabled
+count, not an independent selection. Existing SetState and
+card shop cursor/state matches were replayed.
+
+InsertCurrentScore (0x00457870) is a 214/235-byte candidate.
+It inserts into the selected difficulty's rank table, shifts
+lower scores and records the original 64-bit date and slowdown.
+ResumeSoundEffects (0x0045A4A0) is a 47-byte record traversal
+candidate with 14 masked differences. The interior data-member
+cursor diagnostic reduces the differences to one conditional
+branch opcode, but the ordinary record traversal is retained
+pending a clearer source formulation.

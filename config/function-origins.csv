@@ -502,7 +502,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0041A180,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0041A2B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0041B1C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0041B2D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0041B2D0,authored_game,MenuCursor,authored,high,pause-menu-helper-0x0041B2D0-2026-12-14
 0x0041B310,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0041B330,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0041B3B0,authored_game,AnmManager,authored,high,anm-camera-callback-0x0041B3B0-2026-12-14
@@ -1030,9 +1030,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00457690,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004576E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00457740,authored_game,PauseController,authored,high,pause-entry-0x00457740-2026-12-14
-0x004577D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004577D0,authored_game,PauseController,authored,high,pause-menu-helper-0x004577D0-2026-12-14
 0x00457810,authored_game,Gui,authored,high,pause-entry-0x00457810-2026-12-14
-0x00457870,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00457870,authored_game,ScoreData,authored,high,pause-menu-helper-0x00457870-2026-12-14
 0x00457960,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00457A60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00457BF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -1046,8 +1046,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00458A30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00458BD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00458E40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0045A4A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0045A4D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0045A4A0,authored_game,SoundManager,authored,high,pause-menu-helper-0x0045A4A0-2026-12-14
+0x0045A4D0,authored_game,MenuCursor,authored,high,pause-menu-helper-0x0045A4D0-2026-12-14
 0x0045A550,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0045A5A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0045A600,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

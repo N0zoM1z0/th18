@@ -169,7 +169,8 @@ static_assert(offsetof(ReplayChunk, node) == 0x18A4, "Replay node offset");
 static_assert(offsetof(ReplayManager, chunkCount) == 0xC0, "Replay chunk count");
 
 struct GameState {
-    unsigned char unknown000[8];
+    unsigned int highScore; // +0x00
+    unsigned int unknown004;
     union {
         unsigned int flags;
         struct {
@@ -178,7 +179,9 @@ struct GameState {
             unsigned int unknown6 : 26;
         };
     };
-    unsigned char unknown00C[0x1C - 0xC];
+    unsigned char unknown00C[4];
+    int continuesRemaining; // +0x10
+    unsigned char unknown014[8];
     GameRunState run; // +0x1C
     unsigned char unknown118[8];
     double playTimeStart; // +0x120

@@ -9,7 +9,7 @@ void PauseController::SetState(int state)
     substate = 0;
     stateTime.Reset();
     selectionTime.Reset();
-    selection = 0;
+    commandCursor.disabledCount = 0;
 }
 
 } // namespace th18

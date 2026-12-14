@@ -42,8 +42,11 @@ struct CharacterScores {
     SpellRecord spells[97];
     unsigned char unknown5C4C[0x64C8 - 0x8F0 - sizeof(SpellRecord) * 97];
     int64_t playCentiseconds; // +0x64C8
-    unsigned char unknown64D0[0x130F0 - 0x64D0];
+    unsigned char unknown64D0[0x12EF0 - 0x64D0];
+    struct StageScore { unsigned int score, unknown; };
+    StageScore stageScores[64]; // +0x12EF0
 
+    int InsertCurrentScore(); // 0x00457870
     void Initialize(); // 0x00463350
 };
 struct ScoreStatus {
