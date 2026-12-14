@@ -43,7 +43,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00402990,0x004029D1,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004029E0,0x00402A58,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00402A60,0x00402A76,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00402A80,0x00402AE7,reviewed,high,interpolation-00402A80-2026-12-14,Complete 104-byte instruction extent with terminal return.
+0x00402A80,0x00402AE7,reviewed,high,frame-timer-00402A80-2026-12-14,Complete 104-byte instruction extent and return.
 0x00402AF0,0x00402B18,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00402B20,0x00402B2A,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00402B30,0x00402BAD,reviewed,high,worker-wait-2026-12-14,Dense decode 126/126 ending in ret; subsequent int3 alignment.
@@ -80,7 +80,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00404F60,0x00404F8B,reviewed,high,lock-leave-2026-12-14,Dense decode 44/44 ending in ret; subsequent int3 alignment.
 0x00404F90,0x00404FBB,reviewed,high,lock-enter-2026-12-14,Dense decode 44/44 ending in ret; subsequent int3 alignment.
 0x00404FC0,0x0040502F,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00405990,0x004059F7,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00405990,0x004059F7,reviewed,high,frame-timer-00405990-2026-12-14,Complete 104-byte instruction extent and return.
 0x00405A00,0x00405A0C,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00405A10,0x00405A1C,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00405A20,0x00405A37,provisional,unknown,ghidra-12.1.3-initial-inventory,
@@ -141,7 +141,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004094C0,0x00409581,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00409590,0x00409668,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00409670,0x00409748,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00409750,0x004097C6,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00409750,0x004097C6,reviewed,high,frame-timer-00409750-2026-12-14,Complete 119-byte instruction extent and return.
 0x004097D0,0x00409900,reviewed,high,anm-state-004097D0-2026-12-14,Dense decode 305/305; complete return and next aligned owner reviewed.
 0x00409910,0x0040992A,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00409930,0x00409938,provisional,unknown,ghidra-12.1.3-initial-inventory,

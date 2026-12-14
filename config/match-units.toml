@@ -490,3 +490,22 @@ linkages = [
   { offset = 0x19, type = "DIR32", symbol = "__real@40490fdb", target = 0x004B922C },
   { offset = 0x37, type = "DIR32", symbol = "__real@c0490fdb", target = 0x004B9430 },
 ]
+
+[units.timer-tick]
+artifact_kind = "linked-pe"
+source = "src/FrameTimer.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?Tick@FrameTimer@th18@@QAEXXZ"
+output_dir = "build/match/timer-tick"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::FrameTimer::Tick"]
+symbol = "?Tick@FrameTimer@th18@@QAEXXZ"
+target_address = 0x00402A80
+size = 104
+linkages = [
+  { offset = 0x14, type = "DIR32", symbol = "?g_TimerSpeedPointers@th18@@3QBQAMB", target = 0x004B35C0 },
+  { offset = 0x28, type = "DIR32", symbol = "__real@3f7d70a4", target = 0x004B9174 },
+  { offset = 0x32, type = "DIR32", symbol = "__real@3f8147ae", target = 0x004B9188 },
+  { offset = 0x5B, type = "DIR32", symbol = "__real@3f800000", target = 0x004B9178 },
+]

@@ -57,6 +57,8 @@ struct FrameTimer {
         current = frame;
     }
 
+    void operator++(int); // 0x00405990
+    void operator--(int); // 0x00409750
     void Tick(); // 0x00402A80
 };
 

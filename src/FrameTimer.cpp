@@ -5,7 +5,61 @@ namespace th18 {
 // 0x00402A80
 void FrameTimer::Tick()
 {
-    TickInline();
+    float* speed = Speed();
+    int frame = current;
+    previous = frame;
+    if (speed != 0) {
+        if (*speed > 0.99f && *speed < 1.01f) {
+            fraction += 1.0f;
+            current = frame + 1;
+        } else {
+            fraction += *speed;
+            current = (int)fraction;
+        }
+    } else {
+        fraction += 1.0f;
+        current = frame + 1;
+    }
+}
+
+// 0x00405990
+void FrameTimer::operator++(int)
+{
+    float* speed = Speed();
+    int frame = current;
+    previous = frame;
+    if (speed != 0) {
+        if (*speed > 0.99f && *speed < 1.01f) {
+            fraction += 1.0f;
+            current = frame + 1;
+        } else {
+            float next = *speed + fraction;
+            fraction = next;
+            current = (int)next;
+        }
+    } else {
+        fraction += 1.0f;
+        current = frame + 1;
+    }
+}
+
+// 0x00409750
+void FrameTimer::operator--(int)
+{
+    float* speed = Speed();
+    previous = current;
+    if (speed != 0) {
+        if (*speed > 0.99f && *speed < 1.01f) {
+            fraction -= 1.0f;
+            current = (int)fraction;
+        } else {
+            fraction -= *speed * 1.0f;
+            current = (int)fraction;
+        }
+    } else {
+        fraction -= 1.0f;
+        current = (int)fraction;
+    }
 }
 
 } // namespace th18
