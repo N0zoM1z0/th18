@@ -318,3 +318,34 @@ the `t81r` magic (0x72383174) and version 6, and closes through 0x00402500.
   C++ trig implementation is provisional and does not claim exact
   floating-point rounding or runtime behavior. No handwritten assembly,
   synthetic frames or padding were introduced.
+
+### ANM pool, VM reset, and update registry
+
+- TH18 uses a 0x60C-byte VM at the start of a 0x624-byte pool entry.
+  Lookup checks the low 15 bits of the handle, with 0x7FFF selecting the
+  two dynamic lists at manager+0x6F0/+0x6F8. Pool entries begin at +0x700;
+  their alive byte is +0x61C. The 0x8000-entry extent is inferred from
+  this stride and the next mapped manager member at +0x312072C.
+  The full VM id is at +0x544; the embedded child-list head is +0x594,
+  with the first child at +0x598. All known offsets have static assertions.
+  Recursive hierarchy enable/disable, deletion marking, handle resolution,
+  inherited position assignment and interrupt propagation are exact.
+  The handle-level enable/disable owners also match when linked against
+  the actual tree implementation. FindVm and FindChild remain candidates.
+- VM reset at 0x0041B430 is exact (704 bytes). It preserves inherited
+  position, pool index and layer, then clears the VM and initializes its
+  matrices, script timers, interpolator durations, flags and list nodes.
+  The timer clear sentinel is -999999, distinct from Reset's -1.
+  The declaration and restore order of the three saved locals fixes the
+  final 48 differing bytes, without artificial frame or register controls.
+- The update registry pointer is at 0x004CF294. Callback nodes have size
+  0x28, the embedded node at +0x14 and argument at +0x24. The registry
+  has separate tick/draw sentinel owners and its pending iterator at
+  +0x50. RunTick and RunDraw are exact at 316 and 268 bytes, including
+  compiler-generated alignment and every switch-table destination.
+  Writing exit-success cases before break fixes nine differing bytes
+  in each owner. The 162-byte Unregister matches after writing the
+  destructor's three pointer clears in order. All three replay with
+  real caller/callee source. RegisterTick/RegisterDraw remain 171-byte
+  candidates with 12 differing register operand bytes each; heap
+  creation is a candidate with constructor-store scheduling differences.

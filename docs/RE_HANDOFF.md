@@ -44,6 +44,19 @@ public at https://github.com/N0zoM1z0/th18 and registered in the Factory
 | `rng-next16` | `th18::Rng::Next16` | 0x004026D0 | 101 | 8 DIR32 |
 | `rng-next32` | `th18::Rng::Next32` | 0x00402740 | 139 | 8 DIR32 |
 
+| `anm-hierarchy-enable` | `th18::AnmVm::EnableHierarchy` | 0x00488EF0 | 34 | 0 |
+| `anm-hierarchy-disable` | `th18::AnmVm::DisableHierarchy` | 0x00488F20 | 34 | 0 |
+| `anm-delete-vm` | `th18::AnmManager::DeleteVm` | 0x00488D50 | 75 | 0 |
+| `anm-resolve-id` | `th18::AnmId::Resolve` | 0x00488E30 | 24 | 2 |
+| `anm-id-position` | `th18::AnmId::SetInheritedPosition` | 0x00488F70 | 48 | 2 |
+| `anm-interrupt` | `th18::InterruptAnm` | 0x00488BE0 | 113 | 4 |
+| `anm-vm-reset` | `th18::AnmVm::Reset` | 0x0041B430 | 704 | 1 |
+| `update-run-tick` | `th18::UpdateRegistry::RunTick` | 0x004012E0 | 316 | 28 |
+| `update-run-draw` | `th18::RunDraw` | 0x00401420 | 268 | 25 |
+| `update-unregister` | `th18::UpdateRegistry::Unregister` | 0x004015A0 | 162 | 1 |
+| `anm-id-enable` | `th18::AnmId::EnableHierarchy` | 0x00488E70 | 49 | 3 |
+| `anm-id-disable` | `th18::AnmId::DisableHierarchy` | 0x00488EB0 | 49 | 3 |
+
 ## Resume
 
 ```sh
@@ -103,6 +116,21 @@ The VM sprite dispatcher is exact in its isolated canonical graph. Linking the a
 | `th18::PointsInsideRectangle` | 0x00403660 | `src/CollisionGeometry.cpp` | 433 vs 567; unrolled 553-byte trial changes caller inlining |
 | `th18::RectanglesIntersect` | 0x00404440 | `src/CollisionGeometry.cpp` | 1790 vs 1763; preserves point-test calls |
 | `th18::PolarVector`, `Cos`, `Sin` | 0x00404DD0/DF0/E10 | `src/Trig.cpp` | x87 and LTCG frame/lowering differences |
+
+| `th18::AnmManager::FindVm` | 0x00488B40 | `src/AnmHandles.cpp` | 132 vs 149 in actual dispatch graph; register and branch layout |
+| `th18::AnmVm::FindChild` | 0x004890B0 | `src/AnmHandles.cpp` | 136 vs 142; register scheduling |
+| `th18::DeleteAnm` | 0x00488CF0 | `src/AnmHandleDispatch.cpp` | 89 vs 90 isolated; 141 with actual callee |
+| `th18::AnmId::Delete` | 0x00488F50 | `src/AnmHandleDispatch.cpp` | DeleteAnm inlined |
+| `th18::RegisterTick` | 0x00401180 | `src/UpdateRegistration.cpp` | 171 vs 171; 12 register operand bytes |
+| `th18::RegisterDraw` | 0x00401230 | `src/UpdateRegistration.cpp` | 171 vs 171; 12 register operand bytes |
+| `th18::CreateUpdateFunction` | 0x00401530 | `src/UpdateRegistration.cpp` | Constructor store scheduling |
+
+The VM reset and the tick/draw dispatchers now replay exactly. The latter
+include their complete compiler switch tables (9 and 6 entries) and link
+the real Unregister source, rather than using a callee anchor. The ANM
+dispatch units likewise link the actual lookup/tree source; FindVm itself
+is still a candidate. These are linked function comparisons, not full
+product closure.
 
 The 1700-byte easing contribution includes the target's compiler-generated
 alignment and 31-entry switch table; no handwritten padding is used. Alpha

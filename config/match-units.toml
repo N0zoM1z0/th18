@@ -658,6 +658,7 @@ linkages = [
 [units.anm-resolve-id]
 artifact_kind = "linked-pe"
 source = "src/AnmHandleDispatch.cpp"
+support_sources = ["src/AnmHandles.cpp"]
 profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
 entry_symbol = "?Resolve@AnmId@th18@@QAEPAUAnmVm@2@XZ"
 output_dir = "build/match/anm-resolve-id"
@@ -675,6 +676,7 @@ linkages = [
 [units.anm-id-position]
 artifact_kind = "linked-pe"
 source = "src/AnmHandleDispatch.cpp"
+support_sources = ["src/AnmHandles.cpp"]
 profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
 entry_symbol = "?SetInheritedPosition@AnmId@th18@@QAEXPBUVec3@2@@Z"
 output_dir = "build/match/anm-id-position"
@@ -692,6 +694,7 @@ linkages = [
 [units.anm-interrupt]
 artifact_kind = "linked-pe"
 source = "src/AnmHandleDispatch.cpp"
+support_sources = ["src/AnmHandles.cpp"]
 profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
 entry_symbol = "?InterruptAnm@th18@@YGXIH@Z"
 output_dir = "build/match/anm-interrupt"
@@ -727,6 +730,7 @@ linkages = [
 [units.update-run-tick]
 artifact_kind = "linked-pe"
 source = "src/UpdateRun.cpp"
+support_sources = ["src/UpdateRegistry.cpp"]
 profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
 entry_symbol = "?RunTick@UpdateRegistry@th18@@QAEHXZ"
 output_dir = "build/match/update-run-tick"
@@ -770,6 +774,7 @@ linkages = [
 [units.update-run-draw]
 artifact_kind = "linked-pe"
 source = "src/UpdateRun.cpp"
+support_sources = ["src/UpdateRegistry.cpp"]
 profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
 entry_symbol = "?RunDraw@th18@@YAHXZ"
 output_dir = "build/match/update-run-draw"
@@ -810,8 +815,9 @@ linkages = [
 [units.update-unregister]
 artifact_kind = "linked-pe"
 source = "src/UpdateRegistry.cpp"
+support_sources = ["src/UpdateRun.cpp"]
 profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
-entry_symbol = "?Unregister@UpdateRegistry@th18@@QAEXPAUUpdateFunction@2@@Z"
+entry_symbol = "?RunTick@UpdateRegistry@th18@@QAEHXZ"
 output_dir = "build/match/update-unregister"
 link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
 harness = "import-libraries-64k-anchors-v1"
@@ -821,4 +827,43 @@ target_address = 0x004015A0
 size = 162
 linkages = [
   { offset = 0x96, type = "REL32", symbol = "??3@YAXPAXI@Z", target = 0x0048DCA1 },
+]
+
+
+[units.anm-id-enable]
+artifact_kind = "linked-pe"
+source = "src/AnmHandleDispatch.cpp"
+support_sources = ["src/AnmHandles.cpp"]
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?EnableHierarchy@AnmId@th18@@QAEXXZ"
+output_dir = "build/match/anm-id-enable"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::AnmId::EnableHierarchy"]
+symbol = "?EnableHierarchy@AnmId@th18@@QAEXXZ"
+target_address = 0x00488E70
+size = 49
+linkages = [
+  { offset = 0x4, type = "DIR32", symbol = "?g_AnmManager@th18@@3PAUAnmManager@1@A", target = 0x0051F65C },
+  { offset = 0x9, type = "REL32", symbol = "?FindVm@AnmManager@th18@@QAEPAUAnmVm@2@I@Z", target = 0x00488B40 },
+  { offset = 0x25, type = "REL32", symbol = "?EnableHierarchy@AnmVm@th18@@QAEXXZ", target = 0x00488EF0 },
+]
+
+[units.anm-id-disable]
+artifact_kind = "linked-pe"
+source = "src/AnmHandleDispatch.cpp"
+support_sources = ["src/AnmHandles.cpp"]
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?DisableHierarchy@AnmId@th18@@QAEXXZ"
+output_dir = "build/match/anm-id-disable"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::AnmId::DisableHierarchy"]
+symbol = "?DisableHierarchy@AnmId@th18@@QAEXXZ"
+target_address = 0x00488EB0
+size = 49
+linkages = [
+  { offset = 0x4, type = "DIR32", symbol = "?g_AnmManager@th18@@3PAUAnmManager@1@A", target = 0x0051F65C },
+  { offset = 0x9, type = "REL32", symbol = "?FindVm@AnmManager@th18@@QAEPAUAnmVm@2@I@Z", target = 0x00488B40 },
+  { offset = 0x25, type = "REL32", symbol = "?DisableHierarchy@AnmVm@th18@@QAEXXZ", target = 0x00488F20 },
 ]

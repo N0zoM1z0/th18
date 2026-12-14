@@ -1367,8 +1367,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x00488DA0,0x00488E22,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00488E30,0x00488E47,reviewed,high,anm-handles-00488E30-2026-12-14,Complete 24-byte instruction extent and terminal return.
 0x00488E50,0x00488E60,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00488E70,0x00488EA0,reviewed,high,anm-handles-00488E70-2026-12-14,Complete 49-byte instruction extent and terminal return.
-0x00488EB0,0x00488EE0,reviewed,high,anm-handles-00488EB0-2026-12-14,Complete 49-byte instruction extent and terminal return.
+0x00488E70,0x00488EA0,reviewed,high,canonical-anm-id-enable-2026-12-14,Complete 49-byte linked contribution and three resolved fields in actual FindVm and recursive hierarchy source graph.
+0x00488EB0,0x00488EE0,reviewed,high,canonical-anm-id-disable-2026-12-14,Complete 49-byte linked contribution and three resolved fields in actual FindVm and recursive hierarchy source graph.
 0x00488EF0,0x00488F11,reviewed,high,anm-handles-00488EF0-2026-12-14,Complete 34-byte instruction extent and terminal return.
 0x00488F20,0x00488F41,reviewed,high,anm-handles-00488F20-2026-12-14,Complete 34-byte instruction extent and terminal return.
 0x00488F50,0x00488F61,reviewed,high,anm-handles-00488F50-2026-12-14,Complete 18-byte instruction extent and terminal return.

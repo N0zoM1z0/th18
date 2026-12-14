@@ -36,3 +36,5 @@ address,name,size,status,match_percent,unit,evidence
 0x004012E0,th18::UpdateRegistry::RunTick,316,exact,100.00,update-run-tick,"Complete 278-byte instruction body, 2-byte compiler alignment and nine-entry switch table; 28 link-resolved fields."
 0x00401420,th18::RunDraw,268,exact,100.00,update-run-draw,"Complete 241-byte instruction body, 3-byte compiler alignment and six-entry switch table; 25 link-resolved fields."
 0x004015A0,th18::UpdateRegistry::Unregister,162,exact,100.00,update-unregister,Complete 162-byte owner including sized operator delete linkage.
+0x00488E70,th18::AnmId::EnableHierarchy,49,exact,100.00,anm-id-enable,Complete 49-byte linked contribution and three resolved fields in actual FindVm and recursive hierarchy source graph.
+0x00488EB0,th18::AnmId::DisableHierarchy,49,exact,100.00,anm-id-disable,Complete 49-byte linked contribution and three resolved fields in actual FindVm and recursive hierarchy source graph.
