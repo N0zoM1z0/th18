@@ -71,6 +71,7 @@ struct AnmLoaded {
     AnmId CreateOverlayAt(int script, const Vec3* position, int unused); // 0x00409670
     AnmId CreateOverlayFrontAt(int script, const Vec3* position, int unused); // 0x00409590
     AnmId CreateOverlayScript(int script, int unused); // 0x00416A10
+    AnmId CreateWorldAt(int script, const Vec3* position, float angle, int layer, AnmVm** result); // 0x00413180
     AnmId CreateScript(int script, int layer, AnmVm** result); // 0x00405BF0
     int SetSprite(AnmVm* vm, int sprite); // 0x00477B00
 };

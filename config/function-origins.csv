@@ -94,7 +94,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00405BF0,authored_game,AnmManager,authored,high,anm-create-00405BF0-2026-12-14
 0x00405CE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00405CF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00405D10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00405D10,authored_game,FrameTimer,authored,high,r9-00405D10-2026-12-14
 0x00405D40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00405D70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00405ED0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -136,7 +136,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00408D00,authored_game,AbilityCards,authored,high,r9-00408D00-2026-12-14
 0x00408DE0,authored_game,AbilityCards,authored,high,r9-00408DE0-2026-12-14
 0x00409030,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004091A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004091A0,authored_game,AbilityCards,authored,high,r9-004091A0-2026-12-14
 0x00409310,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004094C0,authored_game,AbilityCards,authored,high,r9-004094C0-2026-12-14
 0x00409590,authored_game,AnmManager,authored,high,r9-00409590-2026-12-14
@@ -439,12 +439,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00413150,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00413160,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00413170,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00413180,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00413180,authored_game,AnmManager,authored,high,r9-00413180-2026-12-14
 0x00413280,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00413290,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004132B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004132B0,authored_game,AbilityCards,authored,high,r9-004132B0-2026-12-14
 0x00413390,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004133D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004133D0,authored_game,AbilityCards,authored,high,r9-004133D0-2026-12-14
 0x00413470,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004134D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00413510,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -478,7 +478,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004176E0,authored_game,AbilityCards,authored,high,r9-004176E0-2026-12-14
 0x00417880,authored_game,AbilityCards,authored,high,r9-00417880-2026-12-14
 0x00417A60,authored_game,Replay,authored,high,r9-00417A60-2026-12-14
-0x00417CC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00417CC0,authored_game,AbilityCards,authored,high,r9-00417CC0-2026-12-14
+0x00418990,authored_game,AbilityCards,authored,high,r9-00418990-2026-12-14
+0x00418C20,authored_game,AbilityCards,authored,high,r9-00418C20-2026-12-14
+0x00418C30,authored_game,AbilityCards,authored,high,r9-00418C30-2026-12-14
 0x00418C40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00418C70,authored_game,AbilityCards,authored,high,r9-00418C70-2026-12-14
 0x00418CE0,authored_game,Input,authored,high,r9-00418CE0-2026-12-14

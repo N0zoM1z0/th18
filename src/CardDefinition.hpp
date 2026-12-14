@@ -1,6 +1,7 @@
 #pragma once
 
 #include <stddef.h>
+#include <d3d9.h>
 
 namespace th18 {
 
@@ -42,6 +43,7 @@ inline const CardDefinition& FindCardDefinition(int id)
 const CardDefinition* __fastcall LookupCardDefinition(int id); // 0x00407D70
 
 int __fastcall CardPrice(int tier); // 0x00416DD0
+extern const D3DCOLOR g_CardPriceColors[15]; // 0x004B60E0
 extern const int g_CardPrices[15]; // 0x004B35C4
 int __fastcall CardStageAvailability(const CardDefinition* card); // 0x00416E10
 int __fastcall ChooseShopCard(const CardDefinition** result, int minTier, int maxTier,

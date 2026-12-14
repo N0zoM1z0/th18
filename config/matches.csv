@@ -106,3 +106,5 @@ address,name,size,status,match_percent,unit,evidence
 0x00416B70,th18::MenuPressed,37,exact,100.00,menu-pressed,"Complete 37-byte owner, two resolved input-state fields."
 0x00457480,th18::GameRunState::SpendPower,69,exact,100.00,game-spend-power,Complete 69-byte owner. Integer rather than bool return matches the target.
 0x00412F20,th18::AnmVm::InterruptSelf,57,exact,100.00,anm-interrupt-self,Complete 57-byte owner and callback table binding.
+0x00418C20,th18::CardShopTick,5,exact,100.00,card-shop-tick-callback,"Complete five-byte authored callback wrapper, naturally compiled tail jump with actual Tick source linked."
+0x00418C30,th18::CardShopDraw,5,exact,100.00,card-shop-draw-callback,"Complete five-byte authored callback wrapper, naturally compiled tail jump with actual Draw and CardPrice sources linked."

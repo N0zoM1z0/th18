@@ -15,19 +15,22 @@ struct CardShop {
     MenuCursor offerCursor; // +0x0E4
     FrameTimer stateTime; // +0x1BC
     Vec3 position; // +0x1D0
-    unsigned char unknown1DC[0x18];
+    Vec3 descriptionPosition; // +0x1DC
+    unsigned char unknown1E8[0xC];
     FrameTimer animationTime; // +0x1F4
     FrameTimer inputTime; // +0x208
     unsigned char unknown21C[0xC];
     AnmId panel;
     AnmId cardIcons[256];
-    unsigned char unknown62C[0x400];
+    AnmId lockedIcons[256]; // +0x62C
     int offerCount; // +0xA2C
     const CardDefinition* offers[256]; // +0xA30
-    unsigned int unknownE30;
+    int purchasedCard; // +0xE30
     int ownsCardZero; // +0xE34
     int state; // +0xE38
 
+    int Tick(); // 0x00417CC0
+    int Draw(); // 0x00418990
     int Init(const Vec3* position); // 0x004171B0
     void SetState(int state); // 0x00416C80
     ~CardShop();
@@ -43,6 +46,7 @@ static_assert(offsetof(CardShop, offerCount) == 0xA2C, "Shop offer count");
 static_assert(offsetof(CardShop, state) == 0xE38, "Shop state");
 int __fastcall CardShopTick(void* argument); // 0x00418C20
 int __fastcall CardShopDraw(void* argument); // 0x00418C30
+AnmId __stdcall CreateShopOfferIcon(const Vec3* position, int script, const CardDefinition* card); // 0x004091A0
 extern CardShop* g_CardShop; // 0x004CF2A4
 
 } // namespace th18

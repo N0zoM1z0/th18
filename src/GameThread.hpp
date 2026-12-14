@@ -13,6 +13,12 @@ struct GameThread {
 };
 extern GameThread* g_GameThread; // 0x004CF2E4
 
+struct PauseController {
+    unsigned char unknown000[0x1EC];
+    int paused;
+};
+extern PauseController* g_PauseController; // 0x004CF40C
+
 void __stdcall SetChapter(int chapter); // 0x00439E80
 
 } // namespace th18

@@ -5,8 +5,17 @@
 namespace th18 {
 
 struct AsciiManager {
-    unsigned char unknown00000[0x19260];
+    unsigned char unknown00000[0x19228];
+    D3DCOLOR color; // +0x19228
+    D3DCOLOR shadow;
+    unsigned char unknown19230[0x14];
+    int font; // +0x19244
+    unsigned char unknown19248[8];
+    int horizontalAlignment; // +0x19250
+    int verticalAlignment;
+    unsigned char unknown19258[8];
     AnmLoaded* asciiAnm;
+    void DrawText(const Vec3* position, const char* format, ...); // 0x00419CB0
 };
 extern AsciiManager* g_AsciiManager; // 0x004CF2AC
 
