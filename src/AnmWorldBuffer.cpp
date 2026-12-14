@@ -80,7 +80,7 @@ void InitializeWorldQuadBuffer()
     IDirect3DVertexBuffer9** buffer = &manager->worldQuadBuffer;
     g_Supervisor.device->CreateVertexBuffer(9 * sizeof(manager->worldQuad), 0,
         D3DFVF_XYZ | D3DFVF_TEX1, D3DPOOL_MANAGED, buffer, NULL);
-    AnmWorldAnmWorldQuad* vertices;
+    AnmWorldQuad* vertices;
     (*buffer)->Lock(0, 0, reinterpret_cast<void**>(&vertices), 0);
     // The nine entries use row-major anchor IDs. The native construction
     // walks the columns, shifting from centered to top and bottom anchors.
