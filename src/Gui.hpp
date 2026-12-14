@@ -38,7 +38,9 @@ struct Gui {
     AnmId secondaryOverlay; // +0x114
     unsigned char unknown118[0x134 - 0x118];
     int spellBonusShown; // +0x134
-    unsigned char unknown138[0x160 - 0x138];
+    unsigned char unknown138[0x158 - 0x138];
+    unsigned int displayedScore; // +0x158
+    unsigned char unknown15C[4];
     AnmLoaded* stageLogoAnm; // +0x160
     unsigned char unknown164[0x1B0 - 0x164];
     GuiDialogue* dialogue; // +0x1B0

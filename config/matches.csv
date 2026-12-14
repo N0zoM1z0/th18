@@ -226,3 +226,5 @@ address,name,size,status,match_percent,unit,evidence
 0x004577D0,th18::PauseController::SetSubstate,57,exact,100.00,pause-substate,Complete canonical contribution; two strict scoped cold replays passed.
 0x0041B2D0,th18::MenuCursor::IsDisabled,61,exact,100.00,menu-disabled,Complete canonical contribution; two strict scoped cold replays passed.
 0x0045A4D0,th18::MenuCursor::Disable,121,exact,100.00,menu-disable,Complete canonical contribution; two strict scoped cold replays passed.
+0x00412FA0,th18::GameRunState::SetPower,36,exact,100.00,game-set-power,Complete 36-byte canonical contribution; two strict scoped cold replays passed.
+0x00457520,th18::GameRunState::SetBombs,80,exact,100.00,game-set-bombs,Complete 80-byte canonical contribution and five linkages; two strict scoped cold replays passed.

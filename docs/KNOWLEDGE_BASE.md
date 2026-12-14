@@ -1944,3 +1944,13 @@ candidate with 14 masked differences. The interior data-member
 cursor diagnostic reduces the differences to one conditional
 branch opcode, but the ordinary record traversal is retained
 pending a clearer source formulation.
+
+### Continue resource setters
+
+GameRunState::SetPower (0x00412FA0, 36 bytes) and SetBombs
+(0x00457520, 80 bytes) are exact. SetBombs updates the GUI
+from the global live run state rather than the receiver.
+Both passed two scoped cold replays; the existing GUI lives
+and bombs and game-mode owners also replayed. AddPower
+(0x004573F0) has a 140/144-byte natural candidate, including
+the full-power notice and power-level crossing calculation.

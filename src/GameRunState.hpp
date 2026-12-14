@@ -64,6 +64,9 @@ struct GameRunState {
     int unknown0F4;
     int unknown0F8;
 
+    void SetBombs(int count); // 0x00457520
+    void SetPower(int amount); // 0x00412FA0
+    int AddPower(int amount); // 0x004573F0
     int SpendPower(int amount); // 0x00457480
     GameRunState& operator=(const GameRunState& other); // 0x00417A60
 };

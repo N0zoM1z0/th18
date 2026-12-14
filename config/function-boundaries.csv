@@ -416,7 +416,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00412F20,0x00412F58,reviewed,high,r9-00412F20-2026-12-14,Complete 57-byte instruction extent and return.
 0x00412F60,0x00412F77,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00412F80,0x00412F9F,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00412FA0,0x00412FC3,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00412FA0,0x00412FC3,reviewed,high,continue-resources-0x00412FA0-2026-12-14,Complete 36-byte native extent through RET 4.
 0x00412FD0,0x00412FD5,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00412FE0,0x0041300E,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00413010,0x00413012,provisional,unknown,ghidra-12.1.3-initial-inventory,
@@ -1021,10 +1021,10 @@ address,span_end,state,confidence,evidence_id,notes
 0x00456B60,0x00457049,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00457100,0x00457181,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004571A0,0x004573CB,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x004573F0,0x0045747F,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x004573F0,0x0045747F,reviewed,high,continue-resources-0x004573F0-2026-12-14,Complete 144-byte native extent through RET 4.
 0x00457480,0x004574C4,reviewed,high,r9-00457480-2026-12-14,Complete 69-byte instruction extent and return.
 0x004574D0,0x00457518,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00457520,0x0045756F,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00457520,0x0045756F,reviewed,high,continue-resources-0x00457520-2026-12-14,Complete 80-byte native extent through RET 4.
 0x00457570,0x004575E4,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004575F0,0x0045768C,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00457690,0x004576DA,provisional,unknown,ghidra-12.1.3-initial-inventory,

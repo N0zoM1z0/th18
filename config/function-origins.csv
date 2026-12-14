@@ -416,7 +416,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00412F20,authored_game,AnmVm,authored,high,r9-00412F20-2026-12-14
 0x00412F60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00412F80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00412FA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00412FA0,authored_game,GameRunState,authored,high,continue-resources-0x00412FA0-2026-12-14
 0x00412FD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00412FE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00413010,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -1021,10 +1021,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00456B60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00457100,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004571A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004573F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004573F0,authored_game,GameRunState,authored,high,continue-resources-0x004573F0-2026-12-14
 0x00457480,authored_game,GameState,authored,high,r9-00457480-2026-12-14
 0x004574D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00457520,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00457520,authored_game,GameRunState,authored,high,continue-resources-0x00457520-2026-12-14
 0x00457570,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004575F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00457690,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

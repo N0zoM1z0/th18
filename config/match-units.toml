@@ -4828,3 +4828,38 @@ target_address = 0x0045A4D0
 size = 121
 linkages = [
 ]
+
+[units.game-set-power]
+artifact_kind = "linked-pe"
+source = "src/GameContinueResources.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?SetPower@GameRunState@th18@@QAEXH@Z"
+output_dir = "build/match/game-set-power"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::GameRunState::SetPower"]
+symbol = "?SetPower@GameRunState@th18@@QAEXH@Z"
+target_address = 0x00412FA0
+size = 36
+linkages = [
+]
+
+[units.game-set-bombs]
+artifact_kind = "linked-pe"
+source = "src/GameContinueResources.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?SetBombs@GameRunState@th18@@QAEXH@Z"
+output_dir = "build/match/game-set-bombs"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::GameRunState::SetBombs"]
+symbol = "?SetBombs@GameRunState@th18@@QAEXH@Z"
+target_address = 0x00457520
+size = 80
+linkages = [
+  { offset = 0x29, type = "DIR32", symbol = "?g_Gui@th18@@3PAUGui@1@A", target = 0x004CF2E0 },
+  { offset = 0x37, type = "DIR32", symbol = "?g_GameState@th18@@3UGameState@1@A", target = 0x004CCCC0, addend = 0xA4 },
+  { offset = 0x3D, type = "DIR32", symbol = "?g_GameState@th18@@3UGameState@1@A", target = 0x004CCCC0, addend = 0x9C },
+  { offset = 0x43, type = "DIR32", symbol = "?g_GameState@th18@@3UGameState@1@A", target = 0x004CCCC0, addend = 0x98 },
+  { offset = 0x48, type = "REL32", symbol = "?UpdateBombs@Gui@th18@@QAEXHHI@Z", target = 0x004420E0 },
+]

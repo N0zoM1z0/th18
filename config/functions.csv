@@ -416,7 +416,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00412F20,57,0x00412F58,FUN_00412f20,th18::AnmVm::InterruptSelf,AnmVm,exact,100.00,__thiscall / RET 4,void (int),false,src/AnmInterruptSelf.cpp,Dispatches a VM interrupt callback and stores the interrupt code.,authored,Complete 57-byte owner and callback table binding.
 0x00412F60,24,0x00412F77,FUN_00412f60,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00412F80,32,0x00412F9F,FUN_00412f80,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00412FA0,36,0x00412FC3,FUN_00412fa0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00412FA0,36,0x00412FC3,FUN_00412fa0,th18::GameRunState::SetPower,GameRunState,exact,100.00,__thiscall / RET 4,void (int),false,src/GameContinueResources.cpp,Clamps the new power between the minimum power step and maximum power.,authored,Complete 36-byte canonical contribution; two strict scoped cold replays passed.
 0x00412FD0,6,0x00412FD5,FUN_00412fd0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00412FE0,47,0x0041300E,FUN_00412fe0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00413010,3,0x00413012,FUN_00413010,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -1021,10 +1021,10 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00456B60,1258,0x00457049,FUN_00456b60,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00457100,130,0x00457181,FUN_00457100,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004571A0,556,0x004573CB,FUN_004571a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x004573F0,144,0x0045747F,FUN_004573f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x004573F0,144,0x0045747F,FUN_004573f0,th18::GameRunState::AddPower,GameRunState,unclassified,0.00,__thiscall / RET 4,int (int),false,src/GameContinueResources.cpp,"Adds power within the current cap, creates the full-power notice on overflow and reports whether the power level changed.",authored,"140/144-byte natural candidate, 122 masked differences; native local scheduling and hidden AnmId result remain."
 0x00457480,69,0x004574C4,FUN_00457480,th18::GameRunState::SpendPower,GameState,exact,100.00,__thiscall / RET 4,int (int),false,src/GamePower.cpp,Deducts power down to a one-level floor and returns whether the power level changes.,authored,Complete 69-byte owner. Integer rather than bool return matches the target.
 0x004574D0,73,0x00457518,FUN_004574d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00457520,80,0x0045756F,FUN_00457520,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00457520,80,0x0045756F,FUN_00457520,th18::GameRunState::SetBombs,GameRunState,exact,100.00,__thiscall / RET 4,void (int),false,src/GameContinueResources.cpp,Clamps the bomb count and refreshes the GUI from the live run state.,authored,Complete 80-byte canonical contribution and five linkages; two strict scoped cold replays passed.
 0x00457570,117,0x004575E4,FUN_00457570,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004575F0,157,0x0045768C,FUN_004575f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00457690,75,0x004576DA,FUN_00457690,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
