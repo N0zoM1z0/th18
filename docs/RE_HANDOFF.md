@@ -690,6 +690,22 @@ owners have canonical entries and pass scoped replay.
 - Private LTCG floats, x87 sin/cos and scheduling remain the main
   blockers for the colored geometry owners.
 
+## Camera initialization checkpoint
+
+- Supervisor's four camera contexts are now typed at +0x25C
+  with 0x164 stride. InitializeCameras (0x00454B20) has a
+  992/1059-byte isolated candidate; BuildAnmCameraMatrices
+  (0x00454950) has a 465/457-byte isolated and 451-byte actual
+  tangent graph candidate.
+- CameraTangent (0x00456240) is non-exact, with the native
+  private floating ABI unresolved. All eight existing exact
+  units directly using Supervisor.hpp passed regression.
+- DrawVm's six previously missing direct draw callees are
+  implemented (see direct-callee checkpoint above); the older
+  declarations-only frontier is superseded. Next refine the
+  1302-byte world strip and private float call graph; no global
+  replay or full runtime acceptance has been established.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger

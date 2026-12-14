@@ -996,8 +996,8 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00454820,55,0x00454856,FUN_00454820,th18::Supervisor::DisableZWrite,Supervisor,exact,100.00,__thiscall / RET,HRESULT (),false,src/SupervisorRenderState.cpp,"Flushes sprite batches before updating cached D3D9 fog or Z-write state, returning the device result or S_OK.",authored,Complete 55-byte contribution and two resolved linkages; two strict scoped cold replays passed.
 0x00454860,126,0x004548DD,FUN_00454860,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004548E0,106,0x00454949,FUN_004548e0,th18::SetAnmCameraTransforms,AnmManager,exact,100.00,__stdcall / RET 4,void (const AnmRenderContext*),false,src/AnmCameraTransforms.cpp,"Flushes pending sprites, sets view and projection transforms, copies camera drawing offsets.",authored,Complete 106-byte contribution and five resolved fields; two scoped cold replays passed.
-0x00454950,457,0x00454B18,FUN_00454950,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00454B20,1059,0x00454F42,FUN_00454b20,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00454950,457,0x00454B18,FUN_00454950,th18::BuildAnmCameraMatrices,Supervisor,unclassified,0.00,__stdcall / RET 4,void (AnmRenderContext*),false,src/AnmCameraBuild.cpp,"Computes a centered camera eye from viewport and vertical FOV, then builds the left-handed view and perspective matrices.",authored,465/457-byte isolated candidate; actual CameraTangent support gives 451 bytes and 393 masked differences. Stack alignment and the private float convention remain.
+0x00454B20,1059,0x00454F42,FUN_00454b20,th18::Supervisor::InitializeCameras,Supervisor,unclassified,0.00,__thiscall / RET,void (),false,src/SupervisorCameras.cpp,"Initializes the full-screen camera and three copied viewport variants, builds their matrices, and updates the global display origin.",authored,992/1059-byte isolated candidate; actual matrix/tangent support gives 996 bytes. The target repeatedly loads resolution globals and schedules aggregate copies and vector stores differently.
 0x00454F50,235,0x0045503A,FUN_00454f50,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00455040,765,0x0045533C,FUN_00455040,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004553B0,379,0x0045552A,FUN_004553b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -1008,7 +1008,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00455EC0,693,0x00456174,FUN_00455ec0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00456180,89,0x004561D8,FUN_00456180,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004561E0,90,0x00456239,FUN_004561e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00456240,23,0x00456256,FUN_00456240,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00456240,23,0x00456256,FUN_00456240,th18::CameraTangent,Supervisor,unclassified,0.00,private LTCG XMM0 / RET,float (float),false,src/CameraTangent.cpp,Computes the float tangent through the double-precision library operation.,authored,14/23-byte public C++ candidate in the actual camera caller probe. The original private XMM0 argument and return convention and stack alignment remain unresolved.
 0x00456260,6,0x00456265,FUN_00456260,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00456270,37,0x00456294,FUN_00456270,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004562A0,3,0x004562A2,FUN_004562a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

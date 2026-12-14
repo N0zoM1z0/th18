@@ -1269,3 +1269,27 @@ submission sources) produces 3580/2824 bytes, 2979 masked differences.
 The composed DrawColoredQuad candidate is 904/981 bytes. These are
 compiled candidates only; no full transitive link or runtime claim.
 Five selected exact render and camera units replayed.
+
+### Four camera records
+
+Supervisor contains four contiguous 0x164-byte render contexts
+starting at +0x25C (then +0x3C0, +0x524, +0x688). The initializer
+at 0x00454B20 constructs the full-screen context at index 2,
+then copies and changes the viewport for indices 0, 1 and 3.
+The projection viewport is +0xE0, viewport mode +0xF8,
+draw offset +0xFC, additional offset +0x104, clipping
+viewport +0x10C and game-area rectangle +0x124. The field
+of view is +0x54; the recorded initial value is pi/6.
+
+BuildAnmCameraMatrices (0x00454950) constructs the eye at the
+viewport center and a distance of integer half-height divided
+by tan(half FOV), looking toward Z=0 with up (0,-1,0).
+The perspective uses near/far planes 1 and 10000. Its isolated
+candidate is 465/457 bytes and actual tangent support gives 451.
+InitializeCameras has a 992/1059-byte isolated candidate. The
+tangent owner (0x00456240) has a natural 14/23-byte candidate;
+its private XMM convention remains unresolved. These are
+non-exact source owners. The eight existing exact units directly
+including Supervisor.hpp all passed scoped replay with the typed
+camera array. World-strip aggregate/result/UV assignment variants
+did not improve the existing 57-byte discrepancy and were discarded.

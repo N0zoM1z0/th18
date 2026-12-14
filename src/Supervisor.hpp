@@ -4,6 +4,7 @@
 
 #include <d3d9.h>
 #include <stddef.h>
+#include "AnmRenderContext.hpp"
 
 namespace th18 {
 
@@ -14,16 +15,20 @@ struct Supervisor {
     D3DPRESENT_PARAMETERS presentParameters; // +0x0F4
     unsigned char unknown12C[0x1B4 - 0x12C];
     IDirect3DSurface9* backBuffer; // +0x1B4
-    unsigned char unknown1B8[0xB28 - 0x1B8];
+    unsigned char unknown1B8[0x25C - 0x1B8];
+    AnmRenderContext cameras[4]; // +0x25C
+    unsigned char unknown7EC[0xB28 - 0x7EC];
     int fogEnabled; // +0xB28
     int zWriteEnabled; // +0xB2C
 
+    void InitializeCameras(); // 0x00454B20
     HRESULT EnableFog(); // 0x00454760
     HRESULT DisableFog(); // 0x004547A0
     HRESULT EnableZWrite(); // 0x004547E0
     HRESULT DisableZWrite(); // 0x00454820
 };
 
+static_assert(offsetof(Supervisor, cameras) == 0x25C, "Camera array");
 static_assert(offsetof(Supervisor, zWriteEnabled) == 0xB2C, "Z-write cache");
 static_assert(offsetof(Supervisor, presentParameters) == 0xF4, "Presentation parameter offset");
 static_assert(offsetof(Supervisor, backBuffer) == 0x1B4, "Back buffer offset");

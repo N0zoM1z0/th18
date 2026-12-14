@@ -996,8 +996,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x00454820,0x00454856,reviewed,high,supervisor-state-0x00454820-2026-12-14,Complete 55-byte instruction extent including both return paths.
 0x00454860,0x004548DD,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004548E0,0x00454949,reviewed,high,anm-world-fog-0x004548E0-2026-12-14,Native instruction extent and return paths reviewed. Complete 106-byte instruction extent.
-0x00454950,0x00454B18,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00454B20,0x00454F42,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00454950,0x00454B18,reviewed,high,anm-camera-init-0x00454950-2026-12-14,Complete native instruction extent and return paths reviewed.
+0x00454B20,0x00454F42,reviewed,high,anm-camera-init-0x00454B20-2026-12-14,Complete native instruction extent and return paths reviewed.
 0x00454F50,0x0045503A,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00455040,0x0045533C,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004553B0,0x0045552A,provisional,unknown,ghidra-12.1.3-initial-inventory,
@@ -1008,7 +1008,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00455EC0,0x00456174,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00456180,0x004561D8,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004561E0,0x00456239,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00456240,0x00456256,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00456240,0x00456256,reviewed,high,anm-camera-init-0x00456240-2026-12-14,Complete native instruction extent and return paths reviewed.
 0x00456260,0x00456265,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00456270,0x00456294,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004562A0,0x004562A2,provisional,unknown,ghidra-12.1.3-initial-inventory,
