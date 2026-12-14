@@ -1082,3 +1082,16 @@ CreateFromVm return/lock variants and CreateChild zero-vector
 initialization variants were tested but did not beat their existing
 246/246 (8 masked differences) and 329/329 (46 masked differences)
 candidates. No workaround or artificial layout instruction was kept.
+
+### ANM cached render state
+
+ApplyRenderState (0x0047D910) matches the complete 964-byte linked
+contribution (923 instruction bytes, one compiler alignment byte
+and ten 32-bit switch targets). The blend cache is manager+0x3120E08,
+point filtering +0x3120E0E, U/V addressing +0x3120E10/+0x3120E11;
+the state-call count is +0xC8. A change flushes the existing sprite
+batch before updating the cache and issuing the D3D9 calls.
+Use named D3D render/sampler constants. Mode 6 precedes mode 5 in
+the natural switch source, which gives the exact original layout.
+Both strict scoped replays matched all 46 fields, including local
+switch targets. Four existing relevant exact units also replayed.

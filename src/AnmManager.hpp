@@ -105,7 +105,8 @@ struct AnmManager {
     unsigned char unknown0000000[0x20];
     AnmSurfaceCopy surfaceCopies[4]; // +0x20
     int scriptsInitialized; // +0xC0
-    unsigned char unknown00000C4[8];
+    unsigned char unknown00000C4[4];
+    int renderStateCalls; // +0xC8
     int spriteDrawCalls; // +0xCC
     unsigned char unknown00000D0[0xE4 - 0xD0];
     AnmVm fallbackVm; // +0xE4, used when an animation handle cannot be resolved
@@ -118,9 +119,14 @@ struct AnmManager {
     AnmFreeNode freeListHead; // +0x3120718
     unsigned char unknown3120728[4];
     AnmLoaded* loaded[33]; // +0x312072C, at least slots 0..32 are used
-    unsigned char unknown31207B0[0x3120E0F - 0x31207B0];
+    unsigned char unknown31207B0[0x3120E08 - 0x31207B0];
+    unsigned char blendMode; // +0x3120E08
+    unsigned char unknown3120E09[5];
+    unsigned char pointFilter; // +0x3120E0E
     unsigned char textureStageMode; // +0x3120E0F
-    unsigned char unknown3120E10[0x3120E6C - 0x3120E10];
+    unsigned char addressU; // +0x3120E10
+    unsigned char addressV; // +0x3120E11
+    unsigned char unknown3120E12[0x3120E6C - 0x3120E12];
     int pendingSprites; // +0x3120E6C
     SpriteVertex spriteBuffer[0x40000]; // +0x3120E70
     SpriteVertex* spriteVertices; // +0x3820E70
@@ -144,9 +150,12 @@ struct AnmManager {
                           int spacing, const char* format, ...); // 0x004873F0
 
     int QueueSprite(const SpriteVertex* vertices); // 0x0047E800
+    void ApplyRenderState(AnmVm* vm); // 0x0047D910
     void FlushSprites(); // 0x0047E730
 };
 
+static_assert(offsetof(AnmManager, blendMode) == 0x3120E08, "Cached blend mode");
+static_assert(offsetof(AnmManager, addressV) == 0x3120E11, "Cached V addressing mode");
 static_assert(offsetof(AnmManager, fallbackVm) == 0xE4, "ANM fallback VM");
 static_assert(offsetof(AnmManager, pool) == 0x700, "ANM pool offset");
 static_assert(offsetof(AnmManager, freeListHead) + offsetof(AnmFreeNode, next) == 0x312071C, "ANM free list");
