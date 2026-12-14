@@ -1302,7 +1302,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0047D600,0x0047D684,reviewed,high,anm-interpolation-start-0x0047D600-2026-12-14,Complete 133-byte instruction extent through RET 16.
 0x0047D690,0x0047D78A,reviewed,high,anm-strip-0x0047D690-2026-12-14,Instruction extent and all native return paths reviewed.
 0x0047D790,0x0047D86D,reviewed,high,anm-strip-0x0047D790-2026-12-14,Instruction extent and all native return paths reviewed.
-0x0047D870,0x0047D889,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x0047D870,0x0047D889,reviewed,high,anm-rgb-ctor-0x0047D870-2026-12-14,Complete 26-byte constructor extent through RET 12.
 0x0047D890,0x0047D8AF,reviewed,high,anm-strip-0x0047D890-2026-12-14,Instruction extent and all native return paths reviewed.
 0x0047D8B0,0x0047D8C4,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0047D8D0,0x0047D8E9,provisional,unknown,ghidra-12.1.3-initial-inventory,

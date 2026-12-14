@@ -10,6 +10,14 @@ namespace th18 {
 
 struct AnmVm;
 struct AnmLoaded;
+
+// The script interpolation helpers use a three-byte BGR value, not
+// a packed ARGB color. The fourth byte is intentionally not copied.
+struct AnmRgb {
+    unsigned char blue, green, red;
+    AnmRgb(unsigned char red, unsigned char green, unsigned char blue); // 0x0047D870
+};
+static_assert(sizeof(AnmRgb) == 3, "ANM interpolation RGB extent");
 struct AnmVmNode {
     AnmVm* vm;
     AnmVmNode* next;
@@ -180,8 +188,8 @@ struct AnmVm {
     void SetSprite(int sprite); // 0x00488FA0
     void SetInheritedPosition(const Vec3* position); // 0x00406730
     void SetRenderMode(int mode); // 0x004066B0
-    void StartColorInterpolation(int duration, int mode, const Color& start, const Color& end); // 0x0047D790
-    void StartSecondaryColorInterpolation(int duration, int mode, const Color& start, const Color& end); // 0x0047D690
+    void StartColorInterpolation(int duration, int mode, const AnmRgb& start, const AnmRgb& end); // 0x0047D790
+    void StartSecondaryColorInterpolation(int duration, int mode, const AnmRgb& start, const AnmRgb& end); // 0x0047D690
     void StartScaleInterpolation(int duration, int mode, const Vec2& start, const Vec2& end); // 0x004614B0
     void StartSecondaryScaleInterpolation(int duration, int mode, const Vec2& start, const Vec2& end); // 0x0047D580
     void StartUvScaleInterpolation(int duration, int mode, const Vec2& start, const Vec2& end); // 0x0047D500

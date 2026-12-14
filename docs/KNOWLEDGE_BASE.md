@@ -1057,3 +1057,28 @@ MSVC's register schedule, whereas an independent float temporary
 causes the ECX/EDX home-register divergence. The actual out-of-line
 copy is used in RunScript interrupt save/restore. Two strict replays
 passed for both and four related existing exact units passed.
+
+### ANM RGB construction and interpolation update refinement
+
+AnmRgb is a three-byte BGR type whose constructor at 0x0047D870
+matches all 26 bytes. Both RGB interpolation opcodes construct
+the source value before resolving goal components in B/G/R order;
+the C++ call sites now preserve this order and use the real
+constructor and typed setup methods. Both setup methods remain
+non-exact.
+
+UpdateInterpolators now uses the native position branch order and
+direct aggregate return-value assignments for scale and angle.
+With FloatInterpolator and Easing support the candidate improves
+from 571 bytes (490 masked differences) to 556 (445 differences),
+versus the original 517 bytes. The result locals and GS layout
+remain unresolved. The RunScript probe with FrameTimerSet support
+and the new RGB callers produces 13344 bytes; the two native switch
+tables are still not reproduced (explicit low/high switch experiments
+produced three compiler tables and no useful improvement). Five
+related exact ANM entries plus the new RGB constructor replayed.
+
+CreateFromVm return/lock variants and CreateChild zero-vector
+initialization variants were tested but did not beat their existing
+246/246 (8 masked differences) and 329/329 (46 masked differences)
+candidates. No workaround or artificial layout instruction was kept.

@@ -396,9 +396,12 @@ int AnmVm::RunScript()
             break;
         }
         case 408: {
-            AnmVm::Color goal = vm.color;
-            goal.blue = a.Int(4); goal.green = a.Int(3); goal.red = a.Int(2);
-            vm.StartColorInterpolation(a.Int(0), (unsigned char)a.Raw(1), vm.color, goal);
+            AnmRgb start(vm.color.red, vm.color.green, vm.color.blue);
+            unsigned char blue = (unsigned char)a.Int(4);
+            unsigned char green = (unsigned char)a.Int(3);
+            unsigned char red = (unsigned char)a.Int(2);
+            AnmRgb goal(red, green, blue);
+            vm.StartColorInterpolation(a.Int(0), (unsigned char)a.Raw(1), start, goal);
             break;
         }
         case 409: {
@@ -427,9 +430,12 @@ int AnmVm::RunScript()
             break;
         }
         case 413: {
-            AnmVm::Color goal = vm.secondaryColor;
-            goal.blue = a.Int(4); goal.green = a.Int(3); goal.red = a.Int(2);
-            vm.StartSecondaryColorInterpolation(a.Int(0), (unsigned char)a.Raw(1), vm.secondaryColor, goal);
+            AnmRgb start(vm.secondaryColor.red, vm.secondaryColor.green, vm.secondaryColor.blue);
+            unsigned char blue = (unsigned char)a.Int(4);
+            unsigned char green = (unsigned char)a.Int(3);
+            unsigned char red = (unsigned char)a.Int(2);
+            AnmRgb goal(red, green, blue);
+            vm.StartSecondaryColorInterpolation(a.Int(0), (unsigned char)a.Raw(1), start, goal);
             break;
         }
         case 414: {

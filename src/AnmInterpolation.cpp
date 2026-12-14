@@ -6,10 +6,10 @@ namespace th18 {
 void AnmVm::UpdateInterpolators()
 {
     if (positionInterpolation.duration != 0) {
-        if (anchorFlags.interpolatePositionOffset) {
-            positionOffset = positionInterpolation.Step();
-        } else {
+        if (!anchorFlags.interpolatePositionOffset) {
             position = positionInterpolation.Step();
+        } else {
+            positionOffset = positionInterpolation.Step();
         }
     }
     if (colorInterpolation.duration != 0) {
@@ -22,28 +22,24 @@ void AnmVm::UpdateInterpolators()
         color.alpha = (unsigned char)alphaInterpolation.Step();
     }
     if (scaleInterpolation.duration != 0) {
-        const Vec2 next = scaleInterpolation.Step();
+        scale = scaleInterpolation.Step();
         anchorFlags.scaleDirty = 1;
-        scale = next;
     }
     if (secondaryScaleInterpolation.duration != 0) {
-        const Vec2 next = secondaryScaleInterpolation.Step();
+        secondaryScale = secondaryScaleInterpolation.Step();
         anchorFlags.scaleDirty = 1;
-        secondaryScale = next;
     }
     if (uvScaleInterpolation.duration != 0) {
-        const Vec2 next = uvScaleInterpolation.Step();
+        uvScale = uvScaleInterpolation.Step();
         anchorFlags.uvScaleDirty = 1;
-        uvScale = next;
     }
     if (rotationInterpolation.duration != 0) {
         rotation = rotationInterpolation.Step();
         anchorFlags.rotationDirty = 1;
     }
     if (angleInterpolation.duration != 0) {
-        const Angle next = angleInterpolation.Step();
+        rotation.z = angleInterpolation.Step().value;
         anchorFlags.rotationDirty = 1;
-        rotation.z = next.value;
     }
     if (secondaryColorInterpolation.duration != 0) {
         const Int3 rgb = secondaryColorInterpolation.Step();

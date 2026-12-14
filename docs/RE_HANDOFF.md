@@ -599,6 +599,20 @@ owners have canonical entries and pass scoped replay.
 - Runtime equivalence, operand evaluation order, float ABI and the
   remaining native codegen differences are still open.
 
+## Timer and color interpolation refinement
+
+- FrameTimer integer assignment and timer-copy assignment are both
+  exact (48 bytes each); the latter is now a real out-of-line owner.
+- The three-byte AnmRgb constructor is exact (26 bytes). Both RGB
+  interpolation call sites now use that type and native read order.
+- UpdateInterpolators improved from 571 to 556 bytes (517 target)
+  with real scalar and easing support. GS/temporary scheduling is open.
+- The native RunScript entry is committed; current actual timer
+  support probe is 13344/14162 bytes, not exact. Explicit switch
+  splitting was tested and discarded.
+- CreateFromVm still has eight masked differences; several equivalent
+  source forms did not improve it. Keep the best candidate.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger
