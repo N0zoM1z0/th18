@@ -564,6 +564,18 @@ owners have canonical entries and pass scoped replay.
   with the original unsigned conversion/scaling. The CRT _fpreset
   call is not the target inline x87 reset, so these remain non-exact.
 
+## Procedural strip and ring checkpoint
+
+- UpdateStripVertices (0x0047BEF0, 2098-byte body / 2133-byte
+  linked extent) now has a full natural candidate for five modes.
+  Best isolated size 2277 bytes; real polar/angle graph 2481 bytes.
+- InitializeRing (0x004832F0) has a 646/620-byte candidate,
+  including replay RNG initialization and callbacks 4 and 6.
+- Vec2 polar and both RGB interpolation setup functions have
+  compiled candidates, not exact. Float reset/polar codegen and
+  register preservation remain open. Six related exact units
+  passed scoped regression.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger

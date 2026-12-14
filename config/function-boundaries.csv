@@ -1280,7 +1280,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00478540,0x0047857C,reviewed,high,anm-float-0x00478540-2026-12-14,Complete 61-byte instruction extent.
 0x00478580,0x0047B89D,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0047BCE0,0x0047BEE1,reviewed,high,render-display-0047BCE0-2026-12-14,Dense decode 514/514; complete return and next aligned owner reviewed.
-0x0047BEF0,0x0047C721,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x0047BEF0,0x0047C721,reviewed,high,anm-strip-0x0047BEF0-2026-12-14,Instruction extent and all native return paths reviewed. Complete linked extent 2133 bytes including four jump targets and 17 selector bytes.
 0x0047C750,0x0047C954,reviewed,high,interpolation-layout-2026-12-14,Reviewed complete target instruction extent and return; linked contribution size checked against probe.
 0x0047C960,0x0047CBBB,reviewed,high,interpolation-layout-2026-12-14,Reviewed complete target instruction extent and return; linked contribution size checked against probe.
 0x0047CBC0,0x0047CBE9,reviewed,high,canonical-angle-reset-2026-12-14,Dense decode 42/42; full return and canonical extent.
@@ -1300,10 +1300,10 @@ address,span_end,state,confidence,evidence_id,notes
 0x0047D500,0x0047D57F,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0047D580,0x0047D5FF,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0047D600,0x0047D684,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x0047D690,0x0047D78A,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x0047D790,0x0047D86D,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x0047D690,0x0047D78A,reviewed,high,anm-strip-0x0047D690-2026-12-14,Instruction extent and all native return paths reviewed.
+0x0047D790,0x0047D86D,reviewed,high,anm-strip-0x0047D790-2026-12-14,Instruction extent and all native return paths reviewed.
 0x0047D870,0x0047D889,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x0047D890,0x0047D8AF,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x0047D890,0x0047D8AF,reviewed,high,anm-strip-0x0047D890-2026-12-14,Instruction extent and all native return paths reviewed.
 0x0047D8B0,0x0047D8C4,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0047D8D0,0x0047D8E9,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0047D8F0,0x0047D902,provisional,unknown,ghidra-12.1.3-initial-inventory,
@@ -1332,7 +1332,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00482E70,0x00483059,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00483060,0x004832C3,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004832D0,0x004832EF,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x004832F0,0x0048355B,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x004832F0,0x0048355B,reviewed,high,anm-strip-0x004832F0-2026-12-14,Instruction extent and all native return paths reviewed.
 0x00483560,0x004837D6,reviewed,high,r9-00483560-2026-12-14,Complete 631-byte instruction extent and return.
 0x00483800,0x0048381F,reviewed,high,r9-00483800-2026-12-14,Complete 32-byte instruction extent and return.
 0x00483820,0x00484DF2,provisional,unknown,ghidra-12.1.3-initial-inventory,

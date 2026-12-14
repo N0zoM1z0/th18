@@ -37,7 +37,8 @@ struct AnmVmAnchorFlags {
     unsigned int unknown13 : 9;
     unsigned int anchorX : 2;
     unsigned int anchorY : 2;
-    unsigned int unknown26 : 6;
+    unsigned int primitiveMode : 5;
+    unsigned int unknown31 : 1;
 };
 
 struct AnmVmRenderFlags {
@@ -122,6 +123,7 @@ struct AnmVm {
     unsigned char unknown52C[8];
     union {
         AnmVmAnchorFlags anchorFlags; // +0x534
+        unsigned int anchorFlagsRaw;
         unsigned short anchorFlagsLow;
     };
     union {
@@ -141,10 +143,12 @@ struct AnmVm {
     unsigned char unknown5B8[4];
     AnmVm* transformParent; // +0x5BC
     AnmVm* parent; // +0x5C0
-    unsigned char unknown5C4[4];
+    float timeSlowdown; // +0x5C4
     void* customData; // +0x5C8
     unsigned int customDataSize;
-    unsigned char unknown5D0[0x5DC - 0x5D0];
+    int unknown5D0;
+    int tickCallback; // +0x5D4
+    int drawCallback; // +0x5D8
     int releaseCallback; // +0x5DC
     int interruptCallback; // +0x5E0
     unsigned char unknown5E4[0x5F0 - 0x5E4];
@@ -153,11 +157,13 @@ struct AnmVm {
     Vec3 combinedRotation; // +0x600
 
     void ReleaseCustomData(); // 0x0041B6F0
+    int InitializeRing(); // 0x004832F0
     int UpdateRing(); // 0x00483560
     float ReadFloatOperand(float operand); // 0x00477EA0 (private LTCG float ABI)
     int ReadIntOperand(int operand); // 0x004781E0
     float* ResolveFloatOperand(float* operand, unsigned short variableMask, int argument); // 0x00478340
     int* ResolveIntOperand(int* operand, unsigned short variableMask, int unused); // 0x00478480
+    void UpdateStripVertices(); // 0x0047BEF0
     int RunScript(); // 0x00478580, not reconstructed yet
     void Reset(); // 0x0041B430
     void InterruptSelf(int interrupt); // 0x00412F20
@@ -167,6 +173,8 @@ struct AnmVm {
     void SetSprite(int sprite); // 0x00488FA0
     void SetInheritedPosition(const Vec3* position); // 0x00406730
     void SetRenderMode(int mode); // 0x004066B0
+    void StartColorInterpolation(int duration, int mode, const Color& start, const Color& end); // 0x0047D790
+    void StartSecondaryColorInterpolation(int duration, int mode, const Color& start, const Color& end); // 0x0047D690
     void StartAlphaInterpolation(int duration, int mode, unsigned char start, unsigned char end); // 0x00406630
     void UpdateInterpolators(); // 0x0047C750
     void UpdateMotion(); // 0x0047BCE0
@@ -204,6 +212,8 @@ extern float g_QuadAnchorX[3][4]; // 0x004CDB00
 extern float g_QuadAnchorY[3][4]; // 0x004CDB30
 extern float g_AnmGameSpeed; // 0x004CCBF0
 extern float g_ResolutionScale; // 0x0056ACA0
+
+void __fastcall NormalizeTexturePoint(Vec2* destination, const Vec2* pixel); // 0x00478540
 
 void __stdcall CalculateQuadCorners(AnmVm* vm, Vec3* topLeft, Vec3* topRight,
                                     Vec3* bottomLeft, Vec3* bottomRight); // 0x0047E8F0

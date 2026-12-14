@@ -918,3 +918,33 @@ compiler emits a CRT call rather than the original direct x87 reset.
 The reset's exact floating-point environment and call context are
 unresolved; no exact credit for either function. Do not use inline
 assembly or fake reset intrinsics to force the original instructions.
+
+### ANM procedural strip and ring construction
+
+UpdateStripVertices (0x0047BEF0) has five primitive modes:
+9 (closed ring), 13/14 (open arcs), 24/25 (3D strips).
+The complete linked extent is 2133 bytes, comprising a 2098-byte
+instruction body, two alignment bytes, four jump-table entries,
+and 17 selector bytes. The C++ candidate uses a 28-byte screen
+vertex (XY/Z/RHW/color/UV) and a 24-byte world vertex
+(XYZ/color/UV). Calling the polar helper on the actual planar
+member, rather than copying a temporary, and keeping the initial
+angle normalization as a real call reduces the isolated contribution
+from 2421 to 2277 bytes. Actual NormalizeAngle and Vec2::SetPolar
+support changes it to 2481. None is exact.
+
+InitializeRing at 0x004832F0 has a 646/620-byte candidate. It
+releases old custom storage, allocates 0x4B0 bytes, sets callback
+indices +0x5D4=4 and +0x5D8=6, initializes the center and 31 outer
+vertices from the replay RNG, and bounds radial speed to +/-1/15.
+The actual RNG/polar graph is 900 bytes. The Vec2 polar helper has
+an 81/32-byte natural sin/cos candidate; the original single
+x87 fsincos remains a blocker, not an invitation to use ASM.
+
+Primary/secondary color interpolation setup at 0x0047D790 and
+0x0047D690 have 235/222- and 264/251-byte candidates. Both convert
+the source and goal BGR bytes into Int3 channels and reset their
+timers. The secondary function sets the default secondary color
+mode if no mode is selected. The remaining temporary-copy
+scheduling differences persist with equivalent memcpy spelling.
+Six relevant exact ANM units replayed after the layout changes.

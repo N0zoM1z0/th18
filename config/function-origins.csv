@@ -1280,7 +1280,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00478540,authored_game,AnmManager,authored,high,anm-float-0x00478540-2026-12-14
 0x00478580,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0047BCE0,authored_game,AnmVm,authored,high,render-display-0047BCE0-2026-12-14
-0x0047BEF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0047BEF0,authored_game,AnmManager,authored,high,anm-strip-0x0047BEF0-2026-12-14
 0x0047C750,authored_game,AnmVm,authored,high,interpolation-layout-2026-12-14
 0x0047C960,authored_game,Interpolation,authored,high,interpolation-layout-2026-12-14
 0x0047CBC0,authored_game,Interpolation,authored,high,canonical-angle-reset-2026-12-14
@@ -1300,10 +1300,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0047D500,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0047D580,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0047D600,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0047D690,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0047D790,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0047D690,authored_game,AnmManager,authored,high,anm-strip-0x0047D690-2026-12-14
+0x0047D790,authored_game,AnmManager,authored,high,anm-strip-0x0047D790-2026-12-14
 0x0047D870,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0047D890,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0047D890,authored_game,AnmManager,authored,high,anm-strip-0x0047D890-2026-12-14
 0x0047D8B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0047D8D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0047D8F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -1332,7 +1332,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00482E70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00483060,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004832D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004832F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004832F0,authored_game,AnmManager,authored,high,anm-strip-0x004832F0-2026-12-14
 0x00483560,authored_game,AnmVm,authored,high,r9-00483560-2026-12-14
 0x00483800,authored_game,AnmVm,authored,high,r9-00483800-2026-12-14
 0x00483820,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
