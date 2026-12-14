@@ -212,3 +212,4 @@ address,name,size,status,match_percent,unit,evidence
 0x00402AF0,th18::WorkerThread::scalar deleting destructor,41,exact,100.00,worker-delete,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
 0x0041B750,th18::AnmVm::~AnmVm,5,exact,100.00,vm-dtor,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
 0x004890B0,th18::AnmVm::FindChild,142,exact,100.00,anm-find-child,Complete recursive contribution including local call; two scoped cold replays passed.
+0x00402BB0,th18::WorkerThread::Start,61,exact,100.00,worker-start,Complete canonical owner and Wait/_beginthreadex linkages; two scoped cold replays passed.

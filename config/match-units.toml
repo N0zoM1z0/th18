@@ -4529,3 +4529,20 @@ target_address = 0x004890B0
 size = 142
 linkages = [
 ]
+
+[units.worker-start]
+artifact_kind = "linked-pe"
+source = "src/WorkerThreadStart.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?Start@WorkerThread@th18@@QAEXP6GIPAX@Z0@Z"
+output_dir = "build/match/worker-start"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::WorkerThread::Start"]
+symbol = "?Start@WorkerThread@th18@@QAEXP6GIPAX@Z0@Z"
+target_address = 0x00402BB0
+size = 61
+linkages = [
+  { offset = 0x7, type = "REL32", symbol = "?Wait@WorkerThread@th18@@QAEXXZ", target = 0x00402B30 },
+  { offset = 0x2E, type = "REL32", symbol = "__beginthreadex", target = 0x00492E6E },
+]

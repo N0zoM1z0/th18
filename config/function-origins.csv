@@ -47,7 +47,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00402AF0,compiler_generated,WorkerThread,indeterminate,high,anm-manager-callback-lifetime-0x00402AF0-2026-12-14
 0x00402B20,authored_game,WorkerThread,authored,high,anm-manager-callback-lifetime-0x00402B20-2026-12-14
 0x00402B30,authored_game,WorkerThread,authored,high,worker-wait-2026-12-14
-0x00402BB0,authored_game,WorkerThread,authored,high,screenshot-worker-00402BB0-2026-12-14
+0x00402BB0,authored_game,WorkerThread,authored,high,worker-start-2026-12-14
 0x00402BF0,authored_game,Motion,authored,high,r9-00402BF0-2026-12-14
 0x00402CC0,authored_game,Motion,authored,high,r9-00402CC0-2026-12-14
 0x00402F90,authored_game,Motion,authored,high,r9-00402F90-2026-12-14

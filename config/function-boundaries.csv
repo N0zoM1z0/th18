@@ -47,7 +47,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00402AF0,0x00402B18,reviewed,high,anm-manager-callback-lifetime-0x00402AF0-2026-12-14,Complete 41-byte native owner; Native vtable deleting wrapper invokes Wait and conditionally sized delete.
 0x00402B20,0x00402B2A,reviewed,high,anm-manager-callback-lifetime-0x00402B20-2026-12-14,Complete 11-byte native owner; Restores worker vtable then tail-calls Wait.
 0x00402B30,0x00402BAD,reviewed,high,worker-wait-2026-12-14,Dense decode 126/126 ending in ret; subsequent int3 alignment.
-0x00402BB0,0x00402BEC,reviewed,high,screenshot-worker-00402BB0-2026-12-14,Dense decode 61/61 ending in ret; subsequent int3 alignment.
+0x00402BB0,0x00402BEC,reviewed,high,worker-start-2026-12-14,Complete 61-byte native extent through RET 8.
 0x00402BF0,0x00402CA9,reviewed,high,r9-00402BF0-2026-12-14,Complete 186-byte instruction extent and return.
 0x00402CC0,0x00402F73,reviewed,high,r9-00402CC0-2026-12-14,Complete 692-byte instruction extent and return.
 0x00402F90,0x00402FAC,reviewed,high,r9-00402F90-2026-12-14,Complete 29-byte instruction extent and return.

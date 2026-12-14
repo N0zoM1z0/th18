@@ -1678,3 +1678,14 @@ The shared actual manager constructor graph replayed all 38
 existing exact owners, including the 5587-byte constructor.
 ReleaseVm, AllocateAnmVm, AdvanceFileLoad, TickOverlay and
 UnloadFile also passed their selected cold replays.
+
+### Worker startup call boundary
+
+WorkerThread::Start (0x00402BB0, 61 bytes) matches its complete
+isolated LTCG owner after separating it from Wait into
+WorkerThreadStart.cpp. Both real function definitions are retained.
+The exact Wait owner (126 bytes) also replayed. Combining the two
+small source objects in an LTCG probe inlines Wait and expands Start
+to 167 bytes; a normal non-LTCG support probe confirms the original
+call boundary but is not the canonical acceptance graph. The
+production inlining decision remains a later integration question.
