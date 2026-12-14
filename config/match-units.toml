@@ -2858,3 +2858,139 @@ linkages = [
   { offset = 0xB, type = "DIR32", symbol = "__real@44200000", target = 0x004B93C0 },
   { offset = 0x1F, type = "DIR32", symbol = "__real@43f00000", target = 0x004B93A8 },
 ]
+
+[units.anm-get-loaded]
+artifact_kind = "linked-pe"
+source = "src/AnmScriptAccess.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?GetLoadedFile@AnmVm@th18@@QAEPAUAnmLoaded@2@XZ"
+output_dir = "build/match/anm-get-loaded"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::AnmVm::GetLoadedFile"]
+symbol = "?GetLoadedFile@AnmVm@th18@@QAEPAUAnmLoaded@2@XZ"
+target_address = 0x004894D0
+size = 16
+linkages = [
+  { offset = 0x4, type = "DIR32", symbol = "?g_AnmManager@th18@@3PAUAnmManager@1@A", target = 0x0051F65C },
+]
+
+[units.anm-get-script]
+artifact_kind = "linked-pe"
+source = "src/AnmScriptAccess.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?GetScript@AnmLoaded@th18@@QAEPAUAnmInstruction@2@H@Z"
+output_dir = "build/match/anm-get-script"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::AnmLoaded::GetScript"]
+symbol = "?GetScript@AnmLoaded@th18@@QAEPAUAnmInstruction@2@H@Z"
+target_address = 0x0047D8F0
+size = 19
+linkages = [
+]
+
+[units.vec3-interp-duration]
+artifact_kind = "linked-pe"
+source = "src/Vec3InterpolationSetup.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?SetDuration@Vec3Interpolator@th18@@QAEXH@Z"
+output_dir = "build/match/vec3-interp-duration"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::Vec3Interpolator::SetDuration"]
+symbol = "?SetDuration@Vec3Interpolator@th18@@QAEXH@Z"
+target_address = 0x00405A00
+size = 13
+linkages = [
+]
+
+[units.vec3-interp-mode]
+artifact_kind = "linked-pe"
+source = "src/Vec3InterpolationSetup.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?SetMode@Vec3Interpolator@th18@@QAEXH@Z"
+output_dir = "build/match/vec3-interp-mode"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::Vec3Interpolator::SetMode"]
+symbol = "?SetMode@Vec3Interpolator@th18@@QAEXH@Z"
+target_address = 0x00405A10
+size = 13
+linkages = [
+]
+
+[units.vec3-interp-initial]
+artifact_kind = "linked-pe"
+source = "src/Vec3InterpolationSetup.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?SetInitial@Vec3Interpolator@th18@@QAEXABUVec3@2@@Z"
+output_dir = "build/match/vec3-interp-initial"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::Vec3Interpolator::SetInitial"]
+symbol = "?SetInitial@Vec3Interpolator@th18@@QAEXABUVec3@2@@Z"
+target_address = 0x00405A20
+size = 24
+linkages = [
+]
+
+[units.vec3-interp-goal]
+artifact_kind = "linked-pe"
+source = "src/Vec3InterpolationSetup.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?SetGoal@Vec3Interpolator@th18@@QAEXABUVec3@2@@Z"
+output_dir = "build/match/vec3-interp-goal"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::Vec3Interpolator::SetGoal"]
+symbol = "?SetGoal@Vec3Interpolator@th18@@QAEXABUVec3@2@@Z"
+target_address = 0x00405A40
+size = 25
+linkages = [
+]
+
+[units.vec3-interp-start]
+artifact_kind = "linked-pe"
+source = "src/Vec3InterpolationSetup.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?SetTangentStart@Vec3Interpolator@th18@@QAEXABUVec3@2@@Z"
+output_dir = "build/match/vec3-interp-start"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::Vec3Interpolator::SetTangentStart"]
+symbol = "?SetTangentStart@Vec3Interpolator@th18@@QAEXABUVec3@2@@Z"
+target_address = 0x00405A60
+size = 25
+linkages = [
+]
+
+[units.vec3-interp-end]
+artifact_kind = "linked-pe"
+source = "src/Vec3InterpolationSetup.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?SetTangentEnd@Vec3Interpolator@th18@@QAEXABUVec3@2@@Z"
+output_dir = "build/match/vec3-interp-end"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::Vec3Interpolator::SetTangentEnd"]
+symbol = "?SetTangentEnd@Vec3Interpolator@th18@@QAEXABUVec3@2@@Z"
+target_address = 0x00405A80
+size = 25
+linkages = [
+]
+
+[units.vec3-interp-reset]
+artifact_kind = "linked-pe"
+source = "src/Vec3InterpolationSetup.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?Reset@Vec3Interpolator@th18@@QAEXXZ"
+output_dir = "build/match/vec3-interp-reset"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::Vec3Interpolator::Reset"]
+symbol = "?Reset@Vec3Interpolator@th18@@QAEXXZ"
+target_address = 0x00405AA0
+size = 42
+linkages = [
+]

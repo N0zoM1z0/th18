@@ -76,6 +76,13 @@ struct Vec3Interpolator {
     int duration;
     int mode;
 
+    void SetDuration(int frames); // 0x00405A00
+    void SetMode(int interpolationMode); // 0x00405A10
+    void SetInitial(const Vec3& position); // 0x00405A20
+    void SetGoal(const Vec3& position); // 0x00405A40
+    void SetTangentStart(const Vec3& tangent); // 0x00405A60
+    void SetTangentEnd(const Vec3& tangent); // 0x00405A80
+    void Reset(); // 0x00405AA0
     Vec3 Step(); // 0x00406750
 };
 

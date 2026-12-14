@@ -81,13 +81,13 @@ address,span_end,state,confidence,evidence_id,notes
 0x00404F90,0x00404FBB,reviewed,high,lock-enter-2026-12-14,Dense decode 44/44 ending in ret; subsequent int3 alignment.
 0x00404FC0,0x0040502F,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00405990,0x004059F7,reviewed,high,frame-timer-00405990-2026-12-14,Complete 104-byte instruction extent and return.
-0x00405A00,0x00405A0C,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00405A10,0x00405A1C,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00405A20,0x00405A37,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00405A40,0x00405A58,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00405A60,0x00405A78,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00405A80,0x00405A98,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00405AA0,0x00405AC9,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00405A00,0x00405A0C,reviewed,high,anm-script-access-0x00405A00-2026-12-14,Complete 13-byte instruction extent through return.
+0x00405A10,0x00405A1C,reviewed,high,anm-script-access-0x00405A10-2026-12-14,Complete 13-byte instruction extent through return.
+0x00405A20,0x00405A37,reviewed,high,anm-script-access-0x00405A20-2026-12-14,Complete 24-byte instruction extent through return.
+0x00405A40,0x00405A58,reviewed,high,anm-script-access-0x00405A40-2026-12-14,Complete 25-byte instruction extent through return.
+0x00405A60,0x00405A78,reviewed,high,anm-script-access-0x00405A60-2026-12-14,Complete 25-byte instruction extent through return.
+0x00405A80,0x00405A98,reviewed,high,anm-script-access-0x00405A80-2026-12-14,Complete 25-byte instruction extent through return.
+0x00405AA0,0x00405AC9,reviewed,high,anm-script-access-0x00405AA0-2026-12-14,Complete 42-byte instruction extent through return.
 0x00405AD0,0x00405B84,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00405B90,0x00405BAA,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00405BB0,0x00405BE0,provisional,unknown,ghidra-12.1.3-initial-inventory,
@@ -1306,7 +1306,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0047D890,0x0047D8AF,reviewed,high,anm-strip-0x0047D890-2026-12-14,Instruction extent and all native return paths reviewed.
 0x0047D8B0,0x0047D8C4,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0047D8D0,0x0047D8E9,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x0047D8F0,0x0047D902,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x0047D8F0,0x0047D902,reviewed,high,anm-script-access-0x0047D8F0-2026-12-14,Complete 19-byte instruction extent through return.
 0x0047D910,0x0047DCAA,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0047DCE0,0x0047E6C3,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0047E6E0,0x0047E725,reviewed,high,anm-reset-batches-2026-12-14,Dense decode 70/70 ending in ret; subsequent int3 alignment.
@@ -1389,7 +1389,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004892E0,0x004892EC,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004892F0,0x0048931D,reviewed,high,anm-script-entry-0x004892F0-2026-12-14,Complete 46-byte instruction extent through all return paths.
 0x00489320,0x004894C3,reviewed,high,anm-create-00489320-2026-12-14,Complete 420-byte instruction extent and terminal return.
-0x004894D0,0x004894DF,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x004894D0,0x004894DF,reviewed,high,anm-script-access-0x004894D0-2026-12-14,Complete 16-byte instruction extent through return.
 0x004894E0,0x0048958A,reviewed,high,anm-script-entry-0x004894E0-2026-12-14,Complete 171-byte instruction extent through all return paths.
 0x00489590,0x00489592,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004895A0,0x004898A0,reviewed,high,sound-loader-0x004895A0-2026-12-14,Complete 769-byte instruction extent through return paths.

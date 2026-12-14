@@ -56,6 +56,8 @@ struct AnmLoadedSprite {
     float pixelScaleX, pixelScaleY;
 };
 
+struct AnmInstruction;
+
 struct AnmLoaded {
     int slot;
     unsigned char unknown004[0x108 - 4];
@@ -63,13 +65,14 @@ struct AnmLoaded {
     AnmVm* prototypes; // +0x10C
     unsigned char unknown110[0x11C - 0x110];
     AnmLoadedSprite* sprites; // +0x11C
-    void** scripts; // +0x120
+    AnmInstruction** scripts; // +0x120
     AnmTexture* textures; // +0x124
 
     int scriptLoadBlocked; // +0x128
     unsigned char unknown12C[8];
     int numCreated; // +0x134
 
+    AnmInstruction* GetScript(int script); // 0x0047D8F0
     void InitializeScript(AnmVm* vm, int script); // 0x00477D60
     void RestartPrototype(AnmVm* vm, int unused); // 0x004894E0
     void LoadPrototype(AnmVm* vm, int script); // 0x00407420

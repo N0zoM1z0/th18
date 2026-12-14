@@ -9,6 +9,7 @@
 namespace th18 {
 
 struct AnmVm;
+struct AnmLoaded;
 struct AnmVmNode {
     AnmVm* vm;
     AnmVmNode* next;
@@ -159,6 +160,7 @@ struct AnmVm {
     void ReleaseCustomData(); // 0x0041B6F0
     int InitializeRing(); // 0x004832F0
     int UpdateRing(); // 0x00483560
+    AnmLoaded* GetLoadedFile(); // 0x004894D0
     float ReadFloatOperand(float operand); // 0x00477EA0 (private LTCG float ABI)
     int ReadIntOperand(int operand); // 0x004781E0
     float* ResolveFloatOperand(float* operand, unsigned short variableMask, int argument); // 0x00478340

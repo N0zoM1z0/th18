@@ -948,3 +948,16 @@ timers. The secondary function sets the default secondary color
 mode if no mode is selected. The remaining temporary-copy
 scheduling differences persist with equivalent memcpy spelling.
 Six relevant exact ANM units replayed after the layout changes.
+
+### Typed ANM instruction access
+
+AnmInstruction has signed 16-bit opcode, unsigned 16-bit byte length,
+signed 16-bit time, unsigned 16-bit variable mask, then 4-byte operands
+at +8. The stream is variable-length, not a fixed-size instruction array.
+AnmVm::GetLoadedFile (0x004894D0) and AnmLoaded::GetScript
+(0x0047D8F0) are exact (16 and 19 bytes). The seven Vec3Interpolator
+duration/mode/initial/goal/tangent setters and timer reset at
+0x00405A00..0x00405AA0 also pass complete replay. The nine related
+entries pass twice; they are the actual callees of RunScript's
+interrupt scan and vector interpolation cases, rather than placeholder
+functions inserted to influence code generation.

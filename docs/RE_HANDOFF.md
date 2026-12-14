@@ -576,6 +576,14 @@ owners have canonical entries and pass scoped replay.
   register preservation remain open. Six related exact units
   passed scoped regression.
 
+## ANM instruction and vector interpolation checkpoint
+
+- Typed the eight-byte ANM instruction header and four-byte operands.
+- Both script resource accessors and all seven Vec3 interpolation
+  setup methods now pass two scoped exact replays (nine entries).
+- These entry points are used directly by RunScript's interrupt
+  scan and position/rotation interpolation cases.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger

@@ -131,3 +131,12 @@ address,name,size,status,match_percent,unit,evidence
 0x00478480,th18::AnmVm::ResolveIntOperand,178,exact,100.00,anm-int-ref,"Complete 178-byte contribution: 114-byte instructions, two compiler alignment bytes, 32-byte jump table and 30-byte selector table; ten resolved fields, two strict scoped cold replays passed."
 0x004615A0,th18::Rng::NextBounded,31,exact,100.00,rng-bounded,Complete 31-byte owner and Next32 linkage; two strict scoped cold replays passed.
 0x00478540,th18::NormalizeTexturePoint,61,exact,100.00,anm-normalize-uv,Complete 61-byte contribution and two constant fields; two scoped cold replays passed.
+0x004894D0,th18::AnmVm::GetLoadedFile,16,exact,100.00,anm-get-loaded,Complete canonical contribution and all linkages; two scoped strict cold replays passed.
+0x0047D8F0,th18::AnmLoaded::GetScript,19,exact,100.00,anm-get-script,Complete canonical contribution and all linkages; two scoped strict cold replays passed.
+0x00405A00,th18::Vec3Interpolator::SetDuration,13,exact,100.00,vec3-interp-duration,Complete canonical contribution and all linkages; two scoped strict cold replays passed.
+0x00405A10,th18::Vec3Interpolator::SetMode,13,exact,100.00,vec3-interp-mode,Complete canonical contribution and all linkages; two scoped strict cold replays passed.
+0x00405A20,th18::Vec3Interpolator::SetInitial,24,exact,100.00,vec3-interp-initial,Complete canonical contribution and all linkages; two scoped strict cold replays passed.
+0x00405A40,th18::Vec3Interpolator::SetGoal,25,exact,100.00,vec3-interp-goal,Complete canonical contribution and all linkages; two scoped strict cold replays passed.
+0x00405A60,th18::Vec3Interpolator::SetTangentStart,25,exact,100.00,vec3-interp-start,Complete canonical contribution and all linkages; two scoped strict cold replays passed.
+0x00405A80,th18::Vec3Interpolator::SetTangentEnd,25,exact,100.00,vec3-interp-end,Complete canonical contribution and all linkages; two scoped strict cold replays passed.
+0x00405AA0,th18::Vec3Interpolator::Reset,42,exact,100.00,vec3-interp-reset,Complete canonical contribution and all linkages; two scoped strict cold replays passed.
