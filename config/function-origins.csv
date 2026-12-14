@@ -34,8 +34,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00402600,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004026D0,authored_game,Rng,authored,high,canonical-rng-next16-2026-12-14
 0x00402740,authored_game,Rng,authored,high,canonical-rng-next32-2026-12-14
-0x004027D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00402810,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004027D0,authored_game,Rng,authored,high,anm-float-0x004027D0-2026-12-14
+0x00402810,authored_game,Rng,authored,high,anm-float-0x00402810-2026-12-14
 0x00402850,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00402890,authored_game,Motion,authored,high,r9-00402890-2026-12-14
 0x004028F0,authored_game,Motion,authored,high,r9-004028F0-2026-12-14
@@ -1277,7 +1277,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004781E0,authored_game,AnmManager,authored,high,anm-operands-0x004781E0-2026-12-14
 0x00478340,authored_game,AnmManager,authored,high,anm-operands-0x00478340-2026-12-14
 0x00478480,authored_game,AnmManager,authored,high,anm-operands-0x00478480-2026-12-14
-0x00478540,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00478540,authored_game,AnmManager,authored,high,anm-float-0x00478540-2026-12-14
 0x00478580,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0047BCE0,authored_game,AnmVm,authored,high,render-display-0047BCE0-2026-12-14
 0x0047BEF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

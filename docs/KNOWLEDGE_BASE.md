@@ -904,3 +904,17 @@ the linked graph. The helper declarations are present, not exact
 implementations. All four new canonical units passed two cold replays;
 all table bytes and local destinations were checked. No artificial
 alignment, manual jump tables or assembly were added.
+
+### ANM UV normalization and float RNG
+
+NormalizeTexturePoint (0x00478540, 61 bytes) is exact, dividing by
+640.0f and 480.0f, then clamping each negative component to zero.
+It is the UV helper used after the script interpreter's quad update.
+
+The RNG float routines at 0x004027D0 and 0x00402810 convert the unsigned
+Next32 result to float, multiply by 2^-32 or 2^-31 (then subtract one).
+The natural _fpreset() candidates are 64/56 and 72/64 bytes; the
+compiler emits a CRT call rather than the original direct x87 reset.
+The reset's exact floating-point environment and call context are
+unresolved; no exact credit for either function. Do not use inline
+assembly or fake reset intrinsics to force the original instructions.

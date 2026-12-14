@@ -34,8 +34,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x00402600,0x004026C3,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004026D0,0x00402734,reviewed,high,canonical-rng-next16-2026-12-14,Complete 101-byte instruction extent and terminal return.
 0x00402740,0x004027CA,reviewed,high,canonical-rng-next32-2026-12-14,Complete 139-byte instruction extent and terminal return.
-0x004027D0,0x00402807,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00402810,0x0040284F,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x004027D0,0x00402807,reviewed,high,anm-float-0x004027D0-2026-12-14,Complete 56-byte instruction extent.
+0x00402810,0x0040284F,reviewed,high,anm-float-0x00402810-2026-12-14,Complete 64-byte instruction extent.
 0x00402850,0x0040288F,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00402890,0x004028E1,reviewed,high,r9-00402890-2026-12-14,Complete 82-byte instruction extent and return.
 0x004028F0,0x00402936,reviewed,high,r9-004028F0-2026-12-14,Complete 71-byte instruction extent and return.
@@ -1277,7 +1277,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004781E0,0x0047833B,reviewed,high,anm-operands-0x004781E0-2026-12-14,"Complete 348-byte contribution: 239-byte instructions, one compiler alignment byte, 72-byte jump table and 36-byte selector table; 22 resolved fields, two strict scoped cold replays passed."
 0x00478340,0x0047847B,reviewed,high,anm-operands-0x00478340-2026-12-14,"Complete 316-byte contribution: 217-byte instructions, three compiler alignment bytes, 64-byte jump table and 32-byte selector table; 18 resolved fields, two strict scoped cold replays passed."
 0x00478480,0x00478531,reviewed,high,anm-operands-0x00478480-2026-12-14,"Complete 178-byte contribution: 114-byte instructions, two compiler alignment bytes, 32-byte jump table and 30-byte selector table; ten resolved fields, two strict scoped cold replays passed."
-0x00478540,0x0047857C,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00478540,0x0047857C,reviewed,high,anm-float-0x00478540-2026-12-14,Complete 61-byte instruction extent.
 0x00478580,0x0047B89D,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0047BCE0,0x0047BEE1,reviewed,high,render-display-0047BCE0-2026-12-14,Dense decode 514/514; complete return and next aligned owner reviewed.
 0x0047BEF0,0x0047C721,provisional,unknown,ghidra-12.1.3-initial-inventory,

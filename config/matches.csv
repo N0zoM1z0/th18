@@ -130,3 +130,4 @@ address,name,size,status,match_percent,unit,evidence
 0x00478340,th18::AnmVm::ResolveFloatOperand,316,exact,100.00,anm-float-ref,"Complete 316-byte contribution: 217-byte instructions, three compiler alignment bytes, 64-byte jump table and 32-byte selector table; 18 resolved fields, two strict scoped cold replays passed."
 0x00478480,th18::AnmVm::ResolveIntOperand,178,exact,100.00,anm-int-ref,"Complete 178-byte contribution: 114-byte instructions, two compiler alignment bytes, 32-byte jump table and 30-byte selector table; ten resolved fields, two strict scoped cold replays passed."
 0x004615A0,th18::Rng::NextBounded,31,exact,100.00,rng-bounded,Complete 31-byte owner and Next32 linkage; two strict scoped cold replays passed.
+0x00478540,th18::NormalizeTexturePoint,61,exact,100.00,anm-normalize-uv,Complete 61-byte contribution and two constant fields; two scoped cold replays passed.

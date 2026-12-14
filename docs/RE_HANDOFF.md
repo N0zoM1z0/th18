@@ -556,6 +556,14 @@ owners have canonical entries and pass scoped replay.
 - RunScript still needs reconstruction; these resolvers provide
   verified building blocks rather than an exact interpreter.
 
+## ANM UV and RNG checkpoint
+
+- NormalizeTexturePoint (0x00478540, 61 bytes, two constant
+  fields) passes two scoped strict cold replays.
+- NextUnitFloat and NextSignedFloat have natural C++ candidates
+  with the original unsigned conversion/scaling. The CRT _fpreset
+  call is not the target inline x87 reset, so these remain non-exact.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger
