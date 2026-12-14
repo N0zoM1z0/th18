@@ -395,6 +395,18 @@ owners have canonical entries and pass scoped replay.
   BgmStream::Update at 0x0048A730 and the 2473-byte sound manager tick
   at 0x00476D20. The composed LTCG graphs and product runtime remain open.
 
+## Streaming seek and refill checkpoint
+
+- BgmWaveReader::Seek (0x0048ACC0, 244 bytes, four fields)
+  passes two scoped canonical replays. The six affected sound
+  owners replay exactly after the typed reader and stream layout changes.
+- BgmStream::Update (0x0048A730, target 900 bytes) now has complete
+  914-byte natural C++ source, including both inline PCM read paths,
+  looping, lost-buffer restore, silence, ring arithmetic and the
+  original early return. It is not exact.
+- The shared inline reader in SoundBgmRead.hpp also supports the
+  next 668-byte initial-fill owner at 0x0048A1A0.
+
 ## Next useful work
 
 1. **Whole-program inlining.** Read "Inlining depends on the whole program" in

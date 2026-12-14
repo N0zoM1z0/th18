@@ -1403,10 +1403,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0048A620,authored_game,Sound,authored,high,sound-bgm-0x0048A620-2026-12-14
 0x0048A6A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0048A700,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0048A730,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0048A730,authored_game,Sound,authored,high,sound-stream-0x0048A730-2026-12-14
 0x0048AAC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0048ABA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0048ACC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0048ACC0,authored_game,Sound,authored,high,sound-stream-0x0048ACC0-2026-12-14
 0x0048ADC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0048AE50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0048AF10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

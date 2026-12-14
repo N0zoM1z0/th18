@@ -113,3 +113,4 @@ address,name,size,status,match_percent,unit,evidence
 0x00476890,th18::SoundManager::FindBgmEntry,217,exact,100.00,sound-bgm-entry,Complete 217-byte owner and four resolved fields; canonical scoped cold replay passed twice.
 0x00476B40,th18::SoundManager::StopBgmThread,150,exact,100.00,sound-bgm-stop,"Complete 150-byte isolated canonical owner and four resolved fields; real Reset support inlines it (242/150), so the composed graph remains open. Scoped canonical replay passed twice."
 0x0048A620,th18::BgmStream::Reset,128,exact,100.00,sound-bgm-reset,Complete 128-byte canonical owner and CloseHandle linkage. Scoped canonical replay passed twice.
+0x0048ACC0,th18::BgmWaveReader::Seek,244,exact,100.00,sound-bgm-seek,Complete 244-byte owner and four resolved fields; two scoped cold replays passed.

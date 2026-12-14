@@ -682,3 +682,26 @@ The isolated canonical graph passes; real Reset support inlines the
 callee (242/150), so composition remains unresolved. The 180/172-byte
 BgmThreadProc candidate uses the observed MsgWait/PeekMessage loop;
 stream updates use the playing flag at +0x58 and busy flag at +0xA4.
+
+### Streaming reader and refill
+
+BgmFileEntry contains signed loop start/end byte offsets at +0x18/+0x1C
+and the WAVEFORMATEX at +0x20. The file-backed reader tracks bytes
+remaining at +8, initial bytes at +0x2C, memory-mode flag at +0x7C,
+memory base/cursor/size at +0x80/+0x84/+0x88, metadata at +0x90,
+filename at +0x94 and the looped flag at +0x9C. Seek (0x0048ACC0)
+matches 244 bytes with the file path as the memory branch's else arm.
+Archive offset is manager+0x5714. Both memory and file positioning
+preserve the observed signed loop tests and unsigned offset comparison.
+
+The 900-byte BgmStream::Update owner is a complete 914-byte candidate.
+The original duplicates an inline memory/file PCM reader in the first
+read and the loop-refill path. An ordinary inline declaration produced
+out-of-line calls in the isolated graph (646 bytes); an explicitly
+inlined real reader restores both operations. Remaining differences
+are this-pointer spills, count allocation and branch scheduling.
+The target's split-lock error returns without releasing lock 12;
+this odd behavior is preserved rather than silently repaired.
+The stream tracks play cursor, cumulative played bytes and ring write
+offset at +0x88/+0x8C/+0x90, silence at +0x98 and notification
+size at +0x9C. Product/runtime verification is still open.

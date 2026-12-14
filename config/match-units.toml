@@ -2463,3 +2463,22 @@ linkages = [
   { offset = 0x33, type = "DIR32", symbol = "__imp__WaitForSingleObject@8", target = 0x004AD0A8 },
   { offset = 0x63, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x004AD08C },
 ]
+
+[units.sound-bgm-seek]
+artifact_kind = "linked-pe"
+source = "src/SoundBgmSeek.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?Seek@BgmWaveReader@th18@@QAEJ_NK@Z"
+output_dir = "build/match/sound-bgm-seek"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::BgmWaveReader::Seek"]
+symbol = "?Seek@BgmWaveReader@th18@@QAEJ_NK@Z"
+target_address = 0x0048ACC0
+size = 244
+linkages = [
+  { offset = 0x82, type = "DIR32", symbol = "?g_SoundManager@th18@@3USoundManager@1@A", target = 0x0056AD80, addend = 0x5714 },
+  { offset = 0x8C, type = "DIR32", symbol = "__imp__SetFilePointer@16", target = 0x004AD0A4 },
+  { offset = 0xC2, type = "DIR32", symbol = "?g_SoundManager@th18@@3USoundManager@1@A", target = 0x0056AD80, addend = 0x5714 },
+  { offset = 0xD0, type = "DIR32", symbol = "__imp__SetFilePointer@16", target = 0x004AD0A4 },
+]

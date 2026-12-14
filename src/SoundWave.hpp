@@ -15,12 +15,14 @@ struct WaveChunk {
 
 char* __fastcall FindWaveChunk(char* first, const char* id, int* size, int remaining); // 0x00476830
 
-// thbgm.fmt records; the trailing fields are retained pending playback review.
+// thbgm.fmt records and their embedded PCM format.
 struct BgmFileEntry {
     char name[16];
     DWORD fileOffset;
     DWORD fileSize;
-    unsigned char playbackData[0x1C];
+    int loopStart;
+    int loopEnd;
+    WAVEFORMATEX format;
 };
 
 struct SoundCommand {
@@ -32,10 +34,24 @@ struct SoundCommand {
 
 // Partial streaming objects recovered from Reset and the worker callback.
 struct BgmWaveReader {
-    unsigned char unknown000[0x78];
+    unsigned char unknown000[8];
+    DWORD remainingBytes;
+    unsigned char unknown00C[0x20];
+    DWORD initialBytes;
+    unsigned char unknown030[0x48];
     int sourceType;
-    unsigned char unknown07C[0x10];
+    int memoryBacked;
+    unsigned char* memoryStart;
+    unsigned char* memoryCursor;
+    DWORD memorySize;
     HANDLE file;
+    BgmFileEntry* entry;
+    const char* filename;
+    int unknown098;
+    int looped;
+
+    HRESULT Seek(bool loop, DWORD offset); // 0x0048ACC0
+    HRESULT Read(unsigned char* destination, DWORD bytes, DWORD* read);
 };
 
 struct BgmStream {
@@ -51,9 +67,18 @@ struct BgmStream {
     unsigned char unknown24[0x34];
     int playing;
     int unknown5C;
-    unsigned char unknown60[0x44];
+    unsigned char unknown60[0x28];
+    DWORD lastPlayCursor;
+    DWORD playedBytes;
+    DWORD writeOffset;
+    int unknown094;
+    int silence;
+    DWORD notifyBytes;
+    int unknown0A0;
     int updating;
 
+    HRESULT FillBuffer(IDirectSoundBuffer* buffer, int loop, DWORD offset); // 0x0048A1A0
+    HRESULT Rewind(DWORD offset); // 0x0048AAC0
     HRESULT Reset(int closeFile); // 0x0048A620
     HRESULT Update(BgmStream* stream); // 0x0048A730
 };
@@ -93,7 +118,9 @@ struct SoundManager {
     BgmStream* stream;
     int unknown5708;
     HANDLE streamEvent;
-    unsigned char unknown5710[0x14];
+    int unknown5710;
+    DWORD bgmArchiveOffset;
+    unsigned char unknown5718[0xC];
     int loaderState;
 
     void StopBgmThread(); // 0x00476B40
@@ -102,6 +129,13 @@ struct SoundManager {
 };
 
 static_assert(sizeof(BgmFileEntry) == 0x34, "BGM table stride");
+static_assert(offsetof(BgmFileEntry, loopStart) == 0x18, "BGM loop start");
+static_assert(offsetof(BgmFileEntry, format) == 0x20, "BGM PCM format");
+static_assert(offsetof(BgmWaveReader, entry) == 0x90, "Wave reader metadata");
+static_assert(sizeof(BgmWaveReader) == 0xA0, "Wave reader extent");
+static_assert(offsetof(BgmStream, writeOffset) == 0x90, "Stream write offset");
+static_assert(offsetof(BgmStream, notifyBytes) == 0x9C, "Stream notification size");
+static_assert(offsetof(SoundManager, bgmArchiveOffset) == 0x5714, "Archive offset");
 static_assert(sizeof(SoundCommand) == 0x10C, "Sound command stride");
 static_assert(offsetof(SoundManager, queue) == 0x1C, "Sound queue");
 static_assert(offsetof(SoundManager, bgmFileEntries) == 0x187C, "BGM cache metadata");
