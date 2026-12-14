@@ -26,7 +26,6 @@ public at https://github.com/N0zoM1z0/th18 and registered in the Factory
 | `anm-inherited-position` | `th18::AnmVm::SetInheritedPosition` | 0x00406730 | 31 | 0 |
 | `anm-set-sprite` | `th18::AnmLoaded::SetSprite` | 0x00477B00 | 606 | 2 DIR32 |
 | `anm-vm-set-sprite` | `th18::AnmVm::SetSprite` | 0x00488FA0 | 37 | 1 DIR32, 1 REL32 |
-
 | `interp-easing` | `th18::InterpolationFactor` | 0x00402FB0 | 1700 | 132 |
 | `angle-reset` | `th18::AngleInterpolator::Reset` | 0x0047CBC0 | 42 | 0 |
 | `angle-duration` | `th18::AngleInterpolator::SetDuration` | 0x0047CBF0 | 13 | 0 |
@@ -38,6 +37,10 @@ public at https://github.com/N0zoM1z0/th18 and registered in the Factory
 | `angle-add` | `th18::Angle::operator+` | 0x0045E2A0 | 95 | 3 |
 | `anm-alpha-interpolation` | `th18::AnmVm::StartAlphaInterpolation` | 0x00406630 | 124 | 0 |
 | `angle-multiply` | `th18::Angle::operator*` | 0x00461540 | 92 | 3 |
+| `timer-tick` | `th18::FrameTimer::Tick` | 0x00402A80 | 104 | 4 DIR32 |
+| `text-invert-alpha` | `th18::InvertTextAlpha` | 0x004703A0 | 193 | 3 DIR32 |
+| `text-release-buffer` | `th18::TextHelper::ReleaseBuffer` | 0x0046FE00 | 128 | 3 DIR32 |
+| `text-find-meiryo` | `th18::FindMeiryo` | 0x00470470 | 80 | 2 DIR32 |
 
 ## Resume
 
@@ -74,7 +77,8 @@ The VM sprite dispatcher is exact in its isolated canonical graph. Linking the a
 | `th18::CalculateRotatedQuadCorners` | 0x0047ED50 | `src/AnmGeometry.cpp` | x87 sincos and SIMD/stack layout |
 | `th18::GameWindow::ConfigureDisplay` | 0x004734E0 | `src/Display.cpp` | 912 vs 937; branch scheduling and registers |
 
-| `th18::FrameTimer::Tick` | 0x00402A80 | `src/FrameTimer.cpp` | Same 104-byte extent; 7 instruction bytes differ |
+| `th18::FrameTimer::operator++` | 0x00405990 | `src/FrameTimer.cpp` | 108 vs 104; scheduling |
+| `th18::FrameTimer::operator--` | 0x00409750 | `src/FrameTimer.cpp` | 111 vs 119; multiply and branch lowering |
 | `th18::IntInterpolator::Step` | 0x0047CF40 | `src/Interpolation.cpp` | 472 vs 478; timing and scheduling |
 | `th18::Angle::operator-` | 0x00404C70 | `src/Angle.cpp` | Same 142-byte extent; 12 XMM operand bytes differ |
 | `th18::AngleInterpolator::Step` | 0x0047CC50 | `src/AngleInterpolator.cpp` | Real combined graph 879 vs 739; inlining |
@@ -83,6 +87,12 @@ The VM sprite dispatcher is exact in its isolated canonical graph. Linking the a
 | `th18::Int3Interpolator::Step` | 0x0047D120 | `src/VectorInterpolation.cpp` | 804 vs 845; integer/vector scheduling |
 | `th18::FloatInterpolator::Step` | 0x0041F640 | `src/FloatInterpolator.cpp` | 489 vs 496; real ANM caller graph |
 | `th18::AnmVm::UpdateInterpolators` | 0x0047C750 | `src/AnmInterpolation.cpp` | 571 vs 517; stack, cookie, copies |
+| `th18::BleedTextColor` | 0x00470010 | `src/TextPixels.cpp` | 834 vs 902; locals and registers |
+| `th18::AllocateTextBuffer` | 0x0046FE80 | `src/TextBuffer.cpp` | 505 vs 396; fixed dimensions in original caller, release inlined |
+| `th18::DrawTextToTexture` | 0x00470A40 | `src/TextDraw.cpp` | 1232 vs 1308 with switch table; private ABI now matches, stack layout differs |
+| `th18::AnmManager::DrawFormattedText` | 0x00487140 | `src/AnmText.cpp` | 316 vs 299; CRT inlining |
+| `th18::AnmManager::DrawTextRight` | 0x00487270 | `src/AnmText.cpp` | 402 vs 384; CRT and float lowering |
+| `th18::AnmManager::DrawTextCentered` | 0x004873F0 | `src/AnmText.cpp` | 425 vs 396; CRT and float lowering |
 
 The 1700-byte easing contribution includes the target's compiler-generated
 alignment and 31-entry switch table; no handwritten padding is used. Alpha

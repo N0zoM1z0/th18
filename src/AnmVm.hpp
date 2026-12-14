@@ -9,7 +9,8 @@
 namespace th18 {
 
 struct AnmVmAnchorFlags {
-    unsigned int unknown0 : 2;
+    unsigned int visible : 1;
+    unsigned int unknown1 : 1;
     unsigned int rotationDirty : 1;
     unsigned int scaleDirty : 1;
     unsigned int uvScaleDirty : 1;
@@ -22,7 +23,9 @@ struct AnmVmAnchorFlags {
 };
 
 struct AnmVmRenderFlags {
-    unsigned int unknown0 : 18;
+    unsigned int unknown0 : 14;
+    unsigned int textNoOutline : 1;
+    unsigned int unknown15 : 3;
     unsigned int ignoreParentScale : 1;
     unsigned int unknown19 : 1;
     unsigned int coordinateMode : 2;
@@ -36,7 +39,7 @@ struct AnmVm {
     unsigned char unknown000[0x18];
     int renderMode; // +0x18
     int anmSlot; // +0x1C
-    unsigned char unknown020[4];
+    int spriteAnmSlot; // +0x20
     int spriteId; // +0x24
     unsigned char unknown028[0x30 - 0x28];
     Vec3 position; // +0x30

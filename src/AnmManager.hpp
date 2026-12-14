@@ -14,7 +14,9 @@ struct AnmTexture {
 struct AnmVm;
 
 struct AnmLoadedSprite {
-    unsigned char unknown00[0x1C];
+    unsigned char unknown00[8];
+    int textureId; // +0x08; ANM slot in the upper bits, entry in the low byte
+    float pixelRect[4]; // +0x0C; left, top, right, bottom
     float bitmapHeight, bitmapWidth;
     float uStart, vStart, uEnd, vEnd;
     float spriteHeight, spriteWidth;
@@ -65,6 +67,13 @@ struct AnmManager {
     unsigned char otherVertexBuffer[0x140000]; // +0x3820E7C, stride not yet established
     void* otherVertices; // +0x3960E7C
     void* otherBatchVertices; // +0x3960E80
+
+    void DrawFormattedText(AnmVm* vm, D3DCOLOR color, D3DCOLOR shadow, int fontId,
+                  int x, int spacing, const char* format, ...); // 0x00487140
+    void DrawTextRight(AnmVm* vm, D3DCOLOR color, D3DCOLOR shadow, int fontId,
+                       int spacing, const char* format, ...); // 0x00487270
+    void DrawTextCentered(AnmVm* vm, D3DCOLOR color, D3DCOLOR shadow, int fontId,
+                          int spacing, const char* format, ...); // 0x004873F0
 
     int QueueSprite(const SpriteVertex* vertices); // 0x0047E800
     void FlushSprites(); // 0x0047E730

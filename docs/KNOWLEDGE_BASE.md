@@ -261,3 +261,31 @@ the `t81r` magic (0x72383174) and version 6, and closes through 0x00402500.
   floating-point/integer scheduling need further investigation. FrameTimer::Tick
   is the same size as target with seven differing bytes. No runtime equivalence
   or composed-game exactness is claimed from these individual comparisons.
+
+### Frame timer and text texture graph (2026-12-14)
+
+- FrameTimer::Tick (0x00402A80) now matches 104 bytes and four DIR32
+  fields using a nested speed test and separate branch writebacks. The
+  postfix operators have natural candidates but are not exact.
+- The shared text helper starts at 0x004CD9B0 with 256 random bytes.
+  Its DIB format is at +0x100, pitch at +0x110, DC at +0x114, and buffer
+  pointer at +0x120. ReleaseBuffer proves the containing-object layout.
+  InvertTextAlpha is exact after rebinding its three global references to
+  that object; ARGB1555 bitfields and pointer traversal reproduce the
+  target code. The second parameter slot is unused in the linked target.
+  FindMeiryo is exact using the original Shift-JIS full font name.
+- The transparent-color bleed uses four cardinal opaque neighbours,
+  16-bit channel halving, and in-place traversal. Its 902-byte target is
+  still a candidate. The GDI DIB allocation preserves the original
+  format mask table and observed dimensions; the actual font setup
+  caller is not yet reconstructed.
+- DrawTextToTexture has a 1259-byte instruction body and a 12-entry
+  switch table (1308 bytes including compiler alignment). Its actual
+  DrawFormattedText caller graph naturally establishes the original
+  ECX/EDX private ABI; no artificial calling convention was introduced.
+  All three ANM text entry points preserve float font heights, pixel
+  rectangles and packed texture IDs. The sprite source slot is VM+0x20,
+  separate from +0x1C; render flag 0x4000 suppresses outlines. The
+  formatted text routines are candidates because the CRT formatting
+  wrapper inlines and stack/register scheduling differs. No runtime
+  validation is claimed.
