@@ -10,14 +10,14 @@ extern int g_DisplayOriginY; // 0x0056ACB8
 
 void PauseController::CaptureBackground()
 {
-    DeleteAnm(captureAnmId);
-    captureAnmId = 0;
-    captureAnmId = g_CardTextAnm->CreateOverlayScript(59, 0).value;
+    DeleteAnm(captureAnmId.value);
+    captureAnmId.value = 0;
+    captureAnmId.value = g_CardTextAnm->CreateOverlayScript(59, 0).value;
 
     AnmManager* manager = g_AnmManager;
-    AnmVm* vm = manager->FindVm(captureAnmId);
+    AnmVm* vm = manager->FindVm(captureAnmId.value);
     if (!vm) {
-        captureAnmId = 0;
+        captureAnmId.value = 0;
     }
 
     const AnmLoadedSprite& sprite = manager->loaded[vm->spriteAnmSlot]->sprites[vm->spriteId];

@@ -4,6 +4,7 @@
 #include "GameSettings.hpp"
 #include "FrameTimer.hpp"
 #include "MenuCursor.hpp"
+#include "AnmManager.hpp"
 
 namespace th18 {
 
@@ -27,8 +28,8 @@ struct PauseController {
     FrameTimer selectionTime; // +0x20
     MenuCursor commandCursor; // +0x34
     MenuCursor nameCursor; // +0x10C
-    unsigned int menuAnmId; // +0x1E4
-    unsigned int captureAnmId; // +0x1E8
+    AnmId menuAnmId; // +0x1E4
+    AnmId captureAnmId; // +0x1E8
     int paused;
     int previousState; // +0x1F0
     int substate; // +0x1F4

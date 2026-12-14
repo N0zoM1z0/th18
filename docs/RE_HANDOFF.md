@@ -928,6 +928,31 @@ owners have canonical entries and pass scoped replay.
   (5615 bytes), the ordinary transition call graph, and
   Replay save/load/initialization convergence.
 
+## Pause menu state-machine checkpoint
+
+- SetSubstate (57), MenuCursor::IsDisabled (61), Disable (121),
+  GameRunState::SetPower (36) and SetBombs (80) are exact, each
+  after two scoped strict cold replays. The two pause MenuCursor
+  members are +0x34 and +0x10C; the SetState store at +0x108
+  clears the disabled count.
+- UpdateMenu (0x00458E40) now has a natural 19-state C++ switch
+  candidate in src/PauseMenu.cpp. Native instruction extent
+  5615 bytes, complete comparison including both tables 5720.
+  Actual support graph is 5636 bytes with 3783 masked differences.
+  Continue recovering three subsidiary-menu factories, the
+  first submenu's destruction entry and PlayerOptionController::
+  Rebuild. The state dispatch is non-exact and not runtime tested.
+- FormatText (25/24) and FormatTextV (44/51) are natural
+  formatting candidates; actual wrapper calls improve the
+  menu graph without artificial stack padding. Score insertion
+  214/235, AddPower 140/144 and sound resume 47/47 (14 masked
+  differences) remain candidates. The sound resume interior
+  member experiment gives one branch opcode difference but the
+  simpler record traversal is retained.
+- Eleven selected existing exact entries passed the final
+  scoped regression. One interrupted run was repeated.
+  No global replay, runtime or independent Factory acceptance.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger

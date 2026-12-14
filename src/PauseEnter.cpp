@@ -31,14 +31,14 @@ void PauseController::EnterPause()
     SetState(1);
     g_GameThread->anmFreezeFlags |= 0x10;
     frontAnm = g_Gui->frontAnm;
-    DeleteAnm(menuAnmId);
-    menuAnmId = 0;
+    DeleteAnm(menuAnmId.value);
+    menuAnmId.value = 0;
     if (g_GameThread->replayPlayback) {
-        menuAnmId = frontAnm->CreateOverlayScript(149, 0).value;
+        menuAnmId.value = frontAnm->CreateOverlayScript(149, 0).value;
     } else {
-        menuAnmId = frontAnm->CreateOverlayScript(148, 0).value;
+        menuAnmId.value = frontAnm->CreateOverlayScript(148, 0).value;
     }
-    InterruptAnm(menuAnmId, 3);
+    InterruptAnm(menuAnmId.value, 3);
 
     SuspendSoundEffects();
     PlaySound(14, 0);

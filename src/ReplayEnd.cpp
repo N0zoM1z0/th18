@@ -21,10 +21,10 @@ void EndReplayPlayback()
     pause->CaptureBackground();
 
     pause->frontAnm = g_Gui->frontAnm;
-    DeleteAnm(pause->menuAnmId);
-    pause->menuAnmId = 0;
-    pause->menuAnmId = pause->frontAnm->CreateOverlayScript(150, 0).value;
-    InterruptAnm(pause->menuAnmId, 3);
+    DeleteAnm(pause->menuAnmId.value);
+    pause->menuAnmId.value = 0;
+    pause->menuAnmId.value = pause->frontAnm->CreateOverlayScript(150, 0).value;
+    InterruptAnm(pause->menuAnmId.value, 3);
 
     SuspendSoundEffects();
     g_SoundManager.QueueCommand(6, 0, "Pause");

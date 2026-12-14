@@ -1,0 +1,552 @@
+#include "GameThread.hpp"
+#include "PauseSubmenus.hpp"
+#include "Replay.hpp"
+#include "ScoreFile.hpp"
+#include "Gui.hpp"
+#include "GuiDialogue.hpp"
+#include "Input.hpp"
+#include "SoundWave.hpp"
+#include "CardShop.hpp"
+#include "PlayerOptions.hpp"
+#include "TextFormat.hpp"
+#include <time.h>
+#include <string.h>
+
+namespace th18 {
+
+extern int g_NextGameMode; // 0x004CD5E8
+extern unsigned int g_GameExitFlags; // 0x004CD624, provisional name
+extern int g_DisplayState; // 0x0056AD00
+
+namespace {
+
+inline CharacterScores& CurrentCharacterScores()
+{
+    return g_ScoreData->characters[g_GameState.run.character + g_GameState.run.unknown01C];
+}
+
+inline void InterruptMenuChild(AnmId& menu, int script, int interrupt)
+{
+    InterruptAnm(menu.FindChildId(script, 0).value, interrupt);
+}
+
+inline void MoveVertical(MenuCursor& cursor)
+{
+    cursor.previous = cursor.selected;
+    if (MenuPressed(kInputUp)) cursor.Move(-1);
+    if (MenuPressed(kInputDown)) cursor.Move(1);
+}
+
+inline void InterruptSelection(PauseController& pause, int base)
+{
+    InterruptAnm(pause.menuAnmId.value, (short)(pause.commandCursor.selected + base));
+}
+
+inline void ClearReplaySlots(PauseController& pause)
+{
+    for (int i = 0; i < 25; ++i) {
+        delete pause.replaySlots[i];
+        pause.replaySlots[i] = NULL;
+    }
+}
+
+inline void LoadPlayerName(PauseController& pause)
+{
+    strcpy(pause.playerName, g_ScoreData->status.name);
+    pause.nameLength = 0;
+    if (strcmp(pause.playerName, "        ") != 0) {
+        pause.nameCursor.Move(-1);
+    }
+    int length = 8;
+    while (length > 0 && pause.playerName[length - 1] == ' ') {
+        --length;
+    }
+    pause.nameLength = length;
+}
+
+inline bool ConfirmPressed()
+{
+    return (g_HardwareInput.rising & (kInputShot | kInputEnter)) != 0;
+}
+
+inline bool CancelPressed()
+{
+    return (g_HardwareInput.rising & (kInputBomb | kInputMenu)) != 0;
+}
+
+const char kNameCharacters[] =
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-=.,!?@:;[]()_/{}|~^#$%&*   ";
+
+} // namespace
+
+// Native pause menu state dispatch, 0x00458E40. The external submenu
+// factories and player option rebuild are declared at their actual
+// observed call boundaries; they still need separate reconstruction.
+void PauseController::UpdateMenu()
+{
+    switch (substate) {
+    case 0:
+        if (stateTime.current < 10) return;
+        SetSubstate(6);
+        commandCursor.count = 7;
+        if (g_GameThread->replayPlayback) {
+            commandCursor.Disable(2);
+            commandCursor.Disable(4);
+        }
+        if (g_GameState.run.unknown028 > 0) {
+            commandCursor.Disable(2);
+            InterruptSelection(*this, 7);
+            InterruptMenuChild(menuAnmId, 0x79, 5);
+            InterruptMenuChild(menuAnmId, 0x80, 5);
+            InterruptMenuChild(menuAnmId, 0x8d, 5);
+        }
+        commandCursor.wrap = 1;
+        commandCursor.Select(0);
+        InterruptSelection(*this, 7);
+        replayEnded = 0;
+        return;
+
+    case 1:
+        if (stateTime.current < 10) return;
+        SetSubstate(6);
+        commandCursor.count = 7;
+        commandCursor.Disable(4);
+        commandCursor.Disable(2);
+        commandCursor.Disable(0);
+        commandCursor.Disable(3);
+        commandCursor.Disable(5);
+        commandCursor.wrap = 1;
+        commandCursor.Select(1);
+        InterruptSelection(*this, 7);
+        replayEnded = 1;
+        return;
+
+    case 2:
+    case 3:
+    case 4:
+    case 5: {
+        if (stateTime.current < 10) return;
+        unsigned int score = g_GameState.run.unknown020;
+        g_Gui->displayedScore = score;
+        if (g_GameState.highScore < score) g_GameState.highScore = score;
+        if (g_GameState.mode != 2) {
+            if (g_GameState.mode == 0) {
+                if (g_GameState.run.stage == 7 && stageCleared) g_GameState.run.stage = 9;
+                int rank = CurrentCharacterScores().InsertCurrentScore();
+                if (g_GameState.run.stage == 9 && stageCleared) g_GameState.run.stage = 7;
+                if (rank >= 0) {
+                    commandCursor.count = 25;
+                    commandCursor.wrap = 1;
+                    commandCursor.Select(rank);
+                    nameCursor.Select(0);
+                    nameCursor.count = 91;
+                    nameCursor.wrap = 1;
+                    LoadPlayerName(*this);
+                    scoreRegistered = 0;
+                    SetSubstate(15);
+                    menuAnmId.DisableHierarchy();
+                    return;
+                }
+            } else {
+                CharacterScores::StageScore& record =
+                    CurrentCharacterScores().stageScores[g_GameState.run.difficulty * 9 + g_GameState.run.stage];
+                if (record.score < g_GameState.run.unknown020)
+                    record.score = g_GameState.run.unknown020;
+            }
+        }
+        scoreRegistered = 1;
+        goto OpenResultMenu;
+    }
+
+    case 6: {
+        if (stateTime.current < 2 && paused == 2 && g_GameState.continuesRemaining < 1)
+            commandCursor.Disable(0);
+        MoveVertical(commandCursor);
+        if (commandCursor.selected != commandCursor.previous) {
+            InterruptSelection(*this, 7);
+            PlaySound(10, 0);
+        }
+        if (ConfirmPressed()) {
+            PlaySound(7, 0);
+            switch (commandCursor.selected) {
+            case 0:
+                InterruptAnm(captureAnmId.value, 1);
+                InterruptAnm(menuAnmId.value, 1);
+                SetSubstate(18);
+                break;
+            case 1:
+                InterruptMenuChild(menuAnmId, 0x78, 6);
+                InterruptMenuChild(menuAnmId, 0x7f, 6);
+                InterruptMenuChild(menuAnmId, 0x86, 6);
+                InterruptMenuChild(menuAnmId, 0x8a, 6);
+                InterruptMenuChild(menuAnmId, 0x8c, 6);
+                SetSubstate(!g_GameThread->replayPlayback && paused == 1 ? 7 : 18);
+                break;
+            case 2:
+                InterruptMenuChild(menuAnmId, 0x79, 6);
+                InterruptMenuChild(menuAnmId, 0x80, 6);
+                InterruptMenuChild(menuAnmId, 0x8d, 6);
+                SetSubstate(paused == 1 ? 9 : 10);
+                break;
+            case 3:
+                InterruptMenuChild(menuAnmId, 0x7a, 6);
+                InterruptMenuChild(menuAnmId, 0x81, 6);
+                SetSubstate(17);
+                break;
+            case 4:
+                InterruptMenuChild(menuAnmId, 0x7b, 6);
+                InterruptMenuChild(menuAnmId, 0x82, 6);
+                SetSubstate(14);
+                break;
+            case 5:
+                InterruptMenuChild(menuAnmId, 0x7c, 6);
+                InterruptMenuChild(menuAnmId, 0x83, 6);
+                SetSubstate(16);
+                break;
+            case 6:
+                goto ExitSelected;
+            }
+            stateTime.SetFrame(0);
+        }
+        if (!replayEnded) {
+            if ((g_HardwareInput.rising & kInputReset) && !commandCursor.IsDisabled(6)) {
+            ExitSelected:
+                PlaySound(7, 0);
+                InterruptMenuChild(menuAnmId, 0x7d, 6);
+                commandCursor.Select(6);
+                if (!g_GameThread->replayPlayback && paused == 1) {
+                    SetSubstate(7);
+                } else {
+                    captureAnmId.Delete();
+                    SetSubstate(18);
+                }
+                return;
+            }
+            if (g_HardwareInput.rising & kInputMenu) goto ResumeSelected;
+        }
+        if (g_HardwareInput.rising & 0x10000) {
+            PlaySound(7, 0);
+            InterruptMenuChild(menuAnmId, 0x78, 6);
+            commandCursor.Select(1);
+            SetSubstate(18);
+        }
+        return;
+    }
+
+    case 7:
+    case 9:
+        if (stateTime.current < 20) return;
+        if (stateTime.current == 20) {
+            commandCursor.Push();
+            commandCursor.count = 2;
+            commandCursor.wrap = 1;
+            commandCursor.Select(1);
+            InterruptAnm(menuAnmId.value, 14);
+        }
+        if (stateTime.current < 30) return;
+        if (stateTime.current == 30) InterruptSelection(*this, 15);
+        MoveVertical(commandCursor);
+        if (commandCursor.previous != commandCursor.selected) {
+            InterruptSelection(*this, 15);
+            PlaySound(10, 0);
+        }
+        if (ConfirmPressed()) {
+            if (commandCursor.selected == 0) {
+                InterruptMenuChild(menuAnmId, 0x92, 6);
+                SetSubstate(substate == 9 ? 10 : 8);
+                PlaySound(7, 0);
+            } else if (commandCursor.selected == 1) {
+                InterruptMenuChild(menuAnmId, 0x93, 6);
+                SetSubstate(8);
+                PlaySound(9, 0);
+            }
+        }
+        if (CancelPressed()) {
+            PlaySound(9, 0);
+            if (commandCursor.selected == 0) {
+                commandCursor.Select(1);
+                InterruptSelection(*this, 15);
+            } else if (commandCursor.selected == 1) {
+                InterruptMenuChild(menuAnmId, 0x93, 6);
+                SetSubstate(8);
+            }
+        }
+        if ((g_HardwareInput.rising & kInputMenu) && paused == 1) {
+        ResumeSelected:
+            InterruptAnm(captureAnmId.value, 1);
+            InterruptAnm(menuAnmId.value, 1);
+            commandCursor.Select(0);
+            SetSubstate(18);
+        }
+        return;
+
+    case 8:
+        if (stateTime.current < 20) return;
+        if (commandCursor.selected == 0) {
+            InterruptAnm(menuAnmId.value, 1);
+            commandCursor.Pop();
+            SetSubstate(18);
+        } else if (commandCursor.selected == 1) {
+            commandCursor.Pop();
+            if (g_GameState.run.unknown028 > 0) commandCursor.Disable(2);
+            InterruptSelection(*this, 7);
+            SetSubstate(6);
+        }
+        return;
+
+    case 10:
+        if (stateTime.current < 20) return;
+        menuFlags = (menuFlags & ~2u) | 1;
+        SetSubstate(11);
+        menuAnmId.DisableHierarchy();
+        commandCursor.Push();
+        commandCursor.count = 25;
+        commandCursor.wrap = 1;
+        commandCursor.Select(0);
+        for (int i = 0; i < 25; ++i) {
+            char filename[64];
+            FormatText(filename, "th18_%.2d.rpy", i + 1);
+            replaySlots[i] = CreateReplayInspector(filename);
+        }
+        return;
+
+    case 11:
+        if (stateTime.current < 10) return;
+        MoveVertical(commandCursor);
+        if (commandCursor.previous != commandCursor.selected) PlaySound(10, 0);
+        if (ConfirmPressed()) {
+            menuFlags = (menuFlags & ~1u) | 2;
+            SetSubstate(12);
+            nameCursor.Select(0);
+            nameCursor.count = 91;
+            nameCursor.wrap = 1;
+            if (!stageCleared || g_GameState.mode != 0) {
+                ReplayManager* replay = g_ReplayManager;
+                _time64(&replay->dataHeader->timestamp);
+                replay->dataHeader->completionStage = g_GameState.run.stage;
+            } else {
+                FinishReplayMetadata(1);
+            }
+            LoadPlayerName(*this);
+            PlaySound(7, 0);
+        } else if (CancelPressed()) {
+            menuFlags &= ~3u;
+            commandCursor.Pop();
+            commandCursor.count = 7;
+            commandCursor.wrap = 1;
+            InterruptSelection(*this, 7);
+            ClearReplaySlots(*this);
+            if (paused != 1) {
+                SetSubstate(6);
+                menuAnmId.EnableHierarchy();
+                if (g_GameState.mode != 0) {
+                    commandCursor.Disable(0);
+                    commandCursor.Disable(4);
+                }
+            } else {
+                SetSubstate(18);
+                commandCursor.Select(1);
+            }
+            PlaySound(9, 0);
+        }
+        return;
+
+    case 12:
+    case 15: {
+        if (stateTime.current < 10) return;
+        MenuCursor& cursor = nameCursor;
+        cursor.previous = cursor.selected;
+        if (MenuPressed(kInputUp)) cursor.Move(-13);
+        if (MenuPressed(kInputDown)) cursor.Move(13);
+        if (MenuPressed(kInputLeft)) cursor.Move(cursor.selected % 13 == 0 ? 12 : -1);
+        if (MenuPressed(kInputRight)) cursor.Move(cursor.selected % 13 == 12 ? -12 : 1);
+        if (cursor.previous != cursor.selected) PlaySound(10, 0);
+        if (!ConfirmPressed()) {
+            if (CancelPressed()) {
+                PlaySound(9, 0);
+                if (nameLength != 0) {
+                    playerName[--nameLength] = ' ';
+                } else if (substate == 12) {
+                    menuFlags = (menuFlags & ~2u) | 1;
+                    SetSubstate(11);
+                }
+            }
+            return;
+        }
+
+        int key = cursor.selected;
+        if (key == 89) {
+            if (nameLength != 0) {
+                playerName[--nameLength] = ' ';
+                PlaySound(9, 0);
+            }
+            return;
+        }
+        if (key == 90) {
+            if (substate == 12) {
+                menuFlags = (menuFlags & ~2u) | 1;
+                PlaySound(17, 0);
+                char filename[64];
+                FormatText(filename, "th18_%.2d.rpy", commandCursor.selected + 1);
+                delete replaySlots[commandCursor.selected];
+                SaveReplay(filename, playerName, 0, 1);
+                replaySlots[commandCursor.selected] = CreateReplayInspector(filename);
+                SetSubstate(11);
+                strcpy(g_ScoreData->status.name, playerName);
+                PlaySound(7, 0);
+                return;
+            }
+            PlaySound(7, 0);
+            strcpy(CurrentCharacterScores().scores[g_GameState.run.difficulty][commandCursor.selected].name, playerName);
+            strcpy(g_ScoreData->status.name, playerName);
+            goto OpenResultMenu;
+        }
+        if (key <= 88) {
+            char ch = key == 88 ? ' ' : kNameCharacters[key];
+            if (nameLength > 7) {
+                playerName[nameLength - 1] = ch;
+            } else {
+                playerName[nameLength++] = ch;
+                if (nameLength > 7) cursor.Select(90);
+            }
+        }
+        PlaySound(7, 0);
+        return;
+    }
+
+    case 14:
+        if (stateTime.current == 20) {
+            menuAnmId.DisableHierarchy();
+            OpenPauseSubmenuA();
+            g_PauseSubmenuA->slideOffset = 32.0f;
+        }
+        if (g_PauseSubmenuA && g_PauseSubmenuA->finished) {
+            g_PauseSubmenuA->Destroy(0);
+            SetSubstate(6);
+            menuAnmId.EnableHierarchy();
+        }
+        return;
+
+    case 16:
+        if (stateTime.current == 20) {
+            menuAnmId.DisableHierarchy();
+            Vec3 position = {60.0f, 100.0f, 0.0f};
+            OpenPauseSubmenuB(&position);
+            g_PauseSubmenuB->fromPause = 1;
+        }
+        if (stateTime.current >= 21 && !g_PauseSubmenuB) {
+            SetSubstate(6);
+            menuAnmId.EnableHierarchy();
+        }
+        return;
+
+    case 17:
+        if (stateTime.current == 20) {
+            menuAnmId.DisableHierarchy();
+            Vec3 position = {448.0f, 100.0f, 0.0f};
+            OpenPauseSubmenuC(&position, 0);
+        } else if (stateTime.current >= 20 && !g_PauseSubmenuC) {
+            SetSubstate(6);
+            menuAnmId.EnableHierarchy();
+        }
+        return;
+
+    case 18:
+        if (stateTime.current < 12) return;
+        if (paused == 1) {
+            if (!g_GameThread->replayPlayback) g_GameState.playTimeStart = GetSoundTime();
+            g_GameThread->anmFreezeFlags &= ~0x10u;
+            g_AnmGameSpeed = savedGameSpeed;
+            if (g_Gui->dialogue) g_Gui->dialogue->Show();
+            ShowGuiOverlay();
+            g_DisplayState = savedDisplayValue;
+        } else if (paused == 2 || paused == 3) {
+            if (!g_GameThread->replayPlayback) g_GameState.playTimeStart = GetSoundTime();
+            InterruptAnm(captureAnmId.value, 1);
+            InterruptAnm(menuAnmId.value, 1);
+            g_AnmGameSpeed = savedGameSpeed;
+        }
+        switch (commandCursor.selected) {
+        case 0:
+            if (paused == 1) {
+                ResumeSoundEffects();
+                g_SoundManager.QueueCommand(7, 0, "UnPause");
+                if (g_CardShop) {
+                    g_CardShop->state = 0;
+                    g_CardShop->stateTime.Reset();
+                }
+            } else if (paused == 2) {
+                if (stageCleared) {
+                    g_NextGameMode = 10;
+                } else if (g_GameState.run.stage == 7) {
+                    g_NextGameMode = 14;
+                } else {
+                    GameRunState& run = g_GameState.run;
+                    run.lives = 2;
+                    run.lifeFragments = 0;
+                    run.SetBombs(3);
+                    run.bombFragments = 0;
+                    run.SetPower(0);
+                    run.AddPower(run.powerPerLevel * 4);
+                    g_Player->options.Rebuild(0);
+                    g_Gui->UpdateLives(run.lives, run.lifeFragments, run.lifeCapacity);
+                    g_Gui->UpdateBombs(run.bombs, run.bombFragments, run.bombCapacity);
+                    ++run.unknown028;
+                    run.unknown020 = 0;
+                    if (run.unknown028 > 9) run.unknown028 = 9;
+                    --g_GameState.continuesRemaining;
+                    g_GameThread->anmFreezeFlags &= ~0x10u;
+                    ResumeSoundEffects();
+                    g_SoundManager.QueueCommand(2, -1, savedBgmName);
+                    while (g_SoundManager.Tick() != 0) {}
+                    g_SoundManager.stream->SeekSeconds(savedBgmTime);
+                    g_AnmGameSpeed = savedGameSpeed;
+                    if (g_Gui->dialogue) g_Gui->dialogue->Show();
+                    ShowGuiOverlay();
+                    g_DisplayState = savedDisplayValue;
+                }
+            }
+            break;
+        case 1:
+            InterruptAnm(captureAnmId.value, 1);
+            InterruptAnm(menuAnmId.value, 1);
+            g_NextGameMode = (g_GameExitFlags & 0x800) ? 2 : 4;
+            break;
+        case 6:
+            captureAnmId.Delete();
+            menuAnmId.Delete();
+            g_NextGameMode = g_GameThread->replayPlayback ? 11 : 10;
+            break;
+        }
+        SetState(0);
+        return;
+
+    default:
+        return;
+    }
+
+OpenResultMenu:
+    SetSubstate(6);
+    commandCursor.count = 7;
+    commandCursor.wrap = 1;
+    if (!(menuFlags & 4) && g_GameState.mode == 0) {
+        menuAnmId = frontAnm->CreateOverlayScript(151, 0);
+        if (g_GameState.run.unknown028 > 0) commandCursor.Disable(2);
+        if (g_GameState.continuesRemaining < 1) {
+            commandCursor.Disable(0);
+            commandCursor.Select(1);
+        } else {
+            commandCursor.Select(0);
+        }
+    } else {
+        menuAnmId = frontAnm->CreateOverlayScript(152, 0);
+        commandCursor.Disable(0);
+        commandCursor.Disable(4);
+        commandCursor.Select(0);
+        if (!(menuFlags & 4)) commandCursor.Select(6);
+    }
+    InterruptAndRunAnm(menuAnmId.value, 3);
+    InterruptSelection(*this, 7);
+}
+
+} // namespace th18

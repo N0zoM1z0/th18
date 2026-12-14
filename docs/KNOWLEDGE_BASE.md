@@ -1954,3 +1954,37 @@ Both passed two scoped cold replays; the existing GUI lives
 and bombs and game-mode owners also replayed. AddPower
 (0x004573F0) has a 140/144-byte natural candidate, including
 the full-power notice and power-level crossing calculation.
+
+### Pause menu update dispatch
+
+PauseController::UpdateMenu (0x00458E40) now has a natural member
+implementation of the native substate switch. Its instruction
+extent is 5615 bytes through RET; one alignment byte and the
+19-entry outer and seven-entry inner jump tables yield a 5720-byte
+comparison extent (end exclusive 0x0045A498). State 13 selects
+the default return. The source covers initialization, selection,
+confirmation, replay slot enumeration and saving, name entry,
+score insertion, submenu dispatch and continue/resume/exit.
+The two menu cursors, two ANM IDs, name length, 25 replay pointers,
+player name and saved BGM fields use their native member offsets.
+Four subsidiary-menu entry points and PlayerOptionController::Rebuild
+remain declarations; the source does not establish runtime equivalence.
+
+The first candidate was 5120 bytes. The corrected mode-11 metadata
+order and native subsidiary-menu argument conventions give 5200.
+Actual pause/cursor/resource/score/sound support gives 5652 bytes
+and 4067 masked differences. The native formatting wrapper at
+0x0041B310 calls the formatting adapter at 0x00404E40. Restoring
+that actual wrapper rather than inlining CRT sprintf yields the
+current actual composed 5636/5720-byte candidate with 3783 masked
+differences. Both formatting owners remain non-exact. The native
+eight-byte stack alignment and branch/register scheduling still
+differ; no artificial stack padding or copied code was introduced.
+The isolated text wrapper has 25/24 bytes and the CRT adapter
+44/51 bytes. The latter is a compiler/library-related wrapper,
+not a separately verified authored game function.
+
+The header now uses actual AnmId members for the pause handles.
+The existing eleven selected pause, cursor, replay, card shop,
+ANM and resource setter owners all passed scoped regression.
+An interrupted second regression batch was repeated separately.
