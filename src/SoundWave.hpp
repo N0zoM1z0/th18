@@ -57,6 +57,8 @@ struct BgmWaveReader {
 
 // The 32-bit stream object uses four-byte member alignment, including its times.
 #pragma pack(push, 4)
+struct SoundDevice;
+
 struct BgmStream {
     virtual ~BgmStream();
 
@@ -79,14 +81,15 @@ struct BgmStream {
     double unknown050;
     int playing;
     int paused;
-    unsigned char unknown60[0x28];
+    DSBUFFERDESC bufferDescription; // +0x60
+    SoundDevice* soundDevice; // +0x84
     DWORD lastPlayCursor;
     DWORD playedBytes;
     DWORD writeOffset;
     int unknown094;
     int silence;
     DWORD notifyBytes;
-    int unknown0A0;
+    HANDLE notifyEvent;
     int updating;
 
     HRESULT PrepareTrack(BgmFileEntry* metadata); // 0x00489E90
@@ -109,6 +112,9 @@ static_assert(offsetof(BgmStream, startedAt) == 0x38, "Stream start time");
 static_assert(offsetof(BgmStream, pausedDuration) == 0x48, "Stream pause duration");
 static_assert(sizeof(BgmStream) == 0xA8, "Stream extent");
 static_assert(offsetof(BgmStream, playing) == 0x58, "Stream playing flag");
+static_assert(offsetof(BgmStream, bufferDescription) == 0x60, "Stream buffer description");
+static_assert(offsetof(BgmStream, soundDevice) == 0x84, "Stream sound device");
+static_assert(offsetof(BgmStream, notifyEvent) == 0xA0, "Stream event");
 static_assert(offsetof(BgmStream, updating) == 0xA4, "Stream update flag");
 
 struct SoundDevice {

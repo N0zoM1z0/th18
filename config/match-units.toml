@@ -2524,3 +2524,27 @@ linkages = [
   { offset = 0xE1, type = "DIR32", symbol = "?g_SoundManager@th18@@3USoundManager@1@A", target = 0x0056AD80, addend = 0x5714 },
   { offset = 0xEF, type = "DIR32", symbol = "__imp__SetFilePointer@16", target = 0x004AD0A4 },
 ]
+
+[units.sound-bgm-prepare]
+artifact_kind = "linked-pe"
+source = "src/SoundBgmPrepare.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?PrepareTrack@BgmStream@th18@@QAEJPAUBgmFileEntry@2@@Z"
+output_dir = "build/match/sound-bgm-prepare"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::BgmStream::PrepareTrack"]
+symbol = "?PrepareTrack@BgmStream@th18@@QAEJPAUBgmFileEntry@2@@Z"
+target_address = 0x00489E90
+size = 577
+linkages = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x004C4A4C },
+  { offset = 0x53, type = "REL32", symbol = "??_V@YAXPAX@Z", target = 0x0048E383 },
+  { offset = 0x7D, type = "REL32", symbol = "??_U@YAPAXI@Z", target = 0x0048E37A },
+  { offset = 0xE2, type = "DIR32", symbol = "_IID_IDirectSoundNotify", target = 0x004AD83C },
+  { offset = 0xF9, type = "REL32", symbol = "??_U@YAPAXI@Z", target = 0x0048E37A },
+  { offset = 0x1E9, type = "REL32", symbol = "??_V@YAXPAX@Z", target = 0x0048E383 },
+  { offset = 0x205, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0048DC60 },
+  { offset = 0x222, type = "REL32", symbol = "??_V@YAXPAX@Z", target = 0x0048E383 },
+  { offset = 0x237, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0048DC60 },
+]

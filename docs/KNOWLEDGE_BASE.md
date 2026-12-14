@@ -761,3 +761,16 @@ as reconstructed owners.
 - The tick, play, clock and seconds-seek implementations are compiled
   source candidates only. Do not promote until actual LTCG graph and
   every linkage field match the complete original contribution.
+
+### BGM buffer recreation
+
+PrepareTrack (0x00489E90) matches all 577 bytes and nine linkages.
+The 0x24-byte DSBUFFERDESC is stored at stream+0x60, the SoundDevice
+pointer at +0x84, and the notification event at +0xA0. It releases
+each existing buffer, deletes and reallocates the pointer array,
+copies the saved descriptor with the new format, and registers
+eight notifications per buffer at (i+1)*notifyBytes-1.
+IID_IDirectSoundNotify binds to 0x004AD83C. MSVC unrolls the natural
+eight-entry loop. Keeping distinct failure and success cleanup
+after SetNotificationPositions restores the 0x2C frame and both
+return paths, instead of storing HRESULT across shared cleanup.

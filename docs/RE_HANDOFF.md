@@ -473,6 +473,15 @@ owners have canonical entries and pass scoped replay.
   All eight existing exact sound units passed scoped cold replay
   after the shared header change.
 
+## BGM recreation checkpoint
+
+- BgmStream::PrepareTrack (0x00489E90, 577 bytes, nine fields)
+  is exact after separating notification success/failure cleanup.
+  Two scoped replays passed, including all nine affected sound units.
+- The stream's saved DirectSound descriptor at +0x60, device at
+  +0x84 and notification event at +0xA0 are now typed. Next recover
+  CreateMemoryStream and the constructors/destructor using these fields.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger

@@ -1395,7 +1395,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004898F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00489C00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00489E60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00489E90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00489E90,authored_game,Sound,authored,high,sound-prepare-0x00489E90-2026-12-14
 0x0048A0E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0048A1A0,authored_game,Sound,authored,high,sound-stream-0x0048A1A0-2026-12-14
 0x0048A440,authored_game,Sound,authored,high,sound-tick-0x0048A440-2026-12-14
