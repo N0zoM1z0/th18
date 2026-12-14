@@ -722,3 +722,21 @@ zero percent sets DSBVOLUME_MIN (-10000). The 111/114-byte
 SetVolume candidate has branch and register scheduling differences.
 All five direct call sites discard its return, so the return type
 is provisional.
+
+BgmWaveReader::Open at 0x0048ABA0 now matches all 281 bytes and
+nine linkages. Retain the same unsigned offset comparison as
+Seek, even when the initial offset is zero: spelling the condition
+as loopEnd == 0 causes MSVC to remove the subtraction and changes
+the last 86 bytes. Open retains the original CreateFile flags,
+FormatMessageA/LocalFree failure path, the original memory-mode
+check, initial length and looped flag. The unused third stack
+argument is provisionally modeled as a DWORD flag.
+
+ChangeTrack at 0x0048ADC0 is a 124/137-byte candidate. The original
+rejects memory readers, reopens an invalid file handle, updates
+metadata and initial length, and seeks using the requested byte
+offset. The isolated graph folds the two failure epilogues; adding
+actual Open/Seek sources inlines into 484 bytes. The two logging
+helpers at 0x00477AF0 and 0x0048B010 are distinct release-build
+no-op calls (RET 0); they are bound as declarations, not credited
+as reconstructed owners.

@@ -418,6 +418,19 @@ owners have canonical entries and pass scoped replay.
   Update and preserves restore, initial seek, loop, silence and unlock.
 - All seven affected exact sound units passed scoped replay.
 
+## Streaming open and track checkpoint
+
+- BgmWaveReader::Open (0x0048ABA0, 281 bytes, nine fields) is exact.
+  The initial unsigned offset comparison must retain the same form
+  as Seek. Two scoped canonical replays passed; all eight affected
+  exact sound units replay exactly.
+- BgmStream::ChangeTrack (0x0048ADC0) has a 124/137-byte compiled
+  candidate. The two failure epilogues and original unused Open
+  argument schedule are unresolved. Actual Open/Seek support
+  inlines to 484 bytes.
+- Next streaming owners: Play at 0x0048A440 (344 bytes), the
+  constructor and destruction paths, and the 2473-byte sound tick.
+
 ## Next useful work
 
 1. **Whole-program inlining.** Read "Inlining depends on the whole program" in

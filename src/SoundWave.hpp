@@ -47,9 +47,10 @@ struct BgmWaveReader {
     HANDLE file;
     BgmFileEntry* entry;
     const char* filename;
-    int unknown098;
+    DWORD resumeOffset;
     int looped;
 
+    HRESULT Open(const char* path, BgmFileEntry* metadata, DWORD flags); // 0x0048ABA0
     HRESULT Seek(bool loop, DWORD offset); // 0x0048ACC0
     HRESULT Read(unsigned char* destination, DWORD bytes, DWORD* read);
 };
@@ -79,6 +80,7 @@ struct BgmStream {
 
     HRESULT FillBuffer(IDirectSoundBuffer* buffer, int loop, DWORD offset); // 0x0048A1A0
     HRESULT SetVolume(LONG volume); // 0x0048A5A0
+    HRESULT ChangeTrack(BgmFileEntry* metadata, DWORD offset); // 0x0048ADC0
     HRESULT Rewind(DWORD offset); // 0x0048AAC0
     HRESULT Reset(int closeFile); // 0x0048A620
     HRESULT Update(BgmStream* stream); // 0x0048A730
@@ -162,6 +164,7 @@ extern SoundManager g_SoundManager; // 0x0056AD80
 
 DWORD __stdcall BgmThreadProc(void* unused); // 0x004779A0
 int __stdcall LoadBgmFile(int slot, const char* filename); // 0x00476970
+void BgmLog(const char* format, ...); // 0x0048B010
 void SoundLog(const char* format, ...); // 0x00477AF0
 
 } // namespace th18

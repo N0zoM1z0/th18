@@ -115,3 +115,4 @@ address,name,size,status,match_percent,unit,evidence
 0x0048A620,th18::BgmStream::Reset,128,exact,100.00,sound-bgm-reset,Complete 128-byte canonical owner and CloseHandle linkage. Scoped canonical replay passed twice.
 0x0048ACC0,th18::BgmWaveReader::Seek,244,exact,100.00,sound-bgm-seek,Complete 244-byte owner and four resolved fields; two scoped cold replays passed.
 0x0048AAC0,th18::BgmStream::Rewind,224,exact,100.00,sound-bgm-rewind,Complete isolated 224-byte owner and three resolved fields; two scoped cold replays passed. Combined FillBuffer/Seek graph has five masked byte differences.
+0x0048ABA0,th18::BgmWaveReader::Open,281,exact,100.00,sound-bgm-open,Complete 281-byte owner and nine resolved fields; two scoped cold replays passed. Third parameter is unused.
