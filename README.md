@@ -4,6 +4,13 @@ Agent workflow: follow [AGENTS.md](AGENTS.md). Use affected exact checks and
 searchable Markdown knowledge; ordinary notes need no full CI or replay.
 
 <p align="center">
+  <img
+    src="resources/title-screen.png"
+    width="640"
+    alt="Original Japanese TH18 1.00a title screen">
+</p>
+
+<p align="center">
   <img src="resources/progress.svg" alt="TH18 reconstruction progress">
 </p>
 

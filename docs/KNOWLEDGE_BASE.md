@@ -22,6 +22,15 @@ search rather than reading the whole file.
 - Image: base 0x00400000, relocations stripped, no ASLR (DllCharacteristics
   0x8100: NX compatible, terminal-server aware), subsystem GUI 6.0.
 
+## Runtime
+
+- The original th18.exe runs under the shared Wine 9.0 (wined3d on Xvfb's
+  llvmpipe) at about 43 fps in a 960x720 window: resolution dialog, title
+  screen and attract demo all work. Use a separate prefix, for example
+  `scripts/shared_runtime.py --prefix .analysis/runtime-prefix wine -- ./th18.exe`
+  from the game directory, never the compiler prefix. The resolution dialog's
+  "Window 960x720" radio button and Play can be driven with xdotool.
+
 ## Code generation observations
 
 - Floating point is scalar SSE2 (`addss`, `cvttss2si`, `movss`), consistent with
