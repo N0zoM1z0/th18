@@ -32,7 +32,14 @@ LINK_PROFILE = [
     "/SAFESEH:NO",
 ]
 ANCHOR_PREFIX = "_th18_ltcg_probe_anchor_"
-HARNESS_KIND = "unresolved-symbol-data-anchors-64k-v1"
+# The target's DLL import libraries. LTCG generates `call [__imp_X]` for a
+# function it can see is imported even when the header lacks dllimport
+# (D3DX9), so imports must resolve through real import libraries, not anchors.
+IMPORT_LIBRARIES = [
+    "kernel32.lib", "user32.lib", "gdi32.lib", "ole32.lib", "oleaut32.lib",
+    "d3d9.lib", "d3dx9.lib", "dsound.lib", "dinput8.lib", "winmm.lib", "xinput.lib",
+]
+HARNESS_KIND = "import-libraries-64k-anchors-v1"
 UNRESOLVED_MARKER = "unresolved external symbol "
 LTCG_OBJECT_PREFIX = bytes.fromhex("0000ffff")
 MAX_ATTEMPTS = 8
@@ -169,7 +176,7 @@ def cold_link(source: Path, directory: Path, entry: str, profile: list[str],
             "/NOLOGO", *LINK_PROFILE, f"/ENTRY:{entry}",
             f"/MAP:{windows_path(map_path)}", f"/PDB:{windows_path(pdb)}",
             f"/OUT:{windows_path(image)}",
-            *(windows_path(path) for path in objects), *extra,
+            *(windows_path(path) for path in objects), *extra, *IMPORT_LIBRARIES,
         ]
         log = directory / f"link-attempt-{attempt}.log"
         linked = run_tool("link.exe", arguments, log=log)

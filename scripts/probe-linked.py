@@ -26,7 +26,7 @@ from toolchain import ToolchainError
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_PROFILE = ["/TP", "/O2", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+DEFAULT_PROFILE = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
 
 
 def relative(path: Path) -> str:

@@ -45,9 +45,11 @@ other DirectX imports. Each compile writes a log next to its object.
 ## Linked-PE harness
 
 `scripts/ltcg_link.py` compiles the primary source (and any support sources)
-with `/GL`, links with the fixed `LINK_PROFILE` and an explicit entry, and turns
-every unresolved external into a unique 64 KiB `.bss` anchor through
-`/ALTERNATENAME`. The anchor size keeps member and element fields such as
+with `/GL`, links with the fixed `LINK_PROFILE`, an explicit entry and the
+target's DLL import libraries (`IMPORT_LIBRARIES`), and turns every other
+unresolved external into a unique 64 KiB `.bss` anchor through
+`/ALTERNATENAME`. Real import libraries matter: LTCG calls a function it knows
+is imported through its IAT slot even when the header lacks `dllimport`. The anchor size keeps member and element fields such as
 `table+0x15E` inside their own symbol so each addend is unambiguous. The image
 is deliberately non-runnable. `/FIXED:NO` keeps base relocations so every
 absolute field is enumerable, and `/DEBUG:FULL` yields the PDB whose DBI section

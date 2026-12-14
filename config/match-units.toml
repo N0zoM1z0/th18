@@ -7,11 +7,11 @@ target_sha256 = "5aeb74b19939a29a8cf06e4fe7777aaf9139e93478507e039f43318171020e9
 [units.file-stream-close]
 artifact_kind = "linked-pe"
 source = "src/FileStream.cpp"
-profile = ["/TP", "/O2", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
 entry_symbol = "?CloseFileStream@th18@@YAHXZ"
 output_dir = "build/match/file-stream-close"
 link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
-harness = "unresolved-symbol-data-anchors-64k-v1"
+harness = "import-libraries-64k-anchors-v1"
 functions = ["th18::CloseFileStream"]
 symbol = "?CloseFileStream@th18@@YAHXZ"
 target_address = 0x00402500
