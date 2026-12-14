@@ -1698,3 +1698,116 @@ linkages = [
   { offset = 0x1AE, type = "DIR32", symbol = "?g_LzssWindow@th18@@3PAEA", target = 0x0051F660 },
   { offset = 0x1B4, type = "DIR32", symbol = "?g_LzssWindow@th18@@3PAEA", target = 0x0051F660 },
 ]
+
+[units.archive-file-close]
+artifact_kind = "linked-pe"
+source = "src/ArchiveFile.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?Close@File@Pbg@th18@@UAEXXZ"
+output_dir = "build/match/archive-file-close"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::Pbg::File::Close"]
+symbol = "?Close@File@Pbg@th18@@UAEXXZ"
+target_address = 0x0046F3E0
+size = 34
+linkages = [
+  { offset = 0xE, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x004AD08C },
+]
+
+[units.archive-file-read]
+artifact_kind = "linked-pe"
+source = "src/ArchiveFile.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?Read@File@Pbg@th18@@UAEIPAXI@Z"
+output_dir = "build/match/archive-file-read"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::Pbg::File::Read"]
+symbol = "?Read@File@Pbg@th18@@UAEIPAXI@Z"
+target_address = 0x0046F410
+size = 58
+linkages = [
+  { offset = 0x2D, type = "DIR32", symbol = "__imp__ReadFile@20", target = 0x004AD090 },
+]
+
+[units.archive-file-write]
+artifact_kind = "linked-pe"
+source = "src/ArchiveFile.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?Write@File@Pbg@th18@@UAE_NPBXI@Z"
+output_dir = "build/match/archive-file-write"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::Pbg::File::Write"]
+symbol = "?Write@File@Pbg@th18@@UAE_NPBXI@Z"
+target_address = 0x0046F450
+size = 64
+linkages = [
+  { offset = 0x2F, type = "DIR32", symbol = "__imp__WriteFile@20", target = 0x004AD0A0 },
+]
+
+[units.archive-file-tell]
+artifact_kind = "linked-pe"
+source = "src/ArchiveFile.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?Tell@File@Pbg@th18@@UAEIXZ"
+output_dir = "build/match/archive-file-tell"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::Pbg::File::Tell"]
+symbol = "?Tell@File@Pbg@th18@@UAEIXZ"
+target_address = 0x0046F490
+size = 25
+linkages = [
+  { offset = 0x14, type = "DIR32", symbol = "__imp__SetFilePointer@16", target = 0x004AD0A4 },
+]
+
+[units.archive-file-size]
+artifact_kind = "linked-pe"
+source = "src/ArchiveFile.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?Size@File@Pbg@th18@@UAEIXZ"
+output_dir = "build/match/archive-file-size"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::Pbg::File::Size"]
+symbol = "?Size@File@Pbg@th18@@UAEIXZ"
+target_address = 0x0046F4B0
+size = 21
+linkages = [
+  { offset = 0x10, type = "DIR32", symbol = "__imp__GetFileSize@8", target = 0x004AD088 },
+]
+
+[units.archive-file-seek]
+artifact_kind = "linked-pe"
+source = "src/ArchiveFile.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?Seek@File@Pbg@th18@@UAE_NII@Z"
+output_dir = "build/match/archive-file-seek"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::Pbg::File::Seek"]
+symbol = "?Seek@File@Pbg@th18@@UAE_NII@Z"
+target_address = 0x0046F4D0
+size = 38
+linkages = [
+  { offset = 0x1C, type = "DIR32", symbol = "__imp__SetFilePointer@16", target = 0x004AD0A4 },
+]
+
+[units.archive-file-read-whole]
+artifact_kind = "linked-pe"
+source = "src/ArchiveFile.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?ReadWhole@File@Pbg@th18@@UAEPAXI@Z"
+output_dir = "build/match/archive-file-read-whole"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::Pbg::File::ReadWhole"]
+symbol = "?ReadWhole@File@Pbg@th18@@UAEPAXI@Z"
+target_address = 0x0046F500
+size = 122
+linkages = [
+  { offset = 0x1F, type = "REL32", symbol = "_malloc", target = 0x00491A34 },
+  { offset = 0x55, type = "REL32", symbol = "_free", target = 0x00491A3F },
+]

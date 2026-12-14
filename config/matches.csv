@@ -78,3 +78,10 @@ address,name,size,status,match_percent,unit,evidence
 0x0046FCF0,th18::ContractLzssNode,83,exact,100.00,lzss-contract,83-byte independently callable tail target; eight resolved fields.
 0x0046FD50,th18::ReplaceLzssNode,121,exact,100.00,lzss-replace,121-byte independently callable tail target; thirteen resolved fields.
 0x0046F840,th18::DecompressLzss,486,exact,100.00,lzss-decode,Complete 486-byte contribution and four resolved fields. Reusing signed bit accumulator and unsigned bit mask reproduces original register allocation and logical shifts. Trusted game-resource input contract only.
+0x0046F3E0,th18::Pbg::File::Close,34,exact,100.00,archive-file-close,"Complete 34-byte virtual method contribution, with original Win32 or CRT linkage."
+0x0046F410,th18::Pbg::File::Read,58,exact,100.00,archive-file-read,"Complete 58-byte virtual method contribution, with original Win32 or CRT linkage."
+0x0046F450,th18::Pbg::File::Write,64,exact,100.00,archive-file-write,"Complete 64-byte virtual method contribution, with original Win32 or CRT linkage."
+0x0046F490,th18::Pbg::File::Tell,25,exact,100.00,archive-file-tell,"Complete 25-byte virtual method contribution, with original Win32 or CRT linkage."
+0x0046F4B0,th18::Pbg::File::Size,21,exact,100.00,archive-file-size,"Complete 21-byte virtual method contribution, with original Win32 or CRT linkage."
+0x0046F4D0,th18::Pbg::File::Seek,38,exact,100.00,archive-file-seek,"Complete 38-byte virtual method contribution, with original Win32 or CRT linkage."
+0x0046F500,th18::Pbg::File::ReadWhole,122,exact,100.00,archive-file-read-whole,"Complete 122-byte virtual method contribution, with original Win32 or CRT linkage."
