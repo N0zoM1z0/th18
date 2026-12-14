@@ -867,3 +867,18 @@ linkages = [
   { offset = 0x9, type = "REL32", symbol = "?FindVm@AnmManager@th18@@QAEPAUAnmVm@2@I@Z", target = 0x00488B40 },
   { offset = 0x25, type = "REL32", symbol = "?DisableHierarchy@AnmVm@th18@@QAEXXZ", target = 0x00488F20 },
 ]
+
+[units.input-repeat]
+artifact_kind = "linked-pe"
+source = "src/InputRepeat.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?UpdateRepeats@InputState@th18@@QAEXXZ"
+output_dir = "build/match/input-repeat"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::InputState::UpdateRepeats"]
+symbol = "?UpdateRepeats@InputState@th18@@QAEXXZ"
+target_address = 0x00404E90
+size = 129
+linkages = [
+]
