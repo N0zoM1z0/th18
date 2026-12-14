@@ -171,7 +171,7 @@ struct AnmVm {
     void GetQuadCorners(Vec3* corners); // 0x00481D20
     float GetTimeSlowdown(); // 0x00405BB0
     void UpdateStripVertices(); // 0x0047BEF0
-    int RunScript(); // 0x00478580, not reconstructed yet
+    int RunScript(); // 0x00478580
     void Reset(); // 0x0041B430
     void InterruptSelf(int interrupt); // 0x00412F20
     void EnableHierarchy(); // 0x00488EF0

@@ -1028,3 +1028,19 @@ typed for sprite frame, two render parameters, post-tick callback,
 and sprite selection callback respectively. GameThread+0xB0 bit 1
 is the script-freeze test. The complete frame owner remains to be
 connected and probed.
+
+
+### Native ANM interpreter owner
+
+The staged instruction core has been replaced by src/AnmRunScript.cpp,
+which defines the real AnmVm::RunScript member. The linked comparison
+covers 14162 bytes through 0x0047BCD1, including the native selector
+and destination tables. The isolated candidate is 13248 bytes with
+12009 masked differences; its scope is diagnostic only. Direct table
+lookup is used in the frame loop, with the actual resource accessors
+retained for interrupt scanning. Position interpolation initializes
+duration, tangents, mode and initial value before goal operand reads.
+The previous real operand/access/interpolation graph was 10388 bytes;
+LTCG inlining remains a substantial blocker. All eleven selected
+exact ANM dependencies passed regression. No runtime or exact claim
+for the interpreter.

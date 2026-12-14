@@ -584,19 +584,20 @@ owners have canonical entries and pass scoped replay.
 - These entry points are used directly by RunScript's interrupt
   scan and position/rotation interpolation cases.
 
-## ANM interpreter staged core checkpoint
+## ANM native interpreter checkpoint
 
-- src/AnmScriptCore.cpp contains a compile-tested, partial C++ implementation
-  of RunScript's instruction loop with 110 explicit opcode labels and
-  interrupt scanning. Unrecovered instructions are reported explicitly.
-  This staging API is not the game runtime entry and receives no exact
-  or complete source-owner credit for 0x00478580.
-- Next: finish the two dispatch tables' remaining cases (sprite/child
-  creation, projection, miscellaneous math and geometry), verify
-  evaluation order and float comparisons, then incorporate the frame
-  prelude and epilogue into the actual native owner.
-- AllocateCustomData (0x00405D40, 35 bytes) passes two strict scoped
-  replays. The selected five existing dependencies also pass.
+- RunScript (0x00478580) now has the actual C++ member owner
+  in src/AnmRunScript.cpp; the old staged API is removed.
+  All 136 nondefault opcode values and the frame paths are represented.
+- The 13086-byte instruction body and both dispatch tables extend
+  through 0x0047BCD1 (14162-byte comparison extent). The current
+  isolated candidate is 13248 bytes, not exact. Previous composed
+  operands/access/interpolation support produced 10388 bytes.
+- Current corrections use direct script-table loads in the frame loop
+  and perform position interpolation setup before reading its goal.
+  All eleven selected existing exact units passed scoped replay.
+- Runtime equivalence, operand evaluation order, float ABI and the
+  remaining native codegen differences are still open.
 
 ## Open questions
 

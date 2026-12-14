@@ -1,0 +1,643 @@
+#include "AnmInstruction.hpp"
+#include "AnmManager.hpp"
+#include "AnmEffects.hpp"
+#include "Gui.hpp"
+#include "GameThread.hpp"
+#include "PosVel.hpp"
+#include "Rng.hpp"
+
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+
+namespace th18 {
+
+typedef int (__fastcall *SpriteSelector)(AnmVm*, int);
+extern SpriteSelector g_AnmSpriteSelectors[]; // 0x004B48C0
+typedef int (__fastcall *AnmTickCallback)(AnmVm*);
+extern AnmTickCallback g_AnmTickCallbacks[]; // 0x004B4254
+extern AnmTickCallback g_AnmPostTickCallbacks[]; // 0x0050764C
+extern Vec3 g_AnmInheritedPositionDelta; // 0x004CD5B4
+
+namespace {
+
+struct Operands {
+    AnmVm& vm;
+    AnmInstruction& ins;
+
+    int Raw(int index) const { return ins.arguments[index].integer; }
+
+    int Int(int index) const
+    {
+        int value = Raw(index);
+        return (ins.variableMask & (1u << index)) ? vm.ReadIntOperand(value) : value;
+    }
+
+    float Float(int index) const
+    {
+        float value = ins.arguments[index].real;
+        return (ins.variableMask & (1u << index)) ? vm.ReadFloatOperand(value) : value;
+    }
+
+    int& IntRef()
+    {
+        return *vm.ResolveIntOperand(&ins.arguments[0].integer, ins.variableMask, 0);
+    }
+
+    float& FloatRef(int index = 0)
+    {
+        return *vm.ResolveFloatOperand(&ins.arguments[index].real, ins.variableMask, index);
+    }
+
+    Vec2 Pair(int first) const
+    {
+        float y = Float(first + 1);
+        float x = Float(first);
+        return Vec2(x, y);
+    }
+
+    Vec3 Triple(int first) const
+    {
+        Vec3 value;
+        value.z = Float(first + 2);
+        value.y = Float(first + 1);
+        value.x = Float(first);
+        return value;
+    }
+
+    void Jump(int first) const
+    {
+        vm.scriptTime.SetFrame(Raw(first + 1));
+        vm.instructionOffset = Raw(first);
+    }
+};
+
+void SetBits(unsigned int& flags, unsigned int mask, unsigned int value)
+{
+    flags = (flags & ~mask) | (value & mask);
+}
+
+template<class T, class V>
+void BeginInterpolation(T& interpolation, int duration, int mode,
+                        const V& initial, const V& goal, const V& zero)
+{
+    interpolation.duration = duration;
+    interpolation.tangentStart = zero;
+    interpolation.tangentEnd = zero;
+    interpolation.mode = mode;
+    interpolation.initial = initial;
+    interpolation.goal = goal;
+    interpolation.timer.Reset();
+}
+
+void BeginVectorInterpolation(Vec3Interpolator& interpolation, int duration, int mode,
+                              const Vec3& initial, const Vec3& goal,
+                              const Vec3& startTangent, const Vec3& endTangent)
+{
+    interpolation.SetDuration(duration);
+    interpolation.SetTangentStart(startTangent);
+    interpolation.SetTangentEnd(endTangent);
+    interpolation.SetMode(mode);
+    interpolation.SetInitial(initial);
+    interpolation.SetGoal(goal);
+    interpolation.Reset();
+}
+
+bool ResumeInterrupt(AnmVm& vm, AnmInstruction* stream)
+{
+    AnmInstruction* fallback = NULL;
+    AnmInstruction* marker = stream;
+    while (marker->opcode != -1) {
+        if (marker->opcode == 5) {
+            int label = marker->arguments[0].integer;
+            if (label == vm.interrupt) {
+                break;
+            }
+            if (label == -1) {
+                fallback = marker;
+            }
+        }
+        marker = marker->Next();
+    }
+    vm.anchorFlagsRaw &= ~0x4000u;
+    vm.interrupt = 0;
+    if (marker->opcode != 5) {
+        marker = fallback;
+    }
+    if (!marker) {
+        return false;
+    }
+    vm.interruptReturnTime = vm.scriptTime;
+    vm.interruptReturnOffset = vm.instructionOffset;
+    vm.scriptTime.SetFrame(marker->time);
+    vm.anchorFlags.visible = 1;
+    vm.instructionOffset = (int)(reinterpret_cast<char*>(marker->Next()) -
+                                 reinterpret_cast<char*>(stream));
+    return true;
+}
+
+} // namespace
+
+int AnmVm::RunScript()
+{
+    AnmVm& vm = *this;
+    const Vec3 zero3 = {0.0f, 0.0f, 0.0f};
+    const float savedSpeed = g_AnmGameSpeed;
+    if (vm.renderFlagsRaw & 0x800) {
+        g_AnmGameSpeed = 1.0f;
+    }
+    float slowdown = vm.transformParent && !vm.renderFlags.ignoreParentScale
+        ? vm.transformParent->GetTimeSlowdown() : vm.timeSlowdown;
+    if (slowdown > 0.0f) {
+        slowdown = vm.transformParent && !vm.renderFlags.ignoreParentScale
+            ? vm.transformParent->GetTimeSlowdown() : vm.timeSlowdown;
+        g_AnmGameSpeed = savedSpeed - slowdown * savedSpeed;
+        if (g_AnmGameSpeed < 0.0f) {
+            g_AnmGameSpeed = 0.0f;
+        }
+    }
+
+    if (vm.tickCallback != 0 && g_AnmTickCallbacks[vm.tickCallback](&vm)) {
+        goto removeVm;
+    }
+    if (vm.instructionOffset < 0 || (vm.anchorFlagsRaw & 0x200000)) {
+        goto endFrame;
+    }
+    vm.elapsedTime.Tick();
+
+    if (vm.interrupt != 0) {
+        AnmInstruction* stream = g_AnmManager->loaded[vm.anmSlot]->scripts[vm.scriptIndex];
+        AnmInstruction* current = reinterpret_cast<AnmInstruction*>(
+            reinterpret_cast<char*>(stream) + vm.instructionOffset);
+        if (!ResumeInterrupt(vm, vm.GetLoadedFile()->GetScript(vm.scriptIndex)) && current->opcode == 3) {
+            vm.scriptTime--;
+            goto updateFrame;
+        }
+    } else if ((vm.renderFlagsRaw & 0x30000) == 0x10000 &&
+               g_GameThread && (g_GameThread->anmFreezeFlags & 2)) {
+        goto endFrame;
+    }
+
+    for (;;) {
+        AnmInstruction* stream = g_AnmManager->loaded[vm.anmSlot]->scripts[vm.scriptIndex];
+        AnmInstruction& ins = *reinterpret_cast<AnmInstruction*>(
+            reinterpret_cast<char*>(stream) + vm.instructionOffset);
+        if (ins.time > vm.scriptTime.current) {
+            break;
+        }
+        Operands a = {vm, ins};
+        switch (ins.opcode) {
+        case -1:
+        case 1:
+            vm.anchorFlags.visible = 0;
+            vm.instructionOffset = -1;
+            goto removeVm;
+        case 2:
+            vm.instructionOffset = -1;
+            goto endFrame;
+        case 4:
+            vm.anchorFlags.visible = 0;
+            // fall through: invisible interrupt wait
+        case 3:
+            if (vm.interrupt != 0) {
+                if (ResumeInterrupt(vm, vm.GetLoadedFile()->GetScript(vm.scriptIndex))) {
+                    continue;
+                }
+                if (ins.opcode == 3) {
+                    vm.scriptTime--;
+                    goto updateFrame;
+                }
+                continue;
+            }
+            vm.anchorFlagsRaw |= 0x4000;
+            vm.scriptTime--;
+            goto updateFrame;
+        case 5:
+            break; // interrupt label
+        case 6: {
+            float delta = (float)-a.Int(0);
+            vm.scriptTime.previous = vm.scriptTime.current;
+            vm.scriptTime.fraction += delta;
+            vm.scriptTime.current = (int)vm.scriptTime.fraction;
+            break;
+        }
+        case 7:
+            vm.scriptTime = vm.interruptReturnTime;
+            vm.instructionOffset = vm.interruptReturnOffset;
+            continue;
+
+        // Assignment and two-operand arithmetic.
+        case 100: { int value = a.Int(1); a.IntRef() = value; break; }
+        case 101: { float value = a.Float(1); a.FloatRef() = value; break; }
+        case 102: { int value = a.Int(1); a.IntRef() += value; break; }
+        case 103: { float value = a.Float(1); a.FloatRef() += value; break; }
+        case 104: { int value = a.Int(1); a.IntRef() -= value; break; }
+        case 105: { float value = a.Float(1); a.FloatRef() -= value; break; }
+        case 106: { int value = a.Int(1); a.IntRef() *= value; break; }
+        case 107: { float value = a.Float(1); a.FloatRef() *= value; break; }
+        case 108: { int value = a.Int(1); a.IntRef() /= value; break; }
+        case 109: { float value = a.Float(1); a.FloatRef() /= value; break; }
+        case 110: { int value = a.Int(1); a.IntRef() %= value; break; }
+        case 111: {
+            float rhs = a.Float(1), lhs = a.Float(0);
+            a.FloatRef() = (float)fmod((double)lhs, (double)rhs);
+            break;
+        }
+
+        // Three-operand arithmetic, retaining the target's operand read order.
+        case 112: { int lhs = a.Int(1), rhs = a.Int(2); a.IntRef() = lhs + rhs; break; }
+        case 113: { float lhs = a.Float(1), rhs = a.Float(2); a.FloatRef() = lhs + rhs; break; }
+        case 114: { int lhs = a.Int(1), rhs = a.Int(2); a.IntRef() = lhs - rhs; break; }
+        case 115: { float lhs = a.Float(1), rhs = a.Float(2); a.FloatRef() = lhs - rhs; break; }
+        case 116: { int lhs = a.Int(1), rhs = a.Int(2); a.IntRef() = lhs * rhs; break; }
+        case 117: { float lhs = a.Float(1), rhs = a.Float(2); a.FloatRef() = lhs * rhs; break; }
+        case 118: { int lhs = a.Int(1), rhs = a.Int(2); a.IntRef() = lhs / rhs; break; }
+        case 119: { float lhs = a.Float(1), rhs = a.Float(2); a.FloatRef() = lhs / rhs; break; }
+        case 120: { int lhs = a.Int(1), rhs = a.Int(2); a.IntRef() = lhs % rhs; break; }
+        case 121: {
+            float lhs = a.Float(1), rhs = a.Float(2);
+            a.FloatRef() = (float)fmod((double)lhs, (double)rhs);
+            break;
+        }
+        case 122: {
+            unsigned int limit = (unsigned int)a.Int(1);
+            int& destination = a.IntRef();
+            destination = g_EffectsRng.NextBounded(limit);
+            break;
+        }
+        case 123: {
+            float scale = a.Float(1);
+            float& destination = a.FloatRef();
+            destination = g_EffectsRng.NextUnitFloat() * scale;
+            break;
+        }
+        case 124: { float value = a.Float(1); a.FloatRef() = (float)sin((double)value); break; }
+        case 125: { float value = a.Float(1); a.FloatRef() = (float)cos((double)value); break; }
+        case 126: { float value = a.Float(1); a.FloatRef() = (float)tan((double)value); break; }
+        case 127: { float value = a.Float(1); a.FloatRef() = (float)acos((double)value); break; }
+        case 128: { float value = a.Float(1); a.FloatRef() = (float)atan((double)value); break; }
+        case 129: { float value = a.Float(0); a.FloatRef() = AddNormalizedAngle(value, 0.0f); break; }
+        case 130: {
+            float radius = a.Float(3), angle = a.Float(2);
+            float& y = a.FloatRef(1);
+            float& x = a.FloatRef(0);
+            Vec2 point;
+            point.SetPolar(angle, radius);
+            x = point.x;
+            y = point.y;
+            break;
+        }
+        case 131: {
+            float low = a.Float(2), high = a.Float(3);
+            float radius = g_EffectsRng.NextSignedFloat() * (high - low) + low;
+            float angle = g_EffectsRng.NextSignedFloat() * 3.1415927f;
+            Vec2 point;
+            point.SetPolar(angle, radius);
+            a.FloatRef(0) = point.x;
+            a.FloatRef(1) = point.y;
+            break;
+        }
+
+        // Absolute branches and conditional branches.
+        case 200:
+            { a.Jump(0); continue; }
+        case 201:
+            --a.IntRef();
+            if (a.Int(0) > 0) { a.Jump(1); continue; }
+            break;
+        case 202: { int lhs = a.Int(0), rhs = a.Int(1); if (lhs == rhs) { a.Jump(2); continue; } break; }
+        case 203: { float lhs = a.Float(0), rhs = a.Float(1); if (lhs == rhs) { a.Jump(2); continue; } break; }
+        case 204: { int lhs = a.Int(0), rhs = a.Int(1); if (lhs != rhs) { a.Jump(2); continue; } break; }
+        case 205: { float lhs = a.Float(0), rhs = a.Float(1); if (lhs != rhs) { a.Jump(2); continue; } break; }
+        case 206: { int lhs = a.Int(0), rhs = a.Int(1); if (lhs < rhs) { a.Jump(2); continue; } break; }
+        case 207: { float lhs = a.Float(0), rhs = a.Float(1); if (lhs < rhs) { a.Jump(2); continue; } break; }
+        case 208: { int lhs = a.Int(0), rhs = a.Int(1); if (lhs <= rhs) { a.Jump(2); continue; } break; }
+        case 209: { float lhs = a.Float(0), rhs = a.Float(1); if (lhs <= rhs) { a.Jump(2); continue; } break; }
+        case 210: { int lhs = a.Int(0), rhs = a.Int(1); if (lhs > rhs) { a.Jump(2); continue; } break; }
+        case 211: { float lhs = a.Float(0), rhs = a.Float(1); if (lhs > rhs) { a.Jump(2); continue; } break; }
+        case 212: { int lhs = a.Int(0), rhs = a.Int(1); if (lhs >= rhs) { a.Jump(2); continue; } break; }
+        case 213: { float lhs = a.Float(0), rhs = a.Float(1); if (lhs >= rhs) { a.Jump(2); continue; } break; }
+
+        // Sprite selection and render-state instructions.
+        case 300:
+        case 301: {
+            vm.anchorFlags.visible = 1;
+            int sprite = a.Int(0);
+            if (ins.opcode == 301) {
+                unsigned int count = (unsigned int)a.Int(1);
+                sprite += g_EffectsRng.Next32() % count;
+            }
+            if (vm.spriteCallback) {
+                sprite = g_AnmSpriteSelectors[vm.spriteCallback](&vm, sprite);
+            }
+            if (sprite < 0) {
+                g_AsciiManager->asciiAnm->SetSprite(&vm, 0x120);
+            } else {
+                vm.GetLoadedFile()->SetSprite(&vm, sprite);
+            }
+            vm.spriteSetFrame = vm.scriptTime.current;
+            break;
+        }
+        case 302:
+            vm.anchorFlags.primitiveMode = a.Raw(0);
+            if (vm.anchorFlags.primitiveMode == 10) vm.InitializeRing();
+            break;
+        case 303: vm.anchorFlags.blendMode = a.Raw(0); break;
+        case 304: vm.SetRenderMode((unsigned char)a.Raw(0)); break;
+        case 305: SetBits(vm.anchorFlagsRaw, 0x2000, (unsigned int)a.Raw(0) << 13); break;
+        case 306: SetBits(vm.anchorFlagsRaw, 0x8000, (unsigned int)a.Raw(0) << 15); break;
+        case 307: vm.renderFlags.activeScript = (unsigned char)a.Raw(0); break;
+        case 308: vm.scale.x *= -1.0f; vm.anchorFlagsRaw ^= 0x800; vm.anchorFlags.scaleDirty = 1; break;
+        case 309: vm.scale.y *= -1.0f; vm.anchorFlagsRaw ^= 0x1000; vm.anchorFlags.scaleDirty = 1; break;
+        case 310: vm.anchorFlags.visible = a.Raw(0); break;
+        case 311: SetBits(vm.renderFlagsRaw, 0x2000, (unsigned int)a.Raw(0) << 13); break;
+        case 312:
+            SetBits(vm.renderFlagsRaw, 0xC, (unsigned int)a.Int(0) << 2);
+            SetBits(vm.renderFlagsRaw, 3, a.Int(1));
+            break;
+        case 313: vm.renderFlags.resolutionMode = a.Int(0); break;
+        case 314: vm.renderFlags.rotateWithParent = a.Int(0); break;
+        case 315: vm.anchorFlags.hierarchyEnabled = 1; break;
+        case 316: vm.anchorFlags.hierarchyEnabled = 0; break;
+        case 317: SetBits(vm.renderFlagsRaw, 0x08000000, (unsigned int)(unsigned char)a.Raw(0) << 27); break;
+
+        case 400:
+            if (vm.anchorFlags.interpolatePositionOffset) vm.positionOffset = a.Triple(0);
+            else vm.position = a.Triple(0);
+            break;
+        case 401:
+            vm.rotation.x = a.Float(0);
+            vm.rotation.y = a.Float(1);
+            vm.rotation.z = a.Float(2);
+            vm.anchorFlags.rotationDirty = 1;
+            break;
+        case 402:
+            vm.scale.x = a.Float(0);
+            vm.scale.y = a.Float(1);
+            vm.anchorFlags.scaleDirty = 1;
+            break;
+        case 403: vm.color.alpha = a.Int(0); break;
+        case 404:
+            vm.color.red = a.Int(0); vm.color.green = a.Int(1); vm.color.blue = a.Int(2);
+            break;
+        case 405: vm.secondaryColor.alpha = a.Int(0); break;
+        case 406:
+            vm.secondaryColor.red = a.Int(0); vm.secondaryColor.green = a.Int(1); vm.secondaryColor.blue = a.Int(2);
+            break;
+        case 407: {
+            vm.positionInterpolation.SetDuration(a.Int(0));
+            vm.positionInterpolation.SetTangentStart(zero3);
+            vm.positionInterpolation.SetTangentEnd(zero3);
+            vm.positionInterpolation.SetMode(a.Raw(1));
+            vm.positionInterpolation.SetInitial(vm.anchorFlags.interpolatePositionOffset ? vm.positionOffset : vm.position);
+            Vec3 goal = a.Triple(2);
+            vm.positionInterpolation.SetGoal(goal);
+            vm.positionInterpolation.Reset();
+            break;
+        }
+        case 408: {
+            AnmVm::Color goal = vm.color;
+            goal.blue = a.Int(4); goal.green = a.Int(3); goal.red = a.Int(2);
+            vm.StartColorInterpolation(a.Int(0), (unsigned char)a.Raw(1), vm.color, goal);
+            break;
+        }
+        case 409: {
+            unsigned char goal = a.Int(2);
+            vm.StartAlphaInterpolation(a.Int(0), (unsigned char)a.Raw(1), vm.color.alpha, goal);
+            break;
+        }
+        case 410: {
+            Vec3 goal = a.Triple(2);
+            BeginVectorInterpolation(vm.rotationInterpolation, a.Int(0), a.Raw(1), vm.rotation, goal, zero3, zero3);
+            vm.anchorFlags.rotationDirty = 1;
+            break;
+        }
+        case 411: {
+            Angle goal(a.Float(2)), initial(vm.rotation.z), zero(0.0f);
+            AngleInterpolator& i = vm.angleInterpolation;
+            i.SetDuration(a.Int(0)); i.SetTangentStart(zero); i.SetTangentEnd(zero);
+            i.SetMode(a.Raw(1)); i.SetInitial(initial); i.SetGoal(goal); i.Reset();
+            vm.anchorFlags.rotationDirty = 1;
+            break;
+        }
+        case 412: {
+            Vec2 goal = a.Pair(2);
+            vm.StartScaleInterpolation(a.Int(0), (unsigned char)a.Raw(1), vm.scale, goal);
+            vm.anchorFlags.scaleDirty = 1;
+            break;
+        }
+        case 413: {
+            AnmVm::Color goal = vm.secondaryColor;
+            goal.blue = a.Int(4); goal.green = a.Int(3); goal.red = a.Int(2);
+            vm.StartSecondaryColorInterpolation(a.Int(0), (unsigned char)a.Raw(1), vm.secondaryColor, goal);
+            break;
+        }
+        case 414: {
+            int goal = (unsigned char)a.Int(2);
+            vm.StartSecondaryAlphaInterpolation(a.Int(0), (unsigned char)a.Raw(1), vm.secondaryColor.alpha, (unsigned char)goal);
+            break;
+        }
+        case 415:
+            vm.angularVelocity = a.Triple(0);
+            vm.renderFlagsRaw |= 0x04000000;
+            break;
+        case 416:
+            vm.scaleVelocity = a.Pair(0);
+            vm.renderFlagsRaw |= 0x04000000;
+            break;
+        case 417:
+            vm.StartAlphaInterpolation(a.Int(1), 0, vm.color.alpha, (unsigned char)a.Raw(0));
+            break;
+        case 418: {
+            Vec3 corners[4];
+            vm.GetQuadCorners(corners);
+            for (int i = 0; i < 4; ++i) {
+                Vec2 pixel(corners[i].x, corners[i].y);
+                NormalizeTexturePoint(&vm.spriteUvs[i], &pixel);
+            }
+            break;
+        }
+        case 419: SetBits(vm.renderFlagsRaw, 0x8000, (unsigned int)a.Int(0) << 15); break;
+        case 420: {
+            Vec3 startTangent;
+            startTangent.x = a.Float(1); startTangent.y = a.Float(2); startTangent.z = a.Float(3);
+            Vec3 endTangent;
+            endTangent.x = a.Float(7); endTangent.y = a.Float(8); endTangent.z = a.Float(9);
+            int duration = a.Int(0);
+            Vec3 goal = a.Triple(4);
+            const Vec3& initial = vm.anchorFlags.interpolatePositionOffset ? vm.positionOffset : vm.position;
+            BeginVectorInterpolation(vm.positionInterpolation, duration, 8, initial, goal, startTangent, endTangent);
+            break;
+        }
+        case 421:
+            vm.anchorFlags.anchorX = (unsigned short)a.Raw(0);
+            vm.anchorFlags.anchorY = (unsigned int)a.Raw(0) >> 16;
+            break;
+        case 422: vm.position = vm.inheritedPosition; vm.inheritedPosition = zero3; break;
+        case 423: SetBits(vm.anchorFlagsRaw, 0xE0000, (unsigned int)(unsigned char)a.Raw(0) << 17); break;
+        case 424: SetBits(vm.renderFlagsRaw, 0x200, (unsigned int)(unsigned char)a.Raw(0) << 9); break;
+        case 425: vm.uvScrollVelocity.x = a.Float(0); vm.renderFlagsRaw |= 0x04000000; break;
+        case 426: vm.uvScrollVelocity.y = a.Float(0); vm.renderFlagsRaw |= 0x04000000; break;
+        case 427: {
+            float goal = a.Float(2);
+            BeginInterpolation(vm.uScrollInterpolation, a.Int(0), a.Raw(1), vm.uvScrollVelocity.x, goal, 0.0f);
+            break;
+        }
+        case 428: {
+            float goal = a.Float(2);
+            BeginInterpolation(vm.vScrollInterpolation, a.Int(0), a.Raw(1), vm.uvScrollVelocity.y, goal, 0.0f);
+            break;
+        }
+        case 429:
+            vm.uvScale.x = a.Float(0); vm.uvScale.y = a.Float(1);
+            vm.anchorFlags.uvScaleDirty = 1;
+            break;
+        case 430: {
+            Vec2 goal = a.Pair(2);
+            vm.StartUvScaleInterpolation(a.Int(0), (unsigned char)a.Raw(1), vm.uvScale, goal);
+            vm.anchorFlags.uvScaleDirty = 1;
+            break;
+        }
+        case 431: SetBits(vm.renderFlagsRaw, 0x400, (unsigned int)(unsigned char)a.Raw(0) << 10); break;
+        case 432: SetBits(vm.renderFlagsRaw, 0x800, (unsigned int)a.Int(0) << 11); break;
+        case 433: {
+            int duration = a.Int(0);
+            float radius = a.Float(3), angle = a.Float(2);
+            Vec2 point;
+            point.SetPolar(angle, radius);
+            Vec3 goal = {point.x, point.y, 0.0f};
+            const Vec3& initial = vm.anchorFlags.interpolatePositionOffset ? vm.positionOffset : vm.position;
+            BeginVectorInterpolation(vm.positionInterpolation, duration, a.Raw(1), initial, goal, zero3, zero3);
+            break;
+        }
+        case 434:
+            vm.secondaryScale.x = a.Float(0); vm.secondaryScale.y = a.Float(1);
+            vm.anchorFlags.scaleDirty = 1;
+            break;
+        case 435: {
+            Vec2 goal = a.Pair(2);
+            vm.StartSecondaryScaleInterpolation(a.Int(0), (unsigned char)a.Raw(1), vm.scale, goal);
+            vm.anchorFlags.scaleDirty = 1;
+            break;
+        }
+        case 436: vm.anchorOffset.x = a.Float(0); vm.anchorOffset.y = a.Float(1); break;
+        case 437: SetBits(vm.renderFlagsRaw, 0x70, (unsigned int)a.Int(0) << 4); break;
+        case 438: vm.renderFlags.coordinateMode = (unsigned char)a.Raw(0); break;
+
+        case 439:
+            SetBits(vm.renderFlagsRaw, 0x40000000, (unsigned int)a.Raw(0) << 30);
+            vm.unknown53C = ins.arguments[1].real;
+            vm.unknown540 = ins.arguments[2].real;
+            break;
+
+        case 500:
+        case 501:
+        case 502:
+        case 503: {
+            int script = a.Int(0);
+            int mode = ins.opcode == 501 ? 4 : ins.opcode == 502 ? 2 : ins.opcode == 503 ? 6 : 0;
+            vm.GetLoadedFile()->CreateChild(script, &vm, mode);
+            break;
+        }
+        case 504:
+            vm.GetLoadedFile()->CreateFromVm(a.Int(0), &vm, 0);
+            break;
+        case 505:
+        case 506: {
+            int script = a.Int(0);
+            AnmId id = ins.opcode == 505
+                ? vm.GetLoadedFile()->CreateChild(script, &vm, 0)
+                : vm.GetLoadedFile()->CreateFromVm(script, &vm, 0);
+            AnmVm* child = g_AnmManager->FindVm(id.value);
+            child->positionOffset.x = a.Float(1);
+            child->positionOffset.y = a.Float(2);
+            break;
+        }
+        case 507: vm.renderFlags.ignoreParentScale = a.Int(0); break;
+        case 508: g_AnmEffectManager->ApplyEffect(a.Int(0), &vm, &vm); break;
+        case 509:
+            if (vm.parent) {
+                memcpy(vm.intVariables, vm.parent->intVariables, 0x40);
+            }
+            break;
+
+        case 600:
+        case 601:
+        case 602:
+        case 609:
+        case 610: {
+            const int mode = ins.opcode == 600 ? 9 : ins.opcode == 601 ? 13 :
+                             ins.opcode == 602 ? 14 : ins.opcode == 609 ? 24 : 25;
+            vm.anchorFlags.primitiveMode = mode;
+            vm.AllocateCustomData(a.Int(0) * (mode < 24 ? 56 : 48));
+            break;
+        }
+        case 603:
+        case 606:
+        case 607:
+        case 608:
+        case 612:
+        case 613:
+        case 614: {
+            int mode = ins.opcode == 603 ? 16 : ins.opcode == 606 ? 20 :
+                       ins.opcode == 607 ? 21 : ins.opcode == 608 ? 22 :
+                       ins.opcode == 612 ? 27 : ins.opcode == 613 ? 26 : 28;
+            vm.anchorFlags.primitiveMode = mode;
+            vm.spriteSize.x = a.Float(0);
+            vm.spriteSize.y = a.Float(1);
+            break;
+        }
+        case 604:
+        case 605:
+            vm.anchorFlags.primitiveMode = ins.opcode == 604 ? 17 : 18;
+            vm.spriteSize.x = a.Float(0);
+            vm.intVariables[0] = a.Int(1);
+            break;
+        case 611:
+            vm.anchorFlags.primitiveMode = 19;
+            vm.spriteSize.x = a.Float(0);
+            vm.spriteSize.y = a.Float(1);
+            vm.intVariables[0] = a.Int(2);
+            break;
+        default:
+            // The two native dispatch tables map all remaining opcode values
+            // to the common byte-length advance path.
+            break;
+        }
+
+        vm.instructionOffset += ins.length;
+    }
+
+updateFrame:
+    if (vm.renderFlagsRaw & 0x4000000) {
+        vm.UpdateMotion();
+    }
+    if (vm.anchorFlagsRaw & 0x8000) {
+        vm.inheritedPosition += g_AnmInheritedPositionDelta;
+    }
+    if (vm.renderFlagsRaw & 0x8000) {
+        Vec3 corners[4];
+        vm.GetQuadCorners(corners);
+        for (int i = 0; i < 4; ++i) {
+            Vec2 pixel(corners[i].x, corners[i].y);
+            NormalizeTexturePoint(&vm.spriteUvs[i], &pixel);
+        }
+    }
+    vm.UpdateInterpolators();
+    vm.UpdateStripVertices();
+    if (g_AnmPostTickCallbacks[vm.postTickCallback] &&
+        g_AnmPostTickCallbacks[vm.postTickCallback](&vm)) {
+        goto removeVm;
+    }
+    vm.scriptTime++;
+
+endFrame:
+    g_AnmGameSpeed = savedSpeed;
+    return 0;
+
+removeVm:
+    g_AnmGameSpeed = savedSpeed;
+    return 1;
+}
+
+} // namespace th18
