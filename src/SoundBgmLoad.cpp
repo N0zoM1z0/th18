@@ -44,10 +44,11 @@ int __stdcall LoadBgmFile(int slot, const char* filename)
     ReadFile(file, data, g_SoundManager.bgmEntries[entryIndex].fileSize, &read, 0);
     CloseHandle(file);
     LeaveCriticalSectionById(kFileStreamLock);
-    g_SoundManager.bgmFileEntries[slot] = &g_SoundManager.bgmEntries[entryIndex];
+    BgmFileEntry* entry = &g_SoundManager.bgmEntries[entryIndex];
+    g_SoundManager.bgmFileEntries[slot] = entry;
     g_SoundManager.bgmFileData[slot] = data;
     g_SoundManager.bgmFileCursor[slot] = data;
-    g_SoundManager.bgmFileSize[slot] = g_SoundManager.bgmFileEntries[slot]->fileSize;
+    g_SoundManager.bgmFileSize[slot] = entry->fileSize;
     return 0;
 }
 

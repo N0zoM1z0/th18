@@ -2668,3 +2668,29 @@ linkages = [
   { offset = 0x26, type = "DIR32", symbol = "?g_SoundManager@th18@@3USoundManager@1@A", target = 0x0056AD80, addend = 0x5724 },
   { offset = 0x32, type = "DIR32", symbol = "?g_SoundManager@th18@@3USoundManager@1@A", target = 0x0056AD80, addend = 0x572C },
 ]
+
+[units.sound-wave-reader-thread]
+artifact_kind = "linked-pe"
+source = "src/SoundWaveReaderThread.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?SoundWaveReaderThreadProc@th18@@YGKPAX@Z"
+output_dir = "build/match/sound-wave-reader-thread"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::SoundWaveReaderThreadProc"]
+symbol = "?SoundWaveReaderThreadProc@th18@@YGKPAX@Z"
+target_address = 0x004767B0
+size = 117
+linkages = [
+  { offset = 0x5, type = "DIR32", symbol = "?g_SoundManager@th18@@3USoundManager@1@A", target = 0x0056AD80, addend = 0x5724 },
+  { offset = 0xF, type = "DIR32", symbol = "?g_SoundFileNames@th18@@3PAPBDA", target = 0x004B47A0 },
+  { offset = 0x18, type = "REL32", symbol = "?ReadGameFile@th18@@YIPAEPBDPAIH@Z", target = 0x00402060 },
+  { offset = 0x1F, type = "DIR32", symbol = "?g_SoundManager@th18@@3USoundManager@1@A", target = 0x0056AD80, addend = 0x2264 },
+  { offset = 0x2F, type = "DIR32", symbol = "?g_SoundManager@th18@@3USoundManager@1@A", target = 0x0056AD80, addend = 0x5724 },
+  { offset = 0x38, type = "DIR32", symbol = "__imp__Sleep@4", target = 0x004AD0AC },
+  { offset = 0x46, type = "DIR32", symbol = "?g_SoundManager@th18@@3USoundManager@1@A", target = 0x0056AD80, addend = 0x5724 },
+  { offset = 0x56, type = "DIR32", symbol = "?g_SoundFileNames@th18@@3PAPBDA", target = 0x004B47A0 },
+  { offset = 0x5B, type = "DIR32", symbol = "??_C@_0DH@FPNCNHFM@error?5?3?5Sound?5?$IDt?$ID?$EA?$IDC?$ID?$IL?$IC?$KK?$JD?G?$IC?$NN?$IN?$JO?$IC@", target = 0x004B8D7C },
+  { offset = 0x60, type = "DIR32", symbol = "?g_LogBuffer@th18@@3ULogBuffer@1@A", target = 0x004CABE8 },
+  { offset = 0x65, type = "REL32", symbol = "?Print@LogBuffer@th18@@QAAPBDPBDZZ", target = 0x00402530 },
+]

@@ -836,3 +836,20 @@ buffer, 250-ms timer, default volume 100 and the 84 sound load calls.
 The original CP932 diagnostics are retained. File/device failure
 paths are represented, but the actual allocation and LTCG scheduling
 are not exact. The wrapper destructor releases the COM device.
+
+### Wave asset reader callback
+
+The second loader callback at 0x004767B0 was absent from the initial
+inventory. The CreateThread operand at 0x00453704 and the 117-byte
+instruction extent identify it. It reads exactly 72 WAV files into the
+manager waveFiles array through ReadGameFile, honors loader state 2,
+logs the CP932 diagnostic if a file is missing, and waits for a nonzero
+state after completing the reads. Its isolated canonical graph passes
+117/117 with eleven fields; adding ArchiveReadAll.cpp inlines the
+archive read and expands it to 344 bytes.
+
+For LoadBgmFile, retaining the selected metadata pointer for the
+final size store reduces the isolated contribution from 474 to 469
+bytes (target 463); the scaled-index addressing and register allocation
+are still unresolved. A four-member lock-region structure for LoadWave
+worsens codegen, so the previous 673-byte candidate is retained.

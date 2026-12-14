@@ -521,6 +521,15 @@ owners have canonical entries and pass scoped replay.
 - All fifteen affected sound units passed the final scoped replay
   across twelve build graphs. No global replay was run.
 
+## Wave reader callback checkpoint
+
+- SoundWaveReaderThreadProc (0x004767B0, 117 bytes, eleven fields)
+  is exact after two scoped replays. It was missing from the original
+  inventory. The actual archive-read graph expands to 344 bytes.
+- LoadBgmFile now has a 469/463-byte isolated candidate retaining its
+  metadata pointer. LoadWave's previous 673-byte candidate is retained;
+  introducing a lock-region aggregate worsened the comparison.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger
