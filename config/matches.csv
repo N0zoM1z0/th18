@@ -110,3 +110,4 @@ address,name,size,status,match_percent,unit,evidence
 0x00418C30,th18::CardShopDraw,5,exact,100.00,card-shop-draw-callback,"Complete five-byte authored callback wrapper, naturally compiled tail jump with actual Draw and CardPrice sources linked."
 0x00476830,th18::FindWaveChunk,88,exact,100.00,wave-chunk,Complete 88-byte owner and strncmp linkage. Canonical scoped cold replay passed twice.
 0x00477A50,th18::SoundManager::QueueCommand,153,exact,100.00,sound-queue-command,Complete 153-byte owner and eight resolved lock fields. Canonical scoped cold replay passed twice.
+0x00476890,th18::SoundManager::FindBgmEntry,217,exact,100.00,sound-bgm-entry,Complete 217-byte owner and four resolved fields; canonical scoped cold replay passed twice.

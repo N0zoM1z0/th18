@@ -636,3 +636,23 @@ type, parameter, progress, and a 256-byte filename. QueueCommand at
 pointer at +0x1980 refers to 0x34-byte records, terminated by an empty
 filename; the filename lookup is source-present but not yet exact.
 The intervening manager storage remains partially unnamed.
+
+The BGM lookup is now exact (217 bytes, four fields). Initializing the
+index before the basename search and keeping direct member-array access
+in the loop yields the original indexed comparison. Caching the entry
+pointer changes the inlined strcmp register assignment; swapping the
+strcmp operands also changes the comparison sequence.
+
+SoundBufferEntry::LoadWave at 0x004776F0 has a complete natural source
+candidate, including the real COM methods, the 84-entry duplicate search,
+the asynchronous wave-data wait, original CP932 diagnostic strings,
+18-byte WAVEFORMATEX copy, buffer flags 0x80C8 (GLOBALFOCUS, CTRLPAN,
+CTRLVOLUME, LOCSOFTWARE), both Lock regions and cleanup paths.
+The best isolated probe is 673/673 bytes, 45 masked differences and
+35 link-resolved fields. Declaring the local state at function scope
+restored the 0x54-byte frame and the original format-copy schedule;
+memset of the full DSBUFFERDESC generates the target's two movlpd
+zero stores. The residual differences are stack-slot assignment and
+descriptor initialization order. Including the actual FindWaveChunk
+source in the linked graph gives 676/673 bytes; LTCG context remains
+a blocker. Neither probe is exact.

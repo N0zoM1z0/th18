@@ -2409,3 +2409,22 @@ linkages = [
   { offset = 0x8B, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x004AD080 },
   { offset = 0x91, type = "DIR32", symbol = "?g_CriticalSections@th18@@3UCriticalSectionTable@1@A", target = 0x00521660, addend = 0x15B },
 ]
+
+[units.sound-bgm-entry]
+artifact_kind = "linked-pe"
+source = "src/SoundBgmEntry.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?FindBgmEntry@SoundManager@th18@@QAEHPBD@Z"
+output_dir = "build/match/sound-bgm-entry"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::SoundManager::FindBgmEntry"]
+symbol = "?FindBgmEntry@SoundManager@th18@@QAEHPBD@Z"
+target_address = 0x00476890
+size = 217
+linkages = [
+  { offset = 0xA, type = "DIR32", symbol = "___security_cookie", target = 0x004C4A4C },
+  { offset = 0x21, type = "REL32", symbol = "_strrchr", target = 0x0048F130 },
+  { offset = 0x30, type = "REL32", symbol = "_strrchr", target = 0x0048F130 },
+  { offset = 0xCF, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0048DC60 },
+]

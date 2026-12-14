@@ -367,12 +367,16 @@ owners have canonical entries and pass scoped replay.
 - FindWaveChunk (0x00476830, 88 bytes, one field) and
   SoundManager::QueueCommand (0x00477A50, 153 bytes, eight fields)
   pass two explicit scoped cold replays.
-- SoundManager::FindBgmEntry (0x00476890) is a 215/217-byte candidate.
-  The global sound manager now has a typed partial layout; BGM records
-  and the DirectSound buffer table have observed strides and offsets.
-- Next sound owner: SoundBufferEntry::LoadWave at 0x004776F0
-  (673 bytes), including buffer duplication, RIFF parsing, lock/copy/unlock,
-  and file data lifetime.
+- SoundManager::FindBgmEntry (0x00476890, 217 bytes, four fields)
+  now passes two explicit scoped cold replays. The global sound manager
+  has a typed partial layout; BGM records and the DirectSound buffer
+  table have observed strides and offsets.
+- SoundBufferEntry::LoadWave (0x004776F0) has a full natural C++
+  candidate, 673/673 bytes with 45 masked-comparison differences.
+  The actual chunk-helper graph gives 676/673. Buffer duplication,
+  RIFF parsing, lock/copy/unlock, error cleanup and file data lifetime
+  are implemented; stack and descriptor-store scheduling remain open.
+  Do not promote this owner without a complete strict replay.
 
 ## Next useful work
 
