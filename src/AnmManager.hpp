@@ -101,8 +101,8 @@ struct AnmManager {
     unsigned char unknown3120700[0x1C];
     AnmFreeNode* freeList; // +0x312071C
     unsigned char unknown3120720[0xC];
-    AnmLoaded* loaded[1]; // +0x312072C, length unknown
-    unsigned char unknown3120730[0x3120E0F - 0x3120730];
+    AnmLoaded* loaded[33]; // +0x312072C, at least slots 0..32 are used
+    unsigned char unknown31207B0[0x3120E0F - 0x31207B0];
     unsigned char textureStageMode; // +0x3120E0F
     unsigned char unknown3120E10[0x3120E6C - 0x3120E10];
     int pendingSprites; // +0x3120E6C
@@ -117,6 +117,7 @@ struct AnmManager {
     unsigned int lastDiscriminator; // +0x39724AC
 
     AnmVm* FindVm(unsigned int id); // 0x00488B40
+    void DeleteFileVms(AnmLoaded* file); // 0x00488DA0
     void DeleteVm(AnmVm* vm); // 0x00488D50
     void DrawFormattedText(AnmVm* vm, D3DCOLOR color, D3DCOLOR shadow, int fontId,
                   int x, int spacing, const char* format, ...); // 0x00487140

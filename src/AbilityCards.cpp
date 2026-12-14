@@ -57,7 +57,7 @@ int AbilityCardManager::Select(int id)
                 node = node->next;
             }
         } else {
-            node = selected->node;
+            node = selected->link.previous;
         }
     } else {
         node = cards.next;

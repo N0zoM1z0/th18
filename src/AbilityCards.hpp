@@ -36,11 +36,20 @@ struct AbilityCard {
     virtual int LoadState(int state); // +0x38
     virtual int SaveState(); // +0x3C
     virtual int IsReady(); // +0x40
+    virtual void AttachIcon(unsigned int id); // +0x44
+    virtual int Slot48();
+    virtual void ResetForStage(); // +0x4C
+    virtual void Destroy(int releaseStorage); // +0x50
 
     int id;
-    unsigned char unknown008[0x14 - 8];
-    AbilityCardNode* node;
-    unsigned char unknown018[0x4C - 0x18];
+    unsigned char unknown008[4];
+    AbilityCardNode link; // +0x0C
+    unsigned char unknown01C[0x38 - 0x1C];
+    int cooldownState;
+    float cooldown;
+    unsigned char unknown040[8];
+    int cooldownDuration;
+
     CardIconData* icon;
     unsigned int flags; // +0x50, bit 3 = selectable
 };
@@ -49,11 +58,18 @@ struct AbilityCardManager {
     unsigned char unknown000[0x18];
     AbilityCardNode cards;
     int cardCount;
-    unsigned char unknown02C[0x38 - 0x2C];
+    int activeCount;
+    int equipmentCount;
+    int passiveCount;
     AbilityCard* selected;
     AnmId selectedIcon;
     int iconPosition;
     FrameTimer selectionTime;
+    AnmId cardIcons[256]; // +0x58
+    AnmId activeIcons[256]; // +0x458
+    AbilityCard* activeCards[256]; // +0x858
+
+    void UpdateGauge(AnmId root, int fillScript, int overlayScript, AbilityCard* card, int move); // 0x00408890
 
     int Select(int id); // 0x00408B00
     void RefreshSelectedIcon(); // 0x00408C30
@@ -61,12 +77,13 @@ struct AbilityCardManager {
 
 extern AbilityCardManager* g_AbilityCardManager; // 0x004CF298
 
+void ResetAbilityCardsForStage(); // 0x004080E0
 unsigned int RefreshAbilityCards(); // 0x00408AD0
 int __stdcall SaveAbilityCardStates(int* states); // 0x00408BA0
 int __stdcall SaveAbilityCardIds(int* ids, int unused); // 0x00418C70
 
 static_assert(offsetof(AbilityCard, id) == 4, "Card id");
-static_assert(offsetof(AbilityCard, node) == 0x14, "Card link");
+static_assert(offsetof(AbilityCard, link) == 0x0C, "Card link");
 static_assert(offsetof(AbilityCard, icon) == 0x4C, "Card icon data");
 static_assert(offsetof(AbilityCardManager, cards) == 0x18, "Card list");
 static_assert(offsetof(AbilityCardManager, selected) == 0x38, "Selected card");
