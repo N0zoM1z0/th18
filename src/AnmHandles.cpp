@@ -82,7 +82,7 @@ AnmVm* AnmVm::FindChild(int script, int occurrence)
             }
         }
         if (scriptId == -2 && node->next == NULL) {
-            return child;
+            return node->vm;
         }
     }
     return NULL;

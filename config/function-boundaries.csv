@@ -1428,7 +1428,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00488FA0,0x00488FC4,reviewed,high,canonical-anm-vm-set-sprite-2026-12-14,Dense decode 37/37; complete return and canonical contribution reviewed.
 0x00488FD0,0x0048902B,reviewed,high,anm-texture-handle-0x00488FD0-2026-12-14,Complete 92-byte inventory extent through native return.
 0x00489030,0x004890A4,reviewed,high,anm-texture-handle-0x00489030-2026-12-14,Complete 117-byte inventory extent through native return.
-0x004890B0,0x0048913D,reviewed,high,anm-handles-004890B0-2026-12-14,Complete 142-byte instruction extent and terminal return.
+0x004890B0,0x0048913D,reviewed,high,anm-find-child-2026-12-14,Complete 142-byte owner including all three return paths and local recursive call.
 0x00489140,0x00489221,reviewed,high,anm-script-entry-0x00489140-2026-12-14,Complete 226-byte instruction extent through all return paths.
 0x00489230,0x004892D9,reviewed,high,dialogue-00489230-2026-12-14,Complete 170-byte instruction extent and terminal return or tail call.
 0x004892E0,0x004892EC,provisional,unknown,ghidra-12.1.3-initial-inventory,

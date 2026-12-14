@@ -1629,3 +1629,14 @@ The first pass also replayed the 5587-byte manager and 159-byte
 pool constructors. The pool destructor remains 16/5 bytes and
 the full manager destructor remains a 632/593-byte candidate
 with actual ReleaseVm support. No new exact credit for them.
+
+### Recursive child search
+
+AnmVm::FindChild (0x004890B0, 142 bytes) is exact. In the terminal
+node branch for a root scriptId of -2, the original reloads the
+child pointer from the current intrusive node after its recursive
+search rather than returning the earlier local child pointer.
+This natural change preserves the distinct native return paths and
+resolves the 136-byte candidate's differences. The self-recursive
+call is internal to the contribution. Two cold replays and the
+eight selected existing handle/hierarchy/deletion units passed.
