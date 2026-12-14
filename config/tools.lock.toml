@@ -1,0 +1,91 @@
+# Locked analysis and comparison tools. The MSVC section is appended by the
+# toolchain setup once its files are installed and hashed.
+
+[ghidra]
+version = "12.1.3"
+release_tag = "Ghidra_12.1.3_build"
+selection = ".tools/ghidra"
+application_properties_sha256 = "fb9b6292c801e4a18b7c20829437d3b18b2241b273aea9b1cbdebdf3e5d0dc15"
+analyze_headless_sha256 = "302880328a0024ee24cfe0326d4d9a61c2237116d95f2e0e0df090f747f95e30"
+authority = "provisional-semantic-analysis"
+
+[temurin_jdk]
+version = "21.0.12.1+1"
+selection = ".tools/jdk"
+java_sha256 = "2a207f5e7d075afa01d97f8048389a64432a44c4a5af0f5e77d6e286ec5f401d"
+modules_sha256 = "70c5465dabf8e1bec2860631ea3ffd342f0ec23a5e2efd3a389d2abe32448f98"
+release_sha256 = "ebbd70bf00bab6d39addf51969c5ff244030b86b29de400b9fb10612ebd3ceec"
+banner_substring = "openjdk version \"21.0.12.1\" 2026-08-18 LTS"
+
+[capstone]
+version = "5.0.6"
+python_wrapper_sha256 = "de6aa463d9008ce52827d5b6074780bc141f5422ccc07e4163851d0fee7c1719"
+x86_wrapper_sha256 = "7c3a2f434e20df6f69ced3bed07217c996379d647aeb62de9bf5d6e8b195f525"
+x86_constants_sha256 = "00dcf65aad410f95a61dacd1dadacfe11b0f19b2afbeb07d19a484d35c692c38"
+native_library_sha256 = "fb3e851989440c51fa026fa5be0441a5d5f09d3c4018f6521138762bfbf473b8"
+authority = "linked-image-field-decoder"
+
+[python]
+minimum = "3.11"
+requirements = "requirements.txt"
+environment = ".venv"
+
+[msvc]
+product = "Visual Studio 2019 16.8.4 Build Tools (16.8.30907.101)"
+compiler_version = "19.28.29336"
+compiler_banner = "Microsoft (R) C/C++ Optimizing Compiler Version 19.28.29336 for x86"
+linker_version = "14.28.29336.0"
+linker_banner = "Microsoft (R) Incremental Linker Version 14.28.29336.0"
+directory_version = "14.28.29333"
+compiler_host = "Hostx86"
+linker_host = "Hostx64"
+host_evidence = "The x86-hosted 14.28 linker writes PDBs through mspdbsrv RPC with NTLM, which Wine cannot complete without winbind (LNK1101). The x64-hosted linker writes PDBs in process. Both hosts ship the same 19.28.29336 code generator."
+sdk_version = "10.0.19041.0"
+selection = ".tools/msvc"
+extra_include = [".tools/dxsdk-d3dx/build/native/include"]
+extra_lib = [".tools/dxsdk-d3dx/build/native/release/lib/x86"]
+evidence = "Rich records for the linker, cvtres and all 75 LTCG C++ objects are build 29336; the VS 16.8.4 channel manifest ships Microsoft.VisualCpp.Tools.HostX86.TargetX86 14.28.29336, whose cl and link report 19.28.29336 and 14.28.29336.0. Per-unit flags remain unknown."
+
+[msvc.files]
+"VC/Tools/MSVC/14.28.29333/bin/Hostx86/x86/cl.exe" = "cc71ccf5ddedbf22241067397cb51e173159af75e3b8095513eb17def554ba03"
+"VC/Tools/MSVC/14.28.29333/bin/Hostx86/x86/c1.dll" = "23bf15350f55d98b7f5c9588487c4c59a1f0f300ae77a16edf5baa7f514187a9"
+"VC/Tools/MSVC/14.28.29333/bin/Hostx86/x86/c1xx.dll" = "024eef733dfcd3bf032b67d685cfeee8124bc33dbc94979d0b8b078bf5807c5c"
+"VC/Tools/MSVC/14.28.29333/bin/Hostx86/x86/c2.dll" = "d8f1fcebb7d68e5e9e4de9f66c1cd77cd8d4090f369869cd5b4ae3d3d35a2c6d"
+"VC/Tools/MSVC/14.28.29333/bin/Hostx86/x86/link.exe" = "2cb585908f99e707d173bd92b90b7c2fc5a2809de6629db078bcdc39f33dd7a2"
+"VC/Tools/MSVC/14.28.29333/bin/Hostx86/x86/lib.exe" = "f4c138238719eaaecb8428260c105a64b625c7d9422d23fc9b6281721666fb40"
+"VC/Tools/MSVC/14.28.29333/bin/Hostx86/x86/cvtres.exe" = "34c29c8fe5e12f96650be17c76990c85e9d07211677fee92f052d1036df6b77d"
+"VC/Tools/MSVC/14.28.29333/bin/Hostx86/x86/mspdb140.dll" = "115f387d12d767f86f9e54fa664d50f17fe7f892f5da28b85cdf954b56e368b2"
+"VC/Tools/MSVC/14.28.29333/bin/Hostx86/x86/mspdbcore.dll" = "4d73939be7c7e37652db56c80abe6cfb487609ea0f23014ce5f7b3668a38b136"
+"VC/Tools/MSVC/14.28.29333/bin/Hostx86/x86/msobj140.dll" = "42aec882552a81517900687ad47b1565e0814f4ce7cf84889a0f39b92a0cd58d"
+"VC/Tools/MSVC/14.28.29333/bin/Hostx86/x86/msvcdis140.dll" = "38211c8bbc0ca10b2f584377f7a114585e14482cea89f107871614b6f08e306c"
+"VC/Tools/MSVC/14.28.29333/lib/x86/libcmt.lib" = "017a39328d06e3a75820bb6e1fbf184bab5964d54c4ddb200ea4ae0d6a3b769f"
+"VC/Tools/MSVC/14.28.29333/lib/x86/libvcruntime.lib" = "5d9767bbf47bb95405cf4c645d1bd989433591a930b1b558691d9c48c5eca69d"
+"VC/Tools/MSVC/14.28.29333/lib/x86/libcpmt.lib" = "bacd3107bd2363b5675590391ce54437c7d046ec6634a4320f9f18715a0ba3e4"
+"VC/Tools/MSVC/14.28.29333/lib/x86/oldnames.lib" = "90ac398577e087af41ecc855c365422c1a1f8c8667a9a2e8bad5e02b5f1429bb"
+"Windows Kits/10/Lib/10.0.19041.0/ucrt/x86/libucrt.lib" = "37304a630aa12c7f3a6b4f8e3591ec53e114d7c43d258c165897bb774366144f"
+"Windows Kits/10/Lib/10.0.19041.0/um/x86/kernel32.Lib" = "9aa055f21c9376f5ff6c752425af8906330da3ec7695b4705007c964b43bc163"
+"Windows Kits/10/Lib/10.0.19041.0/um/x86/d3d9.lib" = "024a0fce7f2c5da20470e086ed4dc2fa9415e1523c2f69ee1e04ad272099b90c"
+"VC/Tools/MSVC/14.28.29333/bin/Hostx64/x86/link.exe" = "b387ea5d91d860b7ee8bea53ddc40c460e12546ed9a39bd55ee1f9a91b0c66e8"
+"VC/Tools/MSVC/14.28.29333/bin/Hostx64/x86/c2.dll" = "355d12303f9bf920fae0cc5cf59bed0533e5d546f9e2243f31da84e8cc61e92c"
+"VC/Tools/MSVC/14.28.29333/bin/Hostx64/x86/mspdb140.dll" = "58e07a9914d62a20259f9422a3744caf3f5bf4fd3811d457ffcc1b3193545ffd"
+"VC/Tools/MSVC/14.28.29333/bin/Hostx64/x86/mspdbcore.dll" = "9568202445b61662465450e2ed38189eb3e3dd20720deb921e9a5e78c48997e4"
+"VC/Tools/MSVC/14.28.29333/bin/Hostx64/x86/msobj140.dll" = "9b2a42372866e6d408116e811292c999a533897ef7e5009115fbe15b8fd81f0d"
+"VC/Tools/MSVC/14.28.29333/bin/Hostx64/x86/cvtres.exe" = "e38d813c934be211f9671936496ccdb6da5abd6d5dfa49bde5426d463cf415f5"
+"VC/Tools/MSVC/14.28.29333/bin/Hostx64/x86/lib.exe" = "09948409a15ae1fc86394ee73b86892aa47305a7fc126266e90be86efc86c150"
+
+[msvc_wine]
+repository = "https://github.com/mstorsjo/msvc-wine.git"
+commit = "5dd115047b7ddcbb53cbc8b5b14163a20f4334fe"
+
+[vs_manifest]
+channel = "https://aka.ms/vs/16/release/515824564_954026161/channel"
+bootstrapper = "https://download.visualstudio.microsoft.com/download/pr/3a7354bc-d2e4-430f-92d0-9abd031b5ee5/51d0c7235e474051f0605cfe54d28d7e20017d8a97bb3aebd09d573c370b0d14/vs_BuildTools.exe"
+url = "https://download.visualstudio.microsoft.com/download/pr/3a7354bc-d2e4-430f-92d0-9abd031b5ee5/f4415a7ea9a3013f995885dbed59294542e59bb21ef537924e18dc10f8dc0807/VisualStudio.vsman"
+sha256 = "67f2af2671d8cea8977b2a7d081a324e0bd5a92701feca8442c718ca13f157ab"
+file = ".tools/vs2019-16.8.4.vsman"
+
+[dxsdk_d3dx]
+version = "9.29.952.8"
+url = "https://api.nuget.org/v3-flatcontainer/microsoft.dxsdk.d3dx/9.29.952.8/microsoft.dxsdk.d3dx.9.29.952.8.nupkg"
+sha256 = "ead0906ae8a26c18a7525da7490127a2110f7c58f18293738283e30e97c6ea4b"
+selection = ".tools/dxsdk-d3dx"

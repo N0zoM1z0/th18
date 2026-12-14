@@ -1,0 +1,194 @@
+[target]
+title = "東方虹龍洞 ～ Unconnected Marketeers."
+version = "1.00a"
+region = "original-japanese"
+filename = "th18.exe"
+size = 847360
+sha256 = "5aeb74b19939a29a8cf06e4fe7777aaf9139e93478507e039f43318171020e9f"
+sha1 = "79994a7e03348cee98a538c00bd6e4cad7000816"
+md5 = "9969cac756098c1da05a81de45437a70"
+
+[provenance]
+classification = "original"
+version_database_url = "https://github.com/thpatch/thcrap-tsa/blob/25acfe37f0bed5008eb8b94afc3d72679fd50384/base_tsa/versions.js"
+version_database_commit = "25acfe37f0bed5008eb8b94afc3d72679fd50384"
+evidence = "The pinned thcrap version database classifies this exact SHA-256 and size 847360 as TH18 v1.00a (original). Steam, unpacked-Steam and Steamless executables have different digests and sizes."
+
+[pe]
+machine = "i386"
+machine_id = 332
+image_base = "0x00400000"
+entry_point = "0x0048E5C9"
+entry_rva = "0x0008E5C9"
+timestamp_utc = "2021-04-17T00:25:44Z"
+timestamp_unix = 1618619144
+linker_version = "14.28"
+section_count = 4
+size_of_image = 1523712
+headers_raw_size = 1024
+text_start = "0x00401000"
+text_end = "0x004AC7C9"
+text_virtual_size = 702410
+text_raw_offset = "0x00000400"
+text_raw_size = 702464
+relocations_stripped = true
+
+[[pe.sections]]
+name = ".text"
+rva = "0x00001000"
+virtual_size = 702410
+raw_offset = "0x00000400"
+raw_size = 702464
+
+[[pe.sections]]
+name = ".rdata"
+rva = "0x000AD000"
+virtual_size = 89432
+raw_offset = "0x000ABC00"
+raw_size = 89600
+
+[[pe.sections]]
+name = ".data"
+rva = "0x000C3000"
+virtual_size = 713924
+raw_offset = "0x000C1A00"
+raw_size = 47104
+
+[[pe.sections]]
+name = ".rsrc"
+rva = "0x00172000"
+virtual_size = 7152
+raw_offset = "0x000CD200"
+raw_size = 7168
+
+[rich_header]
+checksum = "0xABAEE81E"
+clear_data_size = 176
+evidence = "Product IDs follow the VS2015+ numbering (0x0102 linker, 0x0104 C, 0x0105 C++, 0x0109 LTCG C++). The linker, cvtres and the 75 LTCG C++ objects are build 29336 (VS 2019 16.8.4, cl 19.28.29336). Builds 29118 and 26715 are static CRT/vcruntime objects; 30319, 30729, 50727, 21202 and 41118 come from DirectX SDK and other prebuilt libraries."
+
+[[rich_header.records]]
+product_id = 259
+build = 26715
+count = 33
+meaning = "Masm1400"
+
+[[rich_header.records]]
+product_id = 261
+build = 26715
+count = 163
+meaning = "Utc1900_CPP"
+
+[[rich_header.records]]
+product_id = 199
+build = 41118
+count = 1
+
+[[rich_header.records]]
+product_id = 260
+build = 29118
+count = 18
+meaning = "Utc1900_C"
+
+[[rich_header.records]]
+product_id = 259
+build = 29118
+count = 21
+meaning = "Masm1400"
+
+[[rich_header.records]]
+product_id = 261
+build = 29118
+count = 47
+meaning = "Utc1900_CPP"
+
+[[rich_header.records]]
+product_id = 260
+build = 26715
+count = 27
+meaning = "Utc1900_C"
+
+[[rich_header.records]]
+product_id = 262
+build = 26715
+count = 1
+meaning = "Utc1900_CVTCIL_C"
+
+[[rich_header.records]]
+product_id = 156
+build = 30319
+count = 2
+
+[[rich_header.records]]
+product_id = 171
+build = 30319
+count = 1
+
+[[rich_header.records]]
+product_id = 257
+build = 26715
+count = 12
+meaning = "Implib1400"
+
+[[rich_header.records]]
+product_id = 156
+build = 21202
+count = 2
+
+[[rich_header.records]]
+product_id = 123
+build = 50727
+count = 2
+
+[[rich_header.records]]
+product_id = 1
+build = 0
+count = 201
+meaning = "Import0 (import records)"
+
+[[rich_header.records]]
+product_id = 147
+build = 30729
+count = 5
+
+[[rich_header.records]]
+product_id = 131
+build = 30729
+count = 2
+
+[[rich_header.records]]
+product_id = 265
+build = 29336
+count = 75
+meaning = "Utc1900_LTCG_CPP"
+
+[[rich_header.records]]
+product_id = 255
+build = 29336
+count = 1
+meaning = "Cvtres1400"
+
+[[rich_header.records]]
+product_id = 151
+build = 0
+count = 1
+meaning = "Resource / cvtres-era record"
+
+[[rich_header.records]]
+product_id = 258
+build = 29336
+count = 1
+meaning = "Linker1400"
+
+[toolchain]
+family = "Microsoft Visual C++ 2019 16.8 (v142 toolset 14.28)"
+compiler_version_candidate = "19.28.29336"
+compiler_version_state = "observed-rich-comp-id"
+linker_version = "14.28"
+rich_build = 29336
+ltcg_cpp_object_count = 75
+normal_cpp_object_count = 0
+crt_runtime = "static (/MT): no VCRUNTIME or UCRT import"
+profile_state = "unknown"
+translation_unit_partition_state = "unknown"
+link_order_state = "unknown"
+evidence = "All 75 game objects are LTCG C++ (product 265) at build 29336, linked by linker 14.28 build 29336. No normal-COFF game object is recorded, so game code needs the linked-PE LTCG lane. Per-unit profile, TU partition, libraries and link order remain unknown."

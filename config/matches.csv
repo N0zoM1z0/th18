@@ -1,0 +1,2 @@
+address,name,size,status,match_percent,unit,evidence
+0x00402500,th18::CloseFileStream,46,exact,100.00,file-stream-close,Canonical linked-PE unit cold-built twice with pinned MSVC 19.28.29336 /GL and link 14.28.29336 /LTCG; the complete 46-byte PDB contribution and all six DIR32 fields replay zero-difference.

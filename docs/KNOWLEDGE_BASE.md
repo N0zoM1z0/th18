@@ -1,0 +1,78 @@
+# TH18 knowledge base
+
+Durable TH18 v1.00a facts. Addresses are target VAs. Names are provisional
+unless a canonical unit binds them. Add findings under the relevant heading;
+search rather than reading the whole file.
+
+## Toolchain identity
+
+- Rich header (checksum 0xABAEE81E): linker 0x0102, cvtres 0x00FF and 75 LTCG
+  C++ objects 0x0109 are all build 29336, which is VS 2019 16.8.4 (cl
+  19.28.29336, link 14.28.29336.0). No normal-COFF game object appears; C/C++
+  and MASM records at builds 29118 and 26715 are static CRT/vcruntime objects.
+  Builds 30319, 30729, 50727, 21202 and 41118 come from prebuilt SDK/DirectX
+  libraries. PE linker version 14.28 agrees.
+- The CRT is static (`/MT`): there is no VCRUNTIME or UCRT import. Imports are
+  DINPUT8, DSOUND, d3d9, d3dx9_43 (June 2010 D3DX), WINMM, XINPUT1_3, KERNEL32,
+  USER32, GDI32, ole32 and OLEAUT32.
+- `custom.exe` (the configurator) has the same linker and build-29336
+  compiler records but normal (non-LTCG) C++ objects; its CodeView path is
+  `D:\cygwin\home\zun\prog\th18\src\th_custom\Release\custom.pdb`. th18.exe
+  carries no CodeView record (only a POGO/VC feature debug entry).
+- Image: base 0x00400000, relocations stripped, no ASLR (DllCharacteristics
+  0x8100: NX compatible, terminal-server aware), subsystem GUI 6.0.
+
+## Code generation observations
+
+- Floating point is scalar SSE2 (`addss`, `cvttss2si`, `movss`), consistent with
+  the default `/arch:SSE2` for this compiler.
+- `/GS` is on: functions with large local arrays read the cookie at
+  0x004C4A4C and call `__security_check_cookie` (for example 0x00462680).
+- LTCG private ABIs are common. 0x00402220, 0x004023E0 and 0x004024A0 take
+  their only argument in ECX; 0x00402A60 takes `this` in ECX and a float in
+  XMM1. A unit for such a function needs a caller context that reproduces the
+  ABI, not the function as the link entry.
+- 0x00404E80 is a three-byte `ret 0` (C2 00 00) called after both CreateFileA
+  outcomes and from many other sites: probably the release-build stub of a
+  variadic debug logger whose identical COMDATs were folded, which implies the
+  production link used `/OPT:ICF`.
+- 0x00401150 keeps an EBP frame (`push ebp; mov ebp, esp`) although it is a
+  small loop calling a function pointer: either `/Oy-` or a frame the compiler
+  needed for the indirect call. Unresolved; it matters for the profile.
+- The profile `/TP /O2 /GL /GS /MT /EHsc /DNDEBUG` reproduces
+  `CloseFileStream` exactly. It is a reproduction profile; other flags remain
+  unknown until an owner distinguishes them.
+
+## Boundaries
+
+- Ghidra's inventory starts at 0x00401150. 0x00401000-0x0040114F holds
+  16-byte `push OFFSET; call _atexit (0x0048DEEB); pop ecx; ret` thunks: the
+  compiler-generated registrations of static-object destructors reached from
+  the CRT initializer table. They are missing from `config/functions.csv`.
+
+## Globals and subsystems
+
+### Critical sections (0x00521660)
+
+WinMain (0x00471270) initializes fourteen CRITICAL_SECTIONs at 0x00521660 in a
+loop at 0x004712DF and then sets the byte at 0x005217BE. Lock helpers check that
+byte, enter or leave `sections[id]` and adjust a byte nesting count at
+0x005217B0 + id. The layout `CRITICAL_SECTION sections[14]; u8 depth[14]; bool
+initialized` matches every observed access (`src/CriticalSections.hpp`).
+Whether this table is a standalone global or part of a larger supervisor
+object is unknown.
+
+### File stream (lock 2)
+
+A single global HANDLE at 0x004CA96C (initially INVALID_HANDLE_VALUE) backs a
+small file API guarded by critical section 2:
+
+| Address | Behavior |
+| --- | --- |
+| 0x00402220 | Exists check: enter lock, CreateFileA(read, OPEN_EXISTING, sequential scan), close, leave; returns 1/0 |
+| 0x004023E0 | Open for writing: enter lock, CreateFileA(write, CREATE_ALWAYS); on failure format the error, log, leave and return -1; on success keep the lock and return 0 |
+| 0x004024A0 | Read N bytes into a new allocation (0x00491A34); closes the handle if the allocation fails |
+| 0x00402500 | Close: if the handle is valid, CloseHandle and leave lock 2; returns 0 (exact, `th18::CloseFileStream`) |
+
+0x00462680 opens `replay/%s` for reading with the same lock discipline, checks
+the `t81r` magic (0x72383174) and version 6, and closes through 0x00402500.
