@@ -117,3 +117,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0048AAC0,th18::BgmStream::Rewind,224,exact,100.00,sound-bgm-rewind,Complete isolated 224-byte owner and three resolved fields; two scoped cold replays passed. Combined FillBuffer/Seek graph has five masked byte differences.
 0x0048ABA0,th18::BgmWaveReader::Open,281,exact,100.00,sound-bgm-open,Complete 281-byte owner and nine resolved fields; two scoped cold replays passed. Third parameter is unused.
 0x00489E90,th18::BgmStream::PrepareTrack,577,exact,100.00,sound-bgm-prepare,Complete 577-byte linked contribution and nine resolved fields; two scoped canonical replays passed.
+0x0048A6A0,th18::BgmStream::BgmStream,90,exact,100.00,sound-bgm-stream-ctor,Complete 90-byte constructor and both base-constructor/vtable fields; two scoped cold replays passed.
+0x004898B0,th18::BgmWaveReader::scalar deleting destructor,51,exact,100.00,sound-bgm-reader-delete,"Complete 51-byte compiler-generated contribution, two linkages; both scoped replays passed. Not a separately authored method."
+0x00489E60,th18::SoundBufferGroup::scalar deleting destructor,38,exact,100.00,sound-bgm-group-delete,"Complete 38-byte compiler-generated contribution, two linkages; both scoped replays passed. Not a separately authored method."
+0x0048A700,th18::BgmStream::scalar deleting destructor,44,exact,100.00,sound-bgm-stream-delete,"Complete 44-byte compiler-generated contribution, three linkages; both scoped replays passed. Not a separately authored method."

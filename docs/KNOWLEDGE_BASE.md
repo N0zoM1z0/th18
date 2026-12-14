@@ -774,3 +774,31 @@ IID_IDirectSoundNotify binds to 0x004AD83C. MSVC unrolls the natural
 eight-entry loop. Keeping distinct failure and success cleanup
 after SetNotificationPositions restores the 0x2C frame and both
 return paths, instead of storing HRESULT across shared cleanup.
+
+### Sound buffer group lifetime
+
+The vtables at 0x004B9038 and 0x004B9030 belong to a 0x88-byte
+base buffer group and 0xA8-byte derived streaming object. Modeling
+the inheritance in C++ preserves the previously verified member
+offsets and reproduces the derived constructor (90 bytes) and
+the three compiler-generated scalar deleting destructor entries
+(38, 44 and 51 bytes). These generated owners are separately
+classified, not additional authored methods. Their four units
+share one canonical build directory and entry; otherwise the
+replay driver groups the graphs but looks for a nonexistent
+per-unit image. Both scoped replays passed.
+
+The base constructor at 0x00489C00 is a 592/597-byte candidate
+with actual Seek support, and its destructor at 0x0048A0E0 has
+an 184-byte PDB contribution against the 179-byte instruction
+extent. The extra five bytes are compiler-generated alignment;
+do not credit the destructor until its complete contribution
+and exception linkage are independently resolved.
+
+CreateMemoryStream (0x004898F0) has a 794/771-byte candidate
+(868 bytes with lifetime and seek support). It builds the reader,
+DSBUFFERDESC (flags 0x18188), eight notification positions and
+derived stream. The target uses sized scalar delete for the
+trivial notification array here (unlike PrepareTrack's delete[]).
+Its failure paths and currently unused ABI arguments are retained;
+full runtime and allocation-failure semantics remain open.

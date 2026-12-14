@@ -2548,3 +2548,72 @@ linkages = [
   { offset = 0x222, type = "REL32", symbol = "??_V@YAXPAX@Z", target = 0x0048E383 },
   { offset = 0x237, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0048DC60 },
 ]
+
+[units.sound-bgm-stream-ctor]
+artifact_kind = "linked-pe"
+source = "src/SoundBgmLifetime.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "??0BgmStream@th18@@QAE@PAUIDirectSoundBuffer@@KPAUBgmWaveReader@1@K@Z"
+output_dir = "build/match/sound-bgm-stream-ctor"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::BgmStream::BgmStream"]
+symbol = "??0BgmStream@th18@@QAE@PAUIDirectSoundBuffer@@KPAUBgmWaveReader@1@K@Z"
+target_address = 0x0048A6A0
+size = 90
+linkages = [
+  { offset = 0x16, type = "REL32", symbol = "??0SoundBufferGroup@th18@@QAE@PAPAUIDirectSoundBuffer@@KKPAUBgmWaveReader@1@@Z", target = 0x00489C00 },
+  { offset = 0x27, type = "DIR32", symbol = "??_7BgmStream@th18@@6B@", target = 0x004B9030 },
+]
+
+[units.sound-bgm-stream-delete]
+artifact_kind = "linked-pe"
+source = "src/SoundBgmLifetime.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "??0BgmStream@th18@@QAE@PAUIDirectSoundBuffer@@KPAUBgmWaveReader@1@K@Z"
+output_dir = "build/match/sound-bgm-stream-ctor"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::BgmStream::scalar deleting destructor"]
+symbol = "??_GBgmStream@th18@@UAEPAXI@Z"
+target_address = 0x0048A700
+size = 44
+linkages = [
+  { offset = 0x8, type = "DIR32", symbol = "??_7BgmStream@th18@@6B@", target = 0x004B9030 },
+  { offset = 0xD, type = "REL32", symbol = "??1SoundBufferGroup@th18@@UAE@XZ", target = 0x0048A0E0 },
+  { offset = 0x1E, type = "REL32", symbol = "??3@YAXPAXI@Z", target = 0x0048DCA1 },
+]
+
+[units.sound-bgm-reader-delete]
+artifact_kind = "linked-pe"
+source = "src/SoundBgmLifetime.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "??0BgmStream@th18@@QAE@PAUIDirectSoundBuffer@@KPAUBgmWaveReader@1@K@Z"
+output_dir = "build/match/sound-bgm-stream-ctor"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::BgmWaveReader::scalar deleting destructor"]
+symbol = "??_GBgmWaveReader@th18@@QAEPAXI@Z"
+target_address = 0x004898B0
+size = 51
+linkages = [
+  { offset = 0x11, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x004AD08C },
+  { offset = 0x26, type = "REL32", symbol = "??3@YAXPAXI@Z", target = 0x0048DCA1 },
+]
+
+[units.sound-bgm-group-delete]
+artifact_kind = "linked-pe"
+source = "src/SoundBgmLifetime.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "??0BgmStream@th18@@QAE@PAUIDirectSoundBuffer@@KPAUBgmWaveReader@1@K@Z"
+output_dir = "build/match/sound-bgm-stream-ctor"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::SoundBufferGroup::scalar deleting destructor"]
+symbol = "??_GSoundBufferGroup@th18@@UAEPAXI@Z"
+target_address = 0x00489E60
+size = 38
+linkages = [
+  { offset = 0x7, type = "REL32", symbol = "??1SoundBufferGroup@th18@@UAE@XZ", target = 0x0048A0E0 },
+  { offset = 0x18, type = "REL32", symbol = "??3@YAXPAXI@Z", target = 0x0048DCA1 },
+]

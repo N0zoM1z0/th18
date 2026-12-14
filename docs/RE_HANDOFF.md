@@ -482,6 +482,21 @@ owners have canonical entries and pass scoped replay.
   +0x84 and notification event at +0xA0 are now typed. Next recover
   CreateMemoryStream and the constructors/destructor using these fields.
 
+## Buffer group lifetime checkpoint
+
+- BgmStream's constructor (0x0048A6A0, 90 bytes) and the three
+  naturally generated scalar deleting destructors (0x004898B0,
+  0x00489E60, 0x0048A700; 51/38/44 bytes) pass two canonical
+  replays of a shared build graph. The wrappers are explicitly
+  compiler-generated, not independent authored C++ functions.
+- Natural inheritance now models the 0x88 base and 0xA8 derived
+  stream; the base constructor and destructor remain non-exact.
+- CreateMemoryStream (0x004898F0) is a 794/771-byte compiled
+  candidate, with the actual lifetime/seek graph producing 868
+  bytes. The next owner is the parallel file-backed creation path.
+- All ten affected exact sound units passed the first scoped
+  regression, and the four lifetime entries passed twice.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger

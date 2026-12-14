@@ -34,7 +34,8 @@ struct SoundCommand {
 
 // Partial streaming objects recovered from Reset and the worker callback.
 struct BgmWaveReader {
-    unsigned char unknown000[8];
+    void* unknown000;
+    int unknown004;
     DWORD remainingBytes;
     unsigned char unknown00C[0x20];
     DWORD initialBytes;
@@ -50,6 +51,8 @@ struct BgmWaveReader {
     DWORD resumeOffset;
     int looped;
 
+    BgmWaveReader();
+    ~BgmWaveReader();
     HRESULT Open(const char* path, BgmFileEntry* metadata, DWORD flags); // 0x0048ABA0
     HRESULT Seek(bool loop, DWORD offset); // 0x0048ACC0
     HRESULT Read(unsigned char* destination, DWORD bytes, DWORD* read);
@@ -59,8 +62,9 @@ struct BgmWaveReader {
 #pragma pack(push, 4)
 struct SoundDevice;
 
-struct BgmStream {
-    virtual ~BgmStream();
+struct SoundBufferGroup {
+    SoundBufferGroup(IDirectSoundBuffer** source, DWORD bytes, DWORD count, BgmWaveReader* wave);
+    virtual ~SoundBufferGroup();
 
     int unknown04;
     IDirectSoundBuffer** buffers;
@@ -83,6 +87,12 @@ struct BgmStream {
     int paused;
     DSBUFFERDESC bufferDescription; // +0x60
     SoundDevice* soundDevice; // +0x84
+};
+
+struct BgmStream : SoundBufferGroup {
+    BgmStream(IDirectSoundBuffer* buffer, DWORD bytes, BgmWaveReader* wave, DWORD notificationSize);
+    virtual ~BgmStream();
+
     DWORD lastPlayCursor;
     DWORD playedBytes;
     DWORD writeOffset;
@@ -110,6 +120,7 @@ static_assert(offsetof(BgmWaveReader, file) == 0x8C, "Wave reader handle");
 static_assert(offsetof(BgmStream, buffers) == 8, "Stream buffers");
 static_assert(offsetof(BgmStream, startedAt) == 0x38, "Stream start time");
 static_assert(offsetof(BgmStream, pausedDuration) == 0x48, "Stream pause duration");
+static_assert(sizeof(SoundBufferGroup) == 0x88, "Buffer group extent");
 static_assert(sizeof(BgmStream) == 0xA8, "Stream extent");
 static_assert(offsetof(BgmStream, playing) == 0x58, "Stream playing flag");
 static_assert(offsetof(BgmStream, bufferDescription) == 0x60, "Stream buffer description");
