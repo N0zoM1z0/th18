@@ -1226,3 +1226,51 @@ target_address = 0x00417A60
 size = 601
 linkages = [
 ]
+
+[units.card-refresh]
+artifact_kind = "linked-pe"
+source = "src/AbilityCards.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?RefreshAbilityCards@th18@@YAIXZ"
+output_dir = "build/match/card-refresh"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::RefreshAbilityCards"]
+symbol = "?RefreshAbilityCards@th18@@YAIXZ"
+target_address = 0x00408AD0
+size = 38
+linkages = [
+  { offset = 0x3, type = "DIR32", symbol = "?g_AbilityCardManager@th18@@3PAUAbilityCardManager@1@A", target = 0x004CF298 },
+]
+
+[units.card-save-states]
+artifact_kind = "linked-pe"
+source = "src/AbilityCards.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?SaveAbilityCardStates@th18@@YGHPAH@Z"
+output_dir = "build/match/card-save-states"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::SaveAbilityCardStates"]
+symbol = "?SaveAbilityCardStates@th18@@YGHPAH@Z"
+target_address = 0x00408BA0
+size = 70
+linkages = [
+  { offset = 0x6, type = "DIR32", symbol = "?g_AbilityCardManager@th18@@3PAUAbilityCardManager@1@A", target = 0x004CF298 },
+]
+
+[units.card-select]
+artifact_kind = "linked-pe"
+source = "src/AbilityCards.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?Select@AbilityCardManager@th18@@QAEHH@Z"
+output_dir = "build/match/card-select"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::AbilityCardManager::Select"]
+symbol = "?Select@AbilityCardManager@th18@@QAEHH@Z"
+target_address = 0x00408B00
+size = 153
+linkages = [
+  { offset = 0x75, type = "REL32", symbol = "?RefreshSelectedIcon@AbilityCardManager@th18@@QAEXXZ", target = 0x00408C30 },
+]

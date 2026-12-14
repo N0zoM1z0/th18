@@ -1,0 +1,74 @@
+#pragma once
+
+#include "AnmManager.hpp"
+
+namespace th18 {
+
+struct AbilityCard;
+struct AbilityCardNode {
+    AbilityCard* card;
+    AbilityCardNode* next;
+    AbilityCardNode* previous;
+    AbilityCardNode* alternate;
+};
+
+struct CardIconData {
+    unsigned char unknown000[0x30];
+    int sprite;
+};
+
+// Only the observed portion of the original virtual interface is mapped.
+struct AbilityCard {
+    virtual int Slot00();
+    virtual int Slot04();
+    virtual int Slot08();
+    virtual int Slot0C();
+    virtual int Slot10();
+    virtual int Slot14();
+    virtual int Slot18();
+    virtual int Slot1C();
+    virtual unsigned int Refresh(); // +0x20
+    virtual int Slot24();
+    virtual int Slot28();
+    virtual int Slot2C();
+    virtual int Slot30();
+    virtual int Slot34();
+    virtual int LoadState(int state); // +0x38
+    virtual int SaveState(); // +0x3C
+    virtual int IsReady(); // +0x40
+
+    int id;
+    unsigned char unknown008[0x14 - 8];
+    AbilityCardNode* node;
+    unsigned char unknown018[0x4C - 0x18];
+    CardIconData* icon;
+    unsigned int flags; // +0x50, bit 3 = selectable
+};
+
+struct AbilityCardManager {
+    unsigned char unknown000[0x18];
+    AbilityCardNode cards;
+    int cardCount;
+    unsigned char unknown02C[0x38 - 0x2C];
+    AbilityCard* selected;
+    AnmId selectedIcon;
+    int iconPosition;
+    FrameTimer selectionTime;
+
+    int Select(int id); // 0x00408B00
+    void RefreshSelectedIcon(); // 0x00408C30
+};
+
+extern AbilityCardManager* g_AbilityCardManager; // 0x004CF298
+
+unsigned int RefreshAbilityCards(); // 0x00408AD0
+int __stdcall SaveAbilityCardStates(int* states); // 0x00408BA0
+int __stdcall SaveAbilityCardIds(int* ids, int unused); // 0x00418C70
+
+static_assert(offsetof(AbilityCard, id) == 4, "Card id");
+static_assert(offsetof(AbilityCard, node) == 0x14, "Card link");
+static_assert(offsetof(AbilityCard, icon) == 0x4C, "Card icon data");
+static_assert(offsetof(AbilityCardManager, cards) == 0x18, "Card list");
+static_assert(offsetof(AbilityCardManager, selected) == 0x38, "Selected card");
+
+} // namespace th18

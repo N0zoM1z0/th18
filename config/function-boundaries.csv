@@ -128,11 +128,11 @@ address,span_end,state,confidence,evidence_id,notes
 0x004084C0,0x0040862D,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00408640,0x00408884,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00408890,0x00408A85,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00408AD0,0x00408AF5,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00408B00,0x00408B98,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00408BA0,0x00408BE5,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00408AD0,0x00408AF5,reviewed,high,r9-00408AD0-2026-12-14,Complete 38-byte instruction extent and return.
+0x00408B00,0x00408B98,reviewed,high,r9-00408B00-2026-12-14,Complete 153-byte instruction extent and return.
+0x00408BA0,0x00408BE5,reviewed,high,r9-00408BA0-2026-12-14,Complete 70-byte instruction extent and return.
 0x00408BF0,0x00408C25,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00408C30,0x00408CFD,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00408C30,0x00408CFD,reviewed,high,r9-00408C30-2026-12-14,Complete 206-byte instruction extent and return.
 0x00408D00,0x00408DD4,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00408DE0,0x00409025,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00409030,0x0040919E,provisional,unknown,ghidra-12.1.3-initial-inventory,
@@ -480,7 +480,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00417A60,0x00417CB8,reviewed,high,r9-00417A60-2026-12-14,Complete 601-byte instruction extent and return.
 0x00417CC0,0x00418965,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00418C40,0x00418C6F,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00418C70,0x00418CD0,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00418C70,0x00418CD0,reviewed,high,r9-00418C70-2026-12-14,Complete 97-byte instruction extent and return.
 0x00418CE0,0x00418D53,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00418D60,0x00418D63,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00418D70,0x00418DD0,provisional,unknown,ghidra-12.1.3-initial-inventory,
