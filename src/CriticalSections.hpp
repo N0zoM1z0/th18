@@ -14,6 +14,7 @@ enum CriticalSectionId {
     kFileStreamLock = 2,
     // Guards appends to a LogBuffer (see DebugLog.cpp).
     kLogLock = 3,
+    kScreenshotLock = 6,
     kCriticalSectionCount = 14,
 };
 
@@ -40,5 +41,9 @@ inline void LeaveLock(int id)
         g_CriticalSections.depth[id]--;
     }
 }
+
+// Out-of-line dynamic-index variants at 0x00404F90 and 0x00404F60.
+void __stdcall EnterCriticalSectionById(int id);
+void __stdcall LeaveCriticalSectionById(int id);
 
 } // namespace th18

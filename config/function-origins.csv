@@ -46,7 +46,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00402A80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00402AF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00402B20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00402B30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00402B30,authored_game,WorkerThread,authored,high,worker-wait-2026-12-14
 0x00402BB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00402BF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00402CC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -77,8 +77,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00404E90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00404F20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00404F50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00404F60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00404F90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00404F60,authored_game,CriticalSections,authored,high,lock-leave-2026-12-14
+0x00404F90,authored_game,CriticalSections,authored,high,lock-enter-2026-12-14
 0x00404FC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00405990,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00405A00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

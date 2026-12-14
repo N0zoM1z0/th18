@@ -46,7 +46,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00402A80,0x00402AE7,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00402AF0,0x00402B18,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00402B20,0x00402B2A,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00402B30,0x00402BAD,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00402B30,0x00402BAD,reviewed,high,worker-wait-2026-12-14,Dense decode 126/126 ending in ret; subsequent int3 alignment.
 0x00402BB0,0x00402BEC,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00402BF0,0x00402CA9,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00402CC0,0x00402F73,provisional,unknown,ghidra-12.1.3-initial-inventory,
@@ -77,8 +77,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x00404E90,0x00404F10,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00404F20,0x00404F48,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00404F50,0x00404F59,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00404F60,0x00404F8B,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00404F90,0x00404FBB,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00404F60,0x00404F8B,reviewed,high,lock-leave-2026-12-14,Dense decode 44/44 ending in ret; subsequent int3 alignment.
+0x00404F90,0x00404FBB,reviewed,high,lock-enter-2026-12-14,Dense decode 44/44 ending in ret; subsequent int3 alignment.
 0x00404FC0,0x0040502F,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00405990,0x004059F7,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00405A00,0x00405A0C,provisional,unknown,ghidra-12.1.3-initial-inventory,
