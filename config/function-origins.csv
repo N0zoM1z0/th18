@@ -1094,7 +1094,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004614B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00461530,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00461540,authored_game,Interpolation,authored,high,interpolation-layout-2026-12-14
-0x004615A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004615A0,authored_game,Rng,authored,high,anm-operands-0x004615A0-2026-12-14
 0x004615C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004615E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00461AD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -1273,10 +1273,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00477AF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00477B00,authored_game,AnmLoaded,authored,high,canonical-anm-set-sprite-2026-12-14
 0x00477D60,authored_game,AnmManager,authored,high,anm-script-entry-0x00477D60-2026-12-14
-0x00477EA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004781E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00478340,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00478480,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00477EA0,authored_game,AnmManager,authored,high,anm-operands-0x00477EA0-2026-12-14
+0x004781E0,authored_game,AnmManager,authored,high,anm-operands-0x004781E0-2026-12-14
+0x00478340,authored_game,AnmManager,authored,high,anm-operands-0x00478340-2026-12-14
+0x00478480,authored_game,AnmManager,authored,high,anm-operands-0x00478480-2026-12-14
 0x00478540,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00478580,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0047BCE0,authored_game,AnmVm,authored,high,render-display-0047BCE0-2026-12-14

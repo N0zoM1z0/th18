@@ -878,3 +878,29 @@ render-flag union preserve existing member offsets. The remaining
 mismatch is frame construction and exit scheduling, not a
 reason to insert padding. All eleven selected ANM units passed
 regression, including the two new exact owners.
+
+### ANM operand dispatch
+
+The encoded variable range begins at 10000. Three natural C++
+switch-based operand resolvers now replay exactly, including their
+compiler-generated jump tables and secondary byte selectors:
+
+- ReadIntOperand (0x004781E0): 348 bytes, 22 resolved fields.
+- ResolveFloatOperand (0x00478340): 316 bytes, 18 fields.
+- ResolveIntOperand (0x00478480): 178 bytes, 10 fields.
+
+The integer reference resolver tests mask bit zero rather than shifting
+by the third parameter. The float reference resolver tests the requested
+argument bit. Unrecognized codes return the input pointer. The integer
+value resolver returns the input literal for unrecognized codes.
+Rng::NextBounded (0x004615A0, 31 bytes) matches using the nonzero-limit
+branch followed by a zero return; no random value is consumed for zero.
+
+ReadFloatOperand is a 720/824-byte compiled candidate with all 36 cases.
+The original receives its float in XMM1 and returns in XMM0, unlike the
+public stack/x87 ABI used by the isolated compile. Three engine vector
+owners and two RNG float helpers remain provisional or undeclared in
+the linked graph. The helper declarations are present, not exact
+implementations. All four new canonical units passed two cold replays;
+all table bytes and local destinations were checked. No artificial
+alignment, manual jump tables or assembly were added.

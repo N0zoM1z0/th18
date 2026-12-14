@@ -543,6 +543,19 @@ owners have canonical entries and pass scoped replay.
 - Eleven selected ANM exact units passed regression; all changed
   layouts preserve member offsets. No full replay was run.
 
+## ANM operand checkpoint
+
+- ReadIntOperand, ResolveFloatOperand and ResolveIntOperand
+  now match their full 348-, 316- and 178-byte contributions.
+  The canonical sizes include the compiler-generated switch tables.
+- Rng::NextBounded (31 bytes) is exact. All four new units passed
+  two scoped strict cold replays.
+- ReadFloatOperand is a 720/824-byte candidate covering all 36
+  operand cases. Private LTCG floating argument/return conventions,
+  engine vector ownership and the RNG float implementations remain open.
+- RunScript still needs reconstruction; these resolvers provide
+  verified building blocks rather than an exact interpreter.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger

@@ -154,6 +154,10 @@ struct AnmVm {
 
     void ReleaseCustomData(); // 0x0041B6F0
     int UpdateRing(); // 0x00483560
+    float ReadFloatOperand(float operand); // 0x00477EA0 (private LTCG float ABI)
+    int ReadIntOperand(int operand); // 0x004781E0
+    float* ResolveFloatOperand(float* operand, unsigned short variableMask, int argument); // 0x00478340
+    int* ResolveIntOperand(int* operand, unsigned short variableMask, int unused); // 0x00478480
     int RunScript(); // 0x00478580, not reconstructed yet
     void Reset(); // 0x0041B430
     void InterruptSelf(int interrupt); // 0x00412F20

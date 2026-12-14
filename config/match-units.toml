@@ -2727,3 +2727,117 @@ linkages = [
   { offset = 0x8, type = "DIR32", symbol = "?g_AnmManager@th18@@3PAUAnmManager@1@A", target = 0x0051F65C },
   { offset = 0xF, type = "REL32", symbol = "?FindVm@AnmManager@th18@@QAEPAUAnmVm@2@I@Z", target = 0x00488B40 },
 ]
+
+[units.rng-bounded]
+artifact_kind = "linked-pe"
+source = "src/RngBounded.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?NextBounded@Rng@th18@@QAEII@Z"
+output_dir = "build/match/rng-bounded"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::Rng::NextBounded"]
+symbol = "?NextBounded@Rng@th18@@QAEII@Z"
+target_address = 0x004615A0
+size = 31
+linkages = [
+  { offset = 0xA, type = "REL32", symbol = "?Next32@Rng@th18@@QAEIXZ", target = 0x00402740 },
+]
+
+[units.anm-int-operand]
+artifact_kind = "linked-pe"
+source = "src/AnmOperands.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?ReadIntOperand@AnmVm@th18@@QAEHH@Z"
+output_dir = "build/match/anm-int-operand"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::AnmVm::ReadIntOperand"]
+symbol = "?ReadIntOperand@AnmVm@th18@@QAEHH@Z"
+target_address = 0x004781E0
+size = 348
+linkages = [
+  { offset = 0x18, type = "DIR32", local = true, target = 0x00478318 },
+  { offset = 0x1F, type = "DIR32", local = true, target = 0x004782D0 },
+  { offset = 0xDC, type = "DIR32", symbol = "?g_EffectsRng@th18@@3URng@1@A", target = 0x004CF280 },
+  { offset = 0xE1, type = "REL32", symbol = "?NextBounded@Rng@th18@@QAEII@Z", target = 0x004615A0 },
+  { offset = 0xF0, type = "DIR32", local = true, target = 0x00478203 },
+  { offset = 0xF4, type = "DIR32", local = true, target = 0x0047820D },
+  { offset = 0xF8, type = "DIR32", local = true, target = 0x00478217 },
+  { offset = 0xFC, type = "DIR32", local = true, target = 0x00478221 },
+  { offset = 0x100, type = "DIR32", local = true, target = 0x0047822B },
+  { offset = 0x104, type = "DIR32", local = true, target = 0x00478237 },
+  { offset = 0x108, type = "DIR32", local = true, target = 0x00478243 },
+  { offset = 0x10C, type = "DIR32", local = true, target = 0x0047824F },
+  { offset = 0x110, type = "DIR32", local = true, target = 0x0047827F },
+  { offset = 0x114, type = "DIR32", local = true, target = 0x00478289 },
+  { offset = 0x118, type = "DIR32", local = true, target = 0x004782B5 },
+  { offset = 0x11C, type = "DIR32", local = true, target = 0x00478293 },
+  { offset = 0x120, type = "DIR32", local = true, target = 0x0047829F },
+  { offset = 0x124, type = "DIR32", local = true, target = 0x004782AB },
+  { offset = 0x128, type = "DIR32", local = true, target = 0x0047825B },
+  { offset = 0x12C, type = "DIR32", local = true, target = 0x00478267 },
+  { offset = 0x130, type = "DIR32", local = true, target = 0x00478273 },
+  { offset = 0x134, type = "DIR32", local = true, target = 0x004782C9 },
+]
+data_spans = [{ offset = 0x138, width = 36 }]
+
+[units.anm-float-ref]
+artifact_kind = "linked-pe"
+source = "src/AnmOperands.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?ResolveFloatOperand@AnmVm@th18@@QAEPAMPAMGH@Z"
+output_dir = "build/match/anm-float-ref"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::AnmVm::ResolveFloatOperand"]
+symbol = "?ResolveFloatOperand@AnmVm@th18@@QAEPAMPAMGH@Z"
+target_address = 0x00478340
+size = 316
+linkages = [
+  { offset = 0x34, type = "DIR32", local = true, target = 0x0047845C },
+  { offset = 0x3B, type = "DIR32", local = true, target = 0x0047841C },
+  { offset = 0xDC, type = "DIR32", local = true, target = 0x0047837F },
+  { offset = 0xE0, type = "DIR32", local = true, target = 0x0047838A },
+  { offset = 0xE4, type = "DIR32", local = true, target = 0x00478395 },
+  { offset = 0xE8, type = "DIR32", local = true, target = 0x004783A0 },
+  { offset = 0xEC, type = "DIR32", local = true, target = 0x004783AB },
+  { offset = 0xF0, type = "DIR32", local = true, target = 0x004783B3 },
+  { offset = 0xF4, type = "DIR32", local = true, target = 0x004783BB },
+  { offset = 0xF8, type = "DIR32", local = true, target = 0x004783C3 },
+  { offset = 0xFC, type = "DIR32", local = true, target = 0x004783CB },
+  { offset = 0x100, type = "DIR32", local = true, target = 0x004783D3 },
+  { offset = 0x104, type = "DIR32", local = true, target = 0x004783FC },
+  { offset = 0x108, type = "DIR32", local = true, target = 0x00478407 },
+  { offset = 0x10C, type = "DIR32", local = true, target = 0x004783DB },
+  { offset = 0x110, type = "DIR32", local = true, target = 0x004783E6 },
+  { offset = 0x114, type = "DIR32", local = true, target = 0x004783F1 },
+  { offset = 0x118, type = "DIR32", local = true, target = 0x00478412 },
+]
+data_spans = [{ offset = 0x11C, width = 32 }]
+
+[units.anm-int-ref]
+artifact_kind = "linked-pe"
+source = "src/AnmOperands.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?ResolveIntOperand@AnmVm@th18@@QAEPAHPAHGH@Z"
+output_dir = "build/match/anm-int-ref"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::AnmVm::ResolveIntOperand"]
+symbol = "?ResolveIntOperand@AnmVm@th18@@QAEPAHPAHGH@Z"
+target_address = 0x00478480
+size = 178
+linkages = [
+  { offset = 0x1B, type = "DIR32", local = true, target = 0x00478514 },
+  { offset = 0x22, type = "DIR32", local = true, target = 0x004784F4 },
+  { offset = 0x74, type = "DIR32", local = true, target = 0x004784A6 },
+  { offset = 0x78, type = "DIR32", local = true, target = 0x004784B0 },
+  { offset = 0x7C, type = "DIR32", local = true, target = 0x004784BA },
+  { offset = 0x80, type = "DIR32", local = true, target = 0x004784C4 },
+  { offset = 0x84, type = "DIR32", local = true, target = 0x004784CE },
+  { offset = 0x88, type = "DIR32", local = true, target = 0x004784D8 },
+  { offset = 0x8C, type = "DIR32", local = true, target = 0x004784E2 },
+  { offset = 0x90, type = "DIR32", local = true, target = 0x004784EC },
+]
+data_spans = [{ offset = 0x94, width = 30 }]
