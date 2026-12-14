@@ -1429,3 +1429,20 @@ natural candidate and 1375-byte composed allocation/list/script
 graph are not exact. The typed scratch VM arrays and Supervisor
 wait state preserve existing offsets. Ten selected exact units
 passed scoped regression.
+
+### Nine anchored world quads
+
+InitializeWorldQuadBuffer (0x00485110) creates a managed 720-byte
+XYZ/UV vertex buffer (nine 80-byte quads). It first initializes a
+centered 256-by-256 quad in manager storage at +0x3120E1C and
+copies XYZ and UV into the separate 24-byte color-vertex array at
+0x00570590. It then fills the nine anchors in column traversal
+order 0,3,6,1,4,7,2,5,8, with successive 128/256-unit shifts.
+The final mutated scratch quad is retained as in the native owner.
+
+The previously uncommitted 2011-byte candidate is now a 1984-byte
+candidate using the actual 80-byte quad type, explicit component
+initialization and aggregate assignment. The original is 1985
+bytes; 1568 masked differences remain, largely due to scheduling.
+Seven relevant existing exact units, including the actual overlay
+tick and incremental loading graphs, passed scoped regression.

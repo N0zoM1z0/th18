@@ -113,11 +113,27 @@ struct SpriteVertex {
     float u, v;
 };
 
+// Untransformed world vertices with diffuse color, used by the
+// scratch projected quad and 3D strip paths.
+struct AnmWorldColorVertex {
+    D3DXVECTOR3 position;
+    D3DCOLOR color;
+    float u, v;
+};
+static_assert(sizeof(AnmWorldColorVertex) == 24, "World color vertex stride");
+
 struct AnmWorldQuadVertex {
     D3DXVECTOR3 position;
     float u, v;
 };
 static_assert(sizeof(AnmWorldQuadVertex) == 20, "World quad stride");
+
+struct AnmWorldQuad {
+    AnmWorldQuadVertex vertices[4];
+    AnmWorldQuadVertex& operator[](int i) { return vertices[i]; }
+    const AnmWorldQuadVertex& operator[](int i) const { return vertices[i]; }
+};
+static_assert(sizeof(AnmWorldQuad) == 80, "World quad extent");
 
 struct AnmManager {
     unsigned char unknown0000000[0x20];
@@ -154,7 +170,7 @@ struct AnmManager {
     unsigned char unknown3120E12[2];
     AnmLoadedSprite* boundSprite; // +0x3120E14
     IDirect3DVertexBuffer9* worldQuadBuffer; // +0x3120E18
-    AnmWorldQuadVertex worldQuad[4]; // +0x3120E1C
+    AnmWorldQuad worldQuad; // +0x3120E1C
     int pendingSprites; // +0x3120E6C
     SpriteVertex spriteBuffer[0x40000]; // +0x3120E70
     SpriteVertex* spriteVertices; // +0x3820E70
@@ -258,6 +274,7 @@ void __stdcall DeleteAnm(unsigned int id); // 0x00488CF0
 void __stdcall InterruptAndRunAnm(unsigned int id, int interrupt); // 0x00488C60
 void __stdcall InterruptAnm(unsigned int id, int interrupt); // 0x00488BE0
 extern AnmInterruptCallback g_AnmInterruptCallbacks[]; // 0x004B4308
+void InitializeWorldQuadBuffer(); // 0x00485110
 void ResetSpriteBatches(); // 0x0047E6E0
 
 extern AnmManager* g_AnmManager; // 0x0051F65C

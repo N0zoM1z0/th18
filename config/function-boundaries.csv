@@ -1338,7 +1338,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00483820,0x00484DF2,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00484E00,0x00484E9E,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00484EB0,0x00485100,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00485110,0x004858D0,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00485110,0x004858D0,reviewed,high,anm-world-buffer-2026-12-14,Complete 1985-byte owner through RET.
 0x004858E0,0x00486080,reviewed,high,anm-texture-lifecycle-0x004858E0-2026-12-14,Complete native return paths reviewed. Full linked comparison includes five switch targets and 30 byte selectors.
 0x004860C0,0x00486134,reviewed,high,anm-texture-lifecycle-0x004860C0-2026-12-14,Complete native return paths reviewed. Inventory instruction extent retained.
 0x00486140,0x00486387,reviewed,high,anm-texture-lifecycle-0x00486140-2026-12-14,Complete native return paths reviewed. Inventory instruction extent retained.
