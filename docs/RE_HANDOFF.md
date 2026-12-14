@@ -22,6 +22,8 @@ public at https://github.com/N0zoM1z0/th18 and registered in the Factory
 | `worker-wait` | `th18::WorkerThread::Wait` | 0x00402B30 | 126 | 3 DIR32 |
 | `lock-enter` | `th18::EnterCriticalSectionById` | 0x00404F90 | 44 | 4 DIR32 |
 | `lock-leave` | `th18::LeaveCriticalSectionById` | 0x00404F60 | 44 | 4 DIR32 |
+| `anm-get-rotation` | `th18::AnmVm::GetRotation` | 0x004097D0 | 305 | 3 DIR32 |
+| `anm-inherited-position` | `th18::AnmVm::SetInheritedPosition` | 0x00406730 | 31 | 0 |
 
 ## Resume
 
@@ -51,6 +53,12 @@ any toolchain or Wine change.
 | `th18::CalculateQuadCorners` | 0x0047E8F0 | `src/AnmVm.cpp` | 1024 vs 1120 in composed graph; global-load CSE and FP scheduling |
 | `th18::AnmVm::TransformPosition` | 0x004063D0 | `src/AnmVm.cpp` | 427 vs 463; stack frame, branch layout and trig call lowering |
 | `th18::AnmVm::GetPosition` | 0x004065A0 | `src/AnmVm.cpp` | 503 vs 103; TransformPosition inlined |
+| `th18::AnmVm::StartAlphaInterpolation` | 0x00406630 | `src/AnmVm.cpp` | Same 124-byte extent, 22 differing scheduled store bytes |
+| `th18::AnmVm::SetRenderMode` | 0x004066B0 | `src/AnmVm.cpp` | Range-check lowering and bitfield addressing |
+| `th18::AnmVm::UpdateMotion` | 0x0047BCE0 | `src/AnmVm.cpp` | 492 vs 514; global-load CSE |
+| `th18::CalculateRotatedQuadCorners` | 0x0047ED50 | `src/AnmGeometry.cpp` | x87 sincos and SIMD/stack layout |
+| `th18::GameWindow::ConfigureDisplay` | 0x004734E0 | `src/Display.cpp` | 912 vs 937; branch scheduling and registers |
+| `th18::AnmLoaded::SetSprite` | 0x00477B00 | `src/AnmLoaded.cpp` | 606 vs 606, 51 bytes in matrix-copy scheduling |
 
 Reproduce a frontier:
 

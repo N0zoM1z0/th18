@@ -203,3 +203,32 @@ the `t81r` magic (0x72383174) and version 6, and closes through 0x00402500.
   the precise library lowering and full program inline decisions remain
   open. Do not force repeated loads with unsupported volatile qualifiers,
   or modify source layout solely to synthesize a stack frame.
+
+### ANM state, sprite selection, and display sizing (2026-12-14)
+
+- `GetRotation` (0x004097D0, 305 bytes) is exact. It copies the VM's
+  local Euler vector, reads the transform parent, and writes the cached
+  vector before recursing. Using a local Vec3 followed by the parent load
+  reproduces the target's instruction scheduling. It sums the parent's
+  cached angles and only then normalizes the local rotation components
+  with bounded +/-pi loops. `SetInheritedPosition` (31 bytes) is exact.
+- `UpdateMotion` (514 bytes) integrates angular/scale velocities and UV
+  scrolling. The target reloads 0x004CCBF0 for each axis; the small
+  isolated graph hoists a single load. The target does take the address
+  of this game-speed float (e.g. 0x0047B82D, passed to 0x0043A200).
+  Reconstruct actual callers before drawing conclusions about global
+  aliasing; do not add unsupported volatile qualifiers.
+- `CalculateRotatedQuadCorners` uses the two verified anchor tables, a
+  cached parent rotation, vectorized local arrays, and TransformPosition.
+  The target uses x87 fsincos; the source uses standard C++ sinf/cosf,
+  not assembly. It is a candidate.
+- `SetSprite` has the complete 606-byte extent in the first probe, with
+  two float constant relocations and 51 remaining differing bytes in the
+  final independent matrix-copy scheduling. TH16's named sprite fields
+  suggested a layout, confirmed here by the TH18 stride (0x44), offsets,
+  and all of the matching target operations. Do not infer unused fields
+  from the other game.
+- `ConfigureDisplay` uses the observed 640x480 base, 1/1.5/2 scale,
+  desktop modes 8/9, and 384x448 viewport reference. The source retains
+  even the asymmetric width-constrained mode-8 arithmetic in the target.
+  Full exactness and runtime behavior remain unverified.

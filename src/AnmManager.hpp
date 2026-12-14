@@ -11,9 +11,25 @@ struct AnmTexture {
     unsigned char unknown04[0x14];
 };
 
+struct AnmVm;
+
+struct AnmLoadedSprite {
+    unsigned char unknown00[0x1C];
+    float bitmapHeight, bitmapWidth;
+    float uStart, vStart, uEnd, vEnd;
+    float spriteHeight, spriteWidth;
+    float pixelScaleX, pixelScaleY;
+};
+
 struct AnmLoaded {
-    unsigned char unknown000[0x124];
+    unsigned char unknown000[0x108];
+    void* anmFile; // +0x108
+    unsigned char unknown10C[0x11C - 0x10C];
+    AnmLoadedSprite* sprites; // +0x11C
+    unsigned char unknown120[4];
     AnmTexture* textures; // +0x124
+
+    int SetSprite(AnmVm* vm, int sprite); // 0x00477B00
 };
 
 // A pending copy of a back-buffer rectangle into an ANM texture.

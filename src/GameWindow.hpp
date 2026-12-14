@@ -7,7 +7,11 @@ namespace th18 {
 struct GameWindow {
     unsigned char unknown00[0x31];
     char directoryPrefix[1]; // +0x31, prefix of the snapshot directory
+    unsigned char unknown032[0x2074 - 0x32];
+    int viewportOffsetX; // +0x2074
+    int viewportOffsetY; // +0x2078
 
+    void ConfigureDisplay(int chooseScale); // 0x004734E0
     void ProcessCaptures(); // 0x004731B0
 };
 
