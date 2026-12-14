@@ -16,7 +16,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00401230,authored_game,UpdateRegistry,authored,high,update-registry-00401230-2026-12-14
 0x004012E0,authored_game,UpdateRegistry,authored,high,update-registry-004012E0-2026-12-14
 0x00401420,authored_game,UpdateRegistry,authored,high,update-registry-00401420-2026-12-14
-0x00401530,authored_game,UpdateRegistry,authored,high,update-registry-00401530-2026-12-14
+0x00401530,authored_game,UpdateRegistry,authored,high,update-create-2026-12-14
 0x004015A0,authored_game,UpdateRegistry,authored,high,update-registry-004015A0-2026-12-14
 0x00401650,authored_game,Input,authored,high,input-00401650-2026-12-14
 0x00401860,authored_game,Input,authored,high,input-00401860-2026-12-14

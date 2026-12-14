@@ -42,12 +42,9 @@ struct UpdateFunction {
     UpdateNode node;
     void* argument;
 
-    UpdateFunction()
+    UpdateFunction() : function(0), onRegistration(0), onCleanup(0)
     {
         flags &= ~kHeapAllocated;
-        function = 0;
-        onRegistration = 0;
-        onCleanup = 0;
         priority = 0;
         node.Init(this);
     }

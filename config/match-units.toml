@@ -3697,3 +3697,19 @@ linkages = [
   { offset = 0x177, type = "REL32", symbol = "_memset", target = 0x0048F8F0 },
   { offset = 0x18F, type = "REL32", symbol = "?Reset@AnmVm@th18@@QAEXXZ", target = 0x0041B430 },
 ]
+
+[units.update-create]
+artifact_kind = "linked-pe"
+source = "src/UpdateRegistration.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc", "/Zc:throwingNew"]
+entry_symbol = "?CreateUpdateFunction@th18@@YGPAUUpdateFunction@1@P6IHPAX@Z@Z"
+output_dir = "build/match/update-create"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::CreateUpdateFunction"]
+symbol = "?CreateUpdateFunction@th18@@YGPAUUpdateFunction@1@P6IHPAX@Z@Z"
+target_address = 0x00401530
+size = 106
+linkages = [
+  { offset = 0x7, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0048DC71 },
+]

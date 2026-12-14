@@ -1564,3 +1564,15 @@ from this source correction. Four fields and two strict scoped
 replays establish the allocator match; the existing LoadPrototype
 also replayed. The older PreloadFile candidate did not improve
 with the throwing-new option alone.
+
+### Update registration object construction
+
+CreateUpdateFunction (0x00401530) matches all 106 bytes with the
+documented per-unit /Zc:throwingNew profile. The three callback pointers
+are initialized in the UpdateFunction member initializer list, preserving
+the original initialization of flags, priority and intrusive node.
+RegisterTick and RegisterDraw now use a separate traversal pointer;
+each is 171 bytes with one differing register operand at offset 0x5E,
+down from twelve. Two cold replays of the factory passed, and both
+existing update traversal owners replayed. The registration routines
+are not yet exact.

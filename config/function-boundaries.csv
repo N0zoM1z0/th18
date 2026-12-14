@@ -16,7 +16,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00401230,0x004012DA,reviewed,high,update-registry-00401230-2026-12-14,171-byte candidate with 12 differing register operand bytes.
 0x004012E0,0x0040141B,reviewed,high,update-registry-004012E0-2026-12-14,"Complete 278-byte instruction body, 2-byte compiler alignment and nine-entry switch table; 28 link-resolved fields."
 0x00401420,0x0040152B,reviewed,high,update-registry-00401420-2026-12-14,"Complete 241-byte instruction body, 3-byte compiler alignment and six-entry switch table; 25 link-resolved fields."
-0x00401530,0x00401599,reviewed,high,update-registry-00401530-2026-12-14,110-byte candidate; constructor and initialization store scheduling differ.
+0x00401530,0x00401599,reviewed,high,update-create-2026-12-14,Complete 106-byte owner through RET 4.
 0x004015A0,0x00401641,reviewed,high,update-registry-004015A0-2026-12-14,Complete 162-byte owner including sized operator delete linkage.
 0x00401650,0x00401850,reviewed,high,input-00401650-2026-12-14,Complete 513-byte instruction extent and terminal return.
 0x00401860,0x004019E0,reviewed,high,input-00401860-2026-12-14,Complete 385-byte instruction extent and terminal return.

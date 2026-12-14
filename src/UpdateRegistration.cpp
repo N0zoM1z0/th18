@@ -28,8 +28,8 @@ int __stdcall RegisterTick(UpdateFunction* function, int priority)
     EnterLock(0);
     function->priority = priority;
     UpdateNode* node = &registry->tickHead.node;
-    while (node->next != NULL && node->next->entry->priority < priority) {
-        node = node->next;
+    for (UpdateNode* next = node->next; next != NULL && next->entry->priority < priority; next = node->next) {
+        node = next;
     }
     InsertAfter(node, &function->node);
     LeaveLock(0);
@@ -48,8 +48,8 @@ int __stdcall RegisterDraw(UpdateFunction* function, int priority)
     EnterLock(0);
     function->priority = priority;
     UpdateNode* node = &registry->drawHead.node;
-    while (node->next != NULL && node->next->entry->priority < priority) {
-        node = node->next;
+    for (UpdateNode* next = node->next; next != NULL && next->entry->priority < priority; next = node->next) {
+        node = next;
     }
     InsertAfter(node, &function->node);
     LeaveLock(0);
