@@ -72,3 +72,4 @@ address,name,size,status,match_percent,unit,evidence
 0x00402990,th18::MenuCursor::Pop,66,exact,100.00,menu-cursor-pop,Complete 66-byte owner.
 0x00416BA0,th18::MenuCursor::Select,98,exact,100.00,menu-cursor-select,"Complete 98-byte owner, including clamp and wrap branches."
 0x00416CD0,th18::Player::ActivateOptionAnimations,120,exact,100.00,player-option-activate,Complete 120-byte owner and four interrupt call fields.
+0x00439E80,th18::SetChapter,24,exact,100.00,game-set-chapter,Complete 24-byte owner and two resolved global fields.

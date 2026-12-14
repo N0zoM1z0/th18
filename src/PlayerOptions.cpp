@@ -7,12 +7,12 @@ void Player::ActivateOptionAnimations()
 {
     optionFlags |= 2u;
     for (int i = 0; i < 4; ++i) {
-        InterruptAnm(mainOptions[i].animation.value, 3);
-        InterruptAnm(mainOptions[i].secondaryAnimation.value, 3);
+        InterruptAnm(options.mainOptions[i].animation.value, 3);
+        InterruptAnm(options.mainOptions[i].secondaryAnimation.value, 3);
     }
     for (int i = 0; i < 12; ++i) {
-        InterruptAnm(extraOptions[i].animation.value, 3);
-        InterruptAnm(extraOptions[i].secondaryAnimation.value, 3);
+        InterruptAnm(options.extraOptions[i].animation.value, 3);
+        InterruptAnm(options.extraOptions[i].secondaryAnimation.value, 3);
     }
     optionState = 0;
 }
@@ -22,12 +22,12 @@ void Player::ResetOptionAnimations()
 {
     optionFlags &= ~2u;
     for (int i = 0; i < 4; ++i) {
-        InterruptAnm(mainOptions[i].animation.value, 2);
-        InterruptAnm(mainOptions[i].secondaryAnimation.value, 2);
+        InterruptAnm(options.mainOptions[i].animation.value, 2);
+        InterruptAnm(options.mainOptions[i].secondaryAnimation.value, 2);
     }
     for (int i = 0; i < 12; ++i) {
-        InterruptAnm(extraOptions[i].animation.value, 2);
-        InterruptAnm(extraOptions[i].secondaryAnimation.value, 2);
+        InterruptAnm(options.extraOptions[i].animation.value, 2);
+        InterruptAnm(options.extraOptions[i].secondaryAnimation.value, 2);
     }
     optionState = 0;
 }

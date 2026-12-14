@@ -50,8 +50,8 @@ struct ScoreStatus {
     unsigned char unknown015[0xD0 - 0x15];
     unsigned char cardFlags[57]; // +0xD0
     unsigned char unknown109[0x150 - 0x109];
-    unsigned char defaultCards[3][16]; // +0x150
-    unsigned char unknown180[0x1C0 - 0x180];
+    unsigned char defaultCards[4][16]; // +0x150
+    unsigned char unknown190[0x1C0 - 0x190];
     int defaultCardCount[4]; // +0x1C0
     unsigned short random[256]; // +0x1D0
 
@@ -68,6 +68,14 @@ static_assert(offsetof(CharacterScores, scores) == 0x10, "Default score table");
 static_assert(sizeof(SpellRecord) == 0xDC, "Spell record size");
 static_assert(offsetof(CharacterScores, spells) + offsetof(SpellRecord, id) == 0x9A0, "Spell id offset");
 static_assert(sizeof(CharacterScores) == 0x130F0, "Character score section size");
+
+// Shared score-file storage. The status section lies after the character records.
+struct ScoreData {
+    unsigned char unknown000[0x5F4B8];
+    ScoreStatus status;
+};
+static_assert(offsetof(ScoreData, status) + offsetof(ScoreStatus, cardFlags) == 0x5F588, "Unlock table");
+extern ScoreData* g_ScoreData; // 0x004CF41C
 
 extern const signed char g_SpellDifficulty[97]; // 0x004B3F30
 

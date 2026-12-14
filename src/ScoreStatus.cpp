@@ -17,7 +17,7 @@ void ScoreStatus::Initialize()
     for (int card = 0; card < 57; ++card) {
         cardFlags[card] = FindCardDefinition(card).initialFlag;
     }
-    memset(defaultCards, 0x38, sizeof(defaultCards));
+    memset(defaultCards, 0x38, 3 * sizeof(defaultCards[0]));
     defaultCards[0][0] = 0x2a;
     defaultCardCount[0] = 1;
     defaultCardCount[1] = 3;

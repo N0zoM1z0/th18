@@ -1,14 +1,9 @@
 #include "TrophyNotice.hpp"
 #include "CardDefinition.hpp"
+#include "ScoreFile.hpp"
 #include "DebugLog.hpp"
 
 namespace th18 {
-
-struct CardUnlockState {
-    unsigned char unknown000[0x5F588];
-    unsigned char unlocked[57];
-};
-extern CardUnlockState* g_ScoreData; // 0x004CF41C
 
 extern void __fastcall AwardAchievement(int id); // 0x0046E490
 extern AnmLoaded* __stdcall LoadAnmFile(int slot, const char* name); // 0x00486880
@@ -26,15 +21,15 @@ static int __fastcall TrophyDraw(void*)
 // 0x00418DE0
 TrophyNotice* __fastcall NotifyCardUnlock(unsigned int id, int reason)
 {
-    CardUnlockState* score = g_ScoreData;
-    if (score->unlocked[id]) {
+    ScoreData* score = g_ScoreData;
+    if (score->status.cardFlags[id]) {
         return NULL;
     }
-    score->unlocked[id] = 1;
+    score->status.cardFlags[id] = 1;
     int i = 0;
     const CardDefinition* definition = g_CardDefinitions;
     do {
-        if (!score->unlocked[definition->id]) {
+        if (!score->status.cardFlags[definition->id]) {
             goto notAllUnlocked;
         }
         ++i;

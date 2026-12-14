@@ -70,11 +70,16 @@ struct AbilityCardManager {
     AnmId cardIcons[256]; // +0x58
     AnmId activeIcons[256]; // +0x458
     AbilityCard* activeCards[256]; // +0x858
-    unsigned char unknownC58[8];
+    float displayScale; // +0xC58
+    int defaultSet; // +0xC5C
     int initialized; // +0xC60
+    unsigned char unknownC64[0x20];
+    int cardCounts[56]; // +0xC84
 
     void UpdateGauge(AnmId root, int fillScript, int overlayScript, AbilityCard* card, int move); // 0x00408890
 
+    void Clear(int restoreDefaults); // 0x00407DA0
+    AbilityCard* AddCard(int id, int mode); // 0x00411460
     int Select(int id); // 0x00408B00
     void RefreshSelectedIcon(); // 0x00408C30
 };

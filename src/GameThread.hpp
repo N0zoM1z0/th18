@@ -1,0 +1,18 @@
+#pragma once
+
+#include <stddef.h>
+
+namespace th18 {
+
+// Partial layout established by the chapter setter and the shop replay path.
+struct GameThread {
+    unsigned char unknown000[0x24];
+    int chapter;
+    unsigned char unknown028[0xD0 - 0x28];
+    int replayPlayback;
+};
+extern GameThread* g_GameThread; // 0x004CF2E4
+
+void __stdcall SetChapter(int chapter); // 0x00439E80
+
+} // namespace th18

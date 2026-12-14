@@ -38,15 +38,41 @@ struct ReplayChunk {
     int AppendFrame(unsigned short input, unsigned short rising, unsigned short falling); // 0x00463060
 };
 
+struct ReplaySnapshot {
+    unsigned char unknown000[0x968];
+    GameRunState run;
+    int cardIds[256];
+    int cardStates[256];
+    int selectedCard;
+};
+
+struct ReplayStageData {
+    ReplayFrame* inputBegin;
+    ReplayFrame* inputCurrent;
+    unsigned char* fpsBegin;
+    unsigned char* fpsCurrent;
+    ReplaySnapshot* snapshot;
+    int frameCurrent;
+    unsigned char unknown018[0x10];
+};
+
 struct ReplayManager {
-    unsigned char unknown000[0x3C];
+    unsigned char unknown000[0x1C];
+    ReplaySnapshot* snapshots[8]; // +0x1C
     ReplayChunkNode chunksByStage[8];
     ReplayChunkNode* currentChunk;
     int chunkCount;
+    ReplayStageData playbackStages[8]; // +0xC4
 
     ReplayChunkNode* NewChunk(int stage); // 0x004630E0
     void FreeChunks(int stage); // 0x00463180
 };
+
+static_assert(offsetof(ReplaySnapshot, cardIds) == 0xA64, "Replay card ids");
+static_assert(offsetof(ReplaySnapshot, selectedCard) == 0x1264, "Replay selected card");
+static_assert(sizeof(ReplayStageData) == 0x28, "Replay playback stage extent");
+static_assert(offsetof(ReplayManager, playbackStages) + offsetof(ReplayStageData, snapshot) == 0xD4, "Playback snapshot");
+extern ReplayManager* g_ReplayManager; // 0x004CF418
 
 static_assert(sizeof(ReplayChunk) == 0x18B4, "Replay chunk extent");
 static_assert(offsetof(ReplayChunk, nextFrame) == 0x1518, "Replay frame pointer");
