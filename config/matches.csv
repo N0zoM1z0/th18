@@ -22,3 +22,5 @@ address,name,size,status,match_percent,unit,evidence
 0x00461540,th18::Angle::operator*,92,exact,100.00,angle-multiply,Complete 92-byte contribution and three DIR32 fields; actual AngleInterpolator::Step caller establishes private float ABI.
 0x00402A80,th18::FrameTimer::Tick,104,exact,100.00,timer-tick,Complete 104-byte linked contribution with all four DIR32 fields. Nested speed test and per-branch writeback resolve last store ordering.
 0x004703A0,th18::InvertTextAlpha,193,exact,100.00,text-invert-alpha,Complete 193-byte owner and three DIR32 fields; packed 1555 bitfields reproduce target operations. Second stack slot is unused in target.
+0x0046FE00,th18::TextHelper::ReleaseBuffer,128,exact,100.00,text-release-buffer,Complete 128-byte owner with all three GDI import linkages.
+0x00470470,th18::FindMeiryo,80,exact,100.00,text-find-meiryo,"Complete 80-byte owner with two DIR32 fields, including the original Shift-JIS string."

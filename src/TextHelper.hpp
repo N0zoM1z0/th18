@@ -2,11 +2,13 @@
 
 #include <windows.h>
 #include <d3d9.h>
+#include <stddef.h>
 
 namespace th18 {
 
 // Shared GDI DIB section used to rasterize text before uploading it to D3D.
 struct TextHelper {
+    unsigned char randomBytes[256]; // +0x000
     D3DFORMAT format;
     int width;
     int height;
@@ -16,9 +18,27 @@ struct TextHelper {
     HGDIOBJ oldBitmap;
     HBITMAP bitmap;
     void* buffer;
+
+    bool ReleaseBuffer(); // 0x0046FE00
 };
 
-extern TextHelper g_TextHelper; // 0x004CDAB0
+static_assert(offsetof(TextHelper, format) == 0x100, "Text helper format offset");
+static_assert(offsetof(TextHelper, dc) == 0x114, "Text helper DC offset");
+static_assert(offsetof(TextHelper, buffer) == 0x120, "Text helper pixel buffer offset");
+
+extern TextHelper g_TextHelper; // 0x004CD9B0
+
+struct TextFormatInfo {
+    D3DFORMAT format;
+    int bitCount;
+    DWORD alphaMask, redMask, greenMask, blueMask;
+};
+
+extern TextFormatInfo g_TextFormatInfo[7]; // 0x004C9AD0
+bool __stdcall AllocateTextBuffer(int width, int height, D3DFORMAT format); // 0x0046FE80
+
+extern int g_MeiryoAvailable; // 0x00570958
+int CALLBACK FindMeiryo(const LOGFONTA* font, const TEXTMETRICA* metric, DWORD type, LPARAM param); // 0x00470470
 
 bool __stdcall BleedTextColor(unsigned int rows); // 0x00470010
 bool __stdcall InvertTextAlpha(int rows, int y); // 0x004703A0
