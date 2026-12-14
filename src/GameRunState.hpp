@@ -30,10 +30,10 @@ struct GameRunState {
     int unknown04C;
     int unknown050;
     int unknown054;
-    int unknown058;
-    int unknown05C;
+    int shopFunds; // +0x58
+    int power; // +0x5C
     int unknown060;
-    int unknown064;
+    int powerPerLevel; // +0x64
     int unknown068;
     int lives;
     int lifeFragments;
@@ -64,6 +64,7 @@ struct GameRunState {
     int unknown0F4;
     int unknown0F8;
 
+    int SpendPower(int amount); // 0x00457480
     GameRunState& operator=(const GameRunState& other); // 0x00417A60
 };
 static_assert(sizeof(GameRunState) == 0xFC, "Run snapshot extent");

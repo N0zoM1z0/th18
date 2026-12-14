@@ -413,7 +413,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00411460,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00412E90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00412ED0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00412F20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00412F20,authored_game,AnmVm,authored,high,r9-00412F20-2026-12-14
 0x00412F60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00412F80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00412FA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -465,13 +465,13 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00416940,authored_game,AbilityCards,authored,high,r9-00416940-2026-12-14
 0x00416A10,authored_game,AnmManager,authored,high,r9-00416A10-2026-12-14
 0x00416AE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00416B70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00416B70,authored_game,Input,authored,high,r9-00416B70-2026-12-14
 0x00416BA0,authored_game,Menu,authored,high,r9-00416BA0-2026-12-14
 0x00416C10,authored_game,AbilityCards,authored,high,r9-00416C10-2026-12-14
 0x00416C80,authored_game,AbilityCards,authored,high,r9-00416C80-2026-12-14
 0x00416CD0,authored_game,Player,authored,high,r9-00416CD0-2026-12-14
 0x00416D50,authored_game,Player,authored,high,r9-00416D50-2026-12-14
-0x00416DD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00416DD0,authored_game,AbilityCards,authored,high,r9-00416DD0-2026-12-14
 0x00416E10,authored_game,AbilityCards,authored,high,r9-00416E10-2026-12-14
 0x00416F50,authored_game,AbilityCards,authored,high,r9-00416F50-2026-12-14
 0x004171B0,authored_game,AbilityCards,authored,high,r9-004171B0-2026-12-14
@@ -1018,7 +1018,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00457100,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004571A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004573F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00457480,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00457480,authored_game,GameState,authored,high,r9-00457480-2026-12-14
 0x004574D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00457520,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00457570,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

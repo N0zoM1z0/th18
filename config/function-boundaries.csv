@@ -413,7 +413,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00411460,0x00412DAB,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00412E90,0x00412ECE,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00412ED0,0x00412F1B,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00412F20,0x00412F58,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00412F20,0x00412F58,reviewed,high,r9-00412F20-2026-12-14,Complete 57-byte instruction extent and return.
 0x00412F60,0x00412F77,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00412F80,0x00412F9F,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00412FA0,0x00412FC3,provisional,unknown,ghidra-12.1.3-initial-inventory,
@@ -465,13 +465,13 @@ address,span_end,state,confidence,evidence_id,notes
 0x00416940,0x00416A02,reviewed,high,r9-00416940-2026-12-14,Complete 195-byte instruction extent and return.
 0x00416A10,0x00416AD0,reviewed,high,r9-00416A10-2026-12-14,Complete 193-byte instruction extent and return.
 0x00416AE0,0x00416B64,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00416B70,0x00416B94,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00416B70,0x00416B94,reviewed,high,r9-00416B70-2026-12-14,Complete 37-byte instruction extent and return.
 0x00416BA0,0x00416C01,reviewed,high,r9-00416BA0-2026-12-14,Complete 98-byte instruction extent and return.
 0x00416C10,0x00416C7D,reviewed,high,r9-00416C10-2026-12-14,Complete 110-byte instruction extent and return.
 0x00416C80,0x00416CCA,reviewed,high,r9-00416C80-2026-12-14,Complete 75-byte instruction extent and return.
 0x00416CD0,0x00416D47,reviewed,high,r9-00416CD0-2026-12-14,Complete 120-byte instruction extent and return.
 0x00416D50,0x00416DC7,reviewed,high,r9-00416D50-2026-12-14,Complete 120-byte instruction extent and return.
-0x00416DD0,0x00416E08,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00416DD0,0x00416E08,reviewed,high,r9-00416DD0-2026-12-14,Complete 57-byte instruction extent and return.
 0x00416E10,0x00416F47,reviewed,high,r9-00416E10-2026-12-14,Complete 312-byte instruction extent and return.
 0x00416F50,0x004171AC,reviewed,high,r9-00416F50-2026-12-14,Complete 605-byte instruction extent and return.
 0x004171B0,0x004176DF,reviewed,high,r9-004171B0-2026-12-14,Complete 1328-byte instruction extent and return.
@@ -1018,7 +1018,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00457100,0x00457181,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004571A0,0x004573CB,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004573F0,0x0045747F,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00457480,0x004574C4,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00457480,0x004574C4,reviewed,high,r9-00457480-2026-12-14,Complete 69-byte instruction extent and return.
 0x004574D0,0x00457518,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00457520,0x0045756F,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00457570,0x004575E4,provisional,unknown,ghidra-12.1.3-initial-inventory,

@@ -39,6 +39,7 @@ struct InputState {
 extern InputState g_HardwareInput; // 0x004CA210
 
 unsigned int __stdcall ReadDirectInput(unsigned int input); // 0x00401650
+int __stdcall MenuPressed(unsigned int mask); // 0x00416B70
 unsigned int ReadXInput(); // 0x00401860
 unsigned char* ReadBindingState(); // 0x004019F0
 unsigned int ReadHardwareInput(); // 0x00401C50

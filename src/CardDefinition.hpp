@@ -41,6 +41,8 @@ inline const CardDefinition& FindCardDefinition(int id)
 
 const CardDefinition* __fastcall LookupCardDefinition(int id); // 0x00407D70
 
+int __fastcall CardPrice(int tier); // 0x00416DD0
+extern const int g_CardPrices[15]; // 0x004B35C4
 int __fastcall CardStageAvailability(const CardDefinition* card); // 0x00416E10
 int __fastcall ChooseShopCard(const CardDefinition** result, int minTier, int maxTier,
                               const CardDefinition* const* excluded, int excludedCount); // 0x00416F50

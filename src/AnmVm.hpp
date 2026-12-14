@@ -152,6 +152,7 @@ struct AnmVm {
     int UpdateRing(); // 0x00483560
     int RunScript(); // 0x00478580, not reconstructed yet
     void Reset(); // 0x0041B430
+    void InterruptSelf(int interrupt); // 0x00412F20
     void EnableHierarchy(); // 0x00488EF0
     void DisableHierarchy(); // 0x00488F20
     AnmVm* FindChild(int script, int occurrence); // 0x004890B0
