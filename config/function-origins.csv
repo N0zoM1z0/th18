@@ -468,13 +468,13 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00416B70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00416BA0,authored_game,Menu,authored,high,r9-00416BA0-2026-12-14
 0x00416C10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00416C80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00416C80,authored_game,AbilityCards,authored,high,r9-00416C80-2026-12-14
 0x00416CD0,authored_game,Player,authored,high,r9-00416CD0-2026-12-14
 0x00416D50,authored_game,Player,authored,high,r9-00416D50-2026-12-14
 0x00416DD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00416E10,authored_game,AbilityCards,authored,high,r9-00416E10-2026-12-14
 0x00416F50,authored_game,AbilityCards,authored,high,r9-00416F50-2026-12-14
-0x004171B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004171B0,authored_game,AbilityCards,authored,high,r9-004171B0-2026-12-14
 0x004176E0,authored_game,AbilityCards,authored,high,r9-004176E0-2026-12-14
 0x00417880,authored_game,AbilityCards,authored,high,r9-00417880-2026-12-14
 0x00417A60,authored_game,Replay,authored,high,r9-00417A60-2026-12-14

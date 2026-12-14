@@ -2162,3 +2162,85 @@ linkages = [
   { offset = 0x231, type = "REL32", symbol = "?Next32@Rng@th18@@QAEIXZ", target = 0x00402740 },
   { offset = 0x253, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0048DC60 },
 ]
+
+[units.card-shop-state]
+artifact_kind = "linked-pe"
+source = "src/CardShopInit.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?SetState@CardShop@th18@@QAEXH@Z"
+output_dir = "build/match/card-shop-state"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::CardShop::SetState"]
+symbol = "?SetState@CardShop@th18@@QAEXH@Z"
+target_address = 0x00416C80
+size = 75
+linkages = [
+]
+
+[units.card-shop-init]
+artifact_kind = "linked-pe"
+source = "src/CardShopInit.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?Init@CardShop@th18@@QAEHPBUVec3@2@@Z"
+output_dir = "build/match/card-shop-init"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::CardShop::Init"]
+symbol = "?Init@CardShop@th18@@QAEHPBUVec3@2@@Z"
+target_address = 0x004171B0
+size = 1328
+linkages = [
+  { offset = 0xA, type = "DIR32", symbol = "___security_cookie", target = 0x004C4A4C },
+  { offset = 0x17, type = "DIR32", symbol = "?CardShopTick@th18@@YIHPAX@Z", target = 0x00418C20 },
+  { offset = 0x1E, type = "REL32", symbol = "?CreateUpdateFunction@th18@@YGPAUUpdateFunction@1@P6IHPAX@Z@Z", target = 0x00401530 },
+  { offset = 0x2F, type = "REL32", symbol = "?RegisterTick@th18@@YGHPAUUpdateFunction@1@H@Z", target = 0x00401180 },
+  { offset = 0x34, type = "DIR32", symbol = "?CardShopDraw@th18@@YIHPAX@Z", target = 0x00418C30 },
+  { offset = 0x3C, type = "REL32", symbol = "?CreateUpdateFunction@th18@@YGPAUUpdateFunction@1@P6IHPAX@Z@Z", target = 0x00401530 },
+  { offset = 0x4D, type = "REL32", symbol = "?RegisterDraw@th18@@YGHPAUUpdateFunction@1@H@Z", target = 0x00401230 },
+  { offset = 0x138, type = "REL32", symbol = "?Select@MenuCursor@th18@@QAEHH@Z", target = 0x00416BA0 },
+  { offset = 0x163, type = "REL32", symbol = "?ChooseShopCard@th18@@YIHPAPBUCardDefinition@1@HHPBQBU21@H@Z", target = 0x00416F50 },
+  { offset = 0x172, type = "DIR32", symbol = "?g_AbilityCardManager@th18@@3PAUAbilityCardManager@1@A", target = 0x004CF298 },
+  { offset = 0x1AA, type = "REL32", symbol = "?ChooseShopCard@th18@@YIHPAPBUCardDefinition@1@HHPBQBU21@H@Z", target = 0x00416F50 },
+  { offset = 0x1D1, type = "REL32", symbol = "?ChooseShopCard@th18@@YIHPAPBUCardDefinition@1@HHPBQBU21@H@Z", target = 0x00416F50 },
+  { offset = 0x1E0, type = "DIR32", symbol = "?g_AbilityCardManager@th18@@3PAUAbilityCardManager@1@A", target = 0x004CF298 },
+  { offset = 0x21A, type = "REL32", symbol = "?ChooseShopCard@th18@@YIHPAPBUCardDefinition@1@HHPBQBU21@H@Z", target = 0x00416F50 },
+  { offset = 0x241, type = "REL32", symbol = "?ChooseShopCard@th18@@YIHPAPBUCardDefinition@1@HHPBQBU21@H@Z", target = 0x00416F50 },
+  { offset = 0x250, type = "DIR32", symbol = "?g_AbilityCardManager@th18@@3PAUAbilityCardManager@1@A", target = 0x004CF298 },
+  { offset = 0x28A, type = "REL32", symbol = "?ChooseShopCard@th18@@YIHPAPBUCardDefinition@1@HHPBQBU21@H@Z", target = 0x00416F50 },
+  { offset = 0x2A1, type = "DIR32", symbol = "?g_AbilityCardManager@th18@@3PAUAbilityCardManager@1@A", target = 0x004CF298 },
+  { offset = 0x2AE, type = "DIR32", symbol = "?g_CardDefinitions@th18@@3PAUCardDefinition@1@A", target = 0x004C53C0, addend = 0x4 },
+  { offset = 0x2BB, type = "DIR32", symbol = "?g_CardDefinitions@th18@@3PAUCardDefinition@1@A", target = 0x004C53C0, addend = 0xBCC },
+  { offset = 0x2C2, type = "DIR32", symbol = "?g_CardDefinitions@th18@@3PAUCardDefinition@1@A", target = 0x004C53C0, addend = 0xB7C },
+  { offset = 0x2CD, type = "DIR32", symbol = "?g_CardDefinitions@th18@@3PAUCardDefinition@1@A", target = 0x004C53C0, addend = 0x1C },
+  { offset = 0x2DD, type = "DIR32", symbol = "?g_CardDefinitions@th18@@3PAUCardDefinition@1@A", target = 0x004C53C0, addend = 0x4 },
+  { offset = 0x2EA, type = "DIR32", symbol = "?g_CardDefinitions@th18@@3PAUCardDefinition@1@A", target = 0x004C53C0, addend = 0xBCC },
+  { offset = 0x2F1, type = "DIR32", symbol = "?g_CardDefinitions@th18@@3PAUCardDefinition@1@A", target = 0x004C53C0, addend = 0xB60 },
+  { offset = 0x2FC, type = "DIR32", symbol = "?g_CardDefinitions@th18@@3PAUCardDefinition@1@A", target = 0x004C53C0 },
+  { offset = 0x301, type = "REL32", symbol = "?CardStageAvailability@th18@@YIHPBUCardDefinition@1@@Z", target = 0x00416E10 },
+  { offset = 0x30D, type = "DIR32", symbol = "?g_CardDefinitions@th18@@3PAUCardDefinition@1@A", target = 0x004C53C0, addend = 0x4 },
+  { offset = 0x31A, type = "DIR32", symbol = "?g_CardDefinitions@th18@@3PAUCardDefinition@1@A", target = 0x004C53C0, addend = 0xBCC },
+  { offset = 0x321, type = "DIR32", symbol = "?g_CardDefinitions@th18@@3PAUCardDefinition@1@A", target = 0x004C53C0, addend = 0xB74 },
+  { offset = 0x32C, type = "DIR32", symbol = "?g_CardDefinitions@th18@@3PAUCardDefinition@1@A", target = 0x004C53C0, addend = 0x14 },
+  { offset = 0x338, type = "DIR32", symbol = "?g_CardDefinitions@th18@@3PAUCardDefinition@1@A", target = 0x004C53C0, addend = 0x4 },
+  { offset = 0x349, type = "DIR32", symbol = "?g_CardDefinitions@th18@@3PAUCardDefinition@1@A", target = 0x004C53C0, addend = 0xBCC },
+  { offset = 0x350, type = "DIR32", symbol = "?g_CardDefinitions@th18@@3PAUCardDefinition@1@A", target = 0x004C53C0, addend = 0xB60 },
+  { offset = 0x35B, type = "DIR32", symbol = "?g_CardDefinitions@th18@@3PAUCardDefinition@1@A", target = 0x004C53C0 },
+  { offset = 0x391, type = "DIR32", symbol = "?g_AbilityCardManager@th18@@3PAUAbilityCardManager@1@A", target = 0x004CF298 },
+  { offset = 0x39E, type = "DIR32", symbol = "?g_CardDefinitions@th18@@3PAUCardDefinition@1@A", target = 0x004C53C0, addend = 0x4 },
+  { offset = 0x3AB, type = "DIR32", symbol = "?g_CardDefinitions@th18@@3PAUCardDefinition@1@A", target = 0x004C53C0, addend = 0xBCC },
+  { offset = 0x3B2, type = "DIR32", symbol = "?g_CardDefinitions@th18@@3PAUCardDefinition@1@A", target = 0x004C53C0, addend = 0xB7C },
+  { offset = 0x3BD, type = "DIR32", symbol = "?g_CardDefinitions@th18@@3PAUCardDefinition@1@A", target = 0x004C53C0, addend = 0x1C },
+  { offset = 0x3C9, type = "DIR32", symbol = "?g_CardDefinitions@th18@@3PAUCardDefinition@1@A", target = 0x004C53C0, addend = 0x4 },
+  { offset = 0x3D9, type = "DIR32", symbol = "?g_CardDefinitions@th18@@3PAUCardDefinition@1@A", target = 0x004C53C0, addend = 0xBCC },
+  { offset = 0x3E0, type = "DIR32", symbol = "?g_CardDefinitions@th18@@3PAUCardDefinition@1@A", target = 0x004C53C0, addend = 0xB60 },
+  { offset = 0x3EB, type = "DIR32", symbol = "?g_CardDefinitions@th18@@3PAUCardDefinition@1@A", target = 0x004C53C0 },
+  { offset = 0x3F0, type = "REL32", symbol = "?CardStageAvailability@th18@@YIHPBUCardDefinition@1@@Z", target = 0x00416E10 },
+  { offset = 0x3FC, type = "DIR32", symbol = "?g_CardDefinitions@th18@@3PAUCardDefinition@1@A", target = 0x004C53C0, addend = 0x4 },
+  { offset = 0x409, type = "DIR32", symbol = "?g_CardDefinitions@th18@@3PAUCardDefinition@1@A", target = 0x004C53C0, addend = 0xBCC },
+  { offset = 0x410, type = "DIR32", symbol = "?g_CardDefinitions@th18@@3PAUCardDefinition@1@A", target = 0x004C53C0, addend = 0xB60 },
+  { offset = 0x41B, type = "DIR32", symbol = "?g_CardDefinitions@th18@@3PAUCardDefinition@1@A", target = 0x004C53C0 },
+  { offset = 0x4DC, type = "REL32", symbol = "?Select@MenuCursor@th18@@QAEHH@Z", target = 0x00416BA0 },
+  { offset = 0x4E1, type = "DIR32", symbol = "?g_AbilityCardManager@th18@@3PAUAbilityCardManager@1@A", target = 0x004CF298 },
+  { offset = 0x51A, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0048DC60 },
+]
