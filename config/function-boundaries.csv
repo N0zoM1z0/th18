@@ -1098,11 +1098,11 @@ address,span_end,state,confidence,evidence_id,notes
 0x004615A0,0x004615BE,reviewed,high,anm-operands-0x004615A0-2026-12-14,Complete 31-byte owner and Next32 linkage; two strict scoped cold replays passed.
 0x004615C0,0x004615DF,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004615E0,0x00461ACA,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00461AD0,0x00461CDE,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00461CF0,0x00461DAE,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00461AD0,0x00461CDE,reviewed,high,replay-lifetime-save-0x00461AD0-2026-12-14,"Complete 527-byte native owner through return; Releases the header, recorded chunks, stage snapshots and registered callbacks; destroys eight playback records."
+0x00461CF0,0x00461DAE,reviewed,high,replay-lifetime-save-0x00461CF0-2026-12-14,"Complete 191-byte native owner through return; Allocates the 0x31C replay manager, constructs eight playback records, selects mode 2, loads playback or destroys and returns null."
 0x00461DB0,0x00461E3A,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00461E40,0x00461E8D,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00461E90,0x0046267F,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00461E90,0x0046267F,reviewed,high,replay-lifetime-save-0x00461E90-2026-12-14,"Complete 2032-byte native owner through return; Serializes recorded stage snapshots, frame and FPS streams, compresses and encodes the payload, writes the file and two USER metadata blocks."
 0x00462680,0x00462932,reviewed,high,replay-stream-0x00462680-2026-12-14,Complete 691-byte native extent and return paths reviewed.
 0x00462C50,0x00462D10,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00462D20,0x00462E90,provisional,unknown,ghidra-12.1.3-initial-inventory,
@@ -1111,6 +1111,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x004630B0,0x004630D8,reviewed,high,r9-004630B0-2026-12-14,Complete 41-byte instruction extent and return.
 0x004630E0,0x0046317F,reviewed,high,r9-004630E0-2026-12-14,Complete 160-byte instruction extent and return.
 0x00463180,0x004631EE,reviewed,high,r9-00463180-2026-12-14,Complete 111-byte instruction extent and return.
+0x004631F0,0x0046321F,reviewed,high,replay-lifetime-save-0x004631F0-2026-12-14,Complete 48-byte native owner through return; Initializes a 0x28 playback stage record and its intrusive node; native array constructor pointer at 0x00461D2F.
+0x00463220,0x00463248,reviewed,high,replay-lifetime-save-0x00463220-2026-12-14,Complete 41-byte native owner through return; Unlinks the playback stage node and clears its adjacent pointers; native destructor pointer at 0x00461D2A.
 0x00463250,0x0046334D,reviewed,high,score-file-00463250-2026-12-14,Complete 254-byte instruction extent and terminal return.
 0x00463350,0x0046366F,reviewed,high,canonical-score-character-init-2026-12-14,Complete 800-byte instruction extent and terminal return.
 0x00463670,0x004637C3,reviewed,high,score-file-00463670-2026-12-14,Complete 340-byte instruction extent and terminal return.

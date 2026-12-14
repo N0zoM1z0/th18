@@ -852,6 +852,29 @@ owners have canonical entries and pass scoped replay.
   child handle calls and the large texture/color loops did not
   improve their existing candidates.
 
+## Replay and file-stream checkpoint
+
+- WorkerThread::Start (61 bytes) is exact in its independent LTCG
+  source owner; Wait (126 bytes) still matches. Combined small
+  LTCG graph inlines Wait. No production profile change.
+- WriteFileBuffer (310), ReadFileStream (87), FileExists (128)
+  are exact. The real LoadPlayback caller establishes FileExists'
+  private ECX ABI, with its FileStream support-object producer
+  explicitly qualified. All three replayed twice.
+- ReplayManager::LoadPlayback (0x00462680, 691 bytes) has a
+  compiled 696-byte isolated source candidate. The native replay
+  file, data and stage record layouts are typed (0x24/0xC8/0x126C).
+- SaveReplay (0x00461E90) now has a full natural serialization
+  candidate, 2035/2032 bytes with actual frame/codec support,
+  1584 masked differences. Continue actual save/load convergence.
+- CreateReplayInspector (191) and ReplayStageData destructor
+  (41) are exact, including the real inspector static EH label.
+  ReplayManager destructor is 532/527 bytes (five compiler tail
+  INT3; no exact credit), stage constructor 68/48.
+- ANM manager destructor still has the five-byte contribution
+  length discrepancy even after separating the source. Selected
+  existing replay, file, and worker owners passed. No full replay.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger

@@ -41,7 +41,8 @@ struct ReplayChunk {
 struct ReplayFileHeader {
     unsigned int magic;
     unsigned short version;
-    unsigned char unknown006[0x10 - 6];
+    unsigned char unknown006[6];
+    unsigned int userDataOffset; // +0x0C
     unsigned int unknown010;
     unsigned char unknown014[8];
     unsigned int compressedSize;
@@ -50,9 +51,16 @@ struct ReplayFileHeader {
 static_assert(sizeof(ReplayFileHeader) == 0x24, "Replay file header");
 
 struct ReplayDataHeader {
-    unsigned char unknown000[0xA8];
+    char name[16];
+    int timestamp; // 32-bit CRT time
+    unsigned char unknown014[4];
+    int score; // +0x18
+    unsigned char unknown01C[0xA4 - 0x1C];
+    float slowdown;
     int stageCount;
-    unsigned char unknown0AC[0xC8 - 0xAC];
+    int character, characterVariant, difficulty;
+    int completionStage; // +0xB8
+    unsigned char unknown0BC[0xC8 - 0xBC];
 };
 static_assert(sizeof(ReplayDataHeader) == 0xC8, "Replay data header");
 
@@ -69,6 +77,15 @@ struct ReplaySnapshot {
     int unknown1268;
 };
 
+struct UpdateFunction;
+struct ReplayStageData;
+struct ReplayStageNode {
+    ReplayStageData* entry;
+    ReplayStageNode* next;
+    ReplayStageNode* previous;
+    ReplayStageNode* alternate;
+};
+
 struct ReplayStageData {
     ReplayFrame* inputBegin;
     ReplayFrame* inputCurrent;
@@ -76,11 +93,18 @@ struct ReplayStageData {
     unsigned char* fpsCurrent;
     ReplaySnapshot* snapshot;
     int frameCurrent;
-    unsigned char unknown018[0x10];
+    ReplayStageNode node;
+
+    ReplayStageData();
+    ~ReplayStageData() noexcept(false);
 };
 
 struct ReplayManager {
-    unsigned char unknown000[0x14];
+    unsigned int unknown000;
+    UpdateFunction* tickCallback; // +0x04
+    UpdateFunction* drawCallback; // +0x08
+    int mode; // +0x0C
+    int unknown010;
     ReplayFileHeader* fileHeader; // +0x14
     ReplayDataHeader* dataHeader; // +0x18
     ReplaySnapshot* snapshots[8]; // +0x1C
@@ -89,8 +113,14 @@ struct ReplayManager {
     int chunkCount;
     ReplayStageData playbackStages[8]; // +0xC4
     unsigned char* playbackData; // +0x204
-    unsigned char unknown208[0x21C - 0x208];
+    unsigned char unknown208[8];
+    UpdateFunction* auxiliaryCallback; // +0x210
+    int recordingStage; // +0x214
+    unsigned int saveFlags; // +0x218
     char filename[256]; // +0x21C
+
+    ReplayManager();
+    ~ReplayManager() noexcept;
 
     int LoadPlayback(const char* path); // 0x00462680
 
@@ -98,6 +128,11 @@ struct ReplayManager {
     void FreeChunks(int stage); // 0x00463180
 };
 
+ReplayManager* __fastcall CreateReplayInspector(const char* path); // 0x00461CF0
+int __stdcall SaveReplay(const char* path, const char* playerName, int unused, int finishRecording); // 0x00461E90
+
+static_assert(offsetof(ReplayStageData, node) == 0x18, "Replay stage node");
+static_assert(offsetof(ReplayManager, auxiliaryCallback) == 0x210, "Replay auxiliary callback");
 static_assert(sizeof(ReplaySnapshot) == 0x126C, "Replay stage record extent");
 static_assert(offsetof(ReplayManager, playbackData) == 0x204, "Replay decoded data");
 static_assert(offsetof(ReplayManager, filename) == 0x21C, "Replay filename");

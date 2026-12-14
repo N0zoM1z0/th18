@@ -1722,3 +1722,43 @@ Two strict replays passed after qualifying the producer; no
 comparator change. The complete LoadPlayback graph itself is
 not exact (789 bytes with actual FileStream/FileBuffer support).
 Existing stream close, replay append and chunk release passed.
+
+### Replay object lifetime and serialization
+
+CreateReplayInspector (0x00461CF0) matches the complete 191-byte
+owner, including its real array constructor and destructor references,
+0x31C-byte allocation, mode 2, load and failure cleanup. The
+qualified static EH linkage is at 0x004AC3E7; the existing static
+linkage mechanism verifies its exact producer and executable PDB
+containment. ReplayStageData's destructor at 0x00463220 matches
+41 bytes after restoring the chained node-clear order. Its 48-byte
+constructor has a 68-byte candidate: the compiler eliminates the
+native whole-record SIMD zero clear before subsequent pointer
+initialization. Both callback operands in CreateReplayInspector
+establish the two previously omitted stage lifetime entries.
+Two strict cold replays passed for the inspector and stage destructor.
+
+ReplayManager's destructor at 0x00461AD0 uses native EHFlags=5,
+maxState=0, so its noexcept declaration recovers the original
+cleanup shape. The actual ReplayChunks graph produces 532 bytes;
+the first 527 instruction bytes compare equal after linkage masking,
+but five naturally generated trailing INT3 remain in the complete
+PDB contribution. This is not strict exact. The related ANM
+manager destructor has the same unresolved contribution-boundary
+problem even with a separate source file; no oracle or reviewed
+target extent was changed.
+
+SaveReplay (0x00461E90, 2032 bytes) now has natural C++ covering
+stage accounting, the final input sentinel, header and snapshot
+serialization, separate input and FPS sequences, LZSS compression,
+the two inverse resource transforms, and the two aligned USER
+records containing replay details and a comment. The native
+file-header +0xC field is the trailing metadata offset. The
+recorded slowdown is dataHeader+0xA4, stage count +0xA8, character
+and variant +0xAC/+0xB0, rank +0xB4, and completion stage +0xB8.
+The current candidate is 2035 bytes with 1584 masked differences
+in the actual ReplayChunks/LzssEncode/ResourceBlock graph; initial
+isolated candidate was 1640 bytes. Actual frame append and inline
+stream I/O substantially restore the original code shape. The
+source retains the original trusted data and file failure behavior.
+Neither load/save nor the manager destructor is runtime validated.
