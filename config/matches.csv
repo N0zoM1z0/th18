@@ -32,3 +32,4 @@ address,name,size,status,match_percent,unit,evidence
 0x00488E30,th18::AnmId::Resolve,24,exact,100.00,anm-resolve-id,Complete 24-byte linked owner with manager and FindVm bindings.
 0x00488F70,th18::AnmId::SetInheritedPosition,48,exact,100.00,anm-id-position,Complete 48-byte linked owner with manager and FindVm bindings.
 0x00488BE0,th18::InterruptAnm,113,exact,100.00,anm-interrupt,Complete 113-byte owner with four link-resolved fields. Callback ABI is observed in the target.
+0x0041B430,th18::AnmVm::Reset,704,exact,100.00,anm-vm-reset,"Complete 704-byte linked contribution including the memset call. Retains pool index, draw layer, inherited position; reinitializes typed fields, matrices, timers and list nodes."

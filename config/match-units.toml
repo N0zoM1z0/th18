@@ -707,3 +707,19 @@ linkages = [
   { offset = 0x29, type = "DIR32", symbol = "?g_AnmInterruptCallbacks@th18@@3PAP6IXPAUAnmVm@1@H@ZA", target = 0x004B4308 },
   { offset = 0x53, type = "DIR32", symbol = "?g_AnmInterruptCallbacks@th18@@3PAP6IXPAUAnmVm@1@H@ZA", target = 0x004B4308 },
 ]
+
+[units.anm-vm-reset]
+artifact_kind = "linked-pe"
+source = "src/AnmVmReset.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?Reset@AnmVm@th18@@QAEXXZ"
+output_dir = "build/match/anm-vm-reset"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::AnmVm::Reset"]
+symbol = "?Reset@AnmVm@th18@@QAEXXZ"
+target_address = 0x0041B430
+size = 704
+linkages = [
+  { offset = 0x31, type = "REL32", symbol = "_memset", target = 0x0048F8F0 },
+]

@@ -20,6 +20,13 @@ struct FrameTimer {
         return g_TimerSpeedPointers[speedIndex];
     }
 
+    void Clear()
+    {
+        current = 0;
+        previous = -999999;
+        fraction = 0.0f;
+    }
+
     void Reset()
     {
         if (!(flags & 1)) {

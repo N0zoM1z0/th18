@@ -14,6 +14,14 @@ struct AnmVmNode {
     AnmVmNode* next;
     AnmVmNode* previous;
     AnmVmNode* unknown0C;
+
+    void Init(AnmVm* owner)
+    {
+        vm = owner;
+        next = NULL;
+        previous = NULL;
+        unknown0C = NULL;
+    }
 };
 
 struct AnmVmAnchorFlags {
@@ -36,7 +44,9 @@ struct AnmVmRenderFlags {
     unsigned int unknown8Flag : 1;
     unsigned int unknown9 : 5;
     unsigned int textNoOutline : 1;
-    unsigned int unknown15 : 3;
+    unsigned int unknown15 : 1;
+    unsigned int freezesWithWorld : 1;
+    unsigned int freezesAfterFirstRun : 1;
     unsigned int ignoreParentScale : 1;
     unsigned int unknown19 : 1;
     unsigned int coordinateMode : 2;
@@ -86,21 +96,35 @@ struct AnmVm {
     int interrupt; // +0x494
     unsigned char unknown498[0x4A0 - 0x498];
     short scriptId; // +0x4A0
-    unsigned char unknown4A2[0x4E4 - 0x4A2];
+    unsigned char unknown4A2[0x4D8 - 0x4A2];
+    float randomScaleOne; // +0x4D8
+    float randomScalePi;
+    int textureCycles;
     Vec3 positionOffset; // +0x4E4
     unsigned char unknown4F0[0x524 - 0x4F0];
-    struct Color {
-        unsigned char blue, green, red, alpha;
+    union Color {
+        D3DCOLOR packed;
+        struct {
+            unsigned char blue, green, red, alpha;
+        };
     };
     Color color, secondaryColor; // +0x524, +0x528
     unsigned char unknown52C[8];
-    AnmVmAnchorFlags anchorFlags; // +0x534
+    union {
+        AnmVmAnchorFlags anchorFlags; // +0x534
+        unsigned short anchorFlagsLow;
+    };
     AnmVmRenderFlags renderFlags; // +0x538
     unsigned char unknown53C[8];
     unsigned int id; // +0x544
-    unsigned char unknown548[0x594 - 0x548];
+    unsigned int poolIndex; // +0x548
+    FrameTimer scriptTime; // +0x54C
+    FrameTimer elapsedTime; // +0x560
+    AnmVmNode globalNode; // +0x574
+    AnmVmNode parentNode; // +0x584
     AnmVmNode childList; // +0x594
-    unsigned char unknown5A4[0x5BC - 0x5A4];
+    AnmVmNode deleteNode; // +0x5A4
+    unsigned char unknown5B4[8];
     AnmVm* transformParent; // +0x5BC
     AnmVm* parent; // +0x5C0
     unsigned char unknown5C4[0x5E0 - 0x5C4];
@@ -110,6 +134,7 @@ struct AnmVm {
     unsigned char unknown5FC[4];
     Vec3 combinedRotation; // +0x600
 
+    void Reset(); // 0x0041B430
     void EnableHierarchy(); // 0x00488EF0
     void DisableHierarchy(); // 0x00488F20
     AnmVm* FindChild(int script, int occurrence); // 0x004890B0
@@ -127,6 +152,10 @@ struct AnmVm {
 
 static_assert(sizeof(AnmVm) == 0x60C, "ANM VM extent");
 static_assert(offsetof(AnmVm, id) == 0x544, "ANM VM id");
+static_assert(offsetof(AnmVm, poolIndex) == 0x548, "ANM pool index");
+static_assert(offsetof(AnmVm, scriptTime) == 0x54C, "ANM script timer");
+static_assert(offsetof(AnmVm, globalNode) == 0x574, "ANM global node");
+static_assert(offsetof(AnmVm, deleteNode) == 0x5A4, "ANM delete node");
 static_assert(offsetof(AnmVm, childList) == 0x594, "ANM child list");
 static_assert(offsetof(AnmVm, anchorFlags) == 0x534, "ANM anchor flags offset");
 static_assert(offsetof(AnmVm, renderFlags) == 0x538, "ANM render flags offset");
