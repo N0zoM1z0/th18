@@ -626,6 +626,20 @@ owners have canonical entries and pass scoped replay.
 - The newly typed manager caches/offsets/tint and VM drawn corners
   preserve the existing offsets. Six related exact units passed.
 
+## Immediate primitive and line effect checkpoint
+
+- DrawTriangleStrip (0x00480F70) now compiles to 351/351 bytes
+  with 22 masked differences, improved from 281. Texture binding
+  register allocation is the remaining blocker.
+- DrawTriangleFan (0x004810D0) has a 305/313-byte candidate.
+- DrawCustomLines and InitializeCustomLines have 501/510 and
+  285/282-byte candidates; the latter establishes the typed
+  0x318 custom line state including its FrameTimer. Five related
+  existing exact units passed regression.
+- All four remain non-exact. Continue the actual render caller
+  chain and refine SubmitQuad rather than claiming equal size
+  as a match.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger

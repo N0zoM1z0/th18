@@ -179,6 +179,7 @@ struct AnmVm {
     int* ResolveIntOperand(int* operand, unsigned short variableMask, int unused); // 0x00478480
     void GetQuadCorners(Vec3* corners); // 0x00481D20
     float GetTimeSlowdown(); // 0x00405BB0
+    int DrawCustomLines(); // 0x00406090
     void UpdateStripVertices(); // 0x0047BEF0
     int RunScript(); // 0x00478580
     void Reset(); // 0x0041B430

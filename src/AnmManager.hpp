@@ -156,6 +156,8 @@ struct AnmManager {
     void DrawTextCentered(AnmVm* vm, D3DCOLOR color, D3DCOLOR shadow, int fontId,
                           int spacing, const char* format, ...); // 0x004873F0
 
+    int DrawTriangleStrip(AnmVm* vm, const SpriteVertex* vertices, int count); // 0x00480F70
+    int DrawTriangleFan(AnmVm* vm, const SpriteVertex* vertices, int count); // 0x004810D0
     int SubmitQuad(AnmVm* vm, unsigned int flags); // 0x0047DCE0
     int QueueSprite(const SpriteVertex* vertices); // 0x0047E800
     void ApplyRenderState(AnmVm* vm); // 0x0047D910

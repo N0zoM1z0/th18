@@ -1119,3 +1119,30 @@ and component arithmetic. The isolated graph is 2004 bytes, and the
 actual ApplyRenderState/FlushSprites/QueueSprite graph is 2256 bytes.
 Neither matches the original. All six selected existing exact ANM
 units replayed after the newly typed member offsets.
+
+### Immediate primitives and custom line state
+
+DrawTriangleStrip (0x00480F70) improves from a 346-byte candidate
+with 281 masked differences to 351 bytes with 22 differences,
+matching the original extent. Keeping independent visible,
+hierarchy-enabled and alpha checks recovers the native conditional
+sequence. Remaining differences are confined to texture binding
+and its register allocation; explicit file, texture, device and
+index local variants did not improve it. DrawTriangleFan at
+0x004810D0 is a 305/313-byte candidate. Both use real Direct3D
+primitive types and the recovered render-state method.
+
+DrawCustomLines (0x00406090, 501/510 bytes) uses the 20-byte
+untextured XYZRHW/color layout and the existing other-vertex
+buffer; its setup callback at 0x004062B0 (285/282 bytes)
+establishes the exact 0x318 custom-data extent: 64 XY points
+at +0, 64 packed colors at +0x200, initial angle at +0x300,
+FrameTimer at +0x304. The draw vertex count is timer.current
+at +0x308, not an independent counter. Both complete source
+candidates remain non-exact. All five selected existing ANM
+units passed cold replay after the layout changes.
+
+The RGB initialization variants tested earlier did not establish
+exactness; the previous typed BGR source is retained. This round
+prioritized the adjacent rendering pipeline once the 964-byte
+render-state match was established.
