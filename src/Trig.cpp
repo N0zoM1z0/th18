@@ -13,10 +13,10 @@ float Sin(float angle)
     return (float)sin((double)angle);
 }
 
-void PolarVector(Vec2* result, float angle, float length)
+void Vec3::SetPolar(float angle, float length)
 {
-    result->x = (float)(cos((double)angle) * length);
-    result->y = (float)(sin((double)angle) * length);
+    x = (float)(cos((double)angle) * length);
+    y = (float)(sin((double)angle) * length);
 }
 
 } // namespace th18

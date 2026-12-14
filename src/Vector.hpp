@@ -12,6 +12,8 @@ struct Vec2 {
 struct Vec3 {
     float x, y, z;
 
+    void SetPolar(float angle, float length); // 0x00404DD0
+
     Vec3& operator+=(const Vec3& rhs)
     {
         x += rhs.x;

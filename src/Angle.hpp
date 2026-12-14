@@ -15,6 +15,9 @@ struct Angle {
         return *this;
     }
 
+    Angle& operator=(float radians); // 0x00404D70
+    Angle& operator+=(float delta); // 0x00404D10
+
     Angle operator+(const Angle& other) const; // 0x0045E2A0
     Angle operator-(const Angle& other) const; // 0x00404C70
     Angle operator*(float factor) const; // 0x00461540

@@ -118,10 +118,10 @@ int __stdcall LineIntersection(float* outX, float* outY, float x1, float y1,
         return 0;
     }
 
-    Vec2 direction;
+    Vec3 direction;
     float slope1, intercept1;
     int vertical1;
-    PolarVector(&direction, angle1, 10.0f);
+    direction.SetPolar(angle1, 10.0f);
     if (fabsf(direction.x) < 0.01f) {
         intercept1 = x1;
         slope1 = 0.0f;
@@ -133,7 +133,7 @@ int __stdcall LineIntersection(float* outX, float* outY, float x1, float y1,
     }
     float slope2, intercept2;
     int vertical2;
-    PolarVector(&direction, angle2, 10.0f);
+    direction.SetPolar(angle2, 10.0f);
     if (fabsf(direction.x) < 0.01f) {
         slope2 = 0.0f;
         vertical2 = 1;

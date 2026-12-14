@@ -1933,3 +1933,76 @@ linkages = [
   { offset = 0x66, type = "REL32", symbol = "_memcpy", target = 0x004914C0 },
   { offset = 0xFC, type = "REL32", symbol = "_free", target = 0x00491A3F },
 ]
+
+[units.angle-add-float]
+artifact_kind = "linked-pe"
+source = "src/MotionAngles.cpp"
+support_sources = ["src/PosVelUpdate.cpp", "src/PosVelStep.cpp"]
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?UpdateSecondaryFields@PosVel@th18@@QAEXXZ"
+output_dir = "build/match/motion-angle-graph"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::Angle::operator+="]
+symbol = "??YAngle@th18@@QAEAAU01@M@Z"
+target_address = 0x00404D10
+size = 88
+linkages = [
+  { offset = 0xA, type = "DIR32", symbol = "__real@40490fdb", target = 0x004B922C },
+  { offset = 0x16, type = "DIR32", symbol = "__real@40c90fdb", target = 0x004B9260 },
+  { offset = 0x35, type = "DIR32", symbol = "__real@c0490fdb", target = 0x004B9430 },
+]
+
+[units.angle-set-float]
+artifact_kind = "linked-pe"
+source = "src/MotionAngles.cpp"
+support_sources = ["src/PosVelUpdate.cpp", "src/PosVelStep.cpp"]
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?UpdateSecondaryFields@PosVel@th18@@QAEXXZ"
+output_dir = "build/match/motion-angle-graph"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::Angle::operator="]
+symbol = "??4Angle@th18@@QAEAAU01@M@Z"
+target_address = 0x00404D70
+size = 77
+linkages = [
+  { offset = 0x4, type = "DIR32", symbol = "__real@40490fdb", target = 0x004B922C },
+  { offset = 0x11, type = "DIR32", symbol = "__real@40c90fdb", target = 0x004B9260 },
+  { offset = 0x2C, type = "DIR32", symbol = "__real@c0490fdb", target = 0x004B9430 },
+]
+
+[units.angle-normalize]
+artifact_kind = "linked-pe"
+source = "src/MotionAngles.cpp"
+support_sources = ["src/PosVelUpdate.cpp", "src/PosVelStep.cpp"]
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?UpdateSecondaryFields@PosVel@th18@@QAEXXZ"
+output_dir = "build/match/motion-angle-graph"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::NormalizeAngle"]
+symbol = "?NormalizeAngle@th18@@YAMM@Z"
+target_address = 0x004028F0
+size = 71
+linkages = [
+  { offset = 0x4, type = "DIR32", symbol = "__real@40490fdb", target = 0x004B922C },
+  { offset = 0x11, type = "DIR32", symbol = "__real@40c90fdb", target = 0x004B9260 },
+  { offset = 0x2C, type = "DIR32", symbol = "__real@c0490fdb", target = 0x004B9430 },
+]
+
+[units.motion-step-center]
+artifact_kind = "linked-pe"
+source = "src/PosVelCenter.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?StepFromCenter@PosVel@th18@@QAEXXZ"
+output_dir = "build/match/motion-step-center"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::PosVel::StepFromCenter"]
+symbol = "?StepFromCenter@PosVel@th18@@QAEXXZ"
+target_address = 0x00402F90
+size = 29
+linkages = [
+  { offset = 0x19, type = "REL32", symbol = "?Step@PosVel@th18@@QAEXXZ", target = 0x00402CC0 },
+]

@@ -6,7 +6,6 @@ namespace th18 {
 
 float Cos(float angle); // 0x00404DF0
 float Sin(float angle); // 0x00404E10
-void PolarVector(Vec2* result, float angle, float length); // 0x00404DD0
 
 int __stdcall SegmentIntersection(float* outX, float* outY, float x1, float y1,
                                   float x2, float y2, float x3, float y3, float x4, float y4); // 0x004038A0
