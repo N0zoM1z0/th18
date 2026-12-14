@@ -1,0 +1,176 @@
+#include "AnmManager.hpp"
+#include "Supervisor.hpp"
+#include <math.h>
+
+namespace th18 {
+
+// The active render context's viewport begins at +0x10C.
+// The remainder of this object is not yet identified.
+struct AnmRenderContext {
+    unsigned char unknown000[0x10C];
+    D3DVIEWPORT9 viewport;
+};
+extern AnmRenderContext* g_AnmRenderContext; // 0x004CD5DC
+extern SpriteVertex g_AnmQuad[4]; // 0x00570520
+
+namespace {
+
+inline unsigned char MultiplyChannel(unsigned char channel, unsigned char multiplier)
+{
+    unsigned int product = (unsigned int)channel * multiplier >> 7;
+    return (unsigned char)(product > 255 ? 255 : product);
+}
+
+inline AnmVm::Color MultiplyColor(AnmVm::Color color, AnmVm::Color multiplier)
+{
+    color.red = MultiplyChannel(color.red, multiplier.red);
+    color.green = MultiplyChannel(color.green, multiplier.green);
+    color.blue = MultiplyChannel(color.blue, multiplier.blue);
+    color.alpha = MultiplyChannel(color.alpha, multiplier.alpha);
+    return color;
+}
+
+inline AnmVm::Color CombineColors(AnmVm::Color first, AnmVm::Color second)
+{
+    first.red = (unsigned int)first.red * second.red / 255;
+    first.green = (unsigned int)first.green * second.green / 255;
+    first.blue = (unsigned int)first.blue * second.blue / 255;
+    first.alpha = (unsigned int)first.alpha * second.alpha / 255;
+    return first;
+}
+
+inline float Min(float a, float b) { return a < b ? a : b; }
+inline float Max(float a, float b) { return a > b ? a : b; }
+
+// The original uses the current floating-point rounding mode (frndint)
+// rather than truncation or half-away-from-zero rounding.
+inline float SnapPixel(float value)
+{
+    return (float)nearbyint((double)value) - 0.5f;
+}
+
+} // namespace
+
+int AnmManager::SubmitQuad(AnmVm* vm, unsigned int flags)
+{
+    for (int i = 0; i < 4; ++i) {
+        g_AnmQuad[i].x += drawOffset.x;
+        g_AnmQuad[i].y += drawOffset.y;
+    }
+    for (int i = 0; i < 4; ++i) {
+        g_AnmQuad[i].x += viewportOffset.x;
+        g_AnmQuad[i].y += viewportOffset.y;
+    }
+
+    if (flags & 1) {
+        float left = SnapPixel(g_AnmQuad[0].x);
+        float right = SnapPixel(g_AnmQuad[1].x);
+        float top = SnapPixel(g_AnmQuad[0].y);
+        float bottom = SnapPixel(g_AnmQuad[2].y);
+        g_AnmQuad[2].y = g_AnmQuad[3].y = bottom;
+        g_AnmQuad[0].y = g_AnmQuad[1].y = top;
+        g_AnmQuad[1].x = g_AnmQuad[3].x = right;
+        g_AnmQuad[0].x = g_AnmQuad[2].x = left;
+    }
+    for (int i = 0; i < 4; ++i) {
+        vm->drawnCorners[i].x = g_AnmQuad[i].x;
+        vm->drawnCorners[i].y = g_AnmQuad[i].y;
+        vm->drawnCorners[i].z = g_AnmQuad[i].z;
+    }
+
+    g_AnmQuad[0].u = vm->spriteUvs[0].x + vm->uvScroll.x;
+    g_AnmQuad[0].v = vm->spriteUvs[0].y + vm->uvScroll.y;
+    g_AnmQuad[1].u = (vm->spriteUvs[1].x - vm->spriteUvs[0].x) * vm->uvScale.x
+                    + (vm->spriteUvs[0].x + vm->uvScroll.x);
+    g_AnmQuad[1].v = vm->spriteUvs[1].y + vm->uvScroll.y;
+    g_AnmQuad[2].u = vm->spriteUvs[2].x + vm->uvScroll.x;
+    g_AnmQuad[2].v = (vm->spriteUvs[2].y - vm->spriteUvs[0].y) * vm->uvScale.y
+                    + (vm->spriteUvs[0].y + vm->uvScroll.y);
+    g_AnmQuad[3].u = (vm->spriteUvs[3].x - vm->spriteUvs[2].x) * vm->uvScale.x
+                    + (vm->spriteUvs[2].x + vm->uvScroll.x);
+    g_AnmQuad[3].v = (vm->spriteUvs[3].y - vm->spriteUvs[1].y) * vm->uvScale.y
+                    + (vm->spriteUvs[1].y + vm->uvScroll.y);
+
+    const D3DVIEWPORT9& viewport = g_AnmRenderContext->viewport;
+    if (Max(g_AnmQuad[3].x, Max(g_AnmQuad[2].x, Max(g_AnmQuad[0].x, g_AnmQuad[1].x))) < (float)viewport.X) {
+        return 0;
+    }
+    if (Max(g_AnmQuad[3].y, Max(g_AnmQuad[2].y, Max(g_AnmQuad[0].y, g_AnmQuad[1].y))) < (float)viewport.Y) {
+        return 0;
+    }
+    if (Min(g_AnmQuad[3].x, Min(g_AnmQuad[2].x, Min(g_AnmQuad[0].x, g_AnmQuad[1].x))) > (float)(viewport.X + viewport.Width)) {
+        return 0;
+    }
+    if (Min(g_AnmQuad[3].y, Min(g_AnmQuad[2].y, Min(g_AnmQuad[0].y, g_AnmQuad[1].y))) > (float)(viewport.Y + viewport.Height)) {
+        return 0;
+    }
+
+    int textureId = g_AnmManager->loaded[vm->spriteAnmSlot]->sprites[vm->spriteId].textureId;
+    if (boundTextureId != textureId) {
+        boundTextureId = textureId;
+        FlushSprites();
+        g_Supervisor.device->SetTexture(0, loaded[boundTextureId >> 8]->textures[boundTextureId & 0xff].texture);
+    }
+    if (vertexMode != 1) {
+        FlushSprites();
+        vertexMode = 1;
+    }
+
+    if (!(flags & 2)) {
+        unsigned int colorMode = (vm->anchorFlagsRaw >> 17) & 7;
+        switch (colorMode) {
+        case 0:
+        case 1: {
+            AnmVm::Color color = colorMode == 0 ? vm->color : vm->secondaryColor;
+            if ((vm->renderFlagsRaw & 0x08000000) && vm->parent) {
+                color = MultiplyColor(color, vm->parent->composedColor);
+            }
+            vm->composedColor = color;
+            if (tintEnabled) {
+                color = MultiplyColor(color, tint);
+            }
+            g_AnmQuad[0].diffuse = color.packed;
+            g_AnmQuad[3].diffuse = color.packed;
+            g_AnmQuad[1].diffuse = g_AnmQuad[3].diffuse;
+            g_AnmQuad[2].diffuse = g_AnmQuad[0].diffuse;
+            break;
+        }
+        case 2:
+        case 3: {
+            AnmVm::Color top = vm->color;
+            AnmVm::Color bottom = vm->secondaryColor;
+            if (tintEnabled) {
+                top = MultiplyColor(top, tint);
+                bottom = MultiplyColor(bottom, tint);
+            }
+            g_AnmQuad[0].diffuse = g_AnmQuad[1].diffuse = top.packed;
+            g_AnmQuad[2].diffuse = g_AnmQuad[3].diffuse = bottom.packed;
+            if (colorMode == 2) {
+                g_AnmQuad[1].diffuse = g_AnmQuad[3].diffuse;
+                g_AnmQuad[2].diffuse = g_AnmQuad[0].diffuse;
+            }
+            break;
+        }
+        case 4: {
+            AnmVm::Color color = CombineColors(vm->color, vm->secondaryColor);
+            if ((vm->renderFlagsRaw & 0x08000000) && vm->parent) {
+                color = MultiplyColor(color, vm->parent->composedColor);
+            }
+            vm->composedColor = color;
+            if (tintEnabled) {
+                color = MultiplyColor(color, tint);
+            }
+            g_AnmQuad[0].diffuse = g_AnmQuad[3].diffuse = color.packed;
+            g_AnmQuad[1].diffuse = g_AnmQuad[3].diffuse;
+            g_AnmQuad[2].diffuse = g_AnmQuad[0].diffuse;
+            break;
+        }
+        }
+    }
+
+    ApplyRenderState(vm);
+    QueueSprite(g_AnmQuad);
+    return 0;
+}
+
+} // namespace th18

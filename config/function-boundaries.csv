@@ -1308,7 +1308,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0047D8D0,0x0047D8E9,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0047D8F0,0x0047D902,reviewed,high,anm-script-access-0x0047D8F0-2026-12-14,Complete 19-byte instruction extent through return.
 0x0047D910,0x0047DCD3,reviewed,high,anm-render-state-2026-12-14,"923-byte instruction body, one compiler alignment byte and 40-byte jump table."
-0x0047DCE0,0x0047E6C3,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x0047DCE0,0x0047E6C3,reviewed,high,anm-submit-quad-2026-12-14,2532-byte original inventory extent including natural alignment before five 32-bit switch targets; 2552-byte linked comparison.
 0x0047E6E0,0x0047E725,reviewed,high,anm-reset-batches-2026-12-14,Dense decode 70/70 ending in ret; subsequent int3 alignment.
 0x0047E730,0x0047E7FC,reviewed,high,anm-flush-sprites-2026-12-14,Dense decode 205/205 ending in ret; Ghidra records 37 callers including ProcessCaptures.
 0x0047E800,0x0047E8E4,reviewed,high,anm-queue-sprite-2026-12-14,Dense decode 229/229 ending in ret; subsequent int3 alignment.

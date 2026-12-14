@@ -1095,3 +1095,27 @@ Use named D3D render/sampler constants. Mode 6 precedes mode 5 in
 the natural switch source, which gives the exact original layout.
 Both strict scoped replays matched all 46 fields, including local
 switch targets. Four existing relevant exact units also replayed.
+
+### ANM quad submission
+
+SubmitQuad at 0x0047DCE0 has a complete natural C++ candidate covering
+the 2532-byte native instruction/alignment extent and five switch
+targets (2552-byte linked comparison). Scratch vertices at 0x00570520
+have the existing 28-byte SpriteVertex layout. The manager adds offsets
+at +0xD0/+0xD8; the VM retains four drawn XYZ corners at +0x4F0.
+Pixel snapping follows the original current-rounding-mode operation
+minus 0.5. The original uses x87 frndint; the candidate uses nearbyint.
+The viewport fields at +0x10C of the context pointer at 0x004CD5DC
+are provisionally modeled as D3DVIEWPORT9. Texture IDs are read from the
+loaded sprite entry, split into slot and low-byte texture index, and
+cached at manager+0x3120E04. Vertex mode is cached at +0x3120E0A.
+
+Modes 0/1 select one color, 2/3 assign horizontal/vertical gradients,
+and 4 multiplies the two VM colors with division by 255. Parent
+modulation for modes 0/1/4 uses the parent's composed color at +0x52C;
+the manager tint at +0x39724B0 uses saturated per-channel multiplication
+shifted by seven. The current candidate uses ordinary named structs
+and component arithmetic. The isolated graph is 2004 bytes, and the
+actual ApplyRenderState/FlushSprites/QueueSprite graph is 2256 bytes.
+Neither matches the original. All six selected existing exact ANM
+units replayed after the newly typed member offsets.

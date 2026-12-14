@@ -108,7 +108,9 @@ struct AnmManager {
     unsigned char unknown00000C4[4];
     int renderStateCalls; // +0xC8
     int spriteDrawCalls; // +0xCC
-    unsigned char unknown00000D0[0xE4 - 0xD0];
+    Vec2 drawOffset; // +0xD0
+    Vec2 viewportOffset; // +0xD8
+    unsigned char unknown00000E0[4];
     AnmVm fallbackVm; // +0xE4, used when an animation handle cannot be resolved
     AnmVmNode* dynamicList; // +0x6F0
     AnmVmNode* dynamicListTail; // +0x6F4
@@ -119,9 +121,12 @@ struct AnmManager {
     AnmFreeNode freeListHead; // +0x3120718
     unsigned char unknown3120728[4];
     AnmLoaded* loaded[33]; // +0x312072C, at least slots 0..32 are used
-    unsigned char unknown31207B0[0x3120E08 - 0x31207B0];
+    unsigned char unknown31207B0[0x3120E04 - 0x31207B0];
+    int boundTextureId; // +0x3120E04
     unsigned char blendMode; // +0x3120E08
-    unsigned char unknown3120E09[5];
+    unsigned char unknown3120E09;
+    unsigned char vertexMode; // +0x3120E0A
+    unsigned char unknown3120E0B[3];
     unsigned char pointFilter; // +0x3120E0E
     unsigned char textureStageMode; // +0x3120E0F
     unsigned char addressU; // +0x3120E10
@@ -137,6 +142,8 @@ struct AnmManager {
     void* otherBatchVertices; // +0x3960E80
     unsigned char unknown3960E84[0x39724AC - 0x3960E84];
     unsigned int lastDiscriminator; // +0x39724AC
+    AnmVm::Color tint; // +0x39724B0
+    int tintEnabled; // +0x39724B4
 
     AnmVm* FindVm(unsigned int id); // 0x00488B40
     int ReleaseVm(AnmVm* vm); // 0x004885D0
@@ -149,11 +156,14 @@ struct AnmManager {
     void DrawTextCentered(AnmVm* vm, D3DCOLOR color, D3DCOLOR shadow, int fontId,
                           int spacing, const char* format, ...); // 0x004873F0
 
+    int SubmitQuad(AnmVm* vm, unsigned int flags); // 0x0047DCE0
     int QueueSprite(const SpriteVertex* vertices); // 0x0047E800
     void ApplyRenderState(AnmVm* vm); // 0x0047D910
     void FlushSprites(); // 0x0047E730
 };
 
+static_assert(offsetof(AnmManager, tint) == 0x39724B0, "Render tint");
+static_assert(offsetof(AnmManager, boundTextureId) == 0x3120E04, "Cached texture ID");
 static_assert(offsetof(AnmManager, blendMode) == 0x3120E08, "Cached blend mode");
 static_assert(offsetof(AnmManager, addressV) == 0x3120E11, "Cached V addressing mode");
 static_assert(offsetof(AnmManager, fallbackVm) == 0xE4, "ANM fallback VM");

@@ -121,7 +121,7 @@ struct AnmVm {
     float randomScalePi;
     int textureCycles;
     Vec3 positionOffset; // +0x4E4
-    unsigned char unknown4F0[0x520 - 0x4F0];
+    Vec3 drawnCorners[4]; // +0x4F0
     int createMode; // +0x520
     union Color {
         D3DCOLOR packed;
@@ -130,7 +130,8 @@ struct AnmVm {
         };
     };
     Color color, secondaryColor; // +0x524, +0x528
-    unsigned char unknown52C[8];
+    Color composedColor; // +0x52C
+    unsigned char unknown530[4];
     union {
         AnmVmAnchorFlags anchorFlags; // +0x534
         unsigned int anchorFlagsRaw;
@@ -203,6 +204,8 @@ struct AnmVm {
     Vec3* TransformPosition(Vec3* result); // 0x004063D0
 };
 
+static_assert(offsetof(AnmVm, drawnCorners) == 0x4F0, "Cached drawn corners");
+static_assert(offsetof(AnmVm, composedColor) == 0x52C, "Composed color");
 static_assert(sizeof(AnmVm) == 0x60C, "ANM VM extent");
 static_assert(offsetof(AnmVm, id) == 0x544, "ANM VM id");
 static_assert(offsetof(AnmVm, poolIndex) == 0x548, "ANM pool index");

@@ -613,6 +613,19 @@ owners have canonical entries and pass scoped replay.
 - CreateFromVm still has eight masked differences; several equivalent
   source forms did not improve it. Keep the best candidate.
 
+## Render state and quad submission checkpoint
+
+- ApplyRenderState (0x0047D910) is exact, 964 bytes including
+  the ten-entry switch table, 46 fields and two strict cold replays.
+- SubmitQuad (0x0047DCE0, 2552-byte complete comparison extent)
+  is a compiled 2004-byte candidate; real render-state/batch
+  support produces 2256 bytes. Full viewport rejection, texture
+  binding, color modulation and quad queue path represented.
+  Current-rounding-mode pixel snapping, color local scheduling
+  and render-context ownership still need work. No exact credit.
+- The newly typed manager caches/offsets/tint and VM drawn corners
+  preserve the existing offsets. Six related exact units passed.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger
