@@ -1403,3 +1403,29 @@ node initialization, but is still 237/267 bytes: its native GS frame
 contains additional unexplained locals. No synthetic stack allocation
 was added. The related four units passed regression and the new owner
 passed a second scoped cold replay.
+
+### Resource wait and generic VM construction
+
+PreloadFile (0x004867E0) allocates and clears a 0x13C-byte
+AnmLoaded, writes the manager slot and calls the actual Preload.
+Its isolated and actual preload graph produce 151/157 bytes;
+normal new/memset scheduling eliminates the redundant initial slot
+clear. LoadFile (0x00486880) returns a cached entry or initiates
+the incremental load, then waits until step zero or the
+Supervisor+0x834 state has bits 0x180. The original disabled trace
+entry 0x00489590 immediately returns. AnmLoadDiagnostic represents
+this behavior in ordinary C++ without exact credit. The separate
+wait owner is 150/147 bytes; actual load/preload/trace support
+inlines to 256. The native diagnostic retention and register
+preservation remain unresolved.
+
+CreateVm at 0x00488770 is the general VM creation entry used by
+the six call sites around 0x00431000. It takes script, position,
+angle, layer, mode and optional VM result; mode bits 1/2/4/8
+control coordinate translation, list selection and preservation
+of inherited position. The coordinate adjustment is +320/+16.
+Overlay insertion clears the freeze-mode bits. The 364/383-byte
+natural candidate and 1375-byte composed allocation/list/script
+graph are not exact. The typed scratch VM arrays and Supervisor
+wait state preserve existing offsets. Ten selected exact units
+passed scoped regression.

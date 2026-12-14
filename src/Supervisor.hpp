@@ -17,7 +17,9 @@ struct Supervisor {
     IDirect3DSurface9* backBuffer; // +0x1B4
     unsigned char unknown1B8[0x25C - 0x1B8];
     AnmRenderContext cameras[4]; // +0x25C
-    unsigned char unknown7EC[0xB28 - 0x7EC];
+    unsigned char unknown7EC[0x834 - 0x7EC];
+    unsigned int resourceWaitFlags; // +0x834
+    unsigned char unknown838[0xB28 - 0x838];
     int fogEnabled; // +0xB28
     int zWriteEnabled; // +0xB2C
 
@@ -29,6 +31,7 @@ struct Supervisor {
 };
 
 static_assert(offsetof(Supervisor, cameras) == 0x25C, "Camera array");
+static_assert(offsetof(Supervisor, resourceWaitFlags) == 0x834, "Resource wait flags");
 static_assert(offsetof(Supervisor, zWriteEnabled) == 0xB2C, "Z-write cache");
 static_assert(offsetof(Supervisor, presentParameters) == 0xF4, "Presentation parameter offset");
 static_assert(offsetof(Supervisor, backBuffer) == 0x1B4, "Back buffer offset");

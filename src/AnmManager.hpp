@@ -83,6 +83,7 @@ struct AnmLoaded {
     void* unknown138; // +0x138
     int Preload(const char* path); // 0x004865B0
 
+    AnmId CreateVm(int script, const Vec3* position, float angle, int layer, int mode, AnmVm** result); // 0x00488770
     AnmId CreateChild(int script, AnmVm* parent, int mode); // 0x004888F0
     AnmId CreateFromVm(int script, AnmVm* source, int unused); // 0x00488A40
     AnmInstruction* GetScript(int script); // 0x0047D8F0

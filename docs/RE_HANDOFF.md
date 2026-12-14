@@ -724,6 +724,22 @@ owners have canonical entries and pass scoped replay.
 - The earlier DrawWorldStrip 1302-byte/57-difference frontier
   and CreateFromVm 246-byte/8-difference frontier remain open.
 
+## ANM frame traversal and generic load checkpoint
+
+- QueueVmRelease (0x00488110, 265 bytes) and TickOverlay
+  (0x00487FE0, 301 bytes) are exact after two scoped replays.
+  TickOverlay uses real recursive release, interpreter and
+  ReleaseVm support. TickWorld is 237/267 bytes; the larger GS
+  frame is unresolved. DrawLayer is 236/238 isolated, not exact.
+- PreloadFile and LoadFile have 151/157 and 150/147-byte isolated
+  candidates. The native disabled trace behavior is represented
+  without exact credit. The Supervisor wait flags are +0x834.
+- General CreateVm at 0x00488770 has a 364/383-byte candidate;
+  actual allocation/list/script graph expands to 1375 bytes.
+- The 1018-byte LoadFileEntry aggregate-copy experiments did not
+  improve the prior candidate. Continue the resource/VM graph and
+  the large ANM draw/interpreter candidates with scoped replay.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger
