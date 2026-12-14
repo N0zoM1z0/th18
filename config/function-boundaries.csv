@@ -1397,14 +1397,14 @@ address,span_end,state,confidence,evidence_id,notes
 0x00489E60,0x00489E85,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00489E90,0x0048A0D0,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0048A0E0,0x0048A192,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x0048A1A0,0x0048A43B,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x0048A1A0,0x0048A43B,reviewed,high,sound-stream-0x0048A1A0-2026-12-14,Complete 668-byte instruction extent including return paths.
 0x0048A440,0x0048A597,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x0048A5A0,0x0048A611,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x0048A5A0,0x0048A611,reviewed,high,sound-stream-0x0048A5A0-2026-12-14,Complete 114-byte instruction extent including return paths.
 0x0048A620,0x0048A69F,reviewed,high,sound-bgm-0x0048A620-2026-12-14,Complete 128-byte instruction extent including cleanup and return paths.
 0x0048A6A0,0x0048A6F9,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0048A700,0x0048A72B,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0048A730,0x0048AAB3,reviewed,high,sound-stream-0x0048A730-2026-12-14,Complete 900-byte instruction extent including return paths.
-0x0048AAC0,0x0048AB9F,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x0048AAC0,0x0048AB9F,reviewed,high,sound-stream-0x0048AAC0-2026-12-14,Complete 224-byte instruction extent including return paths.
 0x0048ABA0,0x0048ACB8,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0048ACC0,0x0048ADB3,reviewed,high,sound-stream-0x0048ACC0-2026-12-14,Complete 244-byte instruction extent including return paths.
 0x0048ADC0,0x0048AE48,provisional,unknown,ghidra-12.1.3-initial-inventory,

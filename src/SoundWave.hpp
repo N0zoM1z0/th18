@@ -78,6 +78,7 @@ struct BgmStream {
     int updating;
 
     HRESULT FillBuffer(IDirectSoundBuffer* buffer, int loop, DWORD offset); // 0x0048A1A0
+    HRESULT SetVolume(LONG volume); // 0x0048A5A0
     HRESULT Rewind(DWORD offset); // 0x0048AAC0
     HRESULT Reset(int closeFile); // 0x0048A620
     HRESULT Update(BgmStream* stream); // 0x0048A730
@@ -122,6 +123,9 @@ struct SoundManager {
     DWORD bgmArchiveOffset;
     unsigned char unknown5718[0xC];
     int loaderState;
+    unsigned char unknown5728[8];
+    int bgmVolume;
+    int soundVolume;
 
     void StopBgmThread(); // 0x00476B40
     int FindBgmEntry(const char* filename); // 0x00476890
@@ -151,6 +155,7 @@ static_assert(offsetof(SoundManager, bgmFileNames) == 0x4604, "BGM cache names")
 static_assert(offsetof(SoundManager, bgmArchivePath) == 0x5604, "BGM archive path");
 static_assert(offsetof(SoundManager, stream) == 0x5704, "BGM stream");
 static_assert(offsetof(SoundManager, streamEvent) == 0x570C, "BGM stream event");
+static_assert(offsetof(SoundManager, bgmVolume) == 0x5730, "BGM volume");
 static_assert(offsetof(SoundManager, loaderState) == 0x5724, "Sound loader state");
 
 extern SoundManager g_SoundManager; // 0x0056AD80

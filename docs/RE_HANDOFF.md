@@ -407,6 +407,17 @@ owners have canonical entries and pass scoped replay.
 - The shared inline reader in SoundBgmRead.hpp also supports the
   next 668-byte initial-fill owner at 0x0048A1A0.
 
+## Initial fill, rewind and volume checkpoint
+
+- BgmStream::Rewind (0x0048AAC0, 224 bytes, three fields) passes two
+  scoped canonical replays. The real fill/seek graph is five masked
+  bytes away, not composed-exact.
+- BgmStream::FillBuffer (0x0048A1A0, 670/668-byte candidate) and
+  SetVolume (0x0048A5A0, 111/114-byte candidate) have complete
+  natural source. The former shares both inline PCM read paths with
+  Update and preserves restore, initial seek, loop, silence and unlock.
+- All seven affected exact sound units passed scoped replay.
+
 ## Next useful work
 
 1. **Whole-program inlining.** Read "Inlining depends on the whole program" in

@@ -705,3 +705,20 @@ this odd behavior is preserved rather than silently repaired.
 The stream tracks play cursor, cumulative played bytes and ring write
 offset at +0x88/+0x8C/+0x90, silence at +0x98 and notification
 size at +0x9C. Product/runtime verification is still open.
+
+The initial buffer fill at 0x0048A1A0 has a 670/668-byte compiled
+candidate with the shared PCM reader. It restores lost buffers, locks
+the entire region, seeks, reads, loops if requested, or fills unread
+PCM with 0x80 (8-bit) or zero (other formats). The original does not
+propagate the initial Seek result. The reader's first and second
+inlined paths remain codegen work. Rewind (0x0048AAC0) is exact in
+the isolated 224-byte graph; linking both actual fill and seek sources
+leaves five masked differences at offsets 0x94..0x98.
+
+The volume setting at manager+0x5730 (0x005704B0) is a percentage:
+the applied attenuation factor is 1 - (1 - percent/100)^2,
+scaling (volume + 5000), truncating, then subtracting 5000;
+zero percent sets DSBVOLUME_MIN (-10000). The 111/114-byte
+SetVolume candidate has branch and register scheduling differences.
+All five direct call sites discard its return, so the return type
+is provisional.
