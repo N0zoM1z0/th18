@@ -49,3 +49,6 @@ address,name,size,status,match_percent,unit,evidence
 0x004414C0,th18::GuiDialogue::Show,514,exact,100.00,gui-dialogue-show,Complete 514-byte owner and 21 resolved fields with real ANM handle lookup and recursive hierarchy source.
 0x00463350,th18::CharacterScores::Initialize,800,exact,100.00,score-character-init,Complete 800-byte linked contribution and 22 link-resolved fields. Default scores across six difficulties and 97 spell records; name literal verified at 0x004B71C4.
 0x00463670,th18::ScoreStatus::Initialize,340,exact,100.00,score-status-init,"Complete 340-byte linked contribution with 20 link-resolved fields. Definition table extent, fallback flag and name literal checked against target."
+0x00463060,th18::ReplayChunk::AppendFrame,78,exact,100.00,replay-append-frame,Complete 78-byte owner; signed pointer difference and integer result reproduce target.
+0x004630B0,th18::GameState::SetMode,41,exact,100.00,game-set-mode,Complete 41-byte owner.
+0x00463180,th18::ReplayManager::FreeChunks,111,exact,100.00,replay-free-chunks,Complete 111-byte owner and sized delete linkage.

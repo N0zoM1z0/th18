@@ -1148,3 +1148,49 @@ linkages = [
   { offset = 0x13A, type = "DIR32", symbol = "?g_CriticalSections@th18@@3UCriticalSectionTable@1@A", target = 0x00521660, addend = 0x15A },
   { offset = 0x141, type = "DIR32", symbol = "?g_ReplayRng@th18@@3URng@1@A", target = 0x004CF288 },
 ]
+
+[units.replay-append-frame]
+artifact_kind = "linked-pe"
+source = "src/ReplayChunks.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?AppendFrame@ReplayChunk@th18@@QAEHGGG@Z"
+output_dir = "build/match/replay-append-frame"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::ReplayChunk::AppendFrame"]
+symbol = "?AppendFrame@ReplayChunk@th18@@QAEHGGG@Z"
+target_address = 0x00463060
+size = 78
+linkages = [
+]
+
+[units.game-set-mode]
+artifact_kind = "linked-pe"
+source = "src/ReplayChunks.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?SetMode@GameState@th18@@QAEXI@Z"
+output_dir = "build/match/game-set-mode"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::GameState::SetMode"]
+symbol = "?SetMode@GameState@th18@@QAEXI@Z"
+target_address = 0x004630B0
+size = 41
+linkages = [
+]
+
+[units.replay-free-chunks]
+artifact_kind = "linked-pe"
+source = "src/ReplayChunks.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?FreeChunks@ReplayManager@th18@@QAEXH@Z"
+output_dir = "build/match/replay-free-chunks"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::ReplayManager::FreeChunks"]
+symbol = "?FreeChunks@ReplayManager@th18@@QAEXH@Z"
+target_address = 0x00463180
+size = 111
+linkages = [
+  { offset = 0x5D, type = "REL32", symbol = "??3@YAXPAXI@Z", target = 0x0048DCA1 },
+]

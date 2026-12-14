@@ -1103,10 +1103,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00462C50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00462D20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00462EA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00463060,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004630B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004630E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00463180,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00463060,authored_game,Replay,authored,high,r9-00463060-2026-12-14
+0x004630B0,authored_game,Replay,authored,high,r9-004630B0-2026-12-14
+0x004630E0,authored_game,Replay,authored,high,r9-004630E0-2026-12-14
+0x00463180,authored_game,Replay,authored,high,r9-00463180-2026-12-14
 0x00463250,authored_game,ScoreFile,authored,high,score-file-00463250-2026-12-14
 0x00463350,authored_game,ScoreFile,authored,high,canonical-score-character-init-2026-12-14
 0x00463670,authored_game,ScoreFile,authored,high,score-file-00463670-2026-12-14

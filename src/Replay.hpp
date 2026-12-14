@@ -1,0 +1,71 @@
+#pragma once
+
+#include <stddef.h>
+#include <string.h>
+
+namespace th18 {
+
+struct ReplayFrame {
+    unsigned short input;
+    unsigned short rising;
+    unsigned short falling;
+};
+struct ReplayChunk;
+struct ReplayChunkNode {
+    ReplayChunk* entry;
+    ReplayChunkNode* next;
+    ReplayChunkNode* previous;
+    ReplayChunkNode* alternate;
+
+    void Init(ReplayChunk* owner)
+    {
+        entry = owner;
+        next = 0;
+        previous = 0;
+        alternate = 0;
+    }
+};
+
+struct ReplayChunk {
+    ReplayFrame frames[900];
+    ReplayFrame* nextFrame;
+    unsigned char fpsSamples[30];
+    unsigned char unknown153A[0x18A0 - 0x153A];
+    unsigned char* nextFps;
+    ReplayChunkNode node;
+
+
+    int AppendFrame(unsigned short input, unsigned short rising, unsigned short falling); // 0x00463060
+};
+
+struct ReplayManager {
+    unsigned char unknown000[0x3C];
+    ReplayChunkNode chunksByStage[8];
+    ReplayChunkNode* currentChunk;
+    int chunkCount;
+
+    ReplayChunkNode* NewChunk(int stage); // 0x004630E0
+    void FreeChunks(int stage); // 0x00463180
+};
+
+static_assert(sizeof(ReplayChunk) == 0x18B4, "Replay chunk extent");
+static_assert(offsetof(ReplayChunk, nextFrame) == 0x1518, "Replay frame pointer");
+static_assert(offsetof(ReplayChunk, node) == 0x18A4, "Replay node offset");
+static_assert(offsetof(ReplayManager, chunkCount) == 0xC0, "Replay chunk count");
+
+struct GameState {
+    unsigned char unknown000[8];
+    union {
+        unsigned int flags;
+        struct {
+            unsigned int unknown0 : 4;
+            unsigned int mode : 2;
+            unsigned int unknown6 : 26;
+        };
+    };
+    unsigned char unknown00C[0x54 - 0xC];
+    int spellId;
+    void SetMode(unsigned int mode); // 0x004630B0
+};
+
+} // namespace th18
