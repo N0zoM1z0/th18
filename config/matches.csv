@@ -174,3 +174,4 @@ address,name,size,status,match_percent,unit,evidence
 0x00488250,th18::TickAnmOverlay,5,exact,100.00,anm-tick-overlay-callback,"Complete five-byte authored callback and one linkage, two scoped replays passed."
 0x00489320,th18::AllocateAnmVm,420,exact,100.00,anm-allocate-vm,"Complete 420-byte canonical contribution, four fields, real AnmVm lifetime support, local /Zc:throwingNew; two scoped cold replays passed."
 0x00401530,th18::CreateUpdateFunction,106,exact,100.00,update-create,Complete canonical contribution and operator-new linkage; two scoped strict cold replays passed.
+0x00483820,th18::AnmManager::AnmManager,5587,exact,100.00,anm-manager-ctor,"Complete canonical contribution; 170 verified linkages including the compiler static EH label, actual VM lifetime, two strict scoped cold replays passed."

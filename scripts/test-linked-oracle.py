@@ -61,6 +61,22 @@ def main() -> int:
         "short extent": mutate(lambda unit: unit.update(size=unit["size"] - 1)),
         "moved target": mutate(lambda unit: unit.update(target_address=unit["target_address"] + 0x10)),
     }
+    # A compiler EH label is not a public symbol. Its opt-in qualified
+    # linkage must reject missing qualification and incorrect producers.
+    for index, field in enumerate(base["units"][name]["linkages"]):
+        if "static_source" not in field:
+            continue
+        cases["unqualified static linkage"] = mutate(
+            lambda unit, i=index: unit["linkages"][i].pop("static_source"))
+        other_sources = [source for source in
+                         [base["units"][name]["source"],
+                          *base["units"][name].get("support_sources", [])]
+                         if source != field["static_source"]]
+        if other_sources:
+            cases["wrong static producer"] = mutate(
+                lambda unit, i=index, source=other_sources[0]:
+                unit["linkages"][i].update(static_source=source))
+        break
     failures = 0
     for label, manifest in cases.items():
         result = outcome(module, name, manifest)

@@ -10,13 +10,13 @@ struct UncoloredScreenVertex {
 };
 static_assert(sizeof(UncoloredScreenVertex) == 24, "Uncolored screen vertex stride");
 
-namespace {
-
 template<int Layer>
 int __fastcall DrawAnmLayer(void* argument)
 {
     return static_cast<AnmManager*>(argument)->DrawLayer(Layer);
 }
+
+namespace {
 
 inline UpdateFunction* MakeAnmCallback(AnmManager* manager, UpdateCallback callback)
 {
@@ -50,19 +50,27 @@ AnmManager::AnmManager()
     lastDiscriminator = 0;
     memset(this, 0, sizeof(*this));
 
-    g_AnmUncoloredQuad[3].rhw = g_AnmUncoloredQuad[2].rhw =
-        g_AnmUncoloredQuad[1].rhw = g_AnmUncoloredQuad[0].rhw = 1.0f;
-    g_AnmUncoloredQuad[0].u = g_AnmUncoloredQuad[0].v = 0.0f;
-    g_AnmUncoloredQuad[1].u = 1.0f; g_AnmUncoloredQuad[1].v = 0.0f;
-    g_AnmUncoloredQuad[2].u = 0.0f; g_AnmUncoloredQuad[2].v = 1.0f;
-    g_AnmUncoloredQuad[3].u = g_AnmUncoloredQuad[3].v = 1.0f;
+    g_AnmUncoloredQuad[0].rhw = g_AnmUncoloredQuad[1].rhw =
+        g_AnmUncoloredQuad[2].rhw = g_AnmUncoloredQuad[3].rhw = 1.0f;
+    g_AnmUncoloredQuad[0].u = 0.0f;
+    g_AnmUncoloredQuad[0].v = 0.0f;
+    g_AnmUncoloredQuad[1].u = 1.0f;
+    g_AnmUncoloredQuad[1].v = 0.0f;
+    g_AnmUncoloredQuad[2].u = 0.0f;
+    g_AnmUncoloredQuad[2].v = 1.0f;
+    g_AnmUncoloredQuad[3].u = 1.0f;
+    g_AnmUncoloredQuad[3].v = 1.0f;
 
-    g_AnmQuad[3].rhw = g_AnmQuad[2].rhw =
-        g_AnmQuad[1].rhw = g_AnmQuad[0].rhw = 1.0f;
-    g_AnmQuad[0].u = g_AnmQuad[0].v = 0.0f;
-    g_AnmQuad[1].u = 1.0f; g_AnmQuad[1].v = 0.0f;
-    g_AnmQuad[2].u = 0.0f; g_AnmQuad[2].v = 1.0f;
-    g_AnmQuad[3].u = g_AnmQuad[3].v = 1.0f;
+    g_AnmQuad[0].rhw = g_AnmQuad[1].rhw =
+        g_AnmQuad[2].rhw = g_AnmQuad[3].rhw = 1.0f;
+    g_AnmQuad[0].u = 0.0f;
+    g_AnmQuad[0].v = 0.0f;
+    g_AnmQuad[1].u = 1.0f;
+    g_AnmQuad[1].v = 0.0f;
+    g_AnmQuad[2].u = 0.0f;
+    g_AnmQuad[2].v = 1.0f;
+    g_AnmQuad[3].u = 1.0f;
+    g_AnmQuad[3].v = 1.0f;
 
     worldQuadBuffer = NULL;
     boundTextureId = -1;

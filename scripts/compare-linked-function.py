@@ -23,6 +23,7 @@ from linked_image import (
     linked_functions,
     map_publics,
     static_owner_selector,
+    static_linkage_address,
     verify_capstone,
 )
 from ltcg_link import ANCHOR_PREFIX
@@ -78,6 +79,7 @@ def expected_fields(unit: dict[str, object]) -> list[dict[str, object]]:
             "local": local,
             "target": int(raw["target"]),
             "addend": int(raw.get("addend", 0)),
+            "static_source": raw.get("static_source"),
         })
     return sorted(result, key=lambda row: (int(row["offset"]), str(row["type"])))
 
@@ -185,7 +187,14 @@ def compare_unit(name: str, manifest: dict[str, object] | None = None) -> dict[s
             linked_symbol = aliases.get(semantic, semantic)
             if semantic.startswith(ANCHOR_PREFIX):
                 raise ValueError("manifest cannot name a diagnostic anchor directly")
-            addresses = public_addresses.get(linked_symbol, set())
+            if field["static_source"] is not None:
+                if linked_symbol != semantic:
+                    raise ValueError("static linkage cannot use a diagnostic alias")
+                producer = match_units.expected_object(dict(unit, pdb_source=field["static_source"]))
+                addresses = {static_linkage_address(candidate_image, map_path, pdb_path,
+                                                    semantic, producer)}
+            else:
+                addresses = public_addresses.get(linked_symbol, set())
             if addresses != {resolved}:
                 raise ValueError(f"linked field {key!r} does not resolve uniquely through {semantic!r}: "
                                  f"publics={sorted(map(hex, addresses))} expected={resolved:#x}")

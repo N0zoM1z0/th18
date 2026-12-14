@@ -583,6 +583,52 @@ def _static_function(image: PEImage, publics: list[dict[str, object]],
     }
 
 
+def static_linkage_address(image: PEImage, map_path: Path, pdb_path: Path,
+                           symbol: str, expected_object: str) -> int:
+    """Resolve an exact static code label, including EH labels inside a contribution.
+
+    This is a linkage destination, not a claim of an independent PDB owner.
+    The producer object and executable containing contribution must agree.
+    """
+    statics = map_statics(map_path)
+    publics = map_publics(map_path)
+    matches = [row for row in statics if row["symbol"] == symbol]
+    if len(matches) != 1 or any(row["symbol"] == symbol for row in publics):
+        raise LinkedImageError("static linkage symbol is missing or ambiguous")
+    row = matches[0]
+    if _object_basename(row["object"]) != expected_object.lower() or "f" not in row["flags"]:
+        raise LinkedImageError("static linkage MAP owner is wrong or not code")
+    start = (int(row["section_number"]), int(row["section_offset"]))
+    if sum((r["section_number"], r["section_offset"]) == start
+           for r in publics + statics) != 1:
+        raise LinkedImageError("static linkage has a colliding MAP start")
+    pdb = pdb_section_contributions(pdb_path)
+    contributions = [c for c in pdb["contributions"]
+                     if c["section_number"] == start[0]
+                     and c["section_offset"] <= start[1] < c["section_offset"] + c["size"]]
+    if len(contributions) != 1:
+        raise LinkedImageError("static linkage lacks one containing PDB contribution")
+    contribution = contributions[0]
+    modules = [m for m in pdb["modules"] if _object_basename(m["object"]) == expected_object.lower()]
+    expected_path = _object_path(image.path.resolve().parent / expected_object)
+    if (len(modules) != 1 or modules[0]["index"] != contribution["module_index"]
+            or _object_path(modules[0]["object"]) != expected_path
+            or _object_path(contribution["object"]) != expected_path):
+        raise LinkedImageError("static linkage PDB owner is wrong or ambiguous")
+    if any(char in str(row["object"]) for char in ("/", "\\", ":")):
+        if _object_path(row["object"]) != expected_path:
+            raise LinkedImageError("static linkage MAP object leaves its producer directory")
+    section = image.section(start[0])
+    required = IMAGE_SCN_CNT_CODE | IMAGE_SCN_MEM_EXECUTE
+    if (int(contribution["characteristics"]) & required != required
+            or section.characteristics & required != required):
+        raise LinkedImageError("static linkage is not executable code")
+    address = image.image_base + section.rva + start[1]
+    if int(row["address"]) != address:
+        raise LinkedImageError("static linkage MAP address disagrees with PE")
+    return address
+
+
 def linked_code_fields(
     image: PEImage,
     publics: list[dict[str, object]],

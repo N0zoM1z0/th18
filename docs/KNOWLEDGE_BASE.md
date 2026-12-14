@@ -1576,3 +1576,35 @@ each is 171 bytes with one differing register operand at offset 0x5E,
 down from twelve. Two cold replays of the factory passed, and both
 existing update traversal owners replayed. The registration routines
 are not yet exact.
+
+### Complete manager constructor
+
+AnmManager::AnmManager (0x00483820) now matches all 5587 bytes
+with the actual AnmVm lifetime support and per-unit /Zc:throwingNew.
+Initializing the three UpdateFunction callback pointers in the
+member initializer list resolves the last 46 masked differences.
+The original writes the four RHW members in descending vertex order
+and writes U before V; the preceding masked candidate had reversed
+some of those accesses. The actual aggregate member addends now
+bind consistently to the two global quads at 0x005704C0/0x00570520.
+The DrawAnmLayer template uses namespace linkage, allowing every
+callback destination to resolve by its actual symbol rather than
+a nearest preceding public.
+
+The original EH field points to 0x004AC5B2. The corresponding
+compiler-generated label __ehhandler$??0AnmManager@th18@@QAE@XZ
+is static and lies within an executable PDB contribution of the
+manager object, not an independently owned function. The previous
+public-only diagnostic gave a misleading nearby symbol. The
+comparator now supports an opt-in static_source for DIR32 fields:
+the exact static MAP label must be unique, owned by the specified
+producer object and contained in its unique executable PDB
+contribution. Public, local and complete-extent checks are unchanged.
+The field has no arbitrary addend. Wrong producer, wrong label,
+missing qualification, shifted target, changed addend, missing
+field and shortened extent were rejected or mismatched in the
+actual constructor graph. Two cold builds verified all 170 fields.
+The implicit pool constructor shares this build graph and still
+matches. This establishes the constructor's code contribution,
+not independent matches for its EH funclets or complete runtime
+closure.

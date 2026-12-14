@@ -80,6 +80,12 @@ def validate_fields(name: str, unit: dict[str, object], size: int) -> None:
                 raise ValueError(f"unit {name!r} local fields cannot name a symbol/addend")
         elif not isinstance(symbol, str) or not symbol or symbol.startswith(ANCHOR_PREFIX):
             raise ValueError(f"unit {name!r} has an invalid linkage symbol")
+        if "static_source" in field:
+            source = field["static_source"]
+            if (local or kind != "DIR32" or int(field.get("addend", 0))
+                    or not isinstance(source, str)
+                    or source not in [unit["source"], *unit.get("support_sources", [])]):
+                raise ValueError(f"unit {name!r} has an invalid static linkage source")
         target = int(field["target"])
         addend = int(field.get("addend", 0))
         if not 0 <= target <= 0xFFFFFFFF or not -0x80000000 <= addend <= 0x7FFFFFFF:

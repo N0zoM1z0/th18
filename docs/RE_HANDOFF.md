@@ -797,6 +797,24 @@ owners have canonical entries and pass scoped replay.
   scheduling investigation; the native first-loop destructor
   inlining and generated destructor tail calls remain open.
 
+## Complete manager constructor checkpoint
+
+- AnmManager::AnmManager (0x00483820, 5587 bytes, 170 fields)
+  is now exact in the actual VM lifetime /Zc:throwingNew graph.
+  UpdateFunction's callback member initializers fix the last
+  46 masked differences; corrected scratch vertex write order
+  and public template callback names establish real linkages.
+- The EH handler is a static label inside the manager object's
+  executable PDB contribution. The narrow static_source DIR32
+  linkage check verifies its MAP identity, producer and PDB
+  containment. Positive and negative tests passed; existing
+  exact pool construction remains unchanged.
+- CreateUpdateFunction (106 bytes) is exact. RegisterTick and
+  RegisterDraw remain 171 bytes with one register operand
+  difference at +0x5E each.
+- Next refine manager destruction and the actual callback graph.
+  No full replay or runtime equivalence claim.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger
