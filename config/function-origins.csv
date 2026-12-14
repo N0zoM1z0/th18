@@ -960,7 +960,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004521B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00452590,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004526D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004527D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004527D0,authored_game,Laser,authored,high,r9-004527D0-2026-12-14
 0x00452B70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00452B80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00452B90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

@@ -1194,3 +1194,20 @@ size = 111
 linkages = [
   { offset = 0x5D, type = "REL32", symbol = "??3@YAXPAXI@Z", target = 0x0048DCA1 },
 ]
+
+[units.laser-beam-init]
+artifact_kind = "linked-pe"
+source = "src/LaserBeam.cpp"
+support_sources = ["src/AnmVmReset.cpp"]
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?Initialize@LaserBeamInf@th18@@QAEHPBULaserBeamParameters@2@@Z"
+output_dir = "build/match/laser-beam-init"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::LaserBeamInf::Initialize"]
+symbol = "?Initialize@LaserBeamInf@th18@@QAEHPBULaserBeamParameters@2@@Z"
+target_address = 0x004527D0
+size = 916
+linkages = [
+  { offset = 0xE7, type = "REL32", symbol = "_memset", target = 0x0048F8F0 },
+]

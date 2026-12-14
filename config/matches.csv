@@ -52,3 +52,4 @@ address,name,size,status,match_percent,unit,evidence
 0x00463060,th18::ReplayChunk::AppendFrame,78,exact,100.00,replay-append-frame,Complete 78-byte owner; signed pointer difference and integer result reproduce target.
 0x004630B0,th18::GameState::SetMode,41,exact,100.00,game-set-mode,Complete 41-byte owner.
 0x00463180,th18::ReplayManager::FreeChunks,111,exact,100.00,replay-free-chunks,Complete 111-byte owner and sized delete linkage.
+0x004527D0,th18::LaserBeamInf::Initialize,916,exact,100.00,laser-beam-init,Complete 916-byte linked contribution with real AnmVm::Reset source naturally inlined; one memset linkage. The virtual base interface and unused parameter fields remain provisional.

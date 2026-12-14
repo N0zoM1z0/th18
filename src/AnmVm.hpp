@@ -30,7 +30,8 @@ struct AnmVmAnchorFlags {
     unsigned int rotationDirty : 1;
     unsigned int scaleDirty : 1;
     unsigned int uvScaleDirty : 1;
-    unsigned int unknown5 : 5;
+    unsigned int blendMode : 4;
+    unsigned int unknown9 : 1;
     unsigned int interpolatePositionOffset : 1;
     unsigned int unknown11 : 11;
     unsigned int anchorX : 2;

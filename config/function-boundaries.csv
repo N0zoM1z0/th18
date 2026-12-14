@@ -960,7 +960,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004521B0,0x00452588,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00452590,0x004526C2,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004526D0,0x004527AE,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x004527D0,0x00452B63,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x004527D0,0x00452B63,reviewed,high,r9-004527D0-2026-12-14,Complete 916-byte instruction extent and return.
 0x00452B70,0x00452B72,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00452B80,0x00452B82,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00452B90,0x00452B92,provisional,unknown,ghidra-12.1.3-initial-inventory,

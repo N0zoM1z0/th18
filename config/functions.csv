@@ -960,7 +960,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x004521B0,985,0x00452588,FUN_004521b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00452590,307,0x004526C2,FUN_00452590,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004526D0,223,0x004527AE,FUN_004526d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x004527D0,916,0x00452B63,FUN_004527d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x004527D0,916,0x00452B63,FUN_004527d0,th18::LaserBeamInf::Initialize,Laser,exact,100.00,__thiscall / RET 4,int (const LaserBeamParameters*),false,src/LaserBeam.cpp,"Copies type-3 game beam parameters, sets initial position, length, color and state, initializes 512 history entries, resets its embedded animation and sets blending.",authored,Complete 916-byte linked contribution with real AnmVm::Reset source naturally inlined; one memset linkage. The virtual base interface and unused parameter fields remain provisional.
 0x00452B70,3,0x00452B72,FUN_00452b70,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00452B80,3,0x00452B82,FUN_00452b80,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00452B90,3,0x00452B92,FUN_00452b90,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
