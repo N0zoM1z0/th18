@@ -25,6 +25,8 @@ inline int WrapLzssPosition(int position)
 int __fastcall InsertLzssString(int position, int* matchPosition); // 0x0046FA30
 void __fastcall RemoveLzssString(int position); // 0x0046FC70
 
+unsigned char* __fastcall CompressLzss(const unsigned char* input, int inputSize, int* outputSize); // 0x0046F5B0
+
 unsigned char* __fastcall DecompressLzss(const unsigned char* input, int inputSize,
                                         unsigned char* output, int outputSize); // 0x0046F840
 

@@ -3,72 +3,162 @@
 
 namespace th18 {
 
-struct BitReader {
-    const unsigned char* begin;
-    const unsigned char* next;
-    int size;
-    unsigned int rack;
-    unsigned char mask;
-
-    unsigned int Read(unsigned int bit)
-    {
-        unsigned int value = 0;
-        do {
-            if (mask == 0x80) {
-                rack = *next;
-                if (next - begin < size) {
-                    ++next;
-                } else {
-                    rack = 0;
-                }
-            }
-            if (rack & mask) {
-                value |= bit;
-            }
-            mask >>= 1;
-            if (mask == 0) {
-                mask = 0x80;
-            }
-            bit >>= 1;
-        } while (bit != 0);
-        return value;
-    }
-};
-
-// 0x0046F840. The original archive decoder trusts the supplied stream.
-unsigned char* __fastcall DecompressLzss(const unsigned char* input, int inputSize,
-                                        unsigned char* output, int outputSize)
+unsigned char* __fastcall DecompressLzss(const unsigned char* in, int in_size, unsigned char* dest, int out_size)
 {
+    int i;
+    int c;
+    int match_length;
+    int match_position;
+    int bits;
+    unsigned int m;
     unsigned char mask = 0x80;
-    if (output == NULL) {
-        output = static_cast<unsigned char*>(malloc(outputSize));
-        if (output == NULL) {
+    unsigned int rack = 0;
+
+    if (dest == NULL)
+    {
+        dest = (unsigned char *)malloc(out_size);
+        if (dest == NULL)
+        {
             return NULL;
         }
     }
-    BitReader reader = {input, input, inputSize, 0, mask};
-    unsigned char* out = output;
-    int position = 1;
-    for (;;) {
-        if (reader.Read(1) != 0) {
-            unsigned int value = reader.Read(0x80);
-            g_LzssWindow[position] = (unsigned char)value;
-            *out++ = (unsigned char)value;
-            position = WrapLzssPosition(position + 1);
-        } else {
-            unsigned int matchPosition = reader.Read(0x1000);
-            if (matchPosition == 0) {
-                return output;
+    const unsigned char* p = in;
+    unsigned char *out = dest;
+    int current_position = 1;
+    for (;;)
+    {
+        // Past the end of the input, the reader sees zeros.
+        if (mask == 0x80)
+        {
+            rack = *p;
+            if (p - in >= in_size)
+            {
+                rack = 0;
             }
-            int matchLength = reader.Read(8) + 2;
-            for (int i = 0; i <= matchLength; ++i) {
-                unsigned char value = g_LzssWindow[WrapLzssPosition(matchPosition + i)];
-                g_LzssWindow[position] = value;
-                *out++ = value;
-                position = WrapLzssPosition(position + 1);
+            else
+            {
+                p++;
+            }
+        }
+        bits = rack & mask;
+        mask >>= 1;
+        if (mask == 0)
+        {
+            mask = 0x80;
+        }
+        if (bits)
+        {
+            m = 0x80;
+            bits = 0;
+            while (m != 0)
+            {
+                if (mask == 0x80)
+                {
+                    rack = *p;
+                    if (p - in >= in_size)
+                    {
+                        rack = 0;
+                    }
+                    else
+                    {
+                        p++;
+                    }
+                }
+                if (rack & mask)
+                {
+                    bits |= m;
+                }
+                mask >>= 1;
+                if (mask == 0)
+                {
+                    mask = 0x80;
+                }
+                m >>= 1;
+            }
+            g_LzssWindow[current_position] = bits;
+            *out++ = bits;
+            current_position = WrapLzssPosition(current_position + 1);
+        }
+        else
+        {
+            m = 0x1000;
+            bits = 0;
+            while (m != 0)
+            {
+                if (mask == 0x80)
+                {
+                    rack = *p;
+                    if (p - in >= in_size)
+                    {
+                        rack = 0;
+                    }
+                    else
+                    {
+                        p++;
+                    }
+                }
+                if (rack & mask)
+                {
+                    bits |= m;
+                }
+                mask >>= 1;
+                if (mask == 0)
+                {
+                    mask = 0x80;
+                }
+                m >>= 1;
+            }
+            match_position = bits;
+            if (match_position == 0)
+            {
+                break;
+            }
+            m = 8;
+            bits = 0;
+            while (m != 0)
+            {
+                if (mask == 0x80)
+                {
+                    rack = *p;
+                    if (p - in >= in_size)
+                    {
+                        rack = 0;
+                    }
+                    else
+                    {
+                        p++;
+                    }
+                }
+                if (rack & mask)
+                {
+                    bits |= m;
+                }
+                mask >>= 1;
+                if (mask == 0)
+                {
+                    mask = 0x80;
+                }
+                m >>= 1;
+            }
+            match_length = bits + 2;
+            for (i = 0; i <= match_length; i++)
+            {
+                c = g_LzssWindow[WrapLzssPosition(match_position + i)];
+                g_LzssWindow[current_position] = c;
+                *out++ = c;
+                current_position = WrapLzssPosition(current_position + 1);
             }
         }
     }
+    while (mask != 0x80)
+    {
+        mask >>= 1;
+        if (mask == 0)
+        {
+            mask = 0x80;
+        }
+    }
+    return dest;
 }
 
 } // namespace th18

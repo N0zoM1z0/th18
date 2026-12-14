@@ -77,3 +77,4 @@ address,name,size,status,match_percent,unit,evidence
 0x0046FC70,th18::RemoveLzssString,117,exact,100.00,lzss-remove,"117-byte entry, recursive call and distinct tail-call helpers. Original Ghidra extent incorrectly combined three native owners."
 0x0046FCF0,th18::ContractLzssNode,83,exact,100.00,lzss-contract,83-byte independently callable tail target; eight resolved fields.
 0x0046FD50,th18::ReplaceLzssNode,121,exact,100.00,lzss-replace,121-byte independently callable tail target; thirteen resolved fields.
+0x0046F840,th18::DecompressLzss,486,exact,100.00,lzss-decode,Complete 486-byte contribution and four resolved fields. Reusing signed bit accumulator and unsigned bit mask reproduces original register allocation and logical shifts. Trusted game-resource input contract only.
