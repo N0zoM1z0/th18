@@ -7,6 +7,7 @@ namespace th18 {
 // sprite and instruction offset invalid until a prototype is loaded.
 AnmVm::AnmVm()
 {
+    id = 0;
     memset(this, 0, sizeof(*this));
     spriteId = -1;
     instructionOffset = -1;

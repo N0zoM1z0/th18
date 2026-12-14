@@ -169,3 +169,6 @@ address,name,size,status,match_percent,unit,evidence
 0x00487AE0,th18::DrawFullScreenLayer24,222,exact,100.00,anm-draw-full24,Complete canonical contribution and all fields; two scoped strict cold replays passed.
 0x00487CE0,th18::DrawFullScreenLayer37,197,exact,100.00,anm-draw-full37,Complete canonical contribution and all fields; two scoped strict cold replays passed.
 0x0041B760,th18::AnmVm::AnmVm,37,exact,100.00,anm-vm-ctor,Complete optimized constructor and memset linkage; two scoped strict cold replays passed.
+0x00484E00,th18::AnmPoolEntry::AnmPoolEntry,159,exact,100.00,anm-pool-ctor,"Complete 159-byte compiler-generated contribution and memset linkage, two scoped cold replays passed. Not a separately authored function."
+0x00488220,th18::TickAnmWorld,43,exact,100.00,anm-tick-world-callback,"Complete 43-byte native callback, two linkages, two scoped replays passed."
+0x00488250,th18::TickAnmOverlay,5,exact,100.00,anm-tick-overlay-callback,"Complete five-byte authored callback and one linkage, two scoped replays passed."

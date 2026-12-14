@@ -12,6 +12,8 @@ struct FrameTimer {
     unsigned int speedIndex;
     unsigned int flags;
 
+    FrameTimer() { flags &= ~1u; }
+
     float* Speed()
     {
         if (speedIndex >= 1) {

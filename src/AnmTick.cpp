@@ -9,7 +9,7 @@ int AnmManager::TickWorld()
     AnmVmNode releaseList;
     releaseList.Init(NULL);
     for (int i = 0; i < 37; ++i) {
-        worldScratch[i].unknown5B4 = NULL;
+        scratchVms[i].unknown5B4 = NULL;
     }
     for (AnmVmNode* node = dynamicList; node != NULL;) {
         AnmVmNode* next = node->next;
@@ -35,7 +35,7 @@ int AnmManager::TickOverlay()
 {
     EnterLock(kAnmAllocationLock);
     for (int i = 0; i < 9; ++i) {
-        overlayScratch[i].unknown5B4 = NULL;
+        scratchVms[i + 37].unknown5B4 = NULL;
     }
     drawnVmCount = 0;
     AnmVmNode releaseList;

@@ -9,8 +9,8 @@ struct GameThread {
     unsigned char unknown000[0x24];
     int chapter;
     unsigned char unknown028[0xB0 - 0x28];
-    unsigned char anmFreezeFlags; // +0xB0, bit 1 pauses selected ANM scripts
-    unsigned char unknown0B1[0xD0 - 0xB1];
+    unsigned int anmFreezeFlags; // +0xB0, bit 1 pauses selected ANM scripts
+    unsigned char unknown0B4[0xD0 - 0xB4];
     int replayPlayback;
 };
 extern GameThread* g_GameThread; // 0x004CF2E4

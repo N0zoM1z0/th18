@@ -4,6 +4,7 @@
 
 #include <d3d9.h>
 #include "AnmVm.hpp"
+#include "WorkerThread.hpp"
 
 namespace th18 {
 
@@ -136,7 +137,8 @@ struct AnmWorldQuad {
 static_assert(sizeof(AnmWorldQuad) == 80, "World quad extent");
 
 struct AnmManager {
-    unsigned char unknown0000000[0x20];
+    WorkerThread workerThread; // +0x00
+    unsigned char unknown01C[4];
     AnmSurfaceCopy surfaceCopies[4]; // +0x20
     int scriptsInitialized; // +0xC0
     unsigned char unknown00000C4[4];
@@ -151,18 +153,28 @@ struct AnmManager {
     AnmVmNode* secondaryDynamicList; // +0x6F8
     AnmVmNode* secondaryDynamicListTail; // +0x6FC
     AnmPoolEntry pool[0x8000]; // +0x700, slot 0x7FFF denotes dynamic allocation
-    unsigned char unknown3120700[0x18];
+    int loadState; // +0x3120700
+    int unknown3120704;
+    unsigned char unknown3120708[0x10];
     AnmFreeNode freeListHead; // +0x3120718
     unsigned char unknown3120728[4];
     AnmLoaded* loaded[33]; // +0x312072C, at least slots 0..32 are used
     D3DXMATRIX preparedWorld; // +0x31207B0
-    unsigned char unknown31207F0[0x3120E00 - 0x31207F0];
+    AnmVm auxiliaryVm; // +0x31207F0
+    unsigned char unknown3120DFC[4];
     D3DCOLOR textureFactor; // +0x3120E00
     int boundTextureId; // +0x3120E04
-    unsigned char blendMode; // +0x3120E08
-    unsigned char unknown3120E09;
-    unsigned char vertexMode; // +0x3120E0A
-    unsigned char unknown3120E0B[3];
+    union {
+        unsigned int blendCacheWord;
+        struct {
+            unsigned char blendMode; // +0x3120E08
+            unsigned char unknown3120E09;
+            unsigned char vertexMode; // +0x3120E0A
+            unsigned char unknown3120E0B;
+        };
+    };
+    unsigned char unknown3120E0C;
+    unsigned char unknown3120E0D;
     unsigned char pointFilter; // +0x3120E0E
     unsigned char textureStageMode; // +0x3120E0F
     unsigned char addressU; // +0x3120E10
@@ -179,11 +191,13 @@ struct AnmManager {
     unsigned char otherVertexBuffer[0x140000]; // +0x3820E7C, stride not yet established
     void* otherVertices; // +0x3960E7C
     void* otherBatchVertices; // +0x3960E80
-    AnmVm worldScratch[37]; // +0x3960E84
-    AnmVm overlayScratch[9]; // +0x396EE40
+    AnmVm scratchVms[46]; // +0x3960E84; world 0..36, overlay 37..45
     unsigned int lastDiscriminator; // +0x39724AC
     AnmVm::Color tint; // +0x39724B0
     int tintEnabled; // +0x39724B4
+
+    AnmManager(); // 0x00483820
+    ~AnmManager() noexcept(false); // 0x00484EB0
 
     AnmVm* FindVm(unsigned int id); // 0x00488B40
     void QueueVmRelease(AnmVm* vm, AnmVmNode* releaseList); // 0x00488110
@@ -244,8 +258,10 @@ struct AnmManager {
     void FlushSprites(); // 0x0047E730
 };
 
-static_assert(offsetof(AnmManager, worldScratch) == 0x3960E84, "World scratch VMs");
-static_assert(offsetof(AnmManager, overlayScratch) == 0x396EE40, "Overlay scratch VMs");
+static_assert(offsetof(AnmManager, scratchVms) == 0x3960E84, "World scratch VMs");
+static_assert(offsetof(AnmManager, scratchVms) + 37 * sizeof(AnmVm) == 0x396EE40, "Overlay scratch VMs");
+static_assert(sizeof(AnmManager) == 0x39724B8, "ANM manager extent");
+static_assert(offsetof(AnmManager, auxiliaryVm) == 0x31207F0, "Auxiliary VM");
 static_assert(offsetof(AnmManager, worldQuad) == 0x3120E1C, "World quad vertices");
 static_assert(offsetof(AnmManager, preparedWorld) == 0x31207B0, "Prepared world matrix");
 static_assert(offsetof(AnmManager, boundSprite) == 0x3120E14, "Cached sprite");
@@ -277,6 +293,8 @@ extern AnmInterruptCallback g_AnmInterruptCallbacks[]; // 0x004B4308
 void __stdcall CopyAnmSurface(int slot, int textureIndex, IDirect3DSurface9* source,
                              const RECT* destination, const RECT* sourceRect, int unused); // 0x00487580
 void InitializeWorldQuadBuffer(); // 0x00485110
+int __fastcall TickAnmWorld(void* argument); // 0x00488220
+int __fastcall TickAnmOverlay(void* argument); // 0x00488250
 void ResetSpriteBatches(); // 0x0047E6E0
 
 extern AnmManager* g_AnmManager; // 0x0051F65C

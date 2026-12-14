@@ -1336,9 +1336,9 @@ address,span_end,state,confidence,evidence_id,notes
 0x004832F0,0x0048355B,reviewed,high,anm-strip-0x004832F0-2026-12-14,Instruction extent and all native return paths reviewed.
 0x00483560,0x004837D6,reviewed,high,r9-00483560-2026-12-14,Complete 631-byte instruction extent and return.
 0x00483800,0x0048381F,reviewed,high,r9-00483800-2026-12-14,Complete 32-byte instruction extent and return.
-0x00483820,0x00484DF2,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00484E00,0x00484E9E,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00484EB0,0x00485100,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00483820,0x00484DF2,reviewed,high,anm-manager-lifetime-0x00483820-2026-12-14,"Complete 5587-byte native contribution through return or tail call. Initializes the worker-thread and embedded VM objects, clears the manager, initializes both scratch quads, builds the 32767 usable VM free-list entries, and registers 44 native update/draw callbacks."
+0x00484E00,0x00484E9E,reviewed,high,anm-manager-lifetime-0x00484E00-2026-12-14,Complete 159-byte native contribution through return or tail call. Implicit pool-entry constructor from the real manager array-construction graph; pointer operand 0x00483910.
+0x00484EB0,0x00485100,reviewed,high,anm-manager-lifetime-0x00484EB0-2026-12-14,"Complete 593-byte native contribution through return or tail call. Releases both active VM lists and destroys embedded scratch VMs, auxiliary VM, pool and worker thread."
 0x00485110,0x004858D0,reviewed,high,anm-world-buffer-2026-12-14,Complete 1985-byte owner through RET.
 0x004858E0,0x00486080,reviewed,high,anm-texture-lifecycle-0x004858E0-2026-12-14,Complete native return paths reviewed. Full linked comparison includes five switch targets and 30 byte selectors.
 0x004860C0,0x00486134,reviewed,high,anm-texture-lifecycle-0x004860C0-2026-12-14,Complete native return paths reviewed. Inventory instruction extent retained.
@@ -1367,6 +1367,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x00487ED0,0x00487FDA,reviewed,high,anm-frame-lifecycle-0x00487ED0-2026-12-14,Complete 267-byte inventory extent and native return paths reviewed.
 0x00487FE0,0x0048810C,reviewed,high,anm-frame-lifecycle-0x00487FE0-2026-12-14,Complete 301-byte inventory extent and native return paths reviewed.
 0x00488110,0x00488218,reviewed,high,anm-frame-lifecycle-0x00488110-2026-12-14,Complete 265-byte inventory extent and native return paths reviewed.
+0x00488220,0x0048824A,reviewed,high,anm-manager-lifetime-0x00488220-2026-12-14,Complete 43-byte native contribution through return or tail call. Checks GameThread flags +0xB0 before dispatching TickWorld; constructor registration priority 34.
+0x00488250,0x00488254,reviewed,high,anm-manager-lifetime-0x00488250-2026-12-14,Complete 5-byte native contribution through return or tail call. Tail-dispatches TickOverlay; constructor registration priority 11.
 0x00488260,0x0048834D,reviewed,high,anm-frame-lifecycle-0x00488260-2026-12-14,Complete 238-byte inventory extent and native return paths reviewed.
 0x00488350,0x004883F6,reviewed,high,anm-create-00488350-2026-12-14,Complete 167-byte instruction extent and terminal return.
 0x00488400,0x00488486,reviewed,high,r9-00488400-2026-12-14,Complete 135-byte instruction extent and return.

@@ -1504,3 +1504,48 @@ an unwanted termination guard to ReleaseVm. Ordinary delete now
 reproduces the existing 403-byte exact ReleaseVm and avoids duplicate
 cleanup. The actual overlay tick and incremental load graphs and
 VM reset/prototype/unload replayed successfully.
+
+### ANM manager construction and callback registration
+
+AnmManager::AnmManager (0x00483820) now has a real C++ lifetime
+candidate covering the complete 5587-byte native contribution.
+It embeds the 0x1C-byte polymorphic WorkerThread at +0, the
+auxiliary VM at +0x31207F0 and a single 46-entry scratch VM array
+at +0x3960E84. The complete object size is 0x39724B8. The native
+constructor clears the object after constructing its embedded
+objects; preserve this original behavior, including its unusual
+worker vptr clear, rather than presenting it as a general safe
+C++ initialization idiom.
+
+The 32768 pool records contain 32767 allocatable entries; the
+last index denotes dynamic allocation. The source registers two
+tick and 42 draw callbacks in native priority/order and initializes
+the separate uncolored and colored scratch vertices. Native
+FrameTimer construction clears flags bit zero before VM
+initialization. The real optimized VM constructor still matches
+37 bytes; the implicit pool constructor now also matches its
+159-byte contribution in the actual manager build graph. The latter
+is compiler generated, not a separately authored source function.
+
+With the pinned compiler's documented /Zc:throwingNew option
+the manager candidate has 5587 bytes, with 46 masked differences
+in two repeated UpdateFunction constructor store schedules.
+This option is a local diagnostic profile supported by the native
+absence of new-null branches; do not change the global profile.
+Restoring normal pointer initialization order and the 32-bit
+blend cache group gave the substantive improvement from 355
+differences. Ordinary value-initialization forms do not remove
+the last 46 differences; using the real registration factory
+graph inlines too much. No exact credit for the manager constructor.
+The manager destructor remains a candidate: the native first
+world-list release is inlined but the overlay release is not.
+The compiled implicit pool destructor is 16 bytes versus the
+native five-byte tail-call entry.
+
+TickAnmWorld (0x00488220, 43 bytes) checks the 32-bit
+GameThread flags at +0xB0 before dispatching. TickAnmOverlay
+(0x00488250, five bytes) tail-dispatches the overlay update.
+Both registered callbacks and the pool constructor passed two
+strict scoped replays. Existing exact lifecycle, update-registry,
+timer, worker, rendering and laser-initialization owners passed
+the selected regression after the layout/lifetime changes.

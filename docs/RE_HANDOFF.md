@@ -765,6 +765,26 @@ owners have canonical entries and pass scoped replay.
   FindVm source/real-caller experiments did not improve the
   previous candidate. No full cold replay was performed.
 
+## Native ANM manager lifetime checkpoint
+
+- The optimized VM constructor (0x0041B760, 37 bytes) and implicit
+  pool constructor (0x00484E00, 159 bytes) match. The latter is
+  compiler-generated, verified with the actual manager constructor
+  and VM lifetime support. The registered world/overlay tick
+  callbacks (43 and 5 bytes) also match.
+- The actual manager constructor at 0x00483820 now initializes the
+  complete object, pool, scratch vertices and all 44 registrations.
+  Its local /Zc:throwingNew probe is 5587/5587 bytes with 46 masked
+  differences in two callback-constructor store schedules.
+  This is not exact; no global compiler profile change.
+- The destructor at 0x00484EB0 has a natural lifetime candidate.
+  Original inlining and exception-state differences remain.
+- FrameTimer flags, WorkerThread virtual destructor, 46-entry
+  scratch array and auxiliary VM are represented by real C++
+  layouts. Existing selected exact lifetime/timer/update-registry/
+  worker/render/laser units passed regression. Continue the
+  remaining manager initialization schedules and rendering paths.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger

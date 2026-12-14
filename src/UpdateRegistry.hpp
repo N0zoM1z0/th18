@@ -14,7 +14,9 @@ struct UpdateNode {
     void Init(UpdateFunction* owner)
     {
         entry = owner;
-        next = previous = alternate = 0;
+        next = 0;
+        previous = 0;
+        alternate = 0;
     }
 };
 
@@ -43,7 +45,9 @@ struct UpdateFunction {
     UpdateFunction()
     {
         flags &= ~kHeapAllocated;
-        function = onRegistration = onCleanup = 0;
+        function = 0;
+        onRegistration = 0;
+        onCleanup = 0;
         priority = 0;
         node.Init(this);
     }
