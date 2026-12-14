@@ -54,7 +54,7 @@ struct AnmId {
 typedef void (__fastcall *AnmInterruptCallback)(AnmVm*, int);
 
 struct AnmLoadedSprite {
-    unsigned char unknown00[8];
+    int anmSlot, textureIndex;
     int textureId; // +0x08; ANM slot in the upper bits, entry in the low byte
     float pixelRect[4]; // +0x0C; left, top, right, bottom
     float bitmapHeight, bitmapWidth;
@@ -77,8 +77,8 @@ struct AnmLoaded {
     AnmTexture* textures; // +0x124
 
     int scriptLoadBlocked; // +0x128
-    unsigned int textureBytes; // +0x12C
-    unsigned char unknown130[4];
+    unsigned char unknown12C[4];
+    unsigned int textureBytes; // +0x130
     int numCreated; // +0x134
     void* unknown138; // +0x138
     int Preload(const char* path); // 0x004865B0
@@ -178,6 +178,8 @@ struct AnmManager {
     void DrawTextCentered(AnmVm* vm, D3DCOLOR color, D3DCOLOR shadow, int fontId,
                           int spacing, const char* format, ...); // 0x004873F0
 
+    AnmLoaded* AdvanceFileLoad(AnmLoaded* file); // 0x00486920
+    int LoadFileEntry(AnmLoaded* file, int entryIndex, int spriteBase, int scriptBase, AnmFileEntry* entry); // 0x00486BC0
     void UnloadFile(int slot); // 0x00486FC0
     void FillTransparentTexturePixels(IDirect3DTexture9* texture); // 0x004858E0
     int CreateTextureFromPixels(AnmTexture* texture, const struct AnmTextureData* data,

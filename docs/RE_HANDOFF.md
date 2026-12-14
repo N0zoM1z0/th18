@@ -706,6 +706,24 @@ owners have canonical entries and pass scoped replay.
   1302-byte world strip and private float call graph; no global
   replay or full runtime acceptance has been established.
 
+## ANM texture/resource lifecycle checkpoint
+
+- Exact: AnmTexture::Clear (117), CreateRenderTargetTexture
+  (68), AnmId::Interrupt (17), ReplaceScript (92), UnloadFile
+  (373), AdvanceFileLoad (666). All six passed two scoped
+  strict cold replays. AdvanceFileLoad uses real LoadFileEntry,
+  VM reset, RunScript and FrameTimerSet sources.
+- Texture edge color (1930/2006), UpdateTextureImage (105/117),
+  external image texture (598/584), embedded texture (448/454)
+  are compiled, non-exact candidates.
+- Preload (555/546) and LoadFileEntry (894/1018, 926 with actual
+  texture support) have natural source implementations.
+  AnmLoaded is 0x13C bytes; +0x128 is the incremental load step,
+  +0x130 texture byte count. Continue matching these and the
+  asynchronous preload/load callers at 0x004867E0/0x00486880.
+- The earlier DrawWorldStrip 1302-byte/57-difference frontier
+  and CreateFromVm 246-byte/8-difference frontier remain open.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger

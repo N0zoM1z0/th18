@@ -3358,3 +3358,24 @@ linkages = [
   { offset = 0x147, type = "REL32", symbol = "_free", target = 0x00491A3F },
   { offset = 0x160, type = "REL32", symbol = "??3@YAXPAXI@Z", target = 0x0048DCA1 },
 ]
+
+[units.anm-advance-file-load]
+artifact_kind = "linked-pe"
+source = "src/AnmLoadStep.cpp"
+support_sources = ["src/AnmLoadEntry.cpp", "src/AnmVmReset.cpp", "src/AnmRunScript.cpp", "src/FrameTimerSet.cpp"]
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?AdvanceFileLoad@AnmManager@th18@@QAEPAUAnmLoaded@2@PAU32@@Z"
+output_dir = "build/match/anm-advance-file-load"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::AnmManager::AdvanceFileLoad"]
+symbol = "?AdvanceFileLoad@AnmManager@th18@@QAEPAUAnmLoaded@2@PAU32@@Z"
+target_address = 0x00486920
+size = 666
+linkages = [
+  { offset = 0x4A, type = "REL32", symbol = "?LoadFileEntry@AnmManager@th18@@QAEHPAUAnmLoaded@2@HHHPAUAnmFileEntry@2@@Z", target = 0x00486BC0 },
+  { offset = 0xD9, type = "REL32", symbol = "?Reset@AnmVm@th18@@QAEXXZ", target = 0x0041B430 },
+  { offset = 0xFE, type = "REL32", symbol = "_memset", target = 0x0048F8F0 },
+  { offset = 0x10D, type = "REL32", symbol = "?Reset@AnmVm@th18@@QAEXXZ", target = 0x0041B430 },
+  { offset = 0x266, type = "REL32", symbol = "?RunScript@AnmVm@th18@@QAEHXZ", target = 0x00478580 },
+]

@@ -1340,3 +1340,33 @@ at +0x22. These routines use real D3DX texture and surface operations,
 cropping and low-resolution resampling. Native filter value 0x30004
 is retained; no fake code generation helpers. Seven selected
 existing/new exact resource units passed replay.
+
+### Incremental ANM resource loading
+
+AdvanceFileLoad (0x00486920) matches all 666 bytes in the actual
+LoadFileEntry/AnmVm::Reset/RunScript/FrameTimer::SetFrame build
+graph. The field at AnmLoaded+0x128 is a one-based incremental
+load step while nonzero, not just a boolean. Each call advances
+through one resource entry and accumulates the sprite and script
+bases. After the final entry it resets the prototype VMs, sets
+their slot/script fields and starts both timers at -1, then runs
+the first script frame and clears the step.
+
+The first candidate with these real callees was 666 bytes with
+64 masked differences. Ordering the script and sprite totals,
+entry increment, slot/flag stores, and using the actual
+FrameTimer::SetFrame(-1) (which is naturally inlined) resolves
+all differences. All five fields and two scoped cold replays
+passed; the existing exact VM reset and timer assignment remain
+unchanged.
+
+Preload (0x004865B0) and LoadFileEntry (0x00486BC0) are 555/546
+and 894/1018-byte isolated candidates. Real texture support
+gives the latter 926 bytes. They preserve the native external
+image, embedded pixel, named blank and @R render-target cases,
+Japanese diagnostics, sprite and script table offsets. Resource
+byte accounting is at AnmLoaded+0x130 (not +0x12C). The version-8
+entry's variable offset table starts at +0x40, followed by
+20-byte sprite records and 8-byte script offset records. The
+resource-lifetime and incremental-load owners match; the full
+resource loader and runtime behavior remain to be verified.

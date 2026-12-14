@@ -34,6 +34,17 @@ struct AnmFileEntry {
 static_assert(offsetof(AnmFileEntry, offsets) == 0x40, "ANM entry header");
 static_assert(offsetof(AnmFileEntry, lowResolution) == 0x22, "ANM resolution flag");
 
+struct AnmFileSprite {
+    int index;
+    float x, y, width, height;
+};
+struct AnmFileScriptOffset {
+    int id;
+    unsigned int offset;
+};
+static_assert(sizeof(AnmFileSprite) == 20, "ANM file sprite extent");
+static_assert(sizeof(AnmFileScriptOffset) == 8, "ANM script offset record");
+
 struct AnmTextureData {
     char magic[4];
     unsigned short unknown04;
