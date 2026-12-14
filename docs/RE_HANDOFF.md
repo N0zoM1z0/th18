@@ -17,6 +17,11 @@ public at https://github.com/N0zoM1z0/th18 and registered in the Factory
 | Unit | Function | Target | Size | Fields |
 | --- | --- | --- | ---: | ---: |
 | `file-stream-close` | `th18::CloseFileStream` | 0x00402500 | 46 | 6 DIR32 |
+| `anm-flush-sprites` | `th18::AnmManager::FlushSprites` | 0x0047E730 | 205 | 8 DIR32 |
+| `anm-queue-sprite` | `th18::AnmManager::QueueSprite` | 0x0047E800 | 229 | 0 |
+| `worker-wait` | `th18::WorkerThread::Wait` | 0x00402B30 | 126 | 3 DIR32 |
+| `lock-enter` | `th18::EnterCriticalSectionById` | 0x00404F90 | 44 | 4 DIR32 |
+| `lock-leave` | `th18::LeaveCriticalSectionById` | 0x00404F60 | 44 | 4 DIR32 |
 
 ## Resume
 
@@ -38,6 +43,11 @@ any toolchain or Wine change.
 | `th18::LogBuffer::Print` | 0x00402530 | `src/DebugLog.cpp` | Harness inlines `_vsprintf_l`; frame 4 bytes short |
 | `th18::LogBuffer::PrintError` | 0x00402600 | `src/DebugLog.cpp` | Same as Print |
 | `th18::GameWindow::ProcessCaptures` | 0x004731B0 | `src/GameWindow.cpp` | Harness inlines FileExists and vsprintf (+ stack realignment) |
+| `th18::ResetSpriteBatches` | 0x0047E6E0 | `src/AnmManager.cpp` | Operational sequence matches; target adds seven frame bytes |
+| `th18::OpenFileStream` | 0x004023E0 | `src/FileStream.cpp` | Inlined into small writer graph |
+| `th18::WorkerThread::Start` | 0x00402BB0 | `src/WorkerThread.cpp` | Wait inlined (167 vs 61 bytes) |
+| `th18::SaveScreenshot` | 0x00453F40 | `src/Screenshot.cpp` | 537 vs 589 bytes; frame, header and other codegen |
+| `th18::WriteScreenshot` | 0x00454190 | `src/Screenshot.cpp` | 508 vs 520 isolated; inlining and pixel-loop codegen |
 
 Reproduce a frontier:
 

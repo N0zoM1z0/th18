@@ -16,6 +16,6 @@ extern unsigned int g_Flags004CA21C; // 0x004CA21C
 extern char g_SaveDirectory[0x1000]; // 0x00568C61
 extern char g_GameDirectory[0x1000]; // 0x00569C61
 
-void SaveScreenshot(const char* path); // 0x00453F40
+int __stdcall SaveScreenshot(const char* path); // 0x00453F40
 
 } // namespace th18

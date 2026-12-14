@@ -12,4 +12,6 @@ struct LogBuffer {
     const char* PrintError(const char* format, ...); // 0x00402600
 };
 
+extern LogBuffer g_LogBuffer; // 0x004CABE8
+
 } // namespace th18

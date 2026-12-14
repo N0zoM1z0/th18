@@ -149,3 +149,30 @@ small file API guarded by critical section 2:
 
 0x00462680 opens `replay/%s` for reading with the same lock discipline, checks
 the `t81r` magic (0x72383174) and version 6, and closes through 0x00402500.
+
+### Screenshot worker and ANM batch graph (2026-12-14)
+
+- `FlushSprites` (0x0047E730) and `QueueSprite` (0x0047E800) now replay
+  exactly. The former needs an ordinary local D3D device pointer for the
+  final DrawPrimitiveUP call. The primary buffer starts at ANM manager
+  +0x3120E70, holds 0x40000 28-byte transformed/color/UV vertices, and ends
+  at the write-pointer field +0x3820E70. `ResetSpriteBatches` initializes
+  both embedded queues; its natural body matches the operational sequence
+  but the probe omits seven bytes of target frame setup/teardown.
+- `WorkerThread::Wait` and the dynamic lock helpers are exact. The target
+  `Start` (0x00402BB0) calls Wait out of line and then _beginthreadex; the
+  small support graph inlines Wait. Do not force its ABI or add a fake frame.
+- The screenshot state at 0x004CD760 contains the packed 14-byte file
+  header, BITMAPINFO pointer (+0x10), destination/source pixels (+0x14/+0x18),
+  pitch (+0x1C), and path (+0x20). The original writer stores overlapping
+  32-bit pixels with a three-byte destination increment and writes the
+  target's observed padding calculation, not a corrected BMP algorithm.
+  The worker is a no-argument cdecl callback cast at the _beginthreadex
+  boundary. Data grouping and complete object ownership remain provisional.
+- The first complete natural SaveScreenshot (589 target bytes) compiles
+  to 537 bytes in the isolated graph. The WriteScreenshot probe (520 target
+  bytes) is 508 bytes isolated and initially 665 with FileStream support.
+  OpenFileStream (182 bytes) is inlined by the latter graph, just as
+  FileExists was in ProcessCaptures. The isolated pixel loop also caches
+  width/pitch and uses a countdown rather than the target reloads.
+  The source candidates preserve target behavior; none has exact credit.

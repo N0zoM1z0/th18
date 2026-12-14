@@ -27,7 +27,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00402060,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00402220,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004022A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004023E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004023E0,authored_game,FileStream,authored,high,screenshot-worker-004023E0-2026-12-14
 0x004024A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00402500,authored_game,FileStream,authored,high,file-stream-close-2026-12-14
 0x00402530,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -47,7 +47,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00402AF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00402B20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00402B30,authored_game,WorkerThread,authored,high,worker-wait-2026-12-14
-0x00402BB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00402BB0,authored_game,WorkerThread,authored,high,screenshot-worker-00402BB0-2026-12-14
 0x00402BF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00402CC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00402F90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -980,8 +980,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00453A70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00453C70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00453DB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00453F40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00454190,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00453F40,authored_game,Screenshot,authored,high,screenshot-worker-00453F40-2026-12-14
+0x00454190,authored_game,Screenshot,authored,high,screenshot-worker-00454190-2026-12-14
 0x004543A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00454620,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004546A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
