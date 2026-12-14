@@ -740,6 +740,31 @@ owners have canonical entries and pass scoped replay.
   improve the prior candidate. Continue the resource/VM graph and
   the large ANM draw/interpreter candidates with scoped replay.
 
+## Camera draw phases and world vertex buffer checkpoint
+
+- The inherited uncommitted world buffer owner at 0x00485110
+  has a compiled 1984/1985-byte natural candidate (1568 masked
+  differences). The typed 80-byte world quad and 24-byte colored
+  scratch vertex layouts preserve offsets. A subsequent type
+  spelling correction was recompiled before committing.
+- SetGameAreaCamera and five camera draw callbacks are exact
+  (1104 bytes total, 100 linkage fields). Nine previously missing
+  draw callback entries were inventoried using constructor
+  registration references, with full native RET boundaries.
+  Four additional game-area callbacks are 138/138 with three
+  masked differences, not exact.
+- Supervisor+0x7EC/+0x7F0 owns the active camera pointer/mode;
+  camera+0x104/+0x108 are signed clip offsets. The game viewport
+  begins at +0x124. All eight directly affected exact
+  render/Supervisor units passed the selected regression.
+- CopyAnmSurface at 0x00487580 is a 239/239-byte natural
+  candidate with 112 differences; real batch support inlines
+  and expands it. No runtime equivalence is claimed.
+- Continue the 5587-byte manager constructor and its real
+  registration callbacks, and the DrawVm/RunScript owners.
+  FindVm source/real-caller experiments did not improve the
+  previous candidate. No full cold replay was performed.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger

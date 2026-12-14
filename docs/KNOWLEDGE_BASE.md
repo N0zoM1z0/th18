@@ -1470,3 +1470,22 @@ with three mismatched bytes in the initial argument/register move.
 They remain non-exact. Actual SetAnmCameraTransforms support
 inlines into the SetGameAreaCamera probe (201 bytes); full
 production call graph still needs work.
+
+### Immediate surface copy
+
+CopyAnmSurface (0x00487580) copies a source surface rectangle into
+the texture identified by ANM slot and texture index. The destination
+is locked after the successful copy, and the alpha byte at offset
+three of each destination pixel is made opaque. Preserve the native
+loop bounds (outer right-left, inner bottom-top) and unsigned pitch
+division by four until runtime evidence supports a different
+interpretation. The 239-byte inventory extent includes the final
+two noninstruction bytes. The natural isolated candidate is
+239 bytes with 112 masked differences; real FlushSprites support
+expands the candidate to 415 bytes. This is not an exact match.
+
+The camera callback prototypes are now available to the future
+manager constructor reconstruction. Constructor registration
+operands identify nine newly inventoried draw callback owners;
+the five exact callbacks and four remaining three-byte-difference
+candidates do not constitute a reconstructed manager constructor.

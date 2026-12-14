@@ -39,6 +39,16 @@ void __stdcall BuildAnmCameraMatrices(AnmRenderContext* context); // 0x00454950
 float CameraTangent(float angle); // 0x00456240, native LTCG XMM convention
 void __stdcall SetAnmCameraTransforms(const AnmRenderContext* context); // 0x004548E0
 
+int __fastcall DrawCenteredCamera(void* argument);
+int __fastcall DrawShiftedLayer20(void* argument);
+int __fastcall DrawShiftedLayer23(void* argument);
+int __fastcall DrawFullScreenLayer24(void* argument);
+int __fastcall DrawFullScreenLayer37(void* argument);
+int __fastcall DrawGameAreaLayer28(void* argument);
+int __fastcall DrawGameAreaLayer29(void* argument);
+int __fastcall DrawGameAreaLayer41(void* argument);
+int __fastcall DrawGameAreaLayer41Again(void* argument);
+
 void __stdcall SetGameAreaCamera(void* unused); // 0x0041B3B0
 extern AnmRenderContext* g_AnmRenderContext; // 0x004CD5DC
 extern SpriteVertex g_AnmQuad[4]; // 0x00570520

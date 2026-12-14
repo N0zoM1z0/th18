@@ -274,6 +274,8 @@ void __stdcall DeleteAnm(unsigned int id); // 0x00488CF0
 void __stdcall InterruptAndRunAnm(unsigned int id, int interrupt); // 0x00488C60
 void __stdcall InterruptAnm(unsigned int id, int interrupt); // 0x00488BE0
 extern AnmInterruptCallback g_AnmInterruptCallbacks[]; // 0x004B4308
+void __stdcall CopyAnmSurface(int slot, int textureIndex, IDirect3DSurface9* source,
+                             const RECT* destination, const RECT* sourceRect, int unused); // 0x00487580
 void InitializeWorldQuadBuffer(); // 0x00485110
 void ResetSpriteBatches(); // 0x0047E6E0
 
