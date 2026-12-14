@@ -740,3 +740,24 @@ actual Open/Seek sources inlines into 484 bytes. The two logging
 helpers at 0x00477AF0 and 0x0048B010 are distinct release-build
 no-op calls (RET 0); they are bound as declarations, not credited
 as reconstructed owners.
+
+### Sound command processing and time
+
+- 0x00476D20 has nine dispatch entries (types 1..9), a 2473-byte
+  instruction body and a table at 0x004776CC (36 bytes). The command
+  queue compacts records of size 0x10C. The SFX queue processes 12
+  slots, stops and remembers playing state for negative counts, or
+  averages pan requests and applies cubic attenuation to effect volume.
+- The stream object has four-byte packing, size 0xA8; timing doubles
+  start at 0x38, 0x40, 0x48 and 0x50. Fade state is at 0x18/0x1C/0x20,
+  play priority/flags at 0x24/0x28, playing/paused at 0x58/0x5C.
+  The 0x0056AD80 sound manager's pending filename is at +0x2384, after
+  72 waveform pointers; current cache filename is at +0x1984.
+- Clock 0x00473390 uses critical section 5 and globals 0x00568C50,
+  0x00568C58, 0x0056ACE0. Preserve its original multimedia fallback
+  subtraction and 1000.0 scaling; do not silently repair the mixed
+  clock-base comparison. It returns double in XMM0 privately.
+  SeekSeconds 0x0048AF10 takes double in XMM1 and uses lock 12.
+- The tick, play, clock and seconds-seek implementations are compiled
+  source candidates only. Do not promote until actual LTCG graph and
+  every linkage field match the complete original contribution.

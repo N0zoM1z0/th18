@@ -55,6 +55,8 @@ struct BgmWaveReader {
     HRESULT Read(unsigned char* destination, DWORD bytes, DWORD* read);
 };
 
+// The 32-bit stream object uses four-byte member alignment, including its times.
+#pragma pack(push, 4)
 struct BgmStream {
     virtual ~BgmStream();
 
@@ -63,11 +65,20 @@ struct BgmStream {
     DWORD bufferBytes;
     BgmWaveReader* reader;
     DWORD bufferCount;
-    unsigned char unknown18[8];
-    DWORD playbackOffset;
-    unsigned char unknown24[0x34];
+    int fadeFrames;
+    int fadeTotal;
+    DWORD fadeMode;
+    DWORD playPriority;
+    DWORD playFlags;
+    int unknown02C;
+    int unknown030;
+    int unknown034;
+    double startedAt;
+    double pausedAt;
+    double pausedDuration;
+    double unknown050;
     int playing;
-    int unknown5C;
+    int paused;
     unsigned char unknown60[0x28];
     DWORD lastPlayCursor;
     DWORD playedBytes;
@@ -78,6 +89,9 @@ struct BgmStream {
     int unknown0A0;
     int updating;
 
+    HRESULT PrepareTrack(BgmFileEntry* metadata); // 0x00489E90
+    HRESULT Play(DWORD priority, DWORD flags, DWORD offset); // 0x0048A440
+    void SeekSeconds(double seconds); // 0x0048AF10, private LTCG float ABI
     HRESULT FillBuffer(IDirectSoundBuffer* buffer, int loop, DWORD offset); // 0x0048A1A0
     HRESULT SetVolume(LONG volume); // 0x0048A5A0
     HRESULT ChangeTrack(BgmFileEntry* metadata, DWORD offset); // 0x0048ADC0
@@ -86,14 +100,23 @@ struct BgmStream {
     HRESULT Update(BgmStream* stream); // 0x0048A730
 };
 
+#pragma pack(pop)
+
 static_assert(offsetof(BgmWaveReader, sourceType) == 0x78, "Wave reader source");
 static_assert(offsetof(BgmWaveReader, file) == 0x8C, "Wave reader handle");
 static_assert(offsetof(BgmStream, buffers) == 8, "Stream buffers");
+static_assert(offsetof(BgmStream, startedAt) == 0x38, "Stream start time");
+static_assert(offsetof(BgmStream, pausedDuration) == 0x48, "Stream pause duration");
+static_assert(sizeof(BgmStream) == 0xA8, "Stream extent");
 static_assert(offsetof(BgmStream, playing) == 0x58, "Stream playing flag");
 static_assert(offsetof(BgmStream, updating) == 0xA4, "Stream update flag");
 
 struct SoundDevice {
     IDirectSound* device;
+    HRESULT CreateMemoryStream(BgmStream** stream, char* data, DWORD bytes,
+                               BgmFileEntry* metadata, DWORD flags, GUID algorithm,
+                               DWORD notificationCount, DWORD notificationSize,
+                               HANDLE event); // 0x004898F0
 };
 
 // Observed prefix of the global sound manager (0x0056AD80).
@@ -110,11 +133,12 @@ struct SoundManager {
     char* bgmFileData[16];
     char* bgmFileCursor[16];
     DWORD bgmFileSize[16];
-    int unknown197C;
+    int bgmCurrentSlot;
     BgmFileEntry* bgmEntries;
-    unsigned char unknown1984[0x100];
+    char currentBgmFilename[256];
     SoundBufferEntry buffers[84];
-    char* waveFiles[136];
+    char* waveFiles[72];
+    char pendingBgmFilename[256];
     SoundCommand commands[32]; // QueueCommand scans the first 31.
     char bgmFileNames[16][256];
     char bgmArchivePath[256];
@@ -129,6 +153,7 @@ struct SoundManager {
     int bgmVolume;
     int soundVolume;
 
+    int Tick(); // 0x00476D20
     void StopBgmThread(); // 0x00476B40
     int FindBgmEntry(const char* filename); // 0x00476890
     void QueueCommand(int type, int parameter, const char* filename); // 0x00477A50
@@ -151,6 +176,8 @@ static_assert(offsetof(SoundManager, bgmFileSize) == 0x193C, "BGM cache size");
 static_assert(offsetof(SoundManager, bgmEntries) == 0x1980, "BGM entries");
 static_assert(offsetof(SoundManager, buffers) == 0x1A84, "Sound buffers");
 static_assert(offsetof(SoundManager, waveFiles) == 0x2264, "Wave data");
+static_assert(offsetof(SoundManager, pendingBgmFilename) == 0x2384, "Pending BGM name");
+static_assert(offsetof(SoundManager, currentBgmFilename) == 0x1984, "Current BGM name");
 static_assert(offsetof(SoundManager, commands) == 0x2484, "Sound commands");
 
 static_assert(offsetof(SoundManager, bgmFileNames) == 0x4604, "BGM cache names");
@@ -161,6 +188,11 @@ static_assert(offsetof(SoundManager, bgmVolume) == 0x5730, "BGM volume");
 static_assert(offsetof(SoundManager, loaderState) == 0x5724, "Sound loader state");
 
 extern SoundManager g_SoundManager; // 0x0056AD80
+extern unsigned char g_SoundOptionFlags; // 0x004CD014, bit 0x10 enables BGM cache
+extern unsigned char g_BgmEnabled; // 0x004CD009
+extern unsigned char g_SoundEffectsEnabled; // 0x004CD00A
+
+double GetSoundTime(); // 0x00473390, private LTCG return ABI
 
 DWORD __stdcall BgmThreadProc(void* unused); // 0x004779A0
 int __stdcall LoadBgmFile(int slot, const char* filename); // 0x00476970

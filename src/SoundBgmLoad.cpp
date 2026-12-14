@@ -5,8 +5,6 @@
 
 namespace th18 {
 
-extern unsigned char g_SoundOptionFlags; // 0x004CD014; bit 0x10 enables BGM
-
 int __stdcall LoadBgmFile(int slot, const char* filename)
 {
     if (g_SoundManager.bgmFileData[slot] != 0 &&

@@ -9,12 +9,12 @@ HRESULT BgmStream::Reset(int closeFile)
     }
     HRESULT result = S_OK;
     playing = 0;
-    unknown5C = 0;
+    paused = 0;
     for (DWORD i = 0; i < bufferCount; ++i) {
         result |= buffers[i]->Stop();
         result |= buffers[i]->SetCurrentPosition(0);
     }
-    playbackOffset = 0;
+    fadeMode = 0;
     if (closeFile) {
         BgmWaveReader* wave = reader;
         if (wave->sourceType == 1) {

@@ -452,6 +452,27 @@ owners have canonical entries and pass scoped replay.
    many units bind names to them; renaming a symbol later means updating
    every unit that uses it.
 
+## Sound command tick and playback checkpoint
+
+- SoundManager::Tick (0x00476D20) now has a natural C++ candidate covering
+  all nine BGM commands, cache/file track transitions, fade, pause/resume,
+  queue compaction and SFX processing. Original linked extent is 2512
+  bytes (2473 instructions, 3 alignment bytes, 36 jump-table bytes).
+  The isolated probe produces 2620 bytes, not exact; real clock and
+  seconds-seek support expands it to 2844 bytes through LTCG.
+- BgmStream::Play (0x0048A440), GetSoundTime (0x00473390) and
+  BgmStream::SeekSeconds (0x0048AF10) also have compiled candidates
+  (334/344, 298/332, 233/241 bytes respectively). The original clock
+  returns in XMM0 and SeekSeconds takes its double in XMM1, so public
+  ABI probes cannot yet establish exactness. PrepareTrack and
+  CreateMemoryStream are still external declarations, including
+  provisional unused parameters. No runtime closure claimed.
+- Recovered stream timing fields at 0x38..0x57, pause flag at 0x5C,
+  cache slot/name fields and pending filename. Four-byte member packing
+  keeps the actual 0xA8 stream layout with its double fields.
+  All eight existing exact sound units passed scoped cold replay
+  after the shared header change.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger
