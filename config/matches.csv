@@ -53,3 +53,4 @@ address,name,size,status,match_percent,unit,evidence
 0x004630B0,th18::GameState::SetMode,41,exact,100.00,game-set-mode,Complete 41-byte owner.
 0x00463180,th18::ReplayManager::FreeChunks,111,exact,100.00,replay-free-chunks,Complete 111-byte owner and sized delete linkage.
 0x004527D0,th18::LaserBeamInf::Initialize,916,exact,100.00,laser-beam-init,Complete 916-byte linked contribution with real AnmVm::Reset source naturally inlined; one memset linkage. The virtual base interface and unused parameter fields remain provisional.
+0x00417A60,th18::GameRunState::operator=,601,exact,100.00,game-run-copy,Complete 601-byte owner; compiler-defaulted member assignment with real by-value FrameTimer assignment. The unknown scalar fields retain their proven offsets.

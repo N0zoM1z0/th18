@@ -1211,3 +1211,18 @@ size = 916
 linkages = [
   { offset = 0xE7, type = "REL32", symbol = "_memset", target = 0x0048F8F0 },
 ]
+
+[units.game-run-copy]
+artifact_kind = "linked-pe"
+source = "src/GameRunState.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "??4GameRunState@th18@@QAEAAU01@ABU01@@Z"
+output_dir = "build/match/game-run-copy"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::GameRunState::operator="]
+symbol = "??4GameRunState@th18@@QAEAAU01@ABU01@@Z"
+target_address = 0x00417A60
+size = 601
+linkages = [
+]

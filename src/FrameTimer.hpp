@@ -49,6 +49,18 @@ struct FrameTimer {
         fraction = (float)frame;
     }
 
+    void operator=(FrameTimer other)
+    {
+        if (!(flags & 1)) {
+            speedIndex = 0;
+            flags |= 1;
+        }
+        int frame = other.current;
+        current = frame;
+        fraction = (float)frame;
+        previous = --frame;
+    }
+
     void TickInline()
     {
         float* speed = Speed();

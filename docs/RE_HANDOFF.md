@@ -70,6 +70,12 @@ public at https://github.com/N0zoM1z0/th18 and registered in the Factory
 | `score-character-init` | `th18::CharacterScores::Initialize` | 0x00463350 | 800 | 22 |
 | `score-status-init` | `th18::ScoreStatus::Initialize` | 0x00463670 | 340 | 20 |
 
+| `replay-append-frame` | `th18::ReplayChunk::AppendFrame` | 0x00463060 | 78 | 0 |
+| `game-set-mode` | `th18::GameState::SetMode` | 0x004630B0 | 41 | 0 |
+| `replay-free-chunks` | `th18::ReplayManager::FreeChunks` | 0x00463180 | 111 | 1 |
+| `laser-beam-init` | `th18::LaserBeamInf::Initialize` | 0x004527D0 | 916 | 1 |
+| `game-run-copy` | `th18::GameRunState::operator=` | 0x00417A60 | 601 | 0 |
+
 ## Resume
 
 ```sh
@@ -153,6 +159,16 @@ The VM sprite dispatcher is exact in its isolated canonical graph. Linking the a
 | `th18::GuiDialogue::SetTextbox` | 0x004416D0 | `src/GuiTextbox.cpp` | 524 vs 558; private float ABI needs actual dialogue interpreter |
 | `th18::GuiDialogue::SetTextboxWidth` | 0x00441900 | `src/GuiTextbox.cpp` | 254 vs 240; private ABI and lookup inlining |
 | `th18::ScoreSectionHeader::ComputeChecksum` | 0x00463250 | `src/ScoreFile.cpp` | 254 vs 254; 80 differing bytes, vectorized loop |
+
+| `th18::ReplayManager::NewChunk` | 0x004630E0 | `src/ReplayChunks.cpp` | 154 vs 160; allocation stack home and store order |
+
+The replay chunk append/free and game mode setter are exact. The beam
+initialization owner (916 bytes) naturally inlines the real VM reset
+source. The game run snapshot assignment (601 bytes) is a defaulted C++
+assignment, with a by-value timer assignment that restores integer frames.
+The live GameState begins at 0x004CCCC0 and its run snapshot at +0x1C.
+The beam base-class interface and several run-state scalar meanings remain
+provisional. The score checksum and larger file I/O owners remain open.
 
 Dialogue visibility and both score section initializers now replay exactly.
 The dialogue geometry candidates need the actual interpreter at 0x0043E550

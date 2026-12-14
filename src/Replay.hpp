@@ -2,6 +2,7 @@
 
 #include <stddef.h>
 #include <string.h>
+#include "GameRunState.hpp"
 
 namespace th18 {
 
@@ -34,7 +35,6 @@ struct ReplayChunk {
     unsigned char* nextFps;
     ReplayChunkNode node;
 
-
     int AppendFrame(unsigned short input, unsigned short rising, unsigned short falling); // 0x00463060
 };
 
@@ -63,9 +63,13 @@ struct GameState {
             unsigned int unknown6 : 26;
         };
     };
-    unsigned char unknown00C[0x54 - 0xC];
-    int spellId;
+    unsigned char unknown00C[0x1C - 0xC];
+    GameRunState run; // +0x1C
     void SetMode(unsigned int mode); // 0x004630B0
 };
+
+static_assert(offsetof(GameState, run) == 0x1C, "Run snapshot offset");
+static_assert(offsetof(GameState, run) + offsetof(GameRunState, spellId) == 0x54, "Game spell id");
+extern GameState g_GameState; // 0x004CCCC0
 
 } // namespace th18

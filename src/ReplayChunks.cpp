@@ -66,7 +66,7 @@ void ReplayManager::FreeChunks(int stage)
 void GameState::SetMode(unsigned int value)
 {
     if (mode != 2) {
-        spellId = -1;
+        run.spellId = -1;
     }
     mode = value;
 }

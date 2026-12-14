@@ -477,7 +477,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004171B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004176E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00417880,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00417A60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00417A60,authored_game,Replay,authored,high,r9-00417A60-2026-12-14
 0x00417CC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00418C40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00418C70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

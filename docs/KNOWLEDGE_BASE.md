@@ -415,3 +415,32 @@ the `t81r` magic (0x72383174) and version 6, and closes through 0x00402500.
   checksum is a natural byte sum from offset 8; a pointer starting
   after those eight bytes yields the same 254-byte extent, but 80
   bytes still differ because of SIMD and register scheduling.
+
+### Replay chunks, beam initialization, and run-state assignment
+
+- The recording chunk at 0x00463060 has 900 six-byte frame entries,
+  a frame write pointer at +0x1518, FPS samples at +0x151C, and an
+  intrusive node at +0x18A4. AppendFrame is exact at 78 bytes using
+  an integer result and signed pointer difference. FreeChunks is
+  exact at 111 bytes with sized delete. NewChunk remains a 154-byte
+  candidate (160 target); the heap construction and list-store
+  scheduling differ. Explicit construction and value initialization
+  did not improve the full extent.
+- LaserBeamInf::Initialize (0x004527D0) matches 916 bytes and one
+  memset linkage with the actual AnmVm::Reset source. The type-3
+  parameter record at +0x788 is 0x45C bytes; its embedded VM begins
+  at +0xBE4, and the 512-entry length history begins at +0x11F4.
+  The natural reset call inlines; the blend-mode bitfield occupies
+  anchor flag bits 5 through 8. Unknown parameter fields and the
+  base-class virtual interface are not yet reconstructed.
+- GameRunState::operator= (0x00417A60) matches 601 bytes through
+  compiler-defaulted scalar member assignment and the real timer
+  assignment. Copying a timer takes its source by value, initializes
+  the destination if needed, stores the integer frame and its float
+  equivalent, and sets previous to the decremented local frame.
+  This source ordering reproduces the register allocation. The
+  run snapshot is 0xFC bytes with timers at +0xC4 and +0xD8;
+  the live run state at 0x004CCCDC is nested at +0x1C in the game
+  state at 0x004CCCC0, confirmed by mode-setting call sites.
+  Unmapped dwords are named by offset; no claim about their
+  unobserved meanings or complete runtime equivalence is made.

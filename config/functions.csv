@@ -477,7 +477,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x004171B0,1328,0x004176DF,FUN_004171b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004176E0,411,0x0041787A,FUN_004176e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00417880,476,0x00417A5B,FUN_00417880,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00417A60,601,0x00417CB8,FUN_00417a60,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00417A60,601,0x00417CB8,FUN_00417a60,th18::GameRunState::operator=,Replay,exact,100.00,__thiscall / RET 4,GameRunState& (const GameRunState&),false,src/GameRunState.cpp,"Copies the run snapshot for replay recording/playback, restoring both timers from their integer frames.",authored,Complete 601-byte owner; compiler-defaulted member assignment with real by-value FrameTimer assignment. The unknown scalar fields retain their proven offsets.
 0x00417CC0,3238,0x00418965,FUN_00417cc0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00418C40,48,0x00418C6F,FUN_00418c40,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00418C70,97,0x00418CD0,FUN_00418c70,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
