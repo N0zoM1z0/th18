@@ -1762,3 +1762,31 @@ isolated candidate was 1640 bytes. Actual frame append and inline
 stream I/O substantially restore the original code shape. The
 source retains the original trusted data and file failure behavior.
 Neither load/save nor the manager destructor is runtime validated.
+
+### Replay frame callbacks and timing
+
+The game input state uses the second 32-entry bank of each counter
+array inside the existing InputState object. Its current/previous/
+repeat/rising/falling words are at +0x218..+0x228, with long holds
+at +0x230. UpdateGameInputRepeats (0x0042ABC0) now compiles to
+163 bytes with three XOR register operand differences at the tail.
+Both hardware input repeat and auxiliary reset retain their matches.
+
+RecordReplayFrame (0x00462940) and PlayReplayFrame (0x00462A50)
+are real registered callbacks with 259/258 and 458/468-byte
+candidates. Recording samples FPS every 30 frames, saturating
+at 256 after adding 0.5. Playback consumes input triples, checks
+the all-ones end sentinel and feeds the separate FPS stream.
+The pause-menu transition at 0x004588F0 is still a declaration.
+DrawReplayFps (0x00462C50) matches all 193 bytes and seven fields
+under the per-unit /GS- profile: the native small variadic-draw
+caller has no stack cookie. The actual format is "%3d", with
+thresholds 30 and 50 and position (383,450,0). Two scoped replays
+passed, and the existing input and replay entries replayed.
+
+The replay header timestamp at dataHeader+0x10 is int64_t:
+0x0049B46A writes both dwords and is _time64; the corresponding
+gmtime callee at 0x0049B739 consumes the full 64-bit value.
+FinishReplayMetadata at 0x00461E40 is a 68/76-byte candidate.
+The prior provisional time32 declaration in SaveReplay has been
+corrected to gmtime64. No global compiler configuration change.

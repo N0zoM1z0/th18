@@ -27,9 +27,21 @@ extern int g_WindowActive; // 0x00568C40
 
 struct InputState {
     unsigned int current, previous, repeat, rising, falling;
-    unsigned int holdFrames[64];
-    unsigned int totalHoldFrames[64];
-    unsigned int auxiliaryState[6]; // +0x214
+    union {
+        unsigned int holdFrames[64];
+        struct { unsigned int hardwareHoldFrames[32], gameHoldFrames[32]; };
+    };
+    union {
+        unsigned int totalHoldFrames[64];
+        struct { unsigned int hardwareTotalHoldFrames[32], gameTotalHoldFrames[32]; };
+    };
+    union {
+        unsigned int auxiliaryState[6]; // +0x214
+        struct {
+            unsigned int auxiliaryUnknown;
+            unsigned int gameCurrent, gamePrevious, gameRepeat, gameRising, gameFalling;
+        };
+    };
     unsigned int heldLong;
     unsigned int auxiliaryLong; // +0x230
 
@@ -42,6 +54,7 @@ unsigned int __stdcall ReadDirectInput(unsigned int input); // 0x00401650
 int __stdcall MenuPressed(unsigned int mask); // 0x00416B70
 unsigned int ReadXInput(); // 0x00401860
 unsigned char* ReadBindingState(); // 0x004019F0
-unsigned int ReadHardwareInput(); // 0x00401C50
+unsigned int ReadHardwareInput();
+void UpdateGameInputRepeats(); // 0x0042ABC0 // 0x00401C50
 
 } // namespace th18

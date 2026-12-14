@@ -1,4 +1,5 @@
 #include "Replay.hpp"
+#include "ReplayTiming.hpp"
 #include "ArchiveFile.hpp"
 #include "CriticalSections.hpp"
 #include "FileStream.hpp"
@@ -12,13 +13,6 @@
 
 namespace th18 {
 
-// Only the counters used by the replay slowdown calculation are known.
-struct ReplayTimingStatistics {
-    unsigned char unknown000[0x20];
-    double elapsedFrames;
-    double expectedFrames;
-};
-extern ReplayTimingStatistics* g_ReplayTimingStatistics; // 0x004CF2DC
 extern const char* g_ReplayCharacterNames[]; // 0x004B41E0
 extern const char* g_ReplayDifficultyNames[]; // 0x004B41C0
 
@@ -159,7 +153,7 @@ int __stdcall SaveReplay(const char* path, const char* playerName, int, int fini
                     "\x93\x8c\x95\xfb\x93\xf8\x97\xb4\x93\xb4");
     text += sprintf(text, "Version %s\r\n", "1.00a");
     text += sprintf(text, "Name %s\r\n", replay->dataHeader->name);
-    const tm* date = _gmtime32(reinterpret_cast<const __time32_t*>(&replay->dataHeader->timestamp));
+    const tm* date = _gmtime64(&replay->dataHeader->timestamp);
     text += sprintf(text, "Date %.2d/%.2d/%.2d %.2d:%.2d\r\n",
         date->tm_year % 100, date->tm_mon + 1, date->tm_mday, date->tm_hour, date->tm_min);
     text += sprintf(text, "Chara %s\r\n",

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <stddef.h>
+#include <stdint.h>
 #include <string.h>
 #include "GameRunState.hpp"
 
@@ -52,8 +53,7 @@ static_assert(sizeof(ReplayFileHeader) == 0x24, "Replay file header");
 
 struct ReplayDataHeader {
     char name[16];
-    int timestamp; // 32-bit CRT time
-    unsigned char unknown014[4];
+    int64_t timestamp; // +0x10, 64-bit CRT time
     int score; // +0x18
     unsigned char unknown01C[0xA4 - 0x1C];
     float slowdown;
@@ -113,7 +113,9 @@ struct ReplayManager {
     int chunkCount;
     ReplayStageData playbackStages[8]; // +0xC4
     unsigned char* playbackData; // +0x204
-    unsigned char unknown208[8];
+    unsigned char fpsSample; // +0x208
+    unsigned char unknown209[3];
+    int frameCounter; // +0x20C
     UpdateFunction* auxiliaryCallback; // +0x210
     int recordingStage; // +0x214
     unsigned int saveFlags; // +0x218
@@ -129,6 +131,10 @@ struct ReplayManager {
 };
 
 ReplayManager* __fastcall CreateReplayInspector(const char* path); // 0x00461CF0
+int __stdcall FinishReplayMetadata(int cleared); // 0x00461E40
+int __fastcall RecordReplayFrame(void* argument); // 0x00462940
+int __fastcall PlayReplayFrame(void* argument); // 0x00462A50
+int __fastcall DrawReplayFps(void* argument); // 0x00462C50
 int __stdcall SaveReplay(const char* path, const char* playerName, int unused, int finishRecording); // 0x00461E90
 
 static_assert(offsetof(ReplayStageData, node) == 0x18, "Replay stage node");
