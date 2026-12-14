@@ -9,7 +9,8 @@ namespace th18 {
 struct CardDefinition {
     const char* name;
     int id;
-    unsigned char unknown008[8];
+    int unknown008;
+    int category; // +0x0C
     int shopTier; // +0x10
     int shopWeight;
     int stageRule;

@@ -57,4 +57,27 @@ AnmId __stdcall InsertWorldVmFront(AnmVm* vm)
     return id;
 }
 
+// 0x00488540
+AnmId __stdcall InsertOverlayVmFront(AnmVm* vm)
+{
+    AnmManager* manager = g_AnmManager;
+    AnmVmNode* node = &vm->globalNode;
+    node->Init(vm);
+    if (manager->secondaryDynamicList == NULL) {
+        manager->secondaryDynamicListTail = node;
+    } else {
+        node->next = manager->secondaryDynamicList;
+        manager->secondaryDynamicList->previous = node;
+    }
+    manager->secondaryDynamicList = node;
+    unsigned int generation = (manager->lastDiscriminator + 1) & 0x1ffff;
+    manager->lastDiscriminator = generation;
+    if (generation == 0) {
+        manager->lastDiscriminator = ++generation;
+    }
+    AnmId id((vm->poolIndex & 0x7fff) | (generation << 15));
+    vm->id = id.value;
+    return id;
+}
+
 } // namespace th18

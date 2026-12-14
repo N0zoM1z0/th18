@@ -101,3 +101,4 @@ address,name,size,status,match_percent,unit,evidence
 0x00416F50,th18::ChooseShopCard,605,exact,100.00,card-shop-selection,Complete 605-byte contribution and 33 resolved fields. Preserves repeated lookup and RNG behavior. Source uses the original bounded game-data contract.
 0x00416C80,th18::CardShop::SetState,75,exact,100.00,card-shop-state,Complete 75-byte owner; real FrameTimer reset.
 0x004171B0,th18::CardShop::Init,1328,exact,100.00,card-shop-init,Complete 1328-byte owner and 52 resolved fields. The original duplicate-filter indexing is retained. Tick/draw callback bodies remain unresolved.
+0x00416940,th18::CardDescriptions::UpdateCategoryVisibility,195,exact,100.00,card-description-category-visibility,Complete 195-byte owner and 11 resolved fields in the actual ANM tree source graph. Category is definition+0xC.

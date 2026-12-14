@@ -57,7 +57,7 @@ struct AbilityCard {
 struct AbilityCardManager {
     unsigned char unknown000[0x10];
     AnmLoaded* cardAnm; // +0x10
-    unsigned char unknown014[4];
+    AnmLoaded* menuAnm; // +0x14
     AbilityCardNode cards;
     int cardCount;
     int activeCount;
@@ -86,6 +86,7 @@ struct AbilityCardManager {
 
 extern AbilityCardManager* g_AbilityCardManager; // 0x004CF298
 
+void HideCardIcons(); // 0x004094C0
 void ResetAbilityCardsForStage(); // 0x004080E0
 unsigned int RefreshAbilityCards(); // 0x00408AD0
 int __stdcall SaveAbilityCardStates(int* states); // 0x00408BA0

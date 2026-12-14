@@ -68,6 +68,8 @@ struct AnmLoaded {
     int numCreated; // +0x134
 
     void LoadPrototype(AnmVm* vm, int script); // 0x00407420
+    AnmId CreateOverlayAt(int script, const Vec3* position, int unused); // 0x00409670
+    AnmId CreateOverlayFrontAt(int script, const Vec3* position, int unused); // 0x00409590
     AnmId CreateOverlayScript(int script, int unused); // 0x00416A10
     AnmId CreateScript(int script, int layer, AnmVm** result); // 0x00405BF0
     int SetSprite(AnmVm* vm, int sprite); // 0x00477B00
@@ -140,6 +142,7 @@ static_assert(offsetof(AnmLoaded, numCreated) == 0x134, "ANM creation count");
 static_assert(offsetof(AnmManager, loaded) == 0x312072C, "ANM loaded files offset");
 
 AnmVm* AllocateAnmVm(); // 0x00489320
+AnmId __stdcall InsertOverlayVmFront(AnmVm* vm); // 0x00488540
 AnmId __stdcall InsertOverlayVm(AnmVm* vm); // 0x00488490
 AnmId __stdcall InsertWorldVmFront(AnmVm* vm); // 0x00488400
 AnmId __stdcall InsertWorldVm(AnmVm* vm); // 0x00488350
