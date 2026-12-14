@@ -488,3 +488,31 @@ the `t81r` magic (0x72383174) and version 6, and closes through 0x00402500.
   handles per record, in groups of four and twelve at stride 0xF0.
   Handle offsets are verified; the enclosing option layout and remaining
   player members are provisional. Both owners replay exactly.
+
+
+### Round 12: stage motion, menu state, shop snapshots, LZSS tree
+
+- StageMotion::StartFog matches when duration and mode are assigned
+  before the fog aggregate copies, followed by timer reset.
+  AxisVectorInterpolator uses a 0x68-byte record: current/initial/
+  goal/tangents, timer +0x3C, duration +0x50, three independent modes
+  +0x54, shared mode +0x60, flags +0x64. The StepInto return pointer
+  is confirmed by its actual camera caller.
+- MenuCursor is 0xD8 bytes with parallel 16-entry stacks at +0xC and
+  +0x4C and disabled entries at +0x90. Push, Pop and Select replay
+  exactly. Move still differs in register scheduling. Option activation
+  mirrors reset with interrupt 3 and sets the option flag.
+- ReplaySnapshot carries GameRunState at +0x968, card ids at +0xA64,
+  card states at +0xE64 and the selected id at +0x1264. ScoreData status
+  is at +0x5F4B8; the existing exact initializer preserves the three
+  initialized 16-byte card arrays within the four-array layout.
+- The LZSS tree uses 8193 twelve-byte nodes and an 8192-byte circular
+  window. Initially Insert matched only 453 of the target's 568-byte
+  contribution in extent, with a separate replacement call. Restoring
+  the actual independently callable fastcall helpers lets LTCG inline
+  replacement in insertion, while removal uses the two genuine
+  tail-call targets. All four owners replay exactly. The Ghidra
+  345-byte deletion span includes 117-, 83- and 121-byte owners and
+  24 bytes of alignment, so the inventory has been split accordingly.
+  Decoder and compression remain open; no claim of full archive
+  compatibility or malformed-stream safety.

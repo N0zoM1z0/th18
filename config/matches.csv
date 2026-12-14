@@ -73,3 +73,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00416BA0,th18::MenuCursor::Select,98,exact,100.00,menu-cursor-select,"Complete 98-byte owner, including clamp and wrap branches."
 0x00416CD0,th18::Player::ActivateOptionAnimations,120,exact,100.00,player-option-activate,Complete 120-byte owner and four interrupt call fields.
 0x00439E80,th18::SetChapter,24,exact,100.00,game-set-chapter,Complete 24-byte owner and two resolved global fields.
+0x0046FA30,th18::InsertLzssString,568,exact,100.00,lzss-insert,Complete 568-byte owner and 31 resolved global fields; independently emitted fastcall replacement helper permits natural LTCG inlining.
+0x0046FC70,th18::RemoveLzssString,117,exact,100.00,lzss-remove,"117-byte entry, recursive call and distinct tail-call helpers. Original Ghidra extent incorrectly combined three native owners."
+0x0046FCF0,th18::ContractLzssNode,83,exact,100.00,lzss-contract,83-byte independently callable tail target; eight resolved fields.
+0x0046FD50,th18::ReplaceLzssNode,121,exact,100.00,lzss-replace,121-byte independently callable tail target; thirteen resolved fields.

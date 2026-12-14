@@ -1559,3 +1559,123 @@ linkages = [
   { offset = 0x4, type = "DIR32", symbol = "?g_GameThread@th18@@3PAUGameThread@1@A", target = 0x004CF2E4 },
   { offset = 0xD, type = "DIR32", symbol = "?g_GameState@th18@@3UGameState@1@A", target = 0x004CCCC0, addend = 0x24 },
 ]
+
+[units.lzss-insert]
+artifact_kind = "linked-pe"
+source = "src/LzssTree.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?InsertLzssString@th18@@YIHHPAH@Z"
+output_dir = "build/match/lzss-insert"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::InsertLzssString"]
+symbol = "?InsertLzssString@th18@@YIHHPAH@Z"
+target_address = 0x0046FA30
+size = 568
+linkages = [
+  { offset = 0x19, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650, addend = 0x18008 },
+  { offset = 0x54, type = "DIR32", symbol = "?g_LzssWindow@th18@@3PAEA", target = 0x0051F660 },
+  { offset = 0x5B, type = "DIR32", symbol = "?g_LzssWindow@th18@@3PAEA", target = 0x0051F660 },
+  { offset = 0x74, type = "DIR32", symbol = "?g_LzssWindow@th18@@3PAEA", target = 0x0051F660 },
+  { offset = 0x82, type = "DIR32", symbol = "?g_LzssWindow@th18@@3PAEA", target = 0x0051F660 },
+  { offset = 0xA2, type = "DIR32", symbol = "?g_LzssWindow@th18@@3PAEA", target = 0x0051F660 },
+  { offset = 0xA9, type = "DIR32", symbol = "?g_LzssWindow@th18@@3PAEA", target = 0x0051F660 },
+  { offset = 0xC8, type = "DIR32", symbol = "?g_LzssWindow@th18@@3PAEA", target = 0x0051F660 },
+  { offset = 0xCF, type = "DIR32", symbol = "?g_LzssWindow@th18@@3PAEA", target = 0x0051F660 },
+  { offset = 0xEB, type = "DIR32", symbol = "?g_LzssWindow@th18@@3PAEA", target = 0x0051F660 },
+  { offset = 0xF2, type = "DIR32", symbol = "?g_LzssWindow@th18@@3PAEA", target = 0x0051F660 },
+  { offset = 0x10E, type = "DIR32", symbol = "?g_LzssWindow@th18@@3PAEA", target = 0x0051F660 },
+  { offset = 0x115, type = "DIR32", symbol = "?g_LzssWindow@th18@@3PAEA", target = 0x0051F660 },
+  { offset = 0x15F, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650, addend = 0x4 },
+  { offset = 0x164, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650, addend = 0x8 },
+  { offset = 0x191, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650 },
+  { offset = 0x19B, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650, addend = 0x4 },
+  { offset = 0x1A4, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650, addend = 0x4 },
+  { offset = 0x1AD, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650, addend = 0x8 },
+  { offset = 0x1B6, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650 },
+  { offset = 0x1C2, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650 },
+  { offset = 0x1C9, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650, addend = 0x8 },
+  { offset = 0x1D0, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650, addend = 0x8 },
+  { offset = 0x1D7, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650, addend = 0x4 },
+  { offset = 0x1E1, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650 },
+  { offset = 0x1E8, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650, addend = 0x8 },
+  { offset = 0x1F2, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650 },
+  { offset = 0x1FC, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650 },
+  { offset = 0x219, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650 },
+  { offset = 0x220, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650, addend = 0x8 },
+  { offset = 0x22B, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650, addend = 0x4 },
+]
+
+[units.lzss-remove]
+artifact_kind = "linked-pe"
+source = "src/LzssTree.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?RemoveLzssString@th18@@YIXH@Z"
+output_dir = "build/match/lzss-remove"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::RemoveLzssString"]
+symbol = "?RemoveLzssString@th18@@YIXH@Z"
+target_address = 0x0046FC70
+size = 117
+linkages = [
+  { offset = 0xA, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650 },
+  { offset = 0x14, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650, addend = 0x8 },
+  { offset = 0x1B, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650, addend = 0x4 },
+  { offset = 0x28, type = "REL32", symbol = "?ContractLzssNode@th18@@YIXHH@Z", target = 0x0046FCF0 },
+  { offset = 0x33, type = "REL32", symbol = "?ContractLzssNode@th18@@YIXHH@Z", target = 0x0046FCF0 },
+  { offset = 0x3D, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650, addend = 0x8 },
+  { offset = 0x58, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650, addend = 0x8 },
+  { offset = 0x6E, type = "REL32", symbol = "?ReplaceLzssNode@th18@@YIXHH@Z", target = 0x0046FD50 },
+]
+
+[units.lzss-contract]
+artifact_kind = "linked-pe"
+source = "src/LzssTree.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?ContractLzssNode@th18@@YIXHH@Z"
+output_dir = "build/match/lzss-contract"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::ContractLzssNode"]
+symbol = "?ContractLzssNode@th18@@YIXHH@Z"
+target_address = 0x0046FCF0
+size = 83
+linkages = [
+  { offset = 0x8, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650 },
+  { offset = 0x12, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650 },
+  { offset = 0x19, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650 },
+  { offset = 0x23, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650, addend = 0x8 },
+  { offset = 0x2C, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650, addend = 0x8 },
+  { offset = 0x33, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650 },
+  { offset = 0x41, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650, addend = 0x4 },
+  { offset = 0x48, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650 },
+]
+
+[units.lzss-replace]
+artifact_kind = "linked-pe"
+source = "src/LzssTree.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?ReplaceLzssNode@th18@@YIXHH@Z"
+output_dir = "build/match/lzss-replace"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::ReplaceLzssNode"]
+symbol = "?ReplaceLzssNode@th18@@YIXHH@Z"
+target_address = 0x0046FD50
+size = 121
+linkages = [
+  { offset = 0x7, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650 },
+  { offset = 0x11, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650, addend = 0x4 },
+  { offset = 0x1A, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650, addend = 0x4 },
+  { offset = 0x23, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650, addend = 0x8 },
+  { offset = 0x2C, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650 },
+  { offset = 0x38, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650 },
+  { offset = 0x3F, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650, addend = 0x8 },
+  { offset = 0x46, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650, addend = 0x8 },
+  { offset = 0x4D, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650, addend = 0x4 },
+  { offset = 0x57, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650 },
+  { offset = 0x5E, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650, addend = 0x8 },
+  { offset = 0x68, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650 },
+  { offset = 0x6F, type = "DIR32", symbol = "?g_LzssTree@th18@@3PAULzssNode@1@A", target = 0x00507650 },
+]

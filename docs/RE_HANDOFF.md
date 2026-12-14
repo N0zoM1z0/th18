@@ -238,6 +238,32 @@ scripts/repo-python scripts/probe-linked.py src/GameWindow.cpp \
   --target 0x004731B0 --size 474 --disasm
 ```
 
+## Latest reconstruction checkpoint (round 12)
+
+- Stage fog initialization (161 bytes) and axis interpolation Stop (8)
+  are exact. The separate 1128-byte per-axis vector StepInto owner at
+  0x00439A10 now has natural C++ source (1095-byte candidate) linked to
+  the real easing implementation; shared and independent axis modes
+  are recovered, but instruction scheduling is not exact.
+- MenuCursor Push/Pop/Select (65/66/98 bytes) and player option
+  activation (120) are exact. Move remains a 127-byte candidate
+  against 121 target bytes.
+- SetChapter (24 bytes) is exact. CardShop Finish/Destroy and
+  AbilityCardManager Clear now have source (449/443/369 bytes against
+  476/411/368). Replay snapshots carry the real run state and card
+  arrays; the unresolved AddCard and option Rebuild dependencies
+  prevent product closure. The score status and existing replay
+  canonical units still match.
+- LZSS InsertLzssString, RemoveLzssString, ContractLzssNode and
+  ReplaceLzssNode are exact (568/117/83/121 bytes, 60 resolved fields).
+  The removal owner's original inventory span combined three callable
+  contributions; it is now split at 0x0046FCF0 and 0x0046FD50, excluding
+  24 bytes of native alignment. DecompressLzss is a source-present
+  628/486-byte candidate and retains trusted-stream assumptions.
+  The compression entry at 0x0046F5B0 is still unreconstructed.
+  Prefer connecting it to these real tree owners and refining the
+  decoder bit-reader lowering rather than inserting artificial code.
+
 ## Next useful work
 
 1. **Whole-program inlining.** Read "Inlining depends on the whole program" in
