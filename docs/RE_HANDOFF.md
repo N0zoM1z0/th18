@@ -6,10 +6,13 @@ Read [AGENTS.md](../AGENTS.md), then this brief and the relevant source.
 
 ## State
 
-The repository is bootstrapped (2026-12-14): target identity, pinned MSVC
-19.28.29336 / link 14.28.29336 under Wine, the linked-PE LTCG Oracle with
-negative controls, an analyzed Ghidra project, provisional ledgers for 2271
-Ghidra functions and the first exact owner.
+Bootstrapped 2026-12-14: target identity, pinned MSVC 19.28.29336 / link
+14.28.29336 under Wine, the linked-PE LTCG Oracle with negative controls, an
+analyzed Ghidra project and ledgers for 2283 candidates (2271 from Ghidra plus
+12 dynamic initializers). The 861 static-library functions from 0x0048DC48 are
+excluded; 1421 game-region candidates await origin review. The repository is
+public at https://github.com/N0zoM1z0/th18 and registered in the Factory
+`main-games` deployment (repository `th18`, provider `th18-ghidra`).
 
 | Unit | Function | Target | Size | Fields |
 | --- | --- | --- | ---: | ---: |
@@ -27,28 +30,49 @@ scripts/repo-python scripts/replay-exact-units.py --unit file-stream-close
 Run `scripts/repo-python scripts/verify-toolchain.py --check --execute` after
 any toolchain or Wine change.
 
+## Source present, not exact
+
+| Function | Target | Source | Blocking difference |
+| --- | --- | --- | --- |
+| `th18::FileExists` | 0x00402220 | `src/FileStream.cpp` | Needs a real caller as entry; masked-exact under a probe caller |
+| `th18::LogBuffer::Print` | 0x00402530 | `src/DebugLog.cpp` | Harness inlines `_vsprintf_l`; frame 4 bytes short |
+| `th18::LogBuffer::PrintError` | 0x00402600 | `src/DebugLog.cpp` | Same as Print |
+| `th18::GameWindow::ProcessCaptures` | 0x004731B0 | `src/GameWindow.cpp` | Harness inlines FileExists and vsprintf (+ stack realignment) |
+
+Reproduce a frontier:
+
+```sh
+scripts/repo-python scripts/probe-linked.py src/GameWindow.cpp \
+  --support src/FileStream.cpp --name captures \
+  --entry '?ProcessCaptures@GameWindow@th18@@QAEXXZ' \
+  --symbol '?ProcessCaptures@GameWindow@th18@@QAEXXZ' \
+  --target 0x004731B0 --size 474 --disasm
+```
+
 ## Next useful work
 
-1. **LTCG private-ABI owners.** The rest of the file-stream API (0x00402220,
-   0x004023E0, 0x004024A0) takes its argument in ECX. A direct caller as the
-   link entry reproduces that ABI: `th18::FileExists` (0x00402220, source in
-   `src/FileStream.cpp`) already matches all 128 bytes masked under a probe
-   caller. Promote it by reconstructing one real caller (0x004731B0, 474
-   bytes, is the smallest of 0x00452CB0/0x00462680/0x004731B0/0x00474400) and
-   using it as the entry with `FileStream.cpp` as a support source. The replay
-   loader 0x00462680 would also cover 0x004024A0 and 0x00402500's callers.
-   This is the lane most TH18 owners need.
-2. **Profile evidence.** Find an owner that distinguishes `/Oy-` (see the EBP
-   frame at 0x00401150), `/fp:` mode and the C++ language mode, and record the
-   result before matching many owners with an untested profile.
-3. **Inventory.** Add the atexit thunks at 0x00401000-0x0040114F, then classify
-   CRT/library origins (static CRT from about 0x0048D000 on; Ghidra's FID
-   names identify some) so authored progress excludes them.
-4. **Largest owners.** After 1-3, rank authored owners by size and pick the
-   largest well-understood subsystem.
+1. **Whole-program inlining.** Read "Inlining depends on the whole program" in
+   the knowledge base. Test whether a larger support graph of real callers
+   (for example several reconstructed `LogBuffer::Print` callers) keeps
+   `_vsprintf_l` and `FileExists` out of line. If it does, the four owners above
+   become exact quickly; if not, look for the profile or header difference.
+2. **Owners without shared inline helpers.** Meanwhile prefer authored owners
+   that call no small header-inline or shared helper (leaf methods, constructors,
+   update functions on game objects). Their codegen does not depend on the
+   rest of the program. Start from the backlog in `config/functions.csv`
+   (origin `review`, below 0x0048DC48).
+3. **Origin review.** 1421 candidates below 0x0048DC48 await review. Header
+   code compiled into game objects (std:: templates, UCRT stdio inlines such as
+   0x00404E30/0x00404E40/0x0041B310, `<lambda>` helpers) should be marked
+   `exclude` or `indeterminate` so authored progress has a clean denominator.
+4. **Globals.** Decide whether the critical-section table, the save/game
+   directory buffers and the 0x004CA21C flags belong to larger objects before
+   many units bind names to them; renaming a symbol later means updating
+   every unit that uses it.
 
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger
   global object?
-- Which production flags beyond the reproduction profile were used?
+- Which production flags beyond `/O2 /Oy- /GL /GS /MT /EHsc` were used, and
+  why is the log buffers' frame 4 bytes larger than their arrays?

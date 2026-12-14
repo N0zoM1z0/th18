@@ -12,6 +12,8 @@ namespace th18 {
 enum CriticalSectionId {
     // Guards the single global file stream (see FileStream.cpp).
     kFileStreamLock = 2,
+    // Guards appends to a LogBuffer (see DebugLog.cpp).
+    kLogLock = 3,
     kCriticalSectionCount = 14,
 };
 

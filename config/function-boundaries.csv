@@ -1,4 +1,16 @@
 address,span_end,state,confidence,evidence_id,notes
+0x00401000,0x0040100B,reviewed,high,atexit-thunk-inventory-2026-12-14,Linear decode to the first ret or external tail jump; int3 padding to the next 16-byte slot
+0x00401010,0x0040101B,reviewed,high,atexit-thunk-inventory-2026-12-14,Linear decode to the first ret or external tail jump; int3 padding to the next 16-byte slot
+0x00401020,0x0040102B,reviewed,high,atexit-thunk-inventory-2026-12-14,Linear decode to the first ret or external tail jump; int3 padding to the next 16-byte slot
+0x00401030,0x0040103B,reviewed,high,atexit-thunk-inventory-2026-12-14,Linear decode to the first ret or external tail jump; int3 padding to the next 16-byte slot
+0x00401040,0x0040104B,reviewed,high,atexit-thunk-inventory-2026-12-14,Linear decode to the first ret or external tail jump; int3 padding to the next 16-byte slot
+0x00401050,0x00401059,reviewed,high,atexit-thunk-inventory-2026-12-14,Linear decode to the first ret or external tail jump; int3 padding to the next 16-byte slot
+0x00401060,0x00401083,reviewed,high,atexit-thunk-inventory-2026-12-14,Linear decode to the first ret or external tail jump; int3 padding to the next 16-byte slot
+0x00401090,0x0040109B,reviewed,high,atexit-thunk-inventory-2026-12-14,Linear decode to the first ret or external tail jump; int3 padding to the next 16-byte slot
+0x004010A0,0x004010AB,reviewed,high,atexit-thunk-inventory-2026-12-14,Linear decode to the first ret or external tail jump; int3 padding to the next 16-byte slot
+0x004010B0,0x004010BB,reviewed,high,atexit-thunk-inventory-2026-12-14,Linear decode to the first ret or external tail jump; int3 padding to the next 16-byte slot
+0x004010C0,0x004010F6,reviewed,high,atexit-thunk-inventory-2026-12-14,Linear decode to the first ret or external tail jump; int3 padding to the next 16-byte slot
+0x00401100,0x00401141,reviewed,high,atexit-thunk-inventory-2026-12-14,Linear decode to the first ret or external tail jump; int3 padding to the next 16-byte slot
 0x00401150,0x00401172,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00401180,0x0040122A,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00401230,0x004012DA,provisional,unknown,ghidra-12.1.3-initial-inventory,

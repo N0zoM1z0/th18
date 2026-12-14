@@ -50,21 +50,80 @@ search rather than reading the whole file.
   outcomes and from many other sites: probably the release-build stub of a
   variadic debug logger whose identical COMDATs were folded, which implies the
   production link used `/OPT:ICF`.
-- 0x00401150 keeps an EBP frame (`push ebp; mov ebp, esp`) although it is a
-  small loop calling a function pointer: either `/Oy-` or a frame the compiler
-  needed for the indirect call. Unresolved; it matters for the profile.
-- The profile `/TP /O2 /GL /GS /MT /EHsc /DNDEBUG` reproduces
-  `CloseFileStream` exactly. It is a reproduction profile; other flags remain
-  unknown until an owner distinguishes them.
+- Frame pointers are kept (`/Oy-`): Print, PrintError, ProcessCaptures and
+  0x00401150 all open with `push ebp; mov ebp, esp` and address locals from
+  EBP, which `/O2` alone omits. `CloseFileStream` is unaffected.
+- The profile `/TP /O2 /Oy- /GL /GS /MT /EHsc /DNDEBUG` reproduces
+  `CloseFileStream` exactly and the frames of the other owners. It is a
+  reproduction profile; `/Ob1`, `/Os`, `/O1` and `/Ox` were tried on Print and
+  are worse or no better.
+- LTCG emits `call dword ptr [__imp_X]` for a function it can see comes from an
+  import library even when the header lacks `dllimport` (D3DX9's
+  `D3DXLoadSurfaceFromSurface` at 0x004732B0). The harness therefore links the
+  target's real import libraries; anchoring an import as data gives a direct
+  `call` instead.
+- UCRT stdio inlines are compiled into game code. 0x00404E30 is
+  `__local_stdio_printf_options`; 0x00404E40 is `_vsprintf_l` with
+  `_vsnprintf_l` inlined, its locale constant-propagated and its locale slot
+  left dead (callers push ECX as junk); 0x0041B310 is the out-of-line
+  `sprintf`. The harness compiled from SDK 10.0.19041 headers produces the same
+  51 bytes as 0x00404E40, which supports that header version.
 
-## Boundaries
+### Inlining depends on the whole program
 
-- Ghidra's inventory starts at 0x00401150. 0x00401000-0x0040114F holds
-  16-byte `push OFFSET; call _atexit (0x0048DEEB); pop ecx; ret` thunks: the
-  compiler-generated registrations of static-object destructors reached from
-  the CRT initializer table. They are missing from `config/functions.csv`.
+The target keeps `_vsprintf_l` out of line in all eight callers and keeps
+`FileExists` out of line in its four callers. In a small harness the same
+19.28 optimizer inlines both: `FileExists` into `ProcessCaptures`, and the
+whole vsprintf chain into Print, PrintError and sprintf (which also drags an
+`and esp, -8` realignment into the caller). Six extra vsprintf callers, linking
+the real static CRT, and `/Ob1`, `/Os`, `/O1` did not change this. The likely
+cause is a whole-program LTCG decision (call-graph size or inline budget), so
+owners whose callees are small shared helpers may need a much larger support
+graph, or eventually the full program, before they can be exact. The Print
+frame is also 4 bytes larger than the 0x2000 buffer needs (0x208 for the
+0x200 buffer in PrintError), which an out-of-line call alone does not explain.
+Open question; a falsifiable next test is a larger support graph containing
+several more real callers of these helpers.
+
+## Boundaries and origin
+
+- 0x00401000-0x0040114F holds twelve compiler-generated dynamic initializers
+  (atexit destructor registrations, `mov ecx, OBJ; jmp CTOR` constructions, an
+  eh-vector construction and a table loop) reached only through the CRT
+  initializer table. Ghidra missed them; they were added by linear decode with
+  int3 padding to each 16-byte slot.
+- Every function below 0x0048DC48 starts on a 16-byte boundary: LTCG code from
+  the game objects, including inline CRT/STL header code compiled into them.
+  From 0x0048DC48 functions are unaligned and Ghidra's FID names most of them
+  (`__security_check_cookie`, `___scrt_*`, `_atexit`, eh vector iterators):
+  this is the static CRT/vcruntime/STL linked as normal COFF. All 861 such
+  functions are classified `exclude` (origin `static_library`).
 
 ## Globals and subsystems
+
+### Graphics supervisor (0x004CCDF0) and ANM manager (0x0051F65C)
+
+A global object at 0x004CCDF0 holds the D3D9 device at +0x008 and the back
+buffer surface at +0x1B4 (provisionally `Supervisor`). 0x0051F65C points to the
+ANM manager: four pending back-buffer-to-texture copies of 0x28 bytes at +0x20
+(slot, texture index, source rect, destination rect), loaded ANM files at
++0x312072C whose texture table (stride 0x18) is at +0x124, and a sprite flush
+method at 0x0047E730.
+
+WinMain (0x00471270) drives three frame functions (0x00472B50, 0x00472DD0,
+0x00472FD0) that end the scene and call 0x004731B0. That function processes the
+pending copies and, when bit 0x40000 of 0x004CA21C is set, changes directory to
+the save directory (0x00568C61), creates `snapshot`, finds the first free
+`%ssnapshot\th18_%.3d.bmp` with FileExists (the prefix is `this+0x31`), saves it
+through 0x00453F40 and returns to the game directory (0x00569C61). `_chdir`
+is 0x00494047 and `_mkdir` 0x0049BB2F.
+
+### Log buffers (lock 3)
+
+0x00402530 and 0x00402600 are variadic members of a log buffer: `char
+text[0x2000]; char* cursor; bool hasError`. Each formats under lock 3 and
+appends if the message fits; the error variant also sets `hasError`. Both
+return the format pointer. They have 22 and 11 callers.
 
 ### Critical sections (0x00521660)
 
