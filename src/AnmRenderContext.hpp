@@ -13,7 +13,9 @@ struct AnmRenderContext {
     D3DXMATRIX view; // +0x60
     D3DXMATRIX projection; // +0xA0
     D3DVIEWPORT9 projectionViewport; // +0xE0
-    unsigned char unknown0F8[0x10C - 0xF8];
+    unsigned char unknown0F8[4];
+    Vec2 drawOffset; // +0xFC
+    unsigned char unknown104[8];
     D3DVIEWPORT9 viewport; // +0x10C
     unsigned char unknown124[0x148 - 0x124];
     float fogStart, fogEnd;
@@ -24,6 +26,8 @@ struct AnmRenderContext {
 static_assert(offsetof(AnmRenderContext, view) == 0x60, "View matrix");
 static_assert(offsetof(AnmRenderContext, viewport) == 0x10C, "Clip viewport");
 static_assert(offsetof(AnmRenderContext, fogColor) == 0x160, "Fog color");
+
+void __stdcall SetAnmCameraTransforms(const AnmRenderContext* context); // 0x004548E0
 
 extern AnmRenderContext* g_AnmRenderContext; // 0x004CD5DC
 extern SpriteVertex g_AnmQuad[4]; // 0x00570520

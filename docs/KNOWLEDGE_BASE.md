@@ -1225,3 +1225,26 @@ DrawShadowedQuad at 0x00482B40 has a 225/194-byte candidate.
 It draws a one-unit expanded rectangle using both original RGB
 values with half alpha, then draws the ordinary rectangle.
 Six selected exact render-state/batch/Supervisor entries replayed.
+
+### World quads and camera transforms
+
+SetAnmCameraTransforms (0x004548E0) is exact (106 bytes, five
+linkages). It flushes pending sprites when the manager exists,
+sets the view and projection transforms, then copies the camera
+drawing offsets from +0xFC/+0x100 to manager+0xD0/+0xD4.
+Two scoped replays passed.
+
+DrawProjectedFogQuad (0x0047F530) has a 2248/2428-byte compiled
+candidate, including its five native color-mode switch destinations
+in the comparison extent. The natural implementation applies
+saturated tint, distance fog (cubic alpha attenuation for solid
+and multiplied colors, linear for gradients), and the optional
+near-distance alpha cutoff for modes 0/1. Original component and
+floating-point scheduling remain open.
+
+DrawWorldQuad (0x00480160) is a 2244/2284-byte candidate, including
+the six native rotation-order table entries. It uses manager+0x3120E00
+as the cached texture factor and +0x3120E18 as the vertex-buffer
+pointer. The native 20-byte XYZ/UV vertex format uses texture-factor
+modulation and selects the anchored quad by (3*anchorY+anchorX)*4.
+The two larger owners are not exact or runtime-validated.

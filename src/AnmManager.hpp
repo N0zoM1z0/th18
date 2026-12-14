@@ -128,7 +128,8 @@ struct AnmManager {
     unsigned char unknown3120728[4];
     AnmLoaded* loaded[33]; // +0x312072C, at least slots 0..32 are used
     D3DXMATRIX preparedWorld; // +0x31207B0
-    unsigned char unknown31207F0[0x3120E04 - 0x31207F0];
+    unsigned char unknown31207F0[0x3120E00 - 0x31207F0];
+    D3DCOLOR textureFactor; // +0x3120E00
     int boundTextureId; // +0x3120E04
     unsigned char blendMode; // +0x3120E08
     unsigned char unknown3120E09;
@@ -140,7 +141,7 @@ struct AnmManager {
     unsigned char addressV; // +0x3120E11
     unsigned char unknown3120E12[2];
     AnmLoadedSprite* boundSprite; // +0x3120E14
-    unsigned char unknown3120E18[4];
+    IDirect3DVertexBuffer9* worldQuadBuffer; // +0x3120E18
     AnmWorldQuadVertex worldQuad[4]; // +0x3120E1C
     int pendingSprites; // +0x3120E6C
     SpriteVertex spriteBuffer[0x40000]; // +0x3120E70

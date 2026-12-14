@@ -153,3 +153,4 @@ address,name,size,status,match_percent,unit,evidence
 0x004547A0,th18::Supervisor::DisableFog,55,exact,100.00,supervisor-fog-disable,Complete canonical contribution and two linkages; two scoped cold replays passed.
 0x004547E0,th18::Supervisor::EnableZWrite,55,exact,100.00,supervisor-zwrite-enable,Complete canonical contribution and two linkages; two scoped cold replays passed.
 0x00454820,th18::Supervisor::DisableZWrite,55,exact,100.00,supervisor-zwrite-disable,Complete canonical contribution and two linkages; two scoped cold replays passed.
+0x004548E0,th18::SetAnmCameraTransforms,106,exact,100.00,anm-camera-transforms,Complete 106-byte canonical contribution and five linkages; two scoped strict cold replays passed.

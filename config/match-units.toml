@@ -3244,3 +3244,23 @@ linkages = [
   { offset = 0xE, type = "DIR32", symbol = "?g_AnmManager@th18@@3PAUAnmManager@1@A", target = 0x0051F65C },
   { offset = 0x13, type = "REL32", symbol = "?FlushSprites@AnmManager@th18@@QAEXXZ", target = 0x0047E730 },
 ]
+
+[units.anm-camera-transforms]
+artifact_kind = "linked-pe"
+source = "src/AnmCameraTransforms.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?SetAnmCameraTransforms@th18@@YGXPBUAnmRenderContext@1@@Z"
+output_dir = "build/match/anm-camera-transforms"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::SetAnmCameraTransforms"]
+symbol = "?SetAnmCameraTransforms@th18@@YGXPBUAnmRenderContext@1@@Z"
+target_address = 0x004548E0
+size = 106
+linkages = [
+  { offset = 0x5, type = "DIR32", symbol = "?g_AnmManager@th18@@3PAUAnmManager@1@A", target = 0x0051F65C },
+  { offset = 0xE, type = "REL32", symbol = "?FlushSprites@AnmManager@th18@@QAEXXZ", target = 0x0047E730 },
+  { offset = 0x14, type = "DIR32", symbol = "?g_Supervisor@th18@@3USupervisor@1@A", target = 0x004CCDF0, addend = 0x8 },
+  { offset = 0x2D, type = "DIR32", symbol = "?g_Supervisor@th18@@3USupervisor@1@A", target = 0x004CCDF0, addend = 0x8 },
+  { offset = 0x45, type = "DIR32", symbol = "?g_AnmManager@th18@@3PAUAnmManager@1@A", target = 0x0051F65C },
+]
