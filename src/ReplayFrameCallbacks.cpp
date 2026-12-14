@@ -8,8 +8,6 @@
 
 namespace th18 {
 
-void EndReplayPlayback(); // 0x004588F0, pause-menu transition
-
 int __fastcall RecordReplayFrame(void* argument)
 {
     ReplayManager* replay = static_cast<ReplayManager*>(argument);

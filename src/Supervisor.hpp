@@ -13,7 +13,8 @@ struct Supervisor {
     IDirect3DDevice9* device; // +0x008
     unsigned char unknown00C[0xF4 - 0xC];
     D3DPRESENT_PARAMETERS presentParameters; // +0x0F4
-    unsigned char unknown12C[0x1B4 - 0x12C];
+    unsigned char unknown12C[0x1B0 - 0x12C];
+    IDirect3DSurface9* captureSource; // +0x1B0
     IDirect3DSurface9* backBuffer; // +0x1B4
     unsigned char unknown1B8[0x25C - 0x1B8];
     AnmRenderContext cameras[4]; // +0x25C

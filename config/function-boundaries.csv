@@ -1040,9 +1040,9 @@ address,span_end,state,confidence,evidence_id,notes
 0x00457E50,0x00457FC8,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00457FD0,0x0045808A,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00458090,0x0045846F,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00458480,0x00458675,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00458480,0x00458675,reviewed,high,pause-replay-0x00458480-2026-12-14,Complete 502-byte native extent through return.
 0x00458680,0x004588EF,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x004588F0,0x00458A21,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x004588F0,0x00458A21,reviewed,high,pause-replay-0x004588F0-2026-12-14,Complete 306-byte native extent through return.
 0x00458A30,0x00458BCE,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00458BD0,0x00458E36,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00458E40,0x0045A42E,provisional,unknown,ghidra-12.1.3-initial-inventory,

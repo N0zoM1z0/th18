@@ -1868,3 +1868,31 @@ hierarchy support graph inlines the helper to 137 bytes.
 The private register-preservation decision remains open.
 Both exact entries passed twice, along with selected existing
 Replay and ANM callback regressions.
+
+### Replay-end pause transition and background capture
+
+The native background capture owner (0x00458480) creates overlay
+script 59 using the ANM file at 0x004CD61C, resolves the returned
+ID, takes its loaded sprite rectangle and copies the game-area
+rectangle from Supervisor+0x1B0 (a different surface pointer
+from the existing +0x1B4 back buffer). The screen rectangle uses
+the scaled 384x448 area, centered on DisplayOriginX and starting
+at DisplayOriginY. Both right/bottom coordinates subtract 1.
+The current source preserves the original handle failure path
+and its subsequent trusted VM access. The actual FindVm graph
+produces 488/502 bytes; stack alignment and lookup scheduling
+differ.
+
+EndReplayPlayback (0x004588F0) now has a real C++ definition.
+It calls the matched SetState and SuspendSoundEffects owners,
+captures the background, creates front ANM script 150, interrupts
+it with 3, queues the Pause BGM command and saves the two global
+display/speed values. The pause object's handles are +0x1E4/+0x1E8,
+saved display value +0x208, speed +0x2E0, flags +0x3F0 and front
+ANM +0x3F4. The meaning of the integer at 0x0056AD00 remains
+provisional. The isolated contribution is 309/306 bytes.
+With real overlay creation it expands to 459 bytes; PlayReplayFrame
+now links the actual end transition, expanding to 782 bytes.
+These are natural compiled candidates, not exact or runtime
+validated. Ten selected existing rendering, GUI, sound and
+replay owners passed scoped regression.
