@@ -24,3 +24,5 @@ address,name,size,status,match_percent,unit,evidence
 0x004703A0,th18::InvertTextAlpha,193,exact,100.00,text-invert-alpha,Complete 193-byte owner and three DIR32 fields; packed 1555 bitfields reproduce target operations. Second stack slot is unused in target.
 0x0046FE00,th18::TextHelper::ReleaseBuffer,128,exact,100.00,text-release-buffer,Complete 128-byte owner with all three GDI import linkages.
 0x00470470,th18::FindMeiryo,80,exact,100.00,text-find-meiryo,"Complete 80-byte owner with two DIR32 fields, including the original Shift-JIS string."
+0x004026D0,th18::Rng::Next16,101,exact,100.00,rng-next16,Complete 101-byte linked contribution and all eight DIR32 fields.
+0x00402740,th18::Rng::Next32,139,exact,100.00,rng-next32,Complete 139-byte linked contribution and all eight DIR32 fields.

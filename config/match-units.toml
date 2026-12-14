@@ -563,3 +563,49 @@ linkages = [
   { offset = 0x7, type = "DIR32", symbol = "??_C@_08FPOHBHLK@?$ID?$IB?$IDC?$ID?$IK?$IDI@", target = 0x004B7C08 },
   { offset = 0x3B, type = "DIR32", symbol = "?g_MeiryoAvailable@th18@@3HA", target = 0x00570958 },
 ]
+
+[units.rng-next16]
+artifact_kind = "linked-pe"
+source = "src/Rng.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?Next16@Rng@th18@@QAEGXZ"
+output_dir = "build/match/rng-next16"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::Rng::Next16"]
+symbol = "?Next16@Rng@th18@@QAEGXZ"
+target_address = 0x004026D0
+size = 101
+linkages = [
+  { offset = 0x2, type = "DIR32", symbol = "?g_CriticalSections@th18@@3UCriticalSectionTable@1@A", target = 0x00521660, addend = 0x15E },
+  { offset = 0xD, type = "DIR32", symbol = "?g_CriticalSections@th18@@3UCriticalSectionTable@1@A", target = 0x00521660, addend = 0xF0 },
+  { offset = 0x13, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x004AD07C },
+  { offset = 0x19, type = "DIR32", symbol = "?g_CriticalSections@th18@@3UCriticalSectionTable@1@A", target = 0x00521660, addend = 0x15A },
+  { offset = 0x45, type = "DIR32", symbol = "?g_CriticalSections@th18@@3UCriticalSectionTable@1@A", target = 0x00521660, addend = 0x15E },
+  { offset = 0x50, type = "DIR32", symbol = "?g_CriticalSections@th18@@3UCriticalSectionTable@1@A", target = 0x00521660, addend = 0xF0 },
+  { offset = 0x56, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x004AD080 },
+  { offset = 0x5C, type = "DIR32", symbol = "?g_CriticalSections@th18@@3UCriticalSectionTable@1@A", target = 0x00521660, addend = 0x15A },
+]
+
+[units.rng-next32]
+artifact_kind = "linked-pe"
+source = "src/Rng.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?Next32@Rng@th18@@QAEIXZ"
+output_dir = "build/match/rng-next32"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::Rng::Next32"]
+symbol = "?Next32@Rng@th18@@QAEIXZ"
+target_address = 0x00402740
+size = 139
+linkages = [
+  { offset = 0x2, type = "DIR32", symbol = "?g_CriticalSections@th18@@3UCriticalSectionTable@1@A", target = 0x00521660, addend = 0x15E },
+  { offset = 0xF, type = "DIR32", symbol = "?g_CriticalSections@th18@@3UCriticalSectionTable@1@A", target = 0x00521660, addend = 0xF0 },
+  { offset = 0x15, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x004AD07C },
+  { offset = 0x1B, type = "DIR32", symbol = "?g_CriticalSections@th18@@3UCriticalSectionTable@1@A", target = 0x00521660, addend = 0x15A },
+  { offset = 0x68, type = "DIR32", symbol = "?g_CriticalSections@th18@@3UCriticalSectionTable@1@A", target = 0x00521660, addend = 0x15E },
+  { offset = 0x70, type = "DIR32", symbol = "?g_CriticalSections@th18@@3UCriticalSectionTable@1@A", target = 0x00521660, addend = 0xF0 },
+  { offset = 0x76, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x004AD080 },
+  { offset = 0x7C, type = "DIR32", symbol = "?g_CriticalSections@th18@@3UCriticalSectionTable@1@A", target = 0x00521660, addend = 0x15A },
+]
