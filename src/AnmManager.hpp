@@ -101,6 +101,12 @@ struct SpriteVertex {
     float u, v;
 };
 
+struct AnmWorldQuadVertex {
+    D3DXVECTOR3 position;
+    float u, v;
+};
+static_assert(sizeof(AnmWorldQuadVertex) == 20, "World quad stride");
+
 struct AnmManager {
     unsigned char unknown0000000[0x20];
     AnmSurfaceCopy surfaceCopies[4]; // +0x20
@@ -134,7 +140,8 @@ struct AnmManager {
     unsigned char addressV; // +0x3120E11
     unsigned char unknown3120E12[2];
     AnmLoadedSprite* boundSprite; // +0x3120E14
-    unsigned char unknown3120E18[0x3120E6C - 0x3120E18];
+    unsigned char unknown3120E18[4];
+    AnmWorldQuadVertex worldQuad[4]; // +0x3120E1C
     int pendingSprites; // +0x3120E6C
     SpriteVertex spriteBuffer[0x40000]; // +0x3120E70
     SpriteVertex* spriteVertices; // +0x3820E70
@@ -159,6 +166,21 @@ struct AnmManager {
     void DrawTextCentered(AnmVm* vm, D3DCOLOR color, D3DCOLOR shadow, int fontId,
                           int spacing, const char* format, ...); // 0x004873F0
 
+    int DrawVm(AnmVm* vm); // 0x00481210
+    // Remaining native owners, declared from observed call sites. Their
+    // implementations and private LTCG argument conventions need recovery.
+    int DrawProjectedFogQuad(AnmVm* vm); // 0x0047F530
+    int DrawWorldQuad(AnmVm* vm); // 0x00480160
+    int DrawColoredQuad(float x, float y, float width, float height, float angle,
+                         D3DCOLOR first, D3DCOLOR second, int anchorX, int anchorY); // 0x00481D90
+    int DrawColoredOutline(float x, float y, float width, float height, float angle,
+                            D3DCOLOR first, D3DCOLOR second, int anchorX, int anchorY); // 0x00482170
+    int DrawColoredTriangle(float x, float y, float width, float height, float angle,
+                             D3DCOLOR first, D3DCOLOR second, int anchorX, int anchorY); // 0x00482810
+    int DrawColoredLine(float x, float y, float width, float angle, D3DCOLOR first,
+                         D3DCOLOR second, int anchorX, D3DCOLOR unused); // 0x00482590
+    int DrawShadowedQuad(float x, float y, float width, float height, float angle,
+                          D3DCOLOR first, D3DCOLOR second, int anchorX, int anchorY); // 0x00482B40
     // Native LTCG places center/radius in XMM registers. These are the
     // natural source signatures; isolated probes use the public C++ ABI.
     int DrawCircleFan(float x, float y, float radius, float angle, int segments,
@@ -177,6 +199,7 @@ struct AnmManager {
     void FlushSprites(); // 0x0047E730
 };
 
+static_assert(offsetof(AnmManager, worldQuad) == 0x3120E1C, "World quad vertices");
 static_assert(offsetof(AnmManager, preparedWorld) == 0x31207B0, "Prepared world matrix");
 static_assert(offsetof(AnmManager, boundSprite) == 0x3120E14, "Cached sprite");
 static_assert(offsetof(AnmManager, tint) == 0x39724B0, "Render tint");

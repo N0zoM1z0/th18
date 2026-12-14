@@ -1,0 +1,218 @@
+#include "AnmRenderContext.hpp"
+#include "Supervisor.hpp"
+#include <math.h>
+
+namespace th18 {
+
+typedef void (__fastcall *AnmDrawCallback)(AnmVm*);
+extern AnmDrawCallback g_AnmDrawCallbacks[]; // 0x004B48D0
+
+namespace {
+
+inline Vec3* QuadPosition(int index)
+{
+    return reinterpret_cast<Vec3*>(&g_AnmQuad[index].x);
+}
+
+inline bool HasColor(AnmVm* vm)
+{
+    return vm->color.alpha != 0 || vm->secondaryColor.alpha != 0;
+}
+
+void ResetQuadRhw()
+{
+    g_AnmQuad[0].rhw = g_AnmQuad[1].rhw = g_AnmQuad[2].rhw = g_AnmQuad[3].rhw = 1.0f;
+}
+
+} // namespace
+
+int AnmManager::DrawVm(AnmVm* vm)
+{
+    if (vm->drawCallback) {
+        g_AnmDrawCallbacks[vm->drawCallback](vm);
+    }
+    if (!vm->anchorFlags.visible) return -1;
+    if (!vm->anchorFlags.hierarchyEnabled) return -1;
+    if (vm->renderFlagsRaw & 0x180) return -1;
+
+    g_Supervisor.DisableZWrite();
+    switch (vm->anchorFlags.primitiveMode) {
+    case 0:
+        if (!HasColor(vm)) return -1;
+        CalculateQuadCorners(vm, QuadPosition(0), QuadPosition(1), QuadPosition(2), QuadPosition(3));
+        return SubmitQuad(vm, 1);
+    case 1:
+    case 3:
+        if (!HasColor(vm)) return -1;
+        CalculateRotatedQuadCorners(vm, QuadPosition(0), QuadPosition(1), QuadPosition(2), QuadPosition(3));
+        return SubmitQuad(vm, 0);
+    case 4:
+        if (!HasColor(vm)) return -1;
+        if (CalculateProjectedQuad(vm) != 0) return -1;
+        return SubmitQuad(vm, 0);
+    case 5: {
+        if (!HasColor(vm)) return -1;
+        PrepareWorldMatrix(vm);
+        int result = SubmitQuad(vm, 0);
+        ResetQuadRhw();
+        return result;
+    }
+    case 6:
+        if (!HasColor(vm)) return -1;
+        return DrawProjectedFogQuad(vm);
+    case 7: {
+        if (!HasColor(vm)) return -1;
+        PrepareWorldMatrix(vm);
+        float range = g_AnmRenderContext->fogStart - g_AnmRenderContext->fogEnd;
+        AnmVm::Color base = (vm->anchorFlagsRaw & 0xe0000) ? vm->secondaryColor : vm->color;
+        D3DXVECTOR4 transformed[4];
+        for (int i = 0; i < 4; ++i) {
+            D3DXVec3Transform(&transformed[i], &worldQuad[i].position, &preparedWorld);
+            float x = transformed[i].x - g_AnmRenderContext->cameraPosition.x;
+            float y = transformed[i].y - g_AnmRenderContext->cameraPosition.y;
+            float z = transformed[i].z - g_AnmRenderContext->cameraPosition.z;
+            float distance = (float)sqrt((double)(y * y + x * x + z * z));
+            AnmVm::Color color = base;
+            if (distance > g_AnmRenderContext->fogStart) {
+                float factor = (g_AnmRenderContext->fogStart - distance) / range;
+                if (factor < 1.0f) {
+                    color.blue -= (int)((base.blue - g_AnmRenderContext->fogBlue) * factor);
+                    color.green -= (int)((base.green - g_AnmRenderContext->fogGreen) * factor);
+                    color.red -= (int)((base.red - g_AnmRenderContext->fogRed) * factor);
+                } else {
+                    color = g_AnmRenderContext->fogColor;
+                    color.alpha = base.alpha;
+                }
+            }
+            g_AnmQuad[i].diffuse = color.packed;
+        }
+        int result = SubmitQuad(vm, 2);
+        ResetQuadRhw();
+        return result;
+    }
+    case 8:
+        if (!HasColor(vm)) return -1;
+        return DrawWorldQuad(vm);
+    case 15:
+        if (!HasColor(vm)) return -1;
+        g_Supervisor.EnableFog();
+        DrawWorldQuad(vm);
+        g_Supervisor.DisableFog();
+        return 0;
+    case 9:
+    case 12:
+    case 13:
+    case 14:
+        return DrawTriangleStrip(vm, static_cast<SpriteVertex*>(vm->customData), vm->intVariables[0] * 2);
+    case 11:
+        return DrawTriangleFan(vm, static_cast<SpriteVertex*>(vm->customData), vm->intVariables[0] * 2);
+    case 24:
+    case 25:
+        return DrawWorldStrip(vm, vm->customData, vm->intVariables[0] * 2);
+    case 2:
+        if (!HasColor(vm)) return -1;
+        CalculateQuadCorners(vm, QuadPosition(0), QuadPosition(1), QuadPosition(2), QuadPosition(3));
+        return SubmitQuad(vm, 0);
+
+    case 16:
+    case 20:
+    case 21:
+    case 22:
+    case 26:
+    case 27:
+    case 28: {
+        float angle = vm->rotation.z;
+        float width = vm->spriteSize.x * vm->scale.x;
+        float height = vm->spriteSize.y * vm->scale.y;
+        Vec3 center = {
+            vm->position.x + vm->inheritedPosition.x + vm->positionOffset.x,
+            vm->inheritedPosition.y + vm->position.y + vm->positionOffset.y,
+            vm->inheritedPosition.z + vm->position.z + vm->positionOffset.z,
+        };
+        vm->TransformPosition(&center);
+        if (vm->parent && !vm->renderFlags.ignoreParentScale) {
+            width = vm->parent->scale.x * width;
+            height = vm->parent->scale.y * height;
+            angle = vm->parent->rotation.z + angle;
+        }
+        ApplyRenderState(vm);
+        if (vm->renderFlags.resolutionMode == 1) {
+            width = g_ResolutionScale * width;
+            height = g_ResolutionScale * height;
+        } else if (vm->renderFlags.resolutionMode == 2) {
+            float factor = g_ResolutionScale * 0.5f;
+            width = factor * width;
+            height = factor * height;
+        }
+        int anchorX = vm->anchorFlags.anchorX;
+        int anchorY = vm->anchorFlags.anchorY;
+        D3DCOLOR first = vm->color.packed;
+        D3DCOLOR second = vm->secondaryColor.packed;
+        switch (vm->anchorFlags.primitiveMode) {
+        case 16:
+            DrawColoredQuad(center.x, center.y, width, height, angle, first, first, anchorX, anchorY);
+            break;
+        case 20:
+            DrawColoredQuad(center.x, center.y, width, height, angle, first, second, anchorX, anchorY);
+            break;
+        case 21:
+            DrawShadowedQuad(center.x, center.y, width, height, angle, first, first, anchorX, anchorY);
+            break;
+        case 22:
+            DrawShadowedQuad(center.x, center.y, width, height, angle, first, second, anchorX, anchorY);
+            break;
+        case 26:
+            DrawColoredLine(center.x, center.y, width, angle, first,
+                            (vm->anchorFlagsRaw & 0xe0000) ? second : first, anchorX, first);
+            break;
+        case 27:
+            DrawColoredOutline(center.x, center.y, width, height, angle, first,
+                               (vm->anchorFlagsRaw & 0xe0000) ? second : first, anchorX, anchorY);
+            break;
+        case 28:
+            DrawColoredTriangle(center.x, center.y, width, height, angle, first, second, anchorX, anchorY);
+            break;
+        }
+        return 0;
+    }
+    case 17:
+    case 18:
+    case 19: {
+        float angle = vm->rotation.z;
+        float radius = vm->spriteSize.x * vm->scale.x;
+        float width = vm->spriteSize.y * vm->scale.y;
+        Vec3 center = {
+            vm->position.x + vm->inheritedPosition.x + vm->positionOffset.x,
+            vm->inheritedPosition.y + vm->position.y + vm->positionOffset.y,
+            vm->inheritedPosition.z + vm->position.z + vm->positionOffset.z,
+        };
+        vm->TransformPosition(&center);
+        if (vm->parent && !vm->renderFlags.ignoreParentScale) {
+            angle = vm->parent->rotation.z + angle;
+            radius *= vm->parent->scale.x;
+            width *= vm->parent->scale.y;
+        }
+        if (vm->renderFlags.resolutionMode == 1) {
+            radius = g_ResolutionScale * radius;
+            width = g_ResolutionScale * width;
+        } else if (vm->renderFlags.resolutionMode == 2) {
+            float factor = g_ResolutionScale * 0.5f;
+            radius = factor * radius;
+            width = factor * width;
+        }
+        ApplyRenderState(vm);
+        if (vm->anchorFlags.primitiveMode == 17) {
+            DrawCircleFan(center.x, center.y, radius, angle, vm->intVariables[0], vm->color.packed, vm->secondaryColor.packed);
+        } else if (vm->anchorFlags.primitiveMode == 18) {
+            DrawCircleOutline(center.x, center.y, radius, angle, vm->intVariables[0], vm->color.packed);
+        } else if (vm->anchorFlags.primitiveMode == 19) {
+            DrawCircleBand(center.x, center.y, radius, width, angle, vm->intVariables[0], vm->color.packed);
+        }
+        return 0;
+    }
+    default:
+        return 0;
+    }
+}
+
+} // namespace th18

@@ -1199,3 +1199,29 @@ float arguments privately in XMM1..3. The real polar method
 (0x004832D0) is an 81/32-byte sin/cos candidate; the target uses
 a single x87 fsincos. No exact credit for these five entries.
 Five affected existing exact ANM units replayed.
+
+### Native ANM draw dispatcher
+
+DrawVm (0x00481210) is now a natural C++ member candidate, with
+all 27 nondefault primitive modes of 0..28; 10 and 23 follow the
+default return. The instruction contribution is 2680 bytes, followed
+by a 15-entry jump table, 29 selectors, three compiler alignment
+bytes and a 13-entry inner jump table (2824-byte comparison).
+Draw callbacks use the table at 0x004B48D0. The typed four
+20-byte world quad records begin at manager+0x3120E1C. Mode 7
+transforms the XYZ coordinates and computes distance-based fog
+colors, retaining the base alpha. The source connects the actual
+quad, strip, world matrix, projection and circle methods.
+
+The isolated comparison is 2856/2824 bytes with 2213 masked
+differences. With actual projected quad, world matrix, world strip,
+immediate primitives, circle and shadow support, the contribution
+is 3468 bytes. Six callee owners are still declarations only:
+0x0047F530, 0x00480160, 0x00481D90, 0x00482170, 0x00482590,
+0x00482810. Their signatures are provisional, not matched ABI.
+No full product closure or exact credit.
+
+DrawShadowedQuad at 0x00482B40 has a 225/194-byte candidate.
+It draws a one-unit expanded rectangle using both original RGB
+values with half alpha, then draws the ordinary rectangle.
+Six selected exact render-state/batch/Supervisor entries replayed.

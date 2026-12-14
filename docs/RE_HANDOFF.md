@@ -663,6 +663,19 @@ owners have canonical entries and pass scoped replay.
   related regression. The main draw dispatcher at 0x00481210 can
   now use these entries directly.
 
+## Native draw dispatcher checkpoint
+
+- DrawVm (0x00481210) is now a compiled native member candidate
+  with 27 nondefault modes. Full linked comparison 2824 bytes;
+  isolated candidate 2856 bytes, selected real support 3468 bytes.
+  Six true underlying geometry/render owners remain declarations
+  only (0x0047F530, 0x00480160, 0x00481D90, 0x00482170,
+  0x00482590, 0x00482810); finish those next.
+- DrawShadowedQuad (0x00482B40) is a 225/194-byte candidate.
+  Private float ABI and DrawColoredQuad remain open.
+- Six selected rendering exact units passed regression. No full
+  replay or runtime-equivalence claim.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger
