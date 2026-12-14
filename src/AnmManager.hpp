@@ -121,7 +121,8 @@ struct AnmManager {
     AnmFreeNode freeListHead; // +0x3120718
     unsigned char unknown3120728[4];
     AnmLoaded* loaded[33]; // +0x312072C, at least slots 0..32 are used
-    unsigned char unknown31207B0[0x3120E04 - 0x31207B0];
+    D3DXMATRIX preparedWorld; // +0x31207B0
+    unsigned char unknown31207F0[0x3120E04 - 0x31207F0];
     int boundTextureId; // +0x3120E04
     unsigned char blendMode; // +0x3120E08
     unsigned char unknown3120E09;
@@ -131,7 +132,9 @@ struct AnmManager {
     unsigned char textureStageMode; // +0x3120E0F
     unsigned char addressU; // +0x3120E10
     unsigned char addressV; // +0x3120E11
-    unsigned char unknown3120E12[0x3120E6C - 0x3120E12];
+    unsigned char unknown3120E12[2];
+    AnmLoadedSprite* boundSprite; // +0x3120E14
+    unsigned char unknown3120E18[0x3120E6C - 0x3120E18];
     int pendingSprites; // +0x3120E6C
     SpriteVertex spriteBuffer[0x40000]; // +0x3120E70
     SpriteVertex* spriteVertices; // +0x3820E70
@@ -156,6 +159,8 @@ struct AnmManager {
     void DrawTextCentered(AnmVm* vm, D3DCOLOR color, D3DCOLOR shadow, int fontId,
                           int spacing, const char* format, ...); // 0x004873F0
 
+    int PrepareWorldMatrix(AnmVm* vm); // 0x0047FEB0
+    int DrawWorldStrip(AnmVm* vm, const void* vertices, int count); // 0x00480A50
     int DrawTriangleStrip(AnmVm* vm, const SpriteVertex* vertices, int count); // 0x00480F70
     int DrawTriangleFan(AnmVm* vm, const SpriteVertex* vertices, int count); // 0x004810D0
     int SubmitQuad(AnmVm* vm, unsigned int flags); // 0x0047DCE0
@@ -164,6 +169,8 @@ struct AnmManager {
     void FlushSprites(); // 0x0047E730
 };
 
+static_assert(offsetof(AnmManager, preparedWorld) == 0x31207B0, "Prepared world matrix");
+static_assert(offsetof(AnmManager, boundSprite) == 0x3120E14, "Cached sprite");
 static_assert(offsetof(AnmManager, tint) == 0x39724B0, "Render tint");
 static_assert(offsetof(AnmManager, boundTextureId) == 0x3120E04, "Cached texture ID");
 static_assert(offsetof(AnmManager, blendMode) == 0x3120E08, "Cached blend mode");

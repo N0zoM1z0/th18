@@ -640,6 +640,18 @@ owners have canonical entries and pass scoped replay.
   chain and refine SubmitQuad rather than claiming equal size
   as a match.
 
+## World matrix and strip checkpoint
+
+- Four Supervisor fog and depth-write state transitions at
+  0x00454760..0x00454820 are exact, 55 bytes each, and each
+  passed two scoped strict replays.
+- PrepareWorldMatrix (0x0047FEB0) is a 707/679-byte compiled
+  candidate. DrawWorldStrip (0x00480A50) is 1302/1302 bytes
+  with 57 masked differences; real composed graph is 1367 bytes.
+- Manager prepared matrix and cached sprite pointer are typed,
+  with seven related exact units passing regression.
+- Next continue projected quads and the complete draw dispatcher.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger

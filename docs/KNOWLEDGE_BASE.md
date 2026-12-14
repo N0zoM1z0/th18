@@ -1157,3 +1157,23 @@ standalone 0x004CD91C reference in DrawTriangleFan. Each transition
 flushes pending sprites, updates the cache and returns the result of
 the COM render-state call; unchanged state returns S_OK. Two strict
 replays passed for all four entries, plus selected rendering regression.
+
+### ANM world matrix and world-space strip
+
+PrepareWorldMatrix (0x0047FEB0) has a 707/679-byte natural
+candidate. The manager stores its prepared matrix at +0x31207B0.
+The VM's matrix is rebuilt unless anchor bit 16 is set, combining
+the base matrix and both scale fields with inherited Euler rotation.
+The prepared translation preserves the original asymmetric treatment
+of the matrix Z translation. Origin globals 0x0056AC80/84 are
+provisionally named RenderOriginX/Y.
+
+DrawWorldStrip (0x00480A50) is a 1302/1302-byte candidate with
+57 masked differences. D3DXMatrixIdentity and the original branch
+order for enabling/disabling Z-write reduce the initial 78 differences.
+The remaining differences are in flag-store scheduling, texture binding
+register allocation and local matrix scheduling. Actual Supervisor and
+render/batch support produces 1367 bytes. Cached sprite pointer is
+manager+0x3120E14; texture-transform refresh tests U scroll and both
+UV scales as in the target. Seven selected existing exact units passed
+after the member typing. Neither new function is exact.
