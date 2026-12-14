@@ -130,6 +130,9 @@ static_assert(offsetof(BgmStream, updating) == 0xA4, "Stream update flag");
 
 struct SoundDevice {
     IDirectSound* device;
+    HRESULT CreateFileStream(BgmStream** stream, const char* path, DWORD flags, GUID algorithm,
+                             DWORD notificationCount, DWORD notificationSize, HANDLE event,
+                             BgmFileEntry* metadata); // 0x004895A0
     HRESULT CreateMemoryStream(BgmStream** stream, char* data, DWORD bytes,
                                BgmFileEntry* metadata, DWORD flags, GUID algorithm,
                                DWORD notificationCount, DWORD notificationSize,
@@ -164,12 +167,15 @@ struct SoundManager {
     HANDLE streamEvent;
     int unknown5710;
     DWORD bgmArchiveOffset;
-    unsigned char unknown5718[0xC];
+    HANDLE loaderThreads[2];
+    int unknown5720;
     int loaderState;
-    unsigned char unknown5728[8];
+    HWND loaderWindow;
+    int loaderFinished;
     int bgmVolume;
     int soundVolume;
 
+    int StopLoaders(); // 0x00476320
     int Tick(); // 0x00476D20
     void StopBgmThread(); // 0x00476B40
     int FindBgmEntry(const char* filename); // 0x00476890
@@ -202,6 +208,8 @@ static_assert(offsetof(SoundManager, bgmArchivePath) == 0x5604, "BGM archive pat
 static_assert(offsetof(SoundManager, stream) == 0x5704, "BGM stream");
 static_assert(offsetof(SoundManager, streamEvent) == 0x570C, "BGM stream event");
 static_assert(offsetof(SoundManager, bgmVolume) == 0x5730, "BGM volume");
+static_assert(offsetof(SoundManager, loaderThreads) == 0x5718, "Loader threads");
+static_assert(offsetof(SoundManager, loaderFinished) == 0x572C, "Loader completion");
 static_assert(offsetof(SoundManager, loaderState) == 0x5724, "Sound loader state");
 
 extern SoundManager g_SoundManager; // 0x0056AD80

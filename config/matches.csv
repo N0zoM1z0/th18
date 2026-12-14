@@ -121,3 +121,4 @@ address,name,size,status,match_percent,unit,evidence
 0x004898B0,th18::BgmWaveReader::scalar deleting destructor,51,exact,100.00,sound-bgm-reader-delete,"Complete 51-byte compiler-generated contribution, two linkages; both scoped replays passed. Not a separately authored method."
 0x00489E60,th18::SoundBufferGroup::scalar deleting destructor,38,exact,100.00,sound-bgm-group-delete,"Complete 38-byte compiler-generated contribution, two linkages; both scoped replays passed. Not a separately authored method."
 0x0048A700,th18::BgmStream::scalar deleting destructor,44,exact,100.00,sound-bgm-stream-delete,"Complete 44-byte compiler-generated contribution, three linkages; both scoped replays passed. Not a separately authored method."
+0x00476320,th18::SoundManager::StopLoaders,170,exact,100.00,sound-stop-loaders,Complete 170-byte owner and 13 resolved fields; two scoped cold replays passed.

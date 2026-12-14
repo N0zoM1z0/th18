@@ -497,6 +497,17 @@ owners have canonical entries and pass scoped replay.
 - All ten affected exact sound units passed the first scoped
   regression, and the four lifetime entries passed twice.
 
+## File stream and loader checkpoint
+
+- CreateFileStream (0x004895A0) has a 790/769-byte compiled candidate;
+  actual Open/Seek/lifetime support produces 1072 bytes. The file
+  and memory stream creation paths now both have natural source.
+- StopLoaders (0x00476320, 170 bytes, 13 fields) is exact in two
+  scoped replays. All fourteen affected canonical sound owners
+  passed across eleven cold graphs.
+- SoundManager::Initialize at 0x00476410 is the next loader owner.
+  Loader window is +0x5728, completion flag +0x572C.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger

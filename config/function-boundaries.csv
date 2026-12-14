@@ -1256,7 +1256,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004760B0,0x00476230,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00476260,0x0047630F,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00476310,0x00476312,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00476320,0x004763C9,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00476320,0x004763C9,reviewed,high,sound-loader-0x00476320-2026-12-14,Complete 170-byte instruction extent through return paths.
 0x00476410,0x0047679B,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00476830,0x00476887,reviewed,high,sound-wave-0x00476830-2026-12-14,Complete 88-byte instruction extent and return paths.
 0x00476890,0x00476968,reviewed,high,sound-wave-0x00476890-2026-12-14,Complete 217-byte instruction extent and return paths.
@@ -1390,7 +1390,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004894D0,0x004894DF,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004894E0,0x0048958A,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00489590,0x00489592,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x004895A0,0x004898A0,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x004895A0,0x004898A0,reviewed,high,sound-loader-0x004895A0-2026-12-14,Complete 769-byte instruction extent through return paths.
 0x004898B0,0x004898E2,reviewed,high,sound-lifetime-0x004898B0-2026-12-14,Complete 51-byte instruction extent and return paths.
 0x004898F0,0x00489BF2,reviewed,high,sound-lifetime-0x004898F0-2026-12-14,Complete 771-byte instruction extent and return paths.
 0x00489C00,0x00489E54,reviewed,high,sound-lifetime-0x00489C00-2026-12-14,Complete 597-byte instruction extent and return paths.

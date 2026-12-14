@@ -802,3 +802,20 @@ derived stream. The target uses sized scalar delete for the
 trivial notification array here (unlike PrepareTrack's delete[]).
 Its failure paths and currently unused ABI arguments are retained;
 full runtime and allocation-failure semantics remain open.
+
+### File stream creation and loader shutdown
+
+CreateFileStream at 0x004895A0 is the companion to CreateMemoryStream.
+The 44-byte stack argument layout is established by the caller
+at 0x00452EE4. The target always opens the literal thbgm.dat with
+the metadata, ignoring the supplied path and other unused inputs.
+The descriptor and eight notifications follow the memory path.
+The compiled candidate is 790/769 bytes, or 1072 bytes with the
+actual Open, Seek and lifetime owners; the isolated/composed
+graphs are not exact.
+
+StopLoaders (0x00476320) matches 170 bytes and 13 fields. Thread
+handles are manager+0x5718 and +0x571C, state +0x5724. If the first
+handle is nonnull, state zero becomes one, then the function waits
+on both handles in 100-ms waits, sleeps 1 ms on timeout and closes
+and clears both handles. Two scoped replays passed.
