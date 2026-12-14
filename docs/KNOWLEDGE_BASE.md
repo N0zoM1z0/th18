@@ -552,3 +552,36 @@ the `t81r` magic (0x72383174) and version 6, and closes through 0x00402500.
   and the initialization traversal did not solve its frame/register
   allocation. Keep the existing implementation until a better
   caller graph is recovered.
+
+
+### Shop initialization, description text and ability-card icon rows
+
+- CardShop::Init (0x004171B0) and SetState (0x00416C80) now
+  replay exactly at 1328 and 75 bytes. The shop initialization
+  uses the three weighted tier selections, the extra selections
+  for card 38, and two separate stage-availability passes. Its
+  original offer-slot duplicate check is preserved. The 52
+  linkages bind the real card selection and availability addresses,
+  but the shop tick and draw bodies are not reconstructed yet.
+- CardDescriptions owns seven contiguous text handles at +0x63C0,
+  followed by a category handle at +0x63DC. The category field
+  of CardDefinition is +0xC. UpdateCategoryVisibility is exact
+  at 195 bytes with real recursive hierarchy source. The display,
+  creation and show/hide owners are not exact: the target retains
+  lookup calls in some branches and inlines others. Switching
+  the show loop to the seven-handle array reduces its candidate
+  to 108 bytes (110 target).
+- The positioned overlay creation owners at 0x00409590 and
+  0x00409670 have the hidden result, script, position and unused
+  stack slots. A real SetInheritedPosition call lets LTCG emit
+  the paired XY copy; putting the null-position branch first
+  reproduces the target branch order. The front candidate is
+  217 bytes with five differences, the append candidate 217
+  with 33 differences. Both are unclassified, not exact.
+- The icon row uses the 80-pixel nominal spacing and 304-pixel
+  width cap. RebuildIcons creates three rows with vertical offsets
+  0, 130 and 260. The fallback VM is embedded at manager+0xE4;
+  its full 0x60C-byte extent ends at +0x6F0, confirmed by layout
+  assertions. CreateIconRow, RebuildIcons and InterruptAndRunAnm
+  have compiled source candidates. Their child-handle assumptions
+  and unimplemented interpreter require runtime investigation.

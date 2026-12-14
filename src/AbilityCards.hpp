@@ -13,7 +13,9 @@ struct AbilityCardNode {
 };
 
 struct CardIconData {
-    unsigned char unknown000[0x30];
+    unsigned char unknown000[0x28];
+    int showPassiveIcon;
+    unsigned char unknown02C[4];
     int sprite;
 };
 
@@ -78,6 +80,8 @@ struct AbilityCardManager {
 
     void UpdateGauge(AnmId root, int fillScript, int overlayScript, AbilityCard* card, int move); // 0x00408890
 
+    void RebuildIcons(int interruptMode); // 0x00408D00
+    void CreateIconRow(const Vec3* origin, int count, int category, int interruptMode); // 0x00408DE0
     void Clear(int restoreDefaults); // 0x00407DA0
     AbilityCard* AddCard(int id, int mode); // 0x00411460
     int Select(int id); // 0x00408B00

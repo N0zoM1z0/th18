@@ -133,14 +133,14 @@ address,span_end,state,confidence,evidence_id,notes
 0x00408BA0,0x00408BE5,reviewed,high,r9-00408BA0-2026-12-14,Complete 70-byte instruction extent and return.
 0x00408BF0,0x00408C25,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00408C30,0x00408CFD,reviewed,high,r9-00408C30-2026-12-14,Complete 206-byte instruction extent and return.
-0x00408D00,0x00408DD4,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00408DE0,0x00409025,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00408D00,0x00408DD4,reviewed,high,r9-00408D00-2026-12-14,Complete 213-byte instruction extent and return.
+0x00408DE0,0x00409025,reviewed,high,r9-00408DE0-2026-12-14,Complete 582-byte instruction extent and return.
 0x00409030,0x0040919E,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004091A0,0x0040930C,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00409310,0x004094B6,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004094C0,0x00409581,reviewed,high,r9-004094C0-2026-12-14,Complete 194-byte instruction extent and return.
-0x00409590,0x00409668,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00409670,0x00409748,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00409590,0x00409668,reviewed,high,r9-00409590-2026-12-14,Complete 217-byte instruction extent and return.
+0x00409670,0x00409748,reviewed,high,r9-00409670-2026-12-14,Complete 217-byte instruction extent and return.
 0x00409750,0x004097C6,reviewed,high,frame-timer-00409750-2026-12-14,Complete 119-byte instruction extent and return.
 0x004097D0,0x00409900,reviewed,high,anm-state-004097D0-2026-12-14,Dense decode 305/305; complete return and next aligned owner reviewed.
 0x00409910,0x0040992A,provisional,unknown,ghidra-12.1.3-initial-inventory,
@@ -1356,14 +1356,14 @@ address,span_end,state,confidence,evidence_id,notes
 0x00488350,0x004883F6,reviewed,high,anm-create-00488350-2026-12-14,Complete 167-byte instruction extent and terminal return.
 0x00488400,0x00488486,reviewed,high,r9-00488400-2026-12-14,Complete 135-byte instruction extent and return.
 0x00488490,0x00488536,reviewed,high,r9-00488490-2026-12-14,Complete 167-byte instruction extent and return.
-0x00488540,0x004885C6,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00488540,0x004885C6,reviewed,high,r9-00488540-2026-12-14,Complete 135-byte instruction extent and return.
 0x004885D0,0x00488762,reviewed,high,r9-004885D0-2026-12-14,Complete 403-byte instruction extent and return.
 0x00488770,0x004888EE,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004888F0,0x00488A38,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00488A40,0x00488B35,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00488B40,0x00488BD4,reviewed,high,anm-handles-00488B40-2026-12-14,Complete 149-byte instruction extent and terminal return.
 0x00488BE0,0x00488C50,reviewed,high,anm-handles-00488BE0-2026-12-14,Complete 113-byte instruction extent and terminal return.
-0x00488C60,0x00488CE5,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00488C60,0x00488CE5,reviewed,high,r9-00488C60-2026-12-14,Complete 134-byte instruction extent and return.
 0x00488CF0,0x00488D49,reviewed,high,anm-handles-00488CF0-2026-12-14,Complete 90-byte instruction extent and terminal return.
 0x00488D50,0x00488D9A,reviewed,high,anm-handles-00488D50-2026-12-14,Complete 75-byte instruction extent and terminal return.
 0x00488DA0,0x00488E22,reviewed,high,r9-00488DA0-2026-12-14,Complete 131-byte instruction extent and return.

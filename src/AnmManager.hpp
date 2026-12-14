@@ -95,7 +95,8 @@ struct AnmManager {
     AnmSurfaceCopy surfaceCopies[4]; // +0x20
     unsigned char unknown00000C0[0xCC - 0xC0];
     int spriteDrawCalls; // +0xCC
-    unsigned char unknown00000D0[0x6F0 - 0xD0];
+    unsigned char unknown00000D0[0xE4 - 0xD0];
+    AnmVm fallbackVm; // +0xE4, used when an animation handle cannot be resolved
     AnmVmNode* dynamicList; // +0x6F0
     AnmVmNode* dynamicListTail; // +0x6F4
     AnmVmNode* secondaryDynamicList; // +0x6F8
@@ -134,6 +135,7 @@ struct AnmManager {
     void FlushSprites(); // 0x0047E730
 };
 
+static_assert(offsetof(AnmManager, fallbackVm) == 0xE4, "ANM fallback VM");
 static_assert(offsetof(AnmManager, pool) == 0x700, "ANM pool offset");
 static_assert(offsetof(AnmManager, freeListHead) + offsetof(AnmFreeNode, next) == 0x312071C, "ANM free list");
 static_assert(offsetof(AnmManager, lastDiscriminator) == 0x39724AC, "ANM generation counter");
@@ -147,6 +149,7 @@ AnmId __stdcall InsertOverlayVm(AnmVm* vm); // 0x00488490
 AnmId __stdcall InsertWorldVmFront(AnmVm* vm); // 0x00488400
 AnmId __stdcall InsertWorldVm(AnmVm* vm); // 0x00488350
 void __stdcall DeleteAnm(unsigned int id); // 0x00488CF0
+void __stdcall InterruptAndRunAnm(unsigned int id, int interrupt); // 0x00488C60
 void __stdcall InterruptAnm(unsigned int id, int interrupt); // 0x00488BE0
 extern AnmInterruptCallback g_AnmInterruptCallbacks[]; // 0x004B4308
 void ResetSpriteBatches(); // 0x0047E6E0

@@ -293,6 +293,44 @@ did not improve the retained candidate enough to replace it.
   ownership behavior and failure cleanup must not be treated as a
   validated safe API.
 
+## Latest card shop and description checkpoint
+
+The starting checkpoint for this pass was 8398ff7 (100 exact owners).
+Recovered the outstanding CardShopInit source and recorded its actual
+replay evidence: Init 1328 bytes (52 fields), SetState 75 bytes.
+This pass also matched CardDescriptions::UpdateCategoryVisibility
+(195 bytes, 11 fields) with the actual hierarchy source. All three
+owners have canonical entries and pass scoped replay.
+
+- The shop has two 0xD8-byte cursor records at +0xC/+0xE4,
+  state timer at +0x1BC, position at +0x1D0, offer count at +0xA2C,
+  and 256 offer pointers at +0xA30. The initialization reproduces
+  the original duplicate-filter indexing. The callback bodies,
+  full shop update interpreter, and product runtime are still open.
+- The seven description text handles are an array at +0x63C0.
+  Category handle is +0x63DC, and card category is definition+0xC.
+  CreateCardDescription (664/647), UpdateCardDescription (1023/863),
+  ShowCardDescription (108/110), SetCardCategory (133/148) and
+  HideCardIcons (191/194) are source-present candidates.
+- The positioned overlay creators at 0x00409590/0x00409670 are
+  each 217-byte candidates against 217 target bytes. The best
+  front-creation probe differs in five bytes, the append probe
+  in 33. Both use the actual SetInheritedPosition source; the
+  last differences are return-handle writeback, unlock-test and
+  stack scheduling. Both preserve the original unused fourth
+  ABI stack argument (including the hidden result pointer).
+  InsertOverlayVmFront is a 142/135-byte candidate.
+- AbilityCardManager::CreateIconRow (608/582) and RebuildIcons
+  (247/213 isolated) are candidates. Rows at y=0/130/260, category
+  filtering, icon spacing, active-card associations and script
+  creation are implemented. The embedded fallback VM at
+  AnmManager+0xE4 ends at +0x6F0. InterruptAndRunAnm (132/134)
+  propagates the immediate script execution as well as interrupt.
+  The ANM interpreter and full runtime graph are unresolved.
+- Additional normal source variants of ReadTextLine and overlay
+  insertion did not yield exact matches. Preserve the best
+  candidates; no assembly or artificial padding was used.
+
 ## Next useful work
 
 1. **Whole-program inlining.** Read "Inlining depends on the whole program" in
