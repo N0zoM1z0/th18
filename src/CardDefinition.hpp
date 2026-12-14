@@ -7,7 +7,7 @@ namespace th18 {
 // The table is made of 58 records, beginning four bytes before the id
 // address used by the compiler's search loop.
 struct CardDefinition {
-    int kind;
+    const char* name;
     int id;
     unsigned char unknown008[0x24 - 8];
     unsigned char initialFlag;

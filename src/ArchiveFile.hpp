@@ -60,6 +60,7 @@ struct Archive {
     void Close(); // 0x0046EC50
     unsigned char* ReadEntry(const char* name, unsigned char* destination); // 0x0046ED10
 };
+unsigned char* __fastcall ReadGameFile(const char* path, unsigned int* size, int fromDisk); // 0x00402060
 extern Archive g_Archive; // 0x005217C0
 bool __stdcall ReadArchiveDirectory(const char* unused); // 0x0046EE90
 bool __stdcall OpenGameArchive(const char* unused); // 0x0046EB80

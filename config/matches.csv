@@ -95,3 +95,5 @@ address,name,size,status,match_percent,unit,evidence
 0x00404D70,th18::Angle::operator=,77,exact,100.00,angle-set-float,Complete 77-byte owner and three verified float fields with real motion callers.
 0x004028F0,th18::NormalizeAngle,71,exact,100.00,angle-normalize,Complete 71-byte owner and three resolved constants with actual motion source.
 0x00402F90,th18::PosVel::StepFromCenter,29,exact,100.00,motion-step-center,Complete 29-byte owner and Step tail-call destination.
+0x00402060,th18::ReadGameFile,444,exact,100.00,archive-read-game-file,"Complete 444-byte owner and 35 resolved fields, including the archive reader, lock release and original diagnostics. Trusted game-file assumptions retained."
+0x00413580,th18::SkipTextLine,79,exact,100.00,text-skip-line,Complete 79-byte owner; caching the scanned character and remaining count fixes the register allocation.
