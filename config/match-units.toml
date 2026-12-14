@@ -3070,3 +3070,33 @@ target_address = 0x0047D600
 size = 133
 linkages = [
 ]
+
+[units.frame-timer-set]
+artifact_kind = "linked-pe"
+source = "src/FrameTimerSet.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?SetFrame@FrameTimer@th18@@QAEXH@Z"
+output_dir = "build/match/frame-timer-set"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::FrameTimer::SetFrame"]
+symbol = "?SetFrame@FrameTimer@th18@@QAEXH@Z"
+target_address = 0x00405D10
+size = 48
+linkages = [
+]
+
+[units.frame-timer-copy]
+artifact_kind = "linked-pe"
+source = "src/FrameTimerSet.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "??4FrameTimer@th18@@QAEXU01@@Z"
+output_dir = "build/match/frame-timer-copy"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::FrameTimer::operator="]
+symbol = "??4FrameTimer@th18@@QAEXU01@@Z"
+target_address = 0x00418C40
+size = 48
+linkages = [
+]

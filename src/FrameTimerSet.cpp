@@ -10,9 +10,20 @@ void FrameTimer::SetFrame(int frame)
         flags |= 1;
     }
     current = frame;
-    float value = (float)frame;
-    previous = --frame;
-    fraction = value;
+    fraction = (float)current;
+    previous = current - 1;
+}
+
+// 0x00418C40
+void FrameTimer::operator=(FrameTimer other)
+{
+    if (!(flags & 1)) {
+        speedIndex = 0;
+        flags |= 1;
+    }
+    current = other.current;
+    fraction = (float)current;
+    previous = current - 1;
 }
 
 } // namespace th18

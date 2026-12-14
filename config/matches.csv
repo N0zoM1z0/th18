@@ -145,3 +145,5 @@ address,name,size,status,match_percent,unit,evidence
 0x0047D500,th18::AnmVm::StartUvScaleInterpolation,128,exact,100.00,anm-uv-scale-start,"Complete canonical contribution, two scoped strict cold replays passed."
 0x0047D580,th18::AnmVm::StartSecondaryScaleInterpolation,128,exact,100.00,anm-secondary-scale-start,"Complete canonical contribution, two scoped strict cold replays passed."
 0x0047D600,th18::AnmVm::StartSecondaryAlphaInterpolation,133,exact,100.00,anm-secondary-alpha-start,"Complete canonical contribution, two scoped strict cold replays passed."
+0x00405D10,th18::FrameTimer::SetFrame,48,exact,100.00,frame-timer-set,Complete canonical contribution; two scoped strict cold replays passed.
+0x00418C40,th18::FrameTimer::operator=,48,exact,100.00,frame-timer-copy,Complete canonical contribution; two scoped strict cold replays passed.

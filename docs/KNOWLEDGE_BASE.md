@@ -1044,3 +1044,16 @@ The previous real operand/access/interpolation graph was 10388 bytes;
 LTCG inlining remains a substantial blocker. All eleven selected
 exact ANM dependencies passed regression. No runtime or exact claim
 for the interpreter.
+
+### Timer assignment scheduling
+
+FrameTimer::SetFrame (0x00405D10) and operator=(FrameTimer)
+(0x00418C40) match 48 bytes each. The latter has its own original
+entry and accepts a 20-byte copy; it copies only current, sets previous
+to current minus one, resets the fractional value to the converted
+integer, and keeps existing initialized timer flags. Reading the
+destination current for the conversion and subtraction reproduces
+MSVC's register schedule, whereas an independent float temporary
+causes the ECX/EDX home-register divergence. The actual out-of-line
+copy is used in RunScript interrupt save/restore. Two strict replays
+passed for both and four related existing exact units passed.
