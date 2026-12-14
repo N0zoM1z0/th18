@@ -103,10 +103,10 @@ address,span_end,state,confidence,evidence_id,notes
 0x004063D0,0x0040659E,reviewed,high,anm-geometry-004063D0-2026-12-14,Dense decode 463/463; final ret and next aligned owner reviewed.
 0x004065A0,0x00406606,reviewed,high,anm-geometry-004065A0-2026-12-14,Dense decode 103/103; final ret and next aligned owner reviewed.
 0x00406610,0x0040662F,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00406630,0x004066AB,reviewed,high,anm-state-00406630-2026-12-14,Dense decode 124/124; complete return and next aligned owner reviewed.
+0x00406630,0x004066AB,reviewed,high,interpolation-layout-2026-12-14,Reviewed complete target instruction extent and return; linked contribution size checked against probe.
 0x004066B0,0x0040672C,reviewed,high,anm-state-004066B0-2026-12-14,Dense decode 125/125; complete return and next aligned owner reviewed.
 0x00406730,0x0040674E,reviewed,high,anm-state-00406730-2026-12-14,Dense decode 31/31; complete return and next aligned owner reviewed.
-0x00406750,0x00406A86,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00406750,0x00406A86,reviewed,high,interpolation-layout-2026-12-14,Reviewed complete target instruction extent and return; linked contribution size checked against probe.
 0x00406A90,0x00406A9B,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00406AA0,0x00406AA3,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00406AB0,0x00406ACC,provisional,unknown,ghidra-12.1.3-initial-inventory,
@@ -527,7 +527,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0041F610,0x0041F61E,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0041F620,0x0041F62D,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0041F630,0x0041F63C,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x0041F640,0x0041F82F,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x0041F640,0x0041F82F,reviewed,high,interpolation-layout-2026-12-14,Reviewed complete target instruction extent and return; linked contribution size checked against probe.
 0x0041F830,0x0041F8B8,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0041F8C0,0x0041F917,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0041F920,0x0041F94F,provisional,unknown,ghidra-12.1.3-initial-inventory,
@@ -1090,7 +1090,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004613B0,0x004614A5,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004614B0,0x0046152F,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00461530,0x0046153B,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00461540,0x0046159B,reviewed,high,angle-00461540-2026-12-14,Dense decode 92/92; complete return.
+0x00461540,0x0046159B,reviewed,high,interpolation-layout-2026-12-14,Reviewed complete target instruction extent and return; linked contribution size checked against probe.
 0x004615A0,0x004615BE,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004615C0,0x004615DF,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004615E0,0x00461ACA,provisional,unknown,ghidra-12.1.3-initial-inventory,
@@ -1274,8 +1274,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x00478580,0x0047B89D,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0047BCE0,0x0047BEE1,reviewed,high,render-display-0047BCE0-2026-12-14,Dense decode 514/514; complete return and next aligned owner reviewed.
 0x0047BEF0,0x0047C721,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x0047C750,0x0047C954,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x0047C960,0x0047CBBB,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x0047C750,0x0047C954,reviewed,high,interpolation-layout-2026-12-14,Reviewed complete target instruction extent and return; linked contribution size checked against probe.
+0x0047C960,0x0047CBBB,reviewed,high,interpolation-layout-2026-12-14,Reviewed complete target instruction extent and return; linked contribution size checked against probe.
 0x0047CBC0,0x0047CBE9,reviewed,high,canonical-angle-reset-2026-12-14,Dense decode 42/42; full return and canonical extent.
 0x0047CBF0,0x0047CBFC,reviewed,high,canonical-angle-duration-2026-12-14,Dense decode 13/13; full return and canonical extent.
 0x0047CC00,0x0047CC0E,reviewed,high,canonical-angle-tangent-end-2026-12-14,Dense decode 15/15; full return and canonical extent.
@@ -1285,7 +1285,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0047CC40,0x0047CC4C,reviewed,high,canonical-angle-mode-2026-12-14,Dense decode 13/13; full return and canonical extent.
 0x0047CC50,0x0047CF32,reviewed,high,angle-0047CC50-2026-12-14,Dense decode 739/739; complete return.
 0x0047CF40,0x0047D11D,reviewed,high,interpolation-0047CF40-2026-12-14,Complete 478-byte instruction extent with terminal return.
-0x0047D120,0x0047D46C,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x0047D120,0x0047D46C,reviewed,high,interpolation-layout-2026-12-14,Reviewed complete target instruction extent and return; linked contribution size checked against probe.
 0x0047D470,0x0047D496,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0047D4A0,0x0047D4AD,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0047D4B0,0x0047D4BD,provisional,unknown,ghidra-12.1.3-initial-inventory,

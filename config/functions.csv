@@ -63,7 +63,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00404B80,57,0x00404BB8,FUN_00404b80,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00404BC0,92,0x00404C1B,FUN_00404bc0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00404C20,77,0x00404C6C,FUN_00404c20,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00404C70,142,0x00404CFD,FUN_00404c70,th18::Angle::operator-,Interpolation,unclassified,0.00,__thiscall / RET 8 (hidden result),Angle (const Angle&) const,false,src/Angle.cpp,Computes and normalizes the shortest angular difference.,authored,140-byte candidate; floating-point operand ordering and scheduling differ.
+0x00404C70,142,0x00404CFD,FUN_00404c70,th18::Angle::operator-,Interpolation,unclassified,0.00,__thiscall / RET 8 (hidden result),Angle (const Angle&) const,false,src/Angle.cpp,Computes and normalizes the shortest angular difference.,authored,142-byte candidate; 12 differing XMM register operand bytes remain.
 0x00404D00,3,0x00404D02,FUN_00404d00,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00404D10,88,0x00404D67,FUN_00404d10,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00404D70,77,0x00404DBC,FUN_00404d70,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -103,10 +103,10 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x004063D0,463,0x0040659E,FUN_004063d0,th18::AnmVm::TransformPosition,AnmVm,unclassified,0.00,__thiscall / RET 4,Vec3* (Vec3*),false,src/AnmVm.cpp,"Resolution modes, parent rotation/translation, and signed display-origin adjustments recovered from the complete owner.",authored,"Compiled 427 bytes; stack frame, branch layout, trig calls and code generation differ."
 0x004065A0,103,0x00406606,FUN_004065a0,th18::AnmVm::GetPosition,AnmVm,unclassified,0.00,__thiscall / RET 4,Vec3* (Vec3*),false,src/AnmVm.cpp,"Composes local, inherited and secondary position vectors, calls TransformPosition and returns result.",authored,Composed graph inlines TransformPosition into 503 bytes; target keeps it out of line.
 0x00406610,32,0x0040662F,FUN_00406610,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00406630,124,0x004066AB,FUN_00406630,th18::AnmVm::StartAlphaInterpolation,AnmVm,unclassified,0.00,__thiscall / RET 16,"void (int, int, unsigned char, unsigned char)",false,src/AnmVm.cpp,"Initializes interpolation endpoints, counters, timer and duration.",authored,124-byte candidate; 22 differing instruction bytes in the endpoint/counter store scheduling.
+0x00406630,124,0x004066AB,FUN_00406630,th18::AnmVm::StartAlphaInterpolation,AnmVm,exact,100.00,__thiscall / RET 16,"void (int, int, unsigned char, unsigned char)",false,src/AnmVm.cpp,Initializes a typed integer interpolator and resets its frame timer.,authored,Complete 124-byte contribution; natural typed layout and timer reset match every instruction.
 0x004066B0,125,0x0040672C,FUN_004066b0,th18::AnmVm::SetRenderMode,AnmVm,unclassified,0.00,__thiscall / RET 4,void (int),false,src/AnmVm.cpp,Stores mode and selects coordinate and resolution modes for the observed ranges.,authored,137-byte candidate; range-check lowering and bitfield addressing differ.
 0x00406730,31,0x0040674E,FUN_00406730,th18::AnmVm::SetInheritedPosition,AnmVm,exact,100.00,__thiscall / RET 4,void (const Vec3*),false,src/AnmVm.cpp,Copies inherited position vector.,authored,Complete 31-byte contribution without linkages.
-0x00406750,823,0x00406A86,FUN_00406750,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00406750,823,0x00406A86,FUN_00406750,th18::Vec3Interpolator::Step,Interpolation,unclassified,0.00,__thiscall / RET 4 (hidden result),Vec3 (),false,src/VectorInterpolation.cpp,"Advances 3D interpolation including velocity, acceleration and Hermite.",authored,768-byte candidate; return and FP scheduling remain.
 0x00406A90,12,0x00406A9B,FUN_00406a90,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00406AA0,4,0x00406AA3,FUN_00406aa0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00406AB0,29,0x00406ACC,FUN_00406ab0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -527,7 +527,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0041F610,15,0x0041F61E,FUN_0041f610,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041F620,14,0x0041F62D,FUN_0041f620,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041F630,13,0x0041F63C,FUN_0041f630,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0041F640,496,0x0041F82F,FUN_0041f640,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0041F640,496,0x0041F82F,FUN_0041f640,th18::FloatInterpolator::Step,Interpolation,unclassified,0.00,LTCG private / XMM0 result,float (),false,src/FloatInterpolator.cpp,"Advances scalar interpolation including velocity, acceleration and Hermite.",authored,489-byte candidate in actual ANM caller graph; scheduling and frame details remain.
 0x0041F830,137,0x0041F8B8,FUN_0041f830,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041F8C0,88,0x0041F917,FUN_0041f8c0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041F920,48,0x0041F94F,FUN_0041f920,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -1090,7 +1090,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x004613B0,246,0x004614A5,FUN_004613b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004614B0,128,0x0046152F,FUN_004614b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00461530,12,0x0046153B,FUN_00461530,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00461540,92,0x0046159B,FUN_00461540,th18::Angle::operator*,Interpolation,unclassified,0.00,"LTCG private (ECX, XMM2) / RET 4 (hidden result)",Angle (float) const,false,src/Angle.cpp,Scales and normalizes the angle.,authored,"Source recovered; private float ABI requires real caller context, not yet exact."
+0x00461540,92,0x0046159B,FUN_00461540,th18::Angle::operator*,Interpolation,exact,100.00,"LTCG private (ECX, XMM2) / RET 4 (hidden result)",Angle (float) const,false,src/Angle.cpp,Scales and normalizes the angle.,authored,Complete 92-byte contribution and three DIR32 fields; actual AngleInterpolator::Step caller establishes private float ABI.
 0x004615A0,31,0x004615BE,FUN_004615a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004615C0,32,0x004615DF,FUN_004615c0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004615E0,1259,0x00461ACA,FUN_004615e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -1274,8 +1274,8 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00478580,13086,0x0047B89D,FUN_00478580,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0047BCE0,514,0x0047BEE1,FUN_0047bce0,th18::AnmVm::UpdateMotion,AnmVm,unclassified,0.00,__thiscall / RET,void (),false,src/AnmVm.cpp,"Updates Euler angles, scale and UV scroll from per-frame velocities; wraps angles and UVs and marks dirty flags.",authored,"492-byte initial candidate; target rereads game speed at each use, while isolated LTCG caches the global."
 0x0047BEF0,2098,0x0047C721,FUN_0047bef0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0047C750,517,0x0047C954,FUN_0047c750,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0047C960,604,0x0047CBBB,FUN_0047c960,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0047C750,517,0x0047C954,FUN_0047c750,th18::AnmVm::UpdateInterpolators,AnmVm,unclassified,0.00,__thiscall,void (),false,src/AnmInterpolation.cpp,"Updates position, colors, scales, rotation, angle and UV interpolators.",authored,"571-byte candidate with scalar support; stack alignment, cookie and result copies remain."
+0x0047C960,604,0x0047CBBB,FUN_0047c960,th18::Vec2Interpolator::Step,Interpolation,unclassified,0.00,__thiscall / RET 4 (hidden result),Vec2 (),false,src/VectorInterpolation.cpp,"Advances 2D interpolation including velocity, acceleration and Hermite.",authored,625-byte candidate; return and FP scheduling remain.
 0x0047CBC0,42,0x0047CBE9,FUN_0047cbc0,th18::AngleInterpolator::Reset,Interpolation,exact,100.00,__thiscall / RET,void (),false,src/AngleInterpolator.cpp,Resets the interpolation timer.,authored,Complete canonical linked-PE contribution and all link-resolved fields.
 0x0047CBF0,13,0x0047CBFC,FUN_0047cbf0,th18::AngleInterpolator::SetDuration,Interpolation,exact,100.00,__thiscall / RET 4,void (int),false,src/AngleInterpolator.cpp,Sets interpolation duration.,authored,Complete canonical linked-PE contribution and all link-resolved fields.
 0x0047CC00,15,0x0047CC0E,FUN_0047cc00,th18::AngleInterpolator::SetTangentEnd,Interpolation,exact,100.00,__thiscall / RET 4,void (const Angle&),false,src/AngleInterpolator.cpp,Copies the end tangent.,authored,Complete canonical linked-PE contribution and all link-resolved fields.
@@ -1285,7 +1285,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0047CC40,13,0x0047CC4C,FUN_0047cc40,th18::AngleInterpolator::SetMode,Interpolation,exact,100.00,__thiscall / RET 4,void (int),false,src/AngleInterpolator.cpp,Sets the interpolation curve mode.,authored,Complete canonical linked-PE contribution and all link-resolved fields.
 0x0047CC50,739,0x0047CF32,FUN_0047cc50,th18::AngleInterpolator::Step,Interpolation,unclassified,0.00,__thiscall / RET 4 (hidden result),Angle (),false,src/AngleInterpolator.cpp,"Evaluates angular interpolation with bounded normalized arithmetic, timing, velocity and Hermite modes.",authored,879-byte candidate with actual support functions; inlining and register allocation remain.
 0x0047CF40,478,0x0047D11D,FUN_0047cf40,th18::IntInterpolator::Step,Interpolation,unclassified,0.00,__thiscall / RET,int (),false,src/Interpolation.cpp,"Advances the timer and evaluates integer interpolation, velocity, acceleration or cubic Hermite.",authored,"472-byte candidate with real easing callee in LTCG; prologue, control flow and register scheduling differ."
-0x0047D120,845,0x0047D46C,FUN_0047d120,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0047D120,845,0x0047D46C,FUN_0047d120,th18::Int3Interpolator::Step,Interpolation,unclassified,0.00,__thiscall / RET 4 (hidden result),Int3 (),false,src/VectorInterpolation.cpp,Advances three integer channels; Hermite terms individually converted to integers.,authored,804-byte candidate; integer and vector scheduling remain.
 0x0047D470,39,0x0047D496,FUN_0047d470,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0047D4A0,14,0x0047D4AD,FUN_0047d4a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0047D4B0,14,0x0047D4BD,FUN_0047d4b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

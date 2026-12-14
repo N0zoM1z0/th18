@@ -1,6 +1,7 @@
 #pragma once
 
 #include "FrameTimer.hpp"
+#include "Vector.hpp"
 
 namespace th18 {
 
@@ -48,6 +49,42 @@ struct IntInterpolator {
     int mode;
 
     int Step(); // 0x0047CF40
+};
+
+struct FloatInterpolator {
+    float initial, goal, tangentStart, tangentEnd, value;
+    FrameTimer timer;
+    int duration;
+    int mode;
+
+    float Step(); // 0x0041F640
+};
+
+struct Vec2Interpolator {
+    Vec2 initial, goal, tangentStart, tangentEnd, value;
+    FrameTimer timer;
+    int duration;
+    int mode;
+
+    Vec2 Step(); // 0x0047C960
+};
+
+struct Vec3Interpolator {
+    Vec3 initial, goal, tangentStart, tangentEnd, value;
+    FrameTimer timer;
+    int duration;
+    int mode;
+
+    Vec3 Step(); // 0x00406750
+};
+
+struct Int3Interpolator {
+    Int3 initial, goal, tangentStart, tangentEnd, value;
+    FrameTimer timer;
+    int duration;
+    int mode;
+
+    Int3 Step(); // 0x0047D120
 };
 
 } // namespace th18

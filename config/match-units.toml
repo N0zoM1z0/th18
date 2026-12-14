@@ -456,3 +456,37 @@ linkages = [
   { offset = 0x12, type = "DIR32", symbol = "__real@40c90fdb", target = 0x004B9260 },
   { offset = 0x3A, type = "DIR32", symbol = "__real@c0490fdb", target = 0x004B9430 },
 ]
+
+[units.anm-alpha-interpolation]
+artifact_kind = "linked-pe"
+source = "src/AnmVm.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?StartAlphaInterpolation@AnmVm@th18@@QAEXHHEE@Z"
+output_dir = "build/match/anm-alpha-interpolation"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::AnmVm::StartAlphaInterpolation"]
+symbol = "?StartAlphaInterpolation@AnmVm@th18@@QAEXHHEE@Z"
+target_address = 0x00406630
+size = 124
+linkages = [
+]
+
+[units.angle-multiply]
+artifact_kind = "linked-pe"
+source = "src/Angle.cpp"
+support_sources = ["src/AngleInterpolator.cpp", "src/Easing.cpp"]
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?Step@AngleInterpolator@th18@@QAE?AUAngle@2@XZ"
+output_dir = "build/match/angle-multiply"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::Angle::operator*"]
+symbol = "??DAngle@th18@@QBE?AU01@M@Z"
+target_address = 0x00461540
+size = 92
+linkages = [
+  { offset = 0xD, type = "DIR32", symbol = "__real@40c90fdb", target = 0x004B9260 },
+  { offset = 0x19, type = "DIR32", symbol = "__real@40490fdb", target = 0x004B922C },
+  { offset = 0x37, type = "DIR32", symbol = "__real@c0490fdb", target = 0x004B9430 },
+]

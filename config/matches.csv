@@ -18,3 +18,5 @@ address,name,size,status,match_percent,unit,evidence
 0x0047CC30,th18::AngleInterpolator::SetInitial,14,exact,100.00,angle-initial,Complete canonical linked-PE contribution and all link-resolved fields.
 0x0047CC40,th18::AngleInterpolator::SetMode,13,exact,100.00,angle-mode,Complete canonical linked-PE contribution and all link-resolved fields.
 0x0045E2A0,th18::Angle::operator+,95,exact,100.00,angle-add,Complete canonical linked-PE contribution and all link-resolved fields.
+0x00406630,th18::AnmVm::StartAlphaInterpolation,124,exact,100.00,anm-alpha-interpolation,Complete 124-byte contribution; natural typed layout and timer reset match every instruction.
+0x00461540,th18::Angle::operator*,92,exact,100.00,angle-multiply,Complete 92-byte contribution and three DIR32 fields; actual AngleInterpolator::Step caller establishes private float ABI.

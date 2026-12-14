@@ -27,6 +27,18 @@ public at https://github.com/N0zoM1z0/th18 and registered in the Factory
 | `anm-set-sprite` | `th18::AnmLoaded::SetSprite` | 0x00477B00 | 606 | 2 DIR32 |
 | `anm-vm-set-sprite` | `th18::AnmVm::SetSprite` | 0x00488FA0 | 37 | 1 DIR32, 1 REL32 |
 
+| `interp-easing` | `th18::InterpolationFactor` | 0x00402FB0 | 1700 | 132 |
+| `angle-reset` | `th18::AngleInterpolator::Reset` | 0x0047CBC0 | 42 | 0 |
+| `angle-duration` | `th18::AngleInterpolator::SetDuration` | 0x0047CBF0 | 13 | 0 |
+| `angle-tangent-end` | `th18::AngleInterpolator::SetTangentEnd` | 0x0047CC00 | 15 | 0 |
+| `angle-tangent-start` | `th18::AngleInterpolator::SetTangentStart` | 0x0047CC10 | 15 | 0 |
+| `angle-goal` | `th18::AngleInterpolator::SetGoal` | 0x0047CC20 | 15 | 0 |
+| `angle-initial` | `th18::AngleInterpolator::SetInitial` | 0x0047CC30 | 14 | 0 |
+| `angle-mode` | `th18::AngleInterpolator::SetMode` | 0x0047CC40 | 13 | 0 |
+| `angle-add` | `th18::Angle::operator+` | 0x0045E2A0 | 95 | 3 |
+| `anm-alpha-interpolation` | `th18::AnmVm::StartAlphaInterpolation` | 0x00406630 | 124 | 0 |
+| `angle-multiply` | `th18::Angle::operator*` | 0x00461540 | 92 | 3 |
+
 ## Resume
 
 ```sh
@@ -57,11 +69,26 @@ The VM sprite dispatcher is exact in its isolated canonical graph. Linking the a
 | `th18::CalculateQuadCorners` | 0x0047E8F0 | `src/AnmVm.cpp` | 1024 vs 1120 in composed graph; global-load CSE and FP scheduling |
 | `th18::AnmVm::TransformPosition` | 0x004063D0 | `src/AnmVm.cpp` | 427 vs 463; stack frame, branch layout and trig call lowering |
 | `th18::AnmVm::GetPosition` | 0x004065A0 | `src/AnmVm.cpp` | 503 vs 103; TransformPosition inlined |
-| `th18::AnmVm::StartAlphaInterpolation` | 0x00406630 | `src/AnmVm.cpp` | Same 124-byte extent, 22 differing scheduled store bytes |
 | `th18::AnmVm::SetRenderMode` | 0x004066B0 | `src/AnmVm.cpp` | Range-check lowering and bitfield addressing |
 | `th18::AnmVm::UpdateMotion` | 0x0047BCE0 | `src/AnmVm.cpp` | 492 vs 514; global-load CSE |
 | `th18::CalculateRotatedQuadCorners` | 0x0047ED50 | `src/AnmGeometry.cpp` | x87 sincos and SIMD/stack layout |
 | `th18::GameWindow::ConfigureDisplay` | 0x004734E0 | `src/Display.cpp` | 912 vs 937; branch scheduling and registers |
+
+| `th18::FrameTimer::Tick` | 0x00402A80 | `src/FrameTimer.cpp` | Same 104-byte extent; 7 instruction bytes differ |
+| `th18::IntInterpolator::Step` | 0x0047CF40 | `src/Interpolation.cpp` | 472 vs 478; timing and scheduling |
+| `th18::Angle::operator-` | 0x00404C70 | `src/Angle.cpp` | Same 142-byte extent; 12 XMM operand bytes differ |
+| `th18::AngleInterpolator::Step` | 0x0047CC50 | `src/AngleInterpolator.cpp` | Real combined graph 879 vs 739; inlining |
+| `th18::Vec2Interpolator::Step` | 0x0047C960 | `src/VectorInterpolation.cpp` | 625 vs 604; scheduling and return |
+| `th18::Vec3Interpolator::Step` | 0x00406750 | `src/VectorInterpolation.cpp` | 768 vs 823; scheduling and return |
+| `th18::Int3Interpolator::Step` | 0x0047D120 | `src/VectorInterpolation.cpp` | 804 vs 845; integer/vector scheduling |
+| `th18::FloatInterpolator::Step` | 0x0041F640 | `src/FloatInterpolator.cpp` | 489 vs 496; real ANM caller graph |
+| `th18::AnmVm::UpdateInterpolators` | 0x0047C750 | `src/AnmInterpolation.cpp` | 571 vs 517; stack, cookie, copies |
+
+The 1700-byte easing contribution includes the target's compiler-generated
+alignment and 31-entry switch table; no handwritten padding is used. Alpha
+initialization is exact with the typed IntInterpolator and shared FrameTimer.
+The ANM update and the Step methods above are source-present candidates, not
+byte-exact. Prefer refining their actual caller graphs and timer/return codegen.
 
 Reproduce a frontier:
 

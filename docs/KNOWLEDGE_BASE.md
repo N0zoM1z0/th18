@@ -237,3 +237,27 @@ the `t81r` magic (0x72383174) and version 6, and closes through 0x00402500.
   desktop modes 8/9, and 384x448 viewport reference. The source retains
   even the asymmetric width-constrained mode-8 arithmetic in the target.
   Full exactness and runtime behavior remain unverified.
+
+### Interpolation owners and ANM channels (2026-12-14)
+
+- The easing switch at 0x00402FB0 is exact in the actual integer-interpolator
+  caller graph. Its full linked contribution is 1700 bytes: 1575 instruction
+  bytes, one compiler-generated alignment byte and 31 four-byte table entries.
+  All 132 relocations/relative fields, including each internal table destination,
+  are verified by the canonical replay. The expression-level ternary and
+  explicit double-precision sin calls produce the matching branch layout.
+- The angle reset and six setters are exact as normal field writes.
+  Angle addition is exact; multiplication is exact with the actual
+  AngleInterpolator::Step caller (factor arrives in XMM2, hidden result on
+  the stack). The subtraction candidate is now 142 bytes with only 12
+  differing XMM operand bytes. AngleInterpolator::Step itself still expands
+  when compiled together with the angle methods.
+- The ANM channel layout is now typed: position, primary/secondary color and
+  alpha, scales, rotation/angle, and UV channels. Static layout assertions
+  protect the recovered offsets. Replacing the guessed alpha state with
+  IntInterpolator and FrameTimer::Reset made StartAlphaInterpolation exact
+  (124 bytes). The full UpdateInterpolators and scalar/vector Step methods
+  remain candidates; stack realignment, return copies, cookie insertion and
+  floating-point/integer scheduling need further investigation. FrameTimer::Tick
+  is the same size as target with seven differing bytes. No runtime equivalence
+  or composed-game exactness is claimed from these individual comparisons.

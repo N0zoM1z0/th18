@@ -11,13 +11,16 @@ Angle Angle::operator+(const Angle& other) const
 // 0x00404C70
 Angle Angle::operator-(const Angle& other) const
 {
-    float delta = value - other.value;
+    float result = value;
+    const float delta = result - other.value;
     if (delta > 3.1415927f) {
-        delta = value - (other.value + 6.2831855f);
-    } else if (other.value - value > 3.1415927f) {
-        delta = value - (other.value - 6.2831855f);
+        result -= other.value + 6.2831855f;
+    } else if (other.value - result > 3.1415927f) {
+        result -= other.value - 6.2831855f;
+    } else {
+        result = delta;
     }
-    return Angle(Normalize(delta));
+    return Angle(Normalize(result));
 }
 
 // 0x00461540

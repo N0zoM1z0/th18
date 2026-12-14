@@ -2,30 +2,20 @@
 
 #include <stddef.h>
 #include <d3dx9math.h>
+#include "Vector.hpp"
+#include "Interpolation.hpp"
+#include "AngleInterpolator.hpp"
 
 namespace th18 {
-
-struct Vec2 {
-    float x, y;
-};
-
-struct Vec3 {
-    float x, y, z;
-
-    Vec3& operator+=(const Vec3& rhs)
-    {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-};
 
 struct AnmVmAnchorFlags {
     unsigned int unknown0 : 2;
     unsigned int rotationDirty : 1;
     unsigned int scaleDirty : 1;
-    unsigned int unknown4 : 18;
+    unsigned int uvScaleDirty : 1;
+    unsigned int unknown5 : 5;
+    unsigned int interpolatePositionOffset : 1;
+    unsigned int unknown11 : 11;
     unsigned int anchorX : 2;
     unsigned int anchorY : 2;
     unsigned int unknown26 : 6;
@@ -55,22 +45,23 @@ struct AnmVm {
     Vec2 scale; // +0x54
     Vec2 secondaryScale; // +0x5C
     Vec2 scaleVelocity; // +0x64
-    unsigned char unknown06C[0x74 - 0x6C];
+    Vec2 uvScale; // +0x6C
     Vec2 spriteSize; // +0x74
     Vec2 uvScroll; // +0x7C
     Vec2 anchorOffset; // +0x84
-    unsigned char unknown08C[0x140 - 0x8C];
-    // Fade channel interpolation state; exact role of individual counters is provisional.
-    struct {
-        int startAlpha, endAlpha;
-        int currentFrame, fractionalFrame;
-        int unknown10;
-        int previousFrame, elapsedFrames, subframe;
-        int timerValue;
-        unsigned int timerFlags;
-        int duration, interpolationMode;
-    } alphaInterpolation; // +0x140
-    unsigned char unknown170[0x3AC - 0x170];
+    unsigned char unknown08C[4];
+    Vec3Interpolator positionInterpolation; // +0x90
+    Int3Interpolator colorInterpolation; // +0xE8
+    IntInterpolator alphaInterpolation; // +0x140
+    Vec3Interpolator rotationInterpolation; // +0x170
+    AngleInterpolator angleInterpolation; // +0x1C8
+    Vec2Interpolator scaleInterpolation; // +0x1F8
+    Vec2Interpolator secondaryScaleInterpolation; // +0x23C
+    Vec2Interpolator uvScaleInterpolation; // +0x280
+    Int3Interpolator secondaryColorInterpolation; // +0x2C4
+    IntInterpolator secondaryAlphaInterpolation; // +0x31C
+    FloatInterpolator uScrollInterpolation; // +0x34C
+    FloatInterpolator vScrollInterpolation; // +0x37C
     Vec2 spriteUvs[4]; // +0x3AC
     Vec2 uvScrollVelocity; // +0x3CC
     D3DXMATRIX spriteMatrix; // +0x3D4
@@ -78,7 +69,12 @@ struct AnmVm {
     D3DXMATRIX textureMatrix; // +0x454
     unsigned char unknown494[0x4E4 - 0x494];
     Vec3 positionOffset; // +0x4E4
-    unsigned char unknown4F0[0x534 - 0x4F0];
+    unsigned char unknown4F0[0x524 - 0x4F0];
+    struct Color {
+        unsigned char blue, green, red, alpha;
+    };
+    Color color, secondaryColor; // +0x524, +0x528
+    unsigned char unknown52C[8];
     AnmVmAnchorFlags anchorFlags; // +0x534
     AnmVmRenderFlags renderFlags; // +0x538
     unsigned char unknown53C[0x5BC - 0x53C];
@@ -93,6 +89,7 @@ struct AnmVm {
     void SetInheritedPosition(const Vec3* position); // 0x00406730
     void SetRenderMode(int mode); // 0x004066B0
     void StartAlphaInterpolation(int duration, int mode, unsigned char start, unsigned char end); // 0x00406630
+    void UpdateInterpolators(); // 0x0047C750
     void UpdateMotion(); // 0x0047BCE0
     Vec3* GetRotation(); // 0x004097D0
 
@@ -108,6 +105,11 @@ static_assert(offsetof(AnmVm, parent) == 0x5C0, "ANM parent offset");
 static_assert(offsetof(AnmVm, spriteUvs) == 0x3AC, "ANM sprite UV offset");
 static_assert(offsetof(AnmVm, spriteMatrix) == 0x3D4, "ANM sprite matrix offset");
 static_assert(offsetof(AnmVm, textureMatrix) == 0x454, "ANM texture matrix offset");
+static_assert(offsetof(AnmVm, positionInterpolation) == 0x90, "ANM position interpolation offset");
+static_assert(offsetof(AnmVm, angleInterpolation) == 0x1C8, "ANM angle interpolation offset");
+static_assert(offsetof(AnmVm, uvScaleInterpolation) == 0x280, "ANM UV interpolation offset");
+static_assert(offsetof(AnmVm, vScrollInterpolation) == 0x37C, "ANM scroll interpolation offset");
+static_assert(offsetof(AnmVm, color) == 0x524, "ANM color offset");
 static_assert(offsetof(AnmVm, alphaInterpolation) == 0x140, "ANM alpha interpolation offset");
 static_assert(offsetof(AnmVm, combinedRotation) == 0x600, "ANM composed rotation offset");
 static_assert(offsetof(AnmVm, inheritedPosition) == 0x5F0, "ANM position offset");

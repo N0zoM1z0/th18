@@ -1,0 +1,28 @@
+#pragma once
+
+namespace th18 {
+
+struct Vec2 {
+    float x, y;
+
+    Vec2() {}
+    Vec2(float x, float y) : x(x), y(y) {}
+};
+
+struct Vec3 {
+    float x, y, z;
+
+    Vec3& operator+=(const Vec3& rhs)
+    {
+        x += rhs.x;
+        y += rhs.y;
+        z += rhs.z;
+        return *this;
+    }
+};
+
+struct Int3 {
+    int x, y, z;
+};
+
+} // namespace th18

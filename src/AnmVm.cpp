@@ -25,18 +25,12 @@ extern int g_AlternateOriginY; // 0x0056ACC0
 void AnmVm::StartAlphaInterpolation(int duration, int mode, unsigned char start, unsigned char end)
 {
     alphaInterpolation.duration = duration;
-    alphaInterpolation.interpolationMode = mode;
-    alphaInterpolation.startAlpha = start;
-    alphaInterpolation.endAlpha = end;
-    alphaInterpolation.currentFrame = 0;
-    alphaInterpolation.fractionalFrame = 0;
-    if (!(alphaInterpolation.timerFlags & 1)) {
-        alphaInterpolation.timerValue = 0;
-        alphaInterpolation.timerFlags |= 1;
-    }
-    alphaInterpolation.elapsedFrames = 0;
-    alphaInterpolation.subframe = 0;
-    alphaInterpolation.previousFrame = -1;
+    alphaInterpolation.mode = mode;
+    alphaInterpolation.initial = start;
+    alphaInterpolation.tangentStart = 0;
+    alphaInterpolation.tangentEnd = 0;
+    alphaInterpolation.goal = end;
+    alphaInterpolation.timer.Reset();
 }
 
 // 0x004066B0
