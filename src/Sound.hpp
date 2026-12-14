@@ -2,6 +2,8 @@
 
 #include <stddef.h>
 
+struct IDirectSoundBuffer;
+
 namespace th18 {
 
 struct SoundEffectData {
@@ -14,12 +16,14 @@ struct SoundEffectData {
 };
 
 struct SoundBufferEntry {
-    void* buffer;
+    IDirectSoundBuffer* buffer;
     int requestParameter;
     SoundEffectData* data;
     int id;
     int pan;
     int wasPlaying;
+
+    int LoadWave(const char* filename); // 0x004776F0
 };
 
 struct SoundQueue {

@@ -618,3 +618,21 @@ source candidates are 143/140 and 166/163 bytes. The public
 positioned signature has not reproduced the private XMM2 ABI.
 The aggregate queue form is currently closer than separate
 extern arrays; early slot allocation did not help.
+
+### RIFF chunks and sound command queue
+
+The 88-byte FindWaveChunk owner at 0x00476830 is exact with the
+remaining-byte subtraction preceding the pointer increment in natural C++.
+It reads the four-byte chunk ID and signed size, uses strncmp, and advances
+by the declared payload size plus eight. The original does not round odd
+chunk sizes or reject malformed lengths here; valid RIFF data is the caller's
+contract.
+
+The sound manager at 0x0056AD80 owns the queue at +0x1C, 84 sound buffer
+records at +0x1A84 (confirmed by the initializer loop at 0x00476410),
+and the 31 command slots at +0x2484. Each command is 0x10C bytes:
+type, parameter, progress, and a 256-byte filename. QueueCommand at
+0x00477A50 is exact and uses critical section 11. The BGM metadata
+pointer at +0x1980 refers to 0x34-byte records, terminated by an empty
+filename; the filename lookup is source-present but not yet exact.
+The intervening manager storage remains partially unnamed.

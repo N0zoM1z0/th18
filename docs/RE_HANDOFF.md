@@ -362,6 +362,18 @@ owners have canonical entries and pass scoped replay.
   loop/array organization trials did not improve the retained
   centered owner; no assembly or artificial padding was used.
 
+## Sound wave and command checkpoint
+
+- FindWaveChunk (0x00476830, 88 bytes, one field) and
+  SoundManager::QueueCommand (0x00477A50, 153 bytes, eight fields)
+  pass two explicit scoped cold replays.
+- SoundManager::FindBgmEntry (0x00476890) is a 215/217-byte candidate.
+  The global sound manager now has a typed partial layout; BGM records
+  and the DirectSound buffer table have observed strides and offsets.
+- Next sound owner: SoundBufferEntry::LoadWave at 0x004776F0
+  (673 bytes), including buffer duplication, RIFF parsing, lock/copy/unlock,
+  and file data lifetime.
+
 ## Next useful work
 
 1. **Whole-program inlining.** Read "Inlining depends on the whole program" in
