@@ -6,19 +6,6 @@
 
 namespace th18 {
 
-extern HFONT g_TextFontDefault; // 0x00570928
-extern HFONT g_TextFont8;
-extern HFONT g_TextFont0;
-extern HFONT g_TextFont1;
-extern HFONT g_TextFont2;
-extern HFONT g_TextFont3;
-extern HFONT g_TextFont4;
-extern HFONT g_TextFont5;
-extern HFONT g_TextFont6;
-extern HFONT g_TextFont7;
-extern HFONT g_TextFont10;
-extern HFONT g_TextFont11;
-
 // 0x00470A40
 void __stdcall DrawTextToTexture(RECT* destination, int x, int fontHeight,
                                  COLORREF color, COLORREF shadow, const char* text,

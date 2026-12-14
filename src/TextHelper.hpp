@@ -37,6 +37,20 @@ struct TextFormatInfo {
 extern TextFormatInfo g_TextFormatInfo[7]; // 0x004C9AD0
 bool __stdcall AllocateTextBuffer(int width, int height, D3DFORMAT format); // 0x0046FE80
 
+extern HFONT g_TextFontDefault; // 0x00570928
+extern HFONT g_TextFont8;
+extern HFONT g_TextFont0;
+extern HFONT g_TextFont1;
+extern HFONT g_TextFont2;
+extern HFONT g_TextFont3;
+extern HFONT g_TextFont4;
+extern HFONT g_TextFont5;
+extern HFONT g_TextFont6;
+extern HFONT g_TextFont7;
+extern HFONT g_TextFont10;
+extern HFONT g_TextFont11;
+void InitializeTextFonts(); // 0x004704C0
+
 extern int g_MeiryoAvailable; // 0x00570958
 int CALLBACK FindMeiryo(const LOGFONTA* font, const TEXTMETRICA* metric, DWORD type, LPARAM param); // 0x00470470
 
