@@ -12,7 +12,7 @@ struct AnmTexture {
     void* fileData; // +0x04
     unsigned int fileSize; // +0x08
     int bytesPerPixel; // +0x0C
-    void* entry; // +0x10
+    struct AnmFileEntry* entry; // +0x10
     unsigned int flags; // +0x14
     void Clear(); // 0x00489030
 };
@@ -67,17 +67,21 @@ struct AnmInstruction;
 
 struct AnmLoaded {
     int slot;
-    unsigned char unknown004[0x108 - 4];
-    void* anmFile; // +0x108
+    char filename[256]; // +0x004
+    unsigned char unknown104[4];
+    struct AnmFileEntry* anmFile; // +0x108
     AnmVm* prototypes; // +0x10C
-    unsigned char unknown110[0x11C - 0x110];
+    int numEntries, numScripts, numSprites; // +0x110
     AnmLoadedSprite* sprites; // +0x11C
     AnmInstruction** scripts; // +0x120
     AnmTexture* textures; // +0x124
 
     int scriptLoadBlocked; // +0x128
-    unsigned char unknown12C[8];
+    unsigned int textureBytes; // +0x12C
+    unsigned char unknown130[4];
     int numCreated; // +0x134
+    void* unknown138; // +0x138
+    int Preload(const char* path); // 0x004865B0
 
     AnmId CreateChild(int script, AnmVm* parent, int mode); // 0x004888F0
     AnmId CreateFromVm(int script, AnmVm* source, int unused); // 0x00488A40
@@ -174,6 +178,12 @@ struct AnmManager {
     void DrawTextCentered(AnmVm* vm, D3DCOLOR color, D3DCOLOR shadow, int fontId,
                           int spacing, const char* format, ...); // 0x004873F0
 
+    void UnloadFile(int slot); // 0x00486FC0
+    void FillTransparentTexturePixels(IDirect3DTexture9* texture); // 0x004858E0
+    int CreateTextureFromPixels(AnmTexture* texture, const struct AnmTextureData* data,
+                                int format, int width, int height); // 0x00486390
+    int CreateTextureFromImage(AnmTexture* texture, int format, int unused,
+                               unsigned int width, unsigned int height, int x, int y); // 0x00486140
     int CreateRenderTargetTexture(AnmTexture* texture, int width, int height); // 0x00486560
     int DrawVm(AnmVm* vm); // 0x00481210
     // Native draw owners; private LTCG floating argument conventions
@@ -219,9 +229,13 @@ static_assert(offsetof(AnmManager, fallbackVm) == 0xE4, "ANM fallback VM");
 static_assert(offsetof(AnmManager, pool) == 0x700, "ANM pool offset");
 static_assert(offsetof(AnmManager, freeListHead) + offsetof(AnmFreeNode, next) == 0x312071C, "ANM free list");
 static_assert(offsetof(AnmManager, lastDiscriminator) == 0x39724AC, "ANM generation counter");
+static_assert(sizeof(AnmLoaded) == 0x13C, "Loaded ANM file extent");
+static_assert(sizeof(AnmTexture) == 0x18, "ANM texture record");
 static_assert(offsetof(AnmLoaded, prototypes) == 0x10C, "ANM prototype table");
 static_assert(offsetof(AnmLoaded, numCreated) == 0x134, "ANM creation count");
 static_assert(offsetof(AnmManager, loaded) == 0x312072C, "ANM loaded files offset");
+
+int __stdcall UpdateTextureImage(AnmTexture* texture, const void* data, unsigned int size, int unused1, int unused2, int unused3); // 0x004860C0
 
 AnmVm* AllocateAnmVm(); // 0x00489320
 AnmId __stdcall InsertOverlayVmFront(AnmVm* vm); // 0x00488540

@@ -1312,3 +1312,31 @@ also writes the old VM's two ANM slot fields after creation.
 AnmId::Interrupt (0x00488E50, 17 bytes) is a direct forwarding
 member. All four owners passed two strict scoped cold replays,
 with three existing render/camera/sprite owners also replayed.
+
+### ANM texture filtering, upload and unloading
+
+UnloadFile (0x00486FC0, 373 bytes) matches all ten linkages.
+Separate signed negative-slot and unsigned >=33 tests reproduce
+the original branch sequence; the combined check contracts to an
+unsigned bound and changes loop alignment. The owner releases each
+texture and input allocation, frees the six owned arrays/buffers,
+then performs sized delete of the 0x13C-byte AnmLoaded record.
+Both strict scoped replays passed.
+
+FillTransparentTexturePixels (0x004858E0) now has a natural
+1930/2006-byte candidate including the complete four-format switch
+and its 30-byte selector. Alpha-zero pixels receive averaged RGB
+from nontransparent left/right/up/down neighbors. The four native
+formats are UNKNOWN/A8R8G8B8, A1R5G5B5, A4R4G4B4 and A8R3G3B2.
+The code keeps alpha unchanged and uses the actual locked pitch.
+The first implementation differs substantially from native stack
+and loop scheduling and is not exact.
+
+UpdateTextureImage and the two texture creation paths at
+0x00486140/0x00486390 now have compiled source candidates, 105/117,
+598/584 and 448/454 bytes. The embedded image header has pixel
+payload at +0x10; the version-8 entry has low-resolution flag
+at +0x22. These routines use real D3DX texture and surface operations,
+cropping and low-resolution resampling. Native filter value 0x30004
+is retained; no fake code generation helpers. Seven selected
+existing/new exact resource units passed replay.

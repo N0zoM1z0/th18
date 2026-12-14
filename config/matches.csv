@@ -158,3 +158,4 @@ address,name,size,status,match_percent,unit,evidence
 0x00488E50,th18::AnmId::Interrupt,17,exact,100.00,anm-id-interrupt,Complete canonical contribution and all linkages; two scoped cold replays passed.
 0x00488FD0,th18::AnmId::ReplaceScript,92,exact,100.00,anm-replace-script,Complete canonical contribution and all linkages; two scoped cold replays passed.
 0x00486560,th18::AnmManager::CreateRenderTargetTexture,68,exact,100.00,anm-render-target,Complete canonical contribution and all linkages; two scoped cold replays passed.
+0x00486FC0,th18::AnmManager::UnloadFile,373,exact,100.00,anm-unload-file,Complete 373-byte canonical contribution and ten linkages; two strict scoped cold replays passed.
