@@ -1177,3 +1177,25 @@ render/batch support produces 1367 bytes. Cached sprite pointer is
 manager+0x3120E14; texture-transform refresh tests U scroll and both
 UV scales as in the target. Seven selected existing exact units passed
 after the member typing. Neither new function is exact.
+
+### Projected quads and circular primitives
+
+CalculateProjectedQuad (0x0047F090) is a 1051/1174-byte source
+candidate, including both D3DXVec3Project calls, the original
+depth rejection, projected reference-distance scaling, anchor
+selection and rotated quad output. The shared render context at
+0x004CD5DC has camera position +0, reference vector +0x30, view
+and projection matrices +0x60/+0xA0, projection viewport +0xE0,
+and clipping viewport +0x10C. The fog fields at +0x148..+0x160
+are identified by the draw-dispatch distance-color path.
+
+The circle fan, outline and band owners at 0x00482C10, 0x00482E70
+and 0x00483060 use the 20-byte untextured vertex layout. Natural
+C++ implementations reproduce the native allocation bounds,
+polar construction, angle wrap, render-state changes and submission.
+With the real separate polar owner declared, the compiled candidates
+are 535/604, 501/490 and 684/612 bytes. The original passes three
+float arguments privately in XMM1..3. The real polar method
+(0x004832D0) is an 81/32-byte sin/cos candidate; the target uses
+a single x87 fsincos. No exact credit for these five entries.
+Five affected existing exact ANM units replayed.

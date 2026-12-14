@@ -652,6 +652,17 @@ owners have canonical entries and pass scoped replay.
   with seven related exact units passing regression.
 - Next continue projected quads and the complete draw dispatcher.
 
+## Projected quad and circle checkpoint
+
+- CalculateProjectedQuad (0x0047F090) has a 1051/1174-byte candidate
+  and a shared, partially typed camera/render-context layout.
+- Circle fan, outline and band paths (0x00482C10/0x00482E70/
+  0x00483060) and the actual polar owner (0x004832D0) have natural
+  compiled candidates. Private LTCG float ABI and fsincos remain open.
+- The five new owners are non-exact; five existing exact units passed
+  related regression. The main draw dispatcher at 0x00481210 can
+  now use these entries directly.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger

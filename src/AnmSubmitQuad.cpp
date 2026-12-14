@@ -1,17 +1,8 @@
-#include "AnmManager.hpp"
+#include "AnmRenderContext.hpp"
 #include "Supervisor.hpp"
 #include <math.h>
 
 namespace th18 {
-
-// The active render context's viewport begins at +0x10C.
-// The remainder of this object is not yet identified.
-struct AnmRenderContext {
-    unsigned char unknown000[0x10C];
-    D3DVIEWPORT9 viewport;
-};
-extern AnmRenderContext* g_AnmRenderContext; // 0x004CD5DC
-extern SpriteVertex g_AnmQuad[4]; // 0x00570520
 
 namespace {
 

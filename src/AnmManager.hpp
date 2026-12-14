@@ -159,6 +159,14 @@ struct AnmManager {
     void DrawTextCentered(AnmVm* vm, D3DCOLOR color, D3DCOLOR shadow, int fontId,
                           int spacing, const char* format, ...); // 0x004873F0
 
+    // Native LTCG places center/radius in XMM registers. These are the
+    // natural source signatures; isolated probes use the public C++ ABI.
+    int DrawCircleFan(float x, float y, float radius, float angle, int segments,
+                      D3DCOLOR center, D3DCOLOR edge); // 0x00482C10
+    int DrawCircleOutline(float x, float y, float radius, float angle, int segments,
+                          D3DCOLOR color); // 0x00482E70
+    int DrawCircleBand(float x, float y, float radius, float width, float angle,
+                       int segments, D3DCOLOR color); // 0x00483060
     int PrepareWorldMatrix(AnmVm* vm); // 0x0047FEB0
     int DrawWorldStrip(AnmVm* vm, const void* vertices, int count); // 0x00480A50
     int DrawTriangleStrip(AnmVm* vm, const SpriteVertex* vertices, int count); // 0x00480F70
