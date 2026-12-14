@@ -168,8 +168,8 @@ struct AnmManager {
                           int spacing, const char* format, ...); // 0x004873F0
 
     int DrawVm(AnmVm* vm); // 0x00481210
-    // Remaining native owners, declared from observed call sites. Their
-    // implementations and private LTCG argument conventions need recovery.
+    // Native draw owners; private LTCG floating argument conventions
+    // are still under investigation.
     int DrawProjectedFogQuad(AnmVm* vm); // 0x0047F530
     int DrawWorldQuad(AnmVm* vm); // 0x00480160
     int DrawColoredQuad(float x, float y, float width, float height, float angle,

@@ -1323,10 +1323,10 @@ address,span_end,state,confidence,evidence_id,notes
 0x004810D0,0x00481208,reviewed,high,anm-primitive-path-0x004810D0-2026-12-14,Complete native instruction extent and return paths reviewed.
 0x00481210,0x00481C87,reviewed,high,anm-draw-dispatch-0x00481210-2026-12-14,Native instruction extent and return paths reviewed. Complete linked comparison includes 144 dispatch data bytes.
 0x00481D20,0x00481D73,reviewed,high,anm-child-effects-0x00481D20-2026-12-14,Instruction body and native return paths reviewed; complete linked graph still open.
-0x00481D90,0x00482164,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00482170,0x00482585,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00482590,0x0048280E,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00482810,0x00482B3D,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00481D90,0x00482164,reviewed,high,anm-colored-primitives-0x00481D90-2026-12-14,Complete native instruction extent and return paths reviewed.
+0x00482170,0x00482585,reviewed,high,anm-colored-primitives-0x00482170-2026-12-14,Complete native instruction extent and return paths reviewed.
+0x00482590,0x0048280E,reviewed,high,anm-colored-primitives-0x00482590-2026-12-14,Complete native instruction extent and return paths reviewed.
+0x00482810,0x00482B3D,reviewed,high,anm-colored-primitives-0x00482810-2026-12-14,Complete native instruction extent and return paths reviewed.
 0x00482B40,0x00482C01,reviewed,high,anm-draw-dispatch-0x00482B40-2026-12-14,Complete native instruction extent through return.
 0x00482C10,0x00482E6B,reviewed,high,anm-project-circle-0x00482C10-2026-12-14,Complete native instruction extent and return paths reviewed.
 0x00482E70,0x00483059,reviewed,high,anm-project-circle-0x00482E70-2026-12-14,Complete native instruction extent and return paths reviewed.

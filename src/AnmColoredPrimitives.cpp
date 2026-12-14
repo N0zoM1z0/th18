@@ -1,0 +1,152 @@
+#include "AnmColorVertex.hpp"
+#include "Supervisor.hpp"
+#include <math.h>
+
+namespace th18 {
+
+namespace {
+
+inline void AnchorEdges(float extent, int anchor, float fallback, float& low, float& high)
+{
+    switch (anchor) {
+    case 0: low = -extent * 0.5f; high = extent * 0.5f; break;
+    case 1: low = 0.0f; high = extent; break;
+    case 2: low = -extent; high = 0.0f; break;
+    default: low = high = fallback; break;
+    }
+}
+
+__forceinline void RotateVertex(AnmColorVertex& vertex, float x, float y,
+                               float localX, float localY, float cosine, float sine)
+{
+    vertex.position.x = localX * cosine - localY * sine + x;
+    vertex.position.y = localX * sine + localY * cosine + y;
+}
+
+__forceinline void FinishVertex(AnmColorVertex& vertex, const Vec2& offset, D3DCOLOR color)
+{
+    vertex.position.x += offset.x;
+    vertex.position.y += offset.y;
+    vertex.z = 0.0f;
+    vertex.rhw = 1.0f;
+    vertex.color = color;
+}
+
+__forceinline void DrawUntextured(AnmManager* manager, D3DPRIMITIVETYPE type, int primitives, int vertices)
+{
+    g_Supervisor.DisableZWrite();
+    if (g_AnmManager->textureStageMode != 0) {
+        g_Supervisor.device->SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG2);
+        g_Supervisor.device->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG2);
+        g_AnmManager->textureStageMode = 0;
+    }
+    if (manager->vertexMode != 1) {
+        g_Supervisor.device->SetTextureStageState(0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE);
+        g_Supervisor.device->SetTextureStageState(0, D3DTSS_COLORARG2, D3DTA_DIFFUSE);
+        manager->vertexMode = 1;
+    }
+    g_Supervisor.device->SetFVF(D3DFVF_XYZRHW | D3DFVF_DIFFUSE);
+    g_Supervisor.device->DrawPrimitiveUP(type, primitives, manager->otherVertices, sizeof(AnmColorVertex));
+    manager->otherVertices = static_cast<AnmColorVertex*>(manager->otherVertices) + vertices;
+    ++manager->spriteDrawCalls;
+}
+
+inline bool Fits(AnmManager* manager, AnmColorVertex* vertices, int count)
+{
+    return reinterpret_cast<unsigned char*>(vertices + count) <
+        reinterpret_cast<unsigned char*>(&manager->otherVertices);
+}
+
+} // namespace
+
+int AnmManager::DrawColoredQuad(float x, float y, float width, float height, float angle,
+                                D3DCOLOR first, D3DCOLOR second, int anchorX, int anchorY)
+{
+    AnmColorVertex* vertices = static_cast<AnmColorVertex*>(otherVertices);
+    if (!Fits(this, vertices, 4)) return 0;
+    FlushSprites();
+    float cosine = cosf(angle), sine = sinf(angle);
+    float left, right, top, bottom;
+    AnchorEdges(width, anchorX, height, left, right);
+    AnchorEdges(height, anchorY, height, top, bottom);
+    RotateVertex(vertices[0], x, y, left, top, cosine, sine);
+    RotateVertex(vertices[1], x, y, right, top, cosine, sine);
+    RotateVertex(vertices[2], x, y, left, bottom, cosine, sine);
+    RotateVertex(vertices[3], x, y, right, bottom, cosine, sine);
+    FinishVertex(vertices[0], viewportOffset, first);
+    FinishVertex(vertices[1], viewportOffset, second);
+    FinishVertex(vertices[2], viewportOffset, first);
+    FinishVertex(vertices[3], viewportOffset, second);
+    DrawUntextured(this, D3DPT_TRIANGLESTRIP, 2, 4);
+    return 0;
+}
+
+int AnmManager::DrawColoredOutline(float x, float y, float width, float height, float angle,
+                                   D3DCOLOR first, D3DCOLOR second, int anchorX, int anchorY)
+{
+    AnmColorVertex* vertices = static_cast<AnmColorVertex*>(otherVertices);
+    if (!Fits(this, vertices, 5)) return 0;
+    FlushSprites();
+    float cosine = cosf(angle), sine = sinf(angle);
+    float left, right, top, bottom;
+    AnchorEdges(width, anchorX, height, left, right);
+    AnchorEdges(height, anchorY, height, top, bottom);
+    RotateVertex(vertices[0], x, y, left, top, cosine, sine);
+    RotateVertex(vertices[1], x, y, right, top, cosine, sine);
+    RotateVertex(vertices[2], x, y, right, bottom, cosine, sine);
+    RotateVertex(vertices[3], x, y, left, bottom, cosine, sine);
+    vertices[4].position = vertices[0].position;
+    FinishVertex(vertices[0], viewportOffset, first);
+    FinishVertex(vertices[1], viewportOffset, second);
+    FinishVertex(vertices[2], viewportOffset, second);
+    FinishVertex(vertices[3], viewportOffset, first);
+    FinishVertex(vertices[4], viewportOffset, first);
+    DrawUntextured(this, D3DPT_LINESTRIP, 4, 5);
+    return 0;
+}
+
+int AnmManager::DrawColoredTriangle(float x, float y, float width, float height, float angle,
+                                    D3DCOLOR first, D3DCOLOR second, int anchorX, int anchorY)
+{
+    AnmColorVertex* vertices = static_cast<AnmColorVertex*>(otherVertices);
+    if (!Fits(this, vertices, 3)) return 0;
+    FlushSprites();
+    float cosine = cosf(angle), sine = sinf(angle);
+    float left, right, top, bottom;
+    AnchorEdges(width, anchorX, height, left, right);
+    AnchorEdges(height, anchorY, height, top, bottom);
+    float middle = height;
+    if (anchorY == 0) middle = 0.0f;
+    else if (anchorY == 1) middle = height * 0.5f;
+    else if (anchorY == 2) middle = top * 0.5f;
+    RotateVertex(vertices[0], x, y, left, top, cosine, sine);
+    RotateVertex(vertices[1], x, y, right, middle, cosine, sine);
+    RotateVertex(vertices[2], x, y, left, bottom, cosine, sine);
+    FinishVertex(vertices[0], viewportOffset, first);
+    FinishVertex(vertices[1], viewportOffset, second);
+    FinishVertex(vertices[2], viewportOffset, first);
+    DrawUntextured(this, D3DPT_TRIANGLESTRIP, 1, 3);
+    return 0;
+}
+
+int AnmManager::DrawColoredLine(float x, float y, float width, float angle, D3DCOLOR first,
+                                D3DCOLOR second, int anchorX, D3DCOLOR)
+{
+    AnmColorVertex* vertices = static_cast<AnmColorVertex*>(otherVertices);
+    if (!Fits(this, vertices, 2)) return 0;
+    FlushSprites();
+    float cosine = cosf(angle), sine = sinf(angle);
+    float left, right;
+    AnchorEdges(width, anchorX, angle, left, right);
+    RotateVertex(vertices[0], x, y, left, 0.0f, cosine, sine);
+    RotateVertex(vertices[1], x, y, right, 0.0f, cosine, sine);
+    FinishVertex(vertices[0], viewportOffset, first);
+    FinishVertex(vertices[1], viewportOffset, second);
+    // The original writes three additional RHW members of the shared
+    // scratch buffer, even though the line draw consumes only two vertices.
+    vertices[4].rhw = vertices[3].rhw = vertices[2].rhw = 1.0f;
+    DrawUntextured(this, D3DPT_LINESTRIP, 1, 2);
+    return 0;
+}
+
+} // namespace th18

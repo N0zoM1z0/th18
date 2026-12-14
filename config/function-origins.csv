@@ -1323,10 +1323,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004810D0,authored_game,AnmManager,authored,high,anm-primitive-path-0x004810D0-2026-12-14
 0x00481210,authored_game,AnmManager,authored,high,anm-draw-dispatch-0x00481210-2026-12-14
 0x00481D20,authored_game,AnmManager,authored,high,anm-child-effects-0x00481D20-2026-12-14
-0x00481D90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00482170,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00482590,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00482810,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00481D90,authored_game,AnmManager,authored,high,anm-colored-primitives-0x00481D90-2026-12-14
+0x00482170,authored_game,AnmManager,authored,high,anm-colored-primitives-0x00482170-2026-12-14
+0x00482590,authored_game,AnmManager,authored,high,anm-colored-primitives-0x00482590-2026-12-14
+0x00482810,authored_game,AnmManager,authored,high,anm-colored-primitives-0x00482810-2026-12-14
 0x00482B40,authored_game,AnmManager,authored,high,anm-draw-dispatch-0x00482B40-2026-12-14
 0x00482C10,authored_game,AnmManager,authored,high,anm-project-circle-0x00482C10-2026-12-14
 0x00482E70,authored_game,AnmManager,authored,high,anm-project-circle-0x00482E70-2026-12-14

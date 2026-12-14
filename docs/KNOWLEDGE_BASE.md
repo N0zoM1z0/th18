@@ -1248,3 +1248,24 @@ as the cached texture factor and +0x3120E18 as the vertex-buffer
 pointer. The native 20-byte XYZ/UV vertex format uses texture-factor
 modulation and selects the anchored quad by (3*anchorY+anchorX)*4.
 The two larger owners are not exact or runtime-validated.
+
+### Colored geometry dispatch completion
+
+DrawColoredQuad, DrawColoredOutline, DrawColoredLine and DrawColoredTriangle
+(0x00481D90/0x00482170/0x00482590/0x00482810) have natural C++ candidates
+of 903/981, 921/1046, 583/639 and 834/814 bytes, respectively.
+They preserve the native buffer-capacity checks, per-axis anchor
+selection, rotation, per-vertex colors, viewport offset, untextured
+state transitions and draw count. The line owner has an unused
+fifth stack argument and writes the next three RHW scratch members,
+although its draw uses two vertices. These are observed native
+operations, not artificial padding. The original private floating
+convention and sin/cos lowering still differ.
+
+The real caller graph for DrawVm now includes all six previously
+missing direct drawing owners. The composed comparison (including
+the projected/world/colored/strip/circle geometry and quad
+submission sources) produces 3580/2824 bytes, 2979 masked differences.
+The composed DrawColoredQuad candidate is 904/981 bytes. These are
+compiled candidates only; no full transitive link or runtime claim.
+Five selected exact render and camera units replayed.

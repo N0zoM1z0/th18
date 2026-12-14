@@ -676,6 +676,20 @@ owners have canonical entries and pass scoped replay.
 - Six selected rendering exact units passed regression. No full
   replay or runtime-equivalence claim.
 
+## Draw dispatcher direct-callee checkpoint
+
+- SetAnmCameraTransforms (0x004548E0, 106 bytes) is exact after
+  two strict scoped replays.
+- DrawProjectedFogQuad and DrawWorldQuad have 2248/2428 and
+  2244/2284-byte natural compiled candidates.
+- DrawColoredQuad/Outline/Line/Triangle have natural compiled
+  candidates; all six previously missing direct draw dependencies
+  now have implementations. DrawVm's actual direct-source graph
+  produces 3580/2824 bytes, not exact. The full transitive graph
+  and runtime semantics still need verification.
+- Private LTCG floats, x87 sin/cos and scheduling remain the main
+  blockers for the colored geometry owners.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger
