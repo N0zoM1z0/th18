@@ -43,7 +43,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00402990,66,0x004029D1,FUN_00402990,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004029E0,121,0x00402A58,FUN_004029e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00402A60,23,0x00402A76,FUN_00402a60,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00402A80,104,0x00402AE7,FUN_00402a80,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00402A80,104,0x00402AE7,FUN_00402a80,th18::FrameTimer::Tick,FrameTimer,unclassified,0.00,__thiscall / RET,void (),false,src/FrameTimer.cpp,Advances the fractional/integer frame using the game-speed pointer table.,authored,"104-byte candidate, 7 differing bytes at the last two stores."
 0x00402AF0,41,0x00402B18,FUN_00402af0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00402B20,11,0x00402B2A,FUN_00402b20,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00402B30,126,0x00402BAD,FUN_00402b30,th18::WorkerThread::Wait,WorkerThread,exact,100.00,__thiscall / RET,void (),false,src/WorkerThread.cpp,Signals stop and polls the thread handle with a 200 ms timeout; closes and clears handle/callback.,authored,"Complete canonical linked-PE LTCG comparison, including every link-resolved field."
@@ -51,7 +51,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00402BF0,186,0x00402CA9,FUN_00402bf0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00402CC0,692,0x00402F73,FUN_00402cc0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00402F90,29,0x00402FAC,FUN_00402f90,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00402FB0,1575,0x004035D6,FUN_00402fb0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00402FB0,1700,0x00403653,FUN_00402fb0,th18::InterpolationFactor,Interpolation,exact,100.00,"LTCG private (ECX, XMM1, XMM2) / XMM0","float (int, float, float)",false,src/Easing.cpp,"Normalized interpolation factor for polynomial, sine, back, constant and linear modes.",authored,"Canonical PDB contribution includes 1575 instruction bytes, one compiler alignment byte, and the 31-entry switch table. All 132 link-resolved fields, including local destinations, are verified."
 0x00403660,567,0x00403896,FUN_00403660,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004038A0,786,0x00403BB1,FUN_004038a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00403BC0,870,0x00403F25,FUN_00403bc0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -1284,7 +1284,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0047CC30,14,0x0047CC3D,FUN_0047cc30,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0047CC40,13,0x0047CC4C,FUN_0047cc40,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0047CC50,739,0x0047CF32,FUN_0047cc50,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0047CF40,478,0x0047D11D,FUN_0047cf40,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0047CF40,478,0x0047D11D,FUN_0047cf40,th18::IntInterpolator::Step,Interpolation,unclassified,0.00,__thiscall / RET,int (),false,src/Interpolation.cpp,"Advances the timer and evaluates integer interpolation, velocity, acceleration or cubic Hermite.",authored,"472-byte candidate with real easing callee in LTCG; prologue, control flow and register scheduling differ."
 0x0047D120,845,0x0047D46C,FUN_0047d120,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0047D470,39,0x0047D496,FUN_0047d470,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0047D4A0,14,0x0047D4AD,FUN_0047d4a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

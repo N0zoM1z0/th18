@@ -1,0 +1,63 @@
+#pragma once
+
+namespace th18 {
+
+extern float* const g_TimerSpeedPointers[1]; // 0x004B35C0
+
+// Frame counter with fractional time and a selectable game-speed source.
+struct FrameTimer {
+    int previous;
+    int current;
+    float fraction;
+    unsigned int speedIndex;
+    unsigned int flags;
+
+    float* Speed()
+    {
+        if (speedIndex >= 1) {
+            speedIndex = 0;
+        }
+        return g_TimerSpeedPointers[speedIndex];
+    }
+
+    void Reset()
+    {
+        if (!(flags & 1)) {
+            speedIndex = 0;
+            flags |= 1;
+        }
+        current = 0;
+        fraction = 0.0f;
+        previous = -1;
+    }
+
+    void Set(int frame)
+    {
+        if (!(flags & 1)) {
+            speedIndex = 0;
+            flags |= 1;
+        }
+        current = frame;
+        previous = frame - 1;
+        fraction = (float)frame;
+    }
+
+    void TickInline()
+    {
+        float* speed = Speed();
+        int frame = current;
+        previous = frame;
+        if (speed == 0 || (*speed > 0.99f && *speed < 1.01f)) {
+            ++frame;
+            fraction += 1.0f;
+        } else {
+            fraction += *speed;
+            frame = (int)fraction;
+        }
+        current = frame;
+    }
+
+    void Tick(); // 0x00402A80
+};
+
+} // namespace th18

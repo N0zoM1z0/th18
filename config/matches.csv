@@ -9,3 +9,4 @@ address,name,size,status,match_percent,unit,evidence
 0x00406730,th18::AnmVm::SetInheritedPosition,31,exact,100.00,anm-inherited-position,Complete 31-byte contribution without linkages.
 0x00477B00,th18::AnmLoaded::SetSprite,606,exact,100.00,anm-set-sprite,Complete 606-byte canonical linked-PE PDB contribution and both DIR32 constant fields replay zero-difference.
 0x00488FA0,th18::AnmVm::SetSprite,37,exact,100.00,anm-vm-set-sprite,Complete 37-byte canonical linked-PE PDB contribution with one DIR32 and one REL32 anchor replay zero-difference; integrated callee graph inlines and is not exact.
+0x00402FB0,th18::InterpolationFactor,1700,exact,100.00,interp-easing,"Canonical PDB contribution includes 1575 instruction bytes, one compiler alignment byte, and the 31-entry switch table. All 132 link-resolved fields, including local destinations, are verified."

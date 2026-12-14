@@ -43,7 +43,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00402990,0x004029D1,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004029E0,0x00402A58,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00402A60,0x00402A76,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00402A80,0x00402AE7,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00402A80,0x00402AE7,reviewed,high,interpolation-00402A80-2026-12-14,Complete 104-byte instruction extent with terminal return.
 0x00402AF0,0x00402B18,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00402B20,0x00402B2A,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00402B30,0x00402BAD,reviewed,high,worker-wait-2026-12-14,Dense decode 126/126 ending in ret; subsequent int3 alignment.
@@ -51,7 +51,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00402BF0,0x00402CA9,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00402CC0,0x00402F73,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00402F90,0x00402FAC,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00402FB0,0x004035D6,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00402FB0,0x00403653,reviewed,high,canonical-interp-easing-2026-12-14,"Final ret at 0x4035D6, alignment at 0x4035D7, 31 local destinations at 0x4035D8-0x403653; next owner begins at 0x403660."
 0x00403660,0x00403896,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004038A0,0x00403BB1,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00403BC0,0x00403F25,provisional,unknown,ghidra-12.1.3-initial-inventory,
@@ -1284,7 +1284,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0047CC30,0x0047CC3D,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0047CC40,0x0047CC4C,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0047CC50,0x0047CF32,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x0047CF40,0x0047D11D,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x0047CF40,0x0047D11D,reviewed,high,interpolation-0047CF40-2026-12-14,Complete 478-byte instruction extent with terminal return.
 0x0047D120,0x0047D46C,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0047D470,0x0047D496,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0047D4A0,0x0047D4AD,provisional,unknown,ghidra-12.1.3-initial-inventory,
