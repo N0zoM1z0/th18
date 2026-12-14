@@ -1197,8 +1197,8 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0046FDD0,41,0x0046FDF8,FUN_0046fdd0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0046FE00,128,0x0046FE7F,FUN_0046fe00,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0046FE80,396,0x0047000B,FUN_0046fe80,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00470010,902,0x00470395,FUN_00470010,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x004703A0,193,0x00470460,FUN_004703a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00470010,902,0x00470395,FUN_00470010,th18::BleedTextColor,TextHelper,unclassified,0.00,__stdcall / RET 4,bool (unsigned int),false,src/TextPixels.cpp,Averages opaque cardinal-neighbor colors into transparent pixels; 4444 channels are halved.,authored,834-byte candidate; target has different register allocation and local-variable layout.
+0x004703A0,193,0x00470460,FUN_004703a0,th18::InvertTextAlpha,TextHelper,exact,100.00,__stdcall / RET 8,"bool (int, int)",false,src/TextPixels.cpp,"Inverts GDI alpha bits in A8R8G8B8, A1R5G5B5 and A4R4G4B4.",authored,Complete 193-byte owner and three DIR32 fields; packed 1555 bitfields reproduce target operations. Second stack slot is unused in target.
 0x00470470,80,0x004704BF,FUN_00470470,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004704C0,1397,0x00470A34,FUN_004704c0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00470A40,1259,0x00470F2A,FUN_00470a40,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

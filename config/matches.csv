@@ -21,3 +21,4 @@ address,name,size,status,match_percent,unit,evidence
 0x00406630,th18::AnmVm::StartAlphaInterpolation,124,exact,100.00,anm-alpha-interpolation,Complete 124-byte contribution; natural typed layout and timer reset match every instruction.
 0x00461540,th18::Angle::operator*,92,exact,100.00,angle-multiply,Complete 92-byte contribution and three DIR32 fields; actual AngleInterpolator::Step caller establishes private float ABI.
 0x00402A80,th18::FrameTimer::Tick,104,exact,100.00,timer-tick,Complete 104-byte linked contribution with all four DIR32 fields. Nested speed test and per-branch writeback resolve last store ordering.
+0x004703A0,th18::InvertTextAlpha,193,exact,100.00,text-invert-alpha,Complete 193-byte owner and three DIR32 fields; packed 1555 bitfields reproduce target operations. Second stack slot is unused in target.

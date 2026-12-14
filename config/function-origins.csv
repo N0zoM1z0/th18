@@ -1197,8 +1197,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0046FDD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046FE00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046FE80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00470010,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004703A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00470010,authored_game,TextHelper,authored,high,text-pixels-00470010-2026-12-14
+0x004703A0,authored_game,TextHelper,authored,high,text-pixels-004703A0-2026-12-14
 0x00470470,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004704C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00470A40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

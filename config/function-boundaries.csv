@@ -1197,8 +1197,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x0046FDD0,0x0046FDF8,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0046FE00,0x0046FE7F,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0046FE80,0x0047000B,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00470010,0x00470395,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x004703A0,0x00470460,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00470010,0x00470395,reviewed,high,text-pixels-00470010-2026-12-14,Complete 902-byte instruction extent and return.
+0x004703A0,0x00470460,reviewed,high,text-pixels-004703A0-2026-12-14,Complete 193-byte instruction extent and return.
 0x00470470,0x004704BF,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004704C0,0x00470A34,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00470A40,0x00470F2A,provisional,unknown,ghidra-12.1.3-initial-inventory,
