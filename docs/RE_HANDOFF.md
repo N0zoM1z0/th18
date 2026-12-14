@@ -331,6 +331,37 @@ owners have canonical entries and pass scoped replay.
   insertion did not yield exact matches. Preserve the best
   candidates; no assembly or artificial padding was used.
 
+## Shop state machine and sound queue checkpoint
+
+- CardPrice, MenuPressed, GameRunState::SpendPower, and
+  AnmVm::InterruptSelf match 57, 37, 69 and 57 bytes, respectively.
+  The price tier table is at 0x004B35C4; card 39 halves prices.
+  Power deduction keeps one power level and returns an integer
+  indicating a change in level. The input test uses rising and
+  repeat masks, not the held-input mask.
+- CardShop::Tick at 0x00417CC0 now has a complete ten-state natural
+  C++ candidate. Its target contribution is 3280 bytes (3238
+  instruction bytes, two alignment bytes and ten jump-table
+  entries); the 3276-byte trial still differs substantially.
+  CardShop::Draw at 0x00418990 is a 679/654-byte candidate. The
+  missing draw owner and both registered callback entries were
+  recovered from the callback destinations. Both five-byte
+  callback wrappers are exact, even with their real bodies linked;
+  the bodies themselves remain non-exact.
+- CreateShopOfferIcon, CreateWorldAt, DeleteCardDescription,
+  HideCardDescription and FrameTimer::SetFrame have compiled
+  candidates. The shop's locked-icons array starts at +0x62C,
+  and the description position is +0x1DC. The full purchase,
+  cancel, power-payment and lock-icon synchronization paths are
+  present. No product/runtime equivalence is asserted.
+- Sound queue: 12 slots, counts at queue+0x30, 128 pans per slot
+  at +0x60; up to 60 requests are appended. Sound effect rows
+  are 20 bytes, buffer records 24 bytes. PlaySound has a 143/140
+  candidate; PlaySoundAtPosition is 166/163 in the public ABI.
+  Actual target pan argument is in XMM2. Several normal
+  loop/array organization trials did not improve the retained
+  centered owner; no assembly or artificial padding was used.
+
 ## Next useful work
 
 1. **Whole-program inlining.** Read "Inlining depends on the whole program" in

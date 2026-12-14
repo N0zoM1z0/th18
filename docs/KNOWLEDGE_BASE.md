@@ -585,3 +585,36 @@ the `t81r` magic (0x72383174) and version 6, and closes through 0x00402500.
   assertions. CreateIconRow, RebuildIcons and InterruptAndRunAnm
   have compiled source candidates. Their child-handle assumptions
   and unimplemented interpreter require runtime investigation.
+
+
+### Shop update, payment and sound queue
+
+CardPrice (0x00416DD0) is exact with a local price updated by
+the card-39 branch and a break, rather than returning directly
+from the branch. MenuPressed (0x00416B70) tests input rising at
+0x004CA21C and repeat at 0x004CA218. SpendPower (0x00457480)
+returns an int, not a bool, and maintains the power-level floor.
+InterruptSelf (0x00412F20) calls the VM's interrupt callback
+and writes the interrupt field, without traversing children.
+
+The CardShop Tick contribution spans 0x00417CC0 through
+0x0041898F including its ten-entry switch table. The actual
+instruction owner ends at 0x00418965. The draw owner starts at
+0x00418990 and ends at 0x00418C1D. Registered callbacks at
+0x00418C20 and 0x00418C30 naturally compile to exact five-byte
+tail calls with actual Tick/Draw support; this does not certify
+their large bodies. The current Tick trial is 3276/3280 bytes,
+and Draw is 679/654. Draw's extra cookie and layout need work.
+The price, timer and animation calls must be preserved as real
+C++ dependencies rather than forced to a specific instruction
+sequence.
+
+The sound queue at 0x0056AD9C is 12 ids, 12 counts and 12 rows
+of 128 pan values. Sound effect table at 0x004C9B80 uses 20-byte
+records, with the copied signed short at +0xA. The buffer table
+at 0x0056C804 uses 24-byte records. Centered requests use pan
+zero; positioned requests use int(x * 1000 / 192). The two
+source candidates are 143/140 and 166/163 bytes. The public
+positioned signature has not reproduced the private XMM2 ABI.
+The aggregate queue form is currently closer than separate
+extern arrays; early slot allocation did not help.

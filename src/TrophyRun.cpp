@@ -2,10 +2,10 @@
 #include "AbilityCards.hpp"
 #include "CardDefinition.hpp"
 #include "CardDescriptions.hpp"
+#include "Sound.hpp"
 
 namespace th18 {
 
-extern void __stdcall PlaySound(int id, int unused); // 0x00476BE0
 
 // 0x00419170
 int TrophyNotice::Run()

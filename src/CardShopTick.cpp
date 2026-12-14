@@ -8,11 +8,11 @@
 #include "TrophyNotice.hpp"
 #include "Input.hpp"
 #include "CriticalSections.hpp"
+#include "Sound.hpp"
 
 namespace th18 {
 
 extern int g_ShopSkipMode; // 0x004C5F8C; nonnegative value skips normal opening
-extern void __stdcall PlaySound(int id, int unused); // 0x00476BE0
 
 static inline AnmVm* ResolveOrFallback(AnmId& id)
 {
