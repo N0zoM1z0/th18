@@ -853,3 +853,28 @@ final size store reduces the isolated contribution from 474 to 469
 bytes (target 463); the scaled-index addressing and register allocation
 are still unresolved. A four-member lock-region structure for LoadWave
 worsens codegen, so the previous 673-byte candidate is retained.
+
+### ANM script initialization and child handles
+
+AnmLoaded::RestartPrototype at 0x004894E0 is exact (171 bytes,
+one linkage). The second explicit argument is unused: the original
+always loads prototype 7, preserving the VM's current position and
+resetting both timers. The actual LoadPrototype graph inlines the
+callee, so the exact scope is the isolated canonical owner.
+
+AnmId::SetColor at 0x004892F0 is exact (46 bytes, two fields).
+The adjacent FindChildId at 0x00489140 returns the child VM's
+handle through the standard C++ aggregate return convention.
+With actual AnmHandles support the 230-byte candidate reproduces
+the second inlined lookup, but not its register allocation.
+
+InitializeScript (0x00477D60) has a 306/310-byte candidate.
+Loaded ANM scripts are at +0x120, the blocking flag at +0x128,
+and the manager initialization counter at +0xC0. The original
+sets the initial freeze mode to 2, runs the script once, and
+changes mode 2 to 1 afterward. Missing scripts clear the entire
+VM. The separate 2-bit anchor field at bits 11..12 and raw
+render-flag union preserve existing member offsets. The remaining
+mismatch is frame construction and exit scheduling, not a
+reason to insert padding. All eleven selected ANM units passed
+regression, including the two new exact owners.

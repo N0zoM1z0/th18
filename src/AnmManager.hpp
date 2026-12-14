@@ -34,6 +34,8 @@ struct AnmId {
     unsigned int value;
     AnmId() : value(0) {}
     explicit AnmId(unsigned int id) : value(id) {}
+    AnmId FindChildId(int script, int unused); // 0x00489140
+    void SetColor(D3DCOLOR color); // 0x004892F0
     AnmVm* FindChild(int script, int occurrence); // 0x00489230
     AnmVm* Resolve(); // 0x00488E30
     void EnableHierarchy(); // 0x00488E70
@@ -61,12 +63,15 @@ struct AnmLoaded {
     AnmVm* prototypes; // +0x10C
     unsigned char unknown110[0x11C - 0x110];
     AnmLoadedSprite* sprites; // +0x11C
-    unsigned char unknown120[4];
+    void** scripts; // +0x120
     AnmTexture* textures; // +0x124
 
-    unsigned char unknown128[0x134 - 0x128];
+    int scriptLoadBlocked; // +0x128
+    unsigned char unknown12C[8];
     int numCreated; // +0x134
 
+    void InitializeScript(AnmVm* vm, int script); // 0x00477D60
+    void RestartPrototype(AnmVm* vm, int unused); // 0x004894E0
     void LoadPrototype(AnmVm* vm, int script); // 0x00407420
     AnmId CreateOverlayAt(int script, const Vec3* position, int unused); // 0x00409670
     AnmId CreateOverlayFrontAt(int script, const Vec3* position, int unused); // 0x00409590
@@ -94,7 +99,8 @@ struct SpriteVertex {
 struct AnmManager {
     unsigned char unknown0000000[0x20];
     AnmSurfaceCopy surfaceCopies[4]; // +0x20
-    unsigned char unknown00000C0[0xCC - 0xC0];
+    int scriptsInitialized; // +0xC0
+    unsigned char unknown00000C4[8];
     int spriteDrawCalls; // +0xCC
     unsigned char unknown00000D0[0xE4 - 0xD0];
     AnmVm fallbackVm; // +0xE4, used when an animation handle cannot be resolved

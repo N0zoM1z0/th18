@@ -530,6 +530,19 @@ owners have canonical entries and pass scoped replay.
   metadata pointer. LoadWave's previous 673-byte candidate is retained;
   introducing a lock-region aggregate worsened the comparison.
 
+## ANM script entry checkpoint
+
+- RestartPrototype (0x004894E0, 171 bytes) and AnmId::SetColor
+  (0x004892F0, 46 bytes) passed two scoped strict replays.
+- InitializeScript (0x00477D60) is a 306/310-byte compiled
+  candidate, with script availability checks, VM timer reset,
+  first execution and freeze-mode transition represented.
+- FindChildId (0x00489140) is a 230/226-byte candidate with the
+  real AnmHandles graph. The target's second lookup is inlined;
+  register allocation remains open.
+- Eleven selected ANM exact units passed regression; all changed
+  layouts preserve member offsets. No full replay was run.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger

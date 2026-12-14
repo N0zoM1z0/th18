@@ -2694,3 +2694,36 @@ linkages = [
   { offset = 0x60, type = "DIR32", symbol = "?g_LogBuffer@th18@@3ULogBuffer@1@A", target = 0x004CABE8 },
   { offset = 0x65, type = "REL32", symbol = "?Print@LogBuffer@th18@@QAAPBDPBDZZ", target = 0x00402530 },
 ]
+
+[units.anm-restart-prototype]
+artifact_kind = "linked-pe"
+source = "src/AnmScriptInit.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?RestartPrototype@AnmLoaded@th18@@QAEXPAUAnmVm@2@H@Z"
+output_dir = "build/match/anm-restart-prototype"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::AnmLoaded::RestartPrototype"]
+symbol = "?RestartPrototype@AnmLoaded@th18@@QAEXPAUAnmVm@2@H@Z"
+target_address = 0x004894E0
+size = 171
+linkages = [
+  { offset = 0x1C, type = "REL32", symbol = "?LoadPrototype@AnmLoaded@th18@@QAEXPAUAnmVm@2@H@Z", target = 0x00407420 },
+]
+
+[units.anm-handle-color]
+artifact_kind = "linked-pe"
+source = "src/AnmChildId.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?SetColor@AnmId@th18@@QAEXK@Z"
+output_dir = "build/match/anm-handle-color"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::AnmId::SetColor"]
+symbol = "?SetColor@AnmId@th18@@QAEXK@Z"
+target_address = 0x004892F0
+size = 46
+linkages = [
+  { offset = 0x8, type = "DIR32", symbol = "?g_AnmManager@th18@@3PAUAnmManager@1@A", target = 0x0051F65C },
+  { offset = 0xF, type = "REL32", symbol = "?FindVm@AnmManager@th18@@QAEPAUAnmVm@2@I@Z", target = 0x00488B40 },
+]

@@ -33,7 +33,8 @@ struct AnmVmAnchorFlags {
     unsigned int blendMode : 4;
     unsigned int unknown9 : 1;
     unsigned int interpolatePositionOffset : 1;
-    unsigned int unknown11 : 11;
+    unsigned int unknown11 : 2;
+    unsigned int unknown13 : 9;
     unsigned int anchorX : 2;
     unsigned int anchorY : 2;
     unsigned int unknown26 : 6;
@@ -123,7 +124,10 @@ struct AnmVm {
         AnmVmAnchorFlags anchorFlags; // +0x534
         unsigned short anchorFlagsLow;
     };
-    AnmVmRenderFlags renderFlags; // +0x538
+    union {
+        AnmVmRenderFlags renderFlags; // +0x538
+        unsigned int renderFlagsRaw;
+    };
     unsigned char unknown53C[8];
     unsigned int id; // +0x544
     unsigned int poolIndex; // +0x548
