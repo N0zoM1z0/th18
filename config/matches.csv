@@ -85,3 +85,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0046F4B0,th18::Pbg::File::Size,21,exact,100.00,archive-file-size,"Complete 21-byte virtual method contribution, with original Win32 or CRT linkage."
 0x0046F4D0,th18::Pbg::File::Seek,38,exact,100.00,archive-file-seek,"Complete 38-byte virtual method contribution, with original Win32 or CRT linkage."
 0x0046F500,th18::Pbg::File::ReadWhole,122,exact,100.00,archive-file-read-whole,"Complete 122-byte virtual method contribution, with original Win32 or CRT linkage."
+0x0046F230,th18::Pbg::File::Open,420,exact,100.00,archive-file-open,Complete 420-byte owner and nine linked fields; original append-mode store order fixes final differences.
+0x0046F150,th18::DuplicateArchiveString,68,exact,100.00,archive-duplicate-string,Complete 68-byte owner and malloc linkage.
+0x0046F1A0,th18::ArchiveEntry::~ArchiveEntry,26,exact,100.00,archive-entry-dtor,Complete 26-byte owner and free linkage.
+0x0046ED10,th18::Archive::ReadEntry,370,exact,100.00,archive-read-entry,Complete 370-byte isolated canonical contribution and 14 fields. Actual decoder and block-transform support expands to 610 bytes through inlining; no runtime or malformed-input claim.

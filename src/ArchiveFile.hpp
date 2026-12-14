@@ -64,6 +64,6 @@ extern Archive g_Archive; // 0x005217C0
 
 char* __stdcall DuplicateArchiveString(const char* text); // 0x0046F150
 void ArchiveLog(const char* format, ...); // 0x0046F1D0
-void __stdcall MakeArchivePath(char* fullPath, const char* path); // address to be confirmed
+unsigned char* __fastcall DecodeResourceBlock(unsigned char* data, int size, unsigned char key, unsigned char step, int block, int limit); // 0x00401E40
 
 } // namespace th18

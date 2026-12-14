@@ -22,7 +22,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00401860,0x004019E0,reviewed,high,input-00401860-2026-12-14,Complete 385-byte instruction extent and terminal return.
 0x004019F0,0x00401C46,reviewed,high,input-004019F0-2026-12-14,Complete 599-byte instruction extent and terminal return.
 0x00401C50,0x00401E3A,reviewed,high,input-00401C50-2026-12-14,Complete 491-byte instruction extent and terminal return.
-0x00401E40,0x00401F4F,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00401E40,0x00401F4F,reviewed,high,r9-00401E40-2026-12-14,Complete 272-byte instruction extent and return.
 0x00401F50,0x0040205E,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00402060,0x0040221B,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00402220,0x0040229F,provisional,unknown,ghidra-12.1.3-initial-inventory,
@@ -1174,14 +1174,14 @@ address,span_end,state,confidence,evidence_id,notes
 0x0046EB50,0x0046EB6D,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0046EB70,0x0046EB74,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0046EB80,0x0046EC42,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x0046EC50,0x0046ED05,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x0046ED10,0x0046EE81,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x0046EC50,0x0046ED05,reviewed,high,r9-0046EC50-2026-12-14,Complete 182-byte instruction extent and return.
+0x0046ED10,0x0046EE81,reviewed,high,r9-0046ED10-2026-12-14,Complete 370-byte instruction extent and return.
 0x0046EE90,0x0046F14F,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x0046F150,0x0046F193,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x0046F1A0,0x0046F1B9,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x0046F150,0x0046F193,reviewed,high,r9-0046F150-2026-12-14,Complete 68-byte instruction extent and return.
+0x0046F1A0,0x0046F1B9,reviewed,high,r9-0046F1A0-2026-12-14,Complete 26-byte instruction extent and return.
 0x0046F1D0,0x0046F1D2,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0046F1E0,0x0046F226,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x0046F230,0x0046F3D3,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x0046F230,0x0046F3D3,reviewed,high,r9-0046F230-2026-12-14,Complete 420-byte instruction extent and return.
 0x0046F3E0,0x0046F401,reviewed,high,r9-0046F3E0-2026-12-14,Complete 34-byte instruction extent and return.
 0x0046F410,0x0046F449,reviewed,high,r9-0046F410-2026-12-14,Complete 58-byte instruction extent and return.
 0x0046F450,0x0046F48F,reviewed,high,r9-0046F450-2026-12-14,Complete 64-byte instruction extent and return.
