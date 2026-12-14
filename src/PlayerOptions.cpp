@@ -1,0 +1,20 @@
+#include "PlayerOptions.hpp"
+
+namespace th18 {
+
+// 0x00416D50
+void Player::ResetOptionAnimations()
+{
+    optionFlags &= ~2u;
+    for (int i = 0; i < 4; ++i) {
+        InterruptAnm(mainOptions[i].animation.value, 2);
+        InterruptAnm(mainOptions[i].secondaryAnimation.value, 2);
+    }
+    for (int i = 0; i < 12; ++i) {
+        InterruptAnm(extraOptions[i].animation.value, 2);
+        InterruptAnm(extraOptions[i].secondaryAnimation.value, 2);
+    }
+    optionState = 0;
+}
+
+} // namespace th18

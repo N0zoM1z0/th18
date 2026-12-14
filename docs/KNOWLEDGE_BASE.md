@@ -444,3 +444,47 @@ the `t81r` magic (0x72383174) and version 6, and closes through 0x00402500.
   state at 0x004CCCC0, confirmed by mode-setting call sites.
   Unmapped dwords are named by offset; no claim about their
   unobserved meanings or complete runtime equivalence is made.
+
+### Ability cards, trophy notices, and ANM release (2026-12-14)
+
+- Ability-card selection (153 bytes), state save (70), virtual refresh
+  traversal (38) and ANM file-associated VM deletion (131) are exact.
+  Selection-icon refresh has six differing bytes in a 206-byte owner.
+  The two larger card-stage/gauge owners are source-present candidates;
+  their 440/461 and 515/502 trials differ in stack and FP lowering.
+- The actual card definition table is at 0x004C53C0, not the id field at
+  0x004C53C4. The 58 records are 0x34 bytes each; id is +4, initial flag
+  +0x24, and trophy sprite +0x2C. LookupCardDefinition matches 37 bytes,
+  and ScoreStatus::Initialize remains exact after rebinding its table
+  references to the containing record. The fallback is record 56.
+- TrophyNotice is 0x248 bytes, with a 128-entry queue at +0x10, state
+  at +0x21C, timer at +0x228 and three ANM handles at +0x23C. Pop (40),
+  SetState (97) and Destroy (214) are exact. A normal forward shift loop
+  produces the original rep movsd; positive-count branch orientation
+  fixes the final scheduling difference. Destroy matches in the isolated
+  canonical graph, but actual Unregister/DeleteFileVms support inlines
+  and expands it to 339 bytes. Its returned pointer is not usable after
+  deletion. NotifyCardUnlock and Run are 647/684 and 453/463 candidates.
+  Overlay creation and list insertion remain candidates.
+- AnmManager::ReleaseVm at 0x004885D0 is exact (403 bytes, four fields).
+  Comparing the embedded global node and reading fields through vm,
+  using a common inline unlink helper, and using a pointer to the free
+  list sentinel reproduce the target's store and load order. The sentinel
+  begins at manager+0x3120718 and the pool range excludes slot 0x7FFF.
+  AnmVm::ReleaseCustomData is exact (82 bytes) with the free linkage.
+  It deliberately preserves the original nonprogressing branch when
+  the unmapped field at +0x5B4 is nonzero. That invariant and the full
+  callback table still need semantic investigation.
+- Ring update uses 33 28-byte vertices, radii at +0x39C, radial velocities
+  at +0x420 and UV speed at +0x4A4 of a 0x4B0 allocation. The 631-byte
+  owner is a 650-byte candidate, or 744 with actual polar source.
+  The natural standard C++ polar helper does not reproduce x87 fsincos.
+  Vec2Interpolator::StepInto is a 617/604-byte candidate in the actual
+  easing graph. The separate 1128-byte per-axis vector interpolation
+  owner at 0x00439A10 has been inspected but not implemented.
+- InputState::ResetAuxiliary (116 bytes) clears the upper half of both
+  counter arrays and seven state words, leaving the lower bank untouched.
+  Player::ResetOptionAnimations (120 bytes) interrupts two animation
+  handles per record, in groups of four and twelve at stride 0xF0.
+  Handle offsets are verified; the enclosing option layout and remaining
+  player members are provisional. Both owners replay exactly.

@@ -1,0 +1,32 @@
+#pragma once
+
+#include "AnmManager.hpp"
+
+namespace th18 {
+
+// The animation handles shared by the two observed groups of option state
+// records. The rest of the player and option records is not yet mapped.
+struct PlayerOption {
+    unsigned char unknown000[0xB0];
+    AnmId animation;
+    AnmId secondaryAnimation;
+    unsigned char unknown0B8[0xF0 - 0xB8];
+};
+
+struct Player {
+    unsigned char unknown000[0x670];
+    PlayerOption mainOptions[4];
+    PlayerOption extraOptions[12];
+    unsigned char unknown1570[0x4779C - 0x1570];
+    unsigned int optionFlags;
+    unsigned char unknown477A0[0x477E8 - 0x477A0];
+    int optionState;
+
+    void ResetOptionAnimations(); // 0x00416D50
+};
+
+static_assert(sizeof(PlayerOption) == 0xF0, "Option record extent");
+static_assert(offsetof(Player, mainOptions) + offsetof(PlayerOption, animation) == 0x720, "Main option animation");
+static_assert(offsetof(Player, extraOptions) + offsetof(PlayerOption, animation) == 0xAE0, "Extra option animation");
+
+} // namespace th18

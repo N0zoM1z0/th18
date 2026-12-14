@@ -1412,3 +1412,39 @@ size = 82
 linkages = [
   { offset = 0xF, type = "REL32", symbol = "_free", target = 0x00491A3F },
 ]
+
+[units.input-aux-reset]
+artifact_kind = "linked-pe"
+source = "src/InputReset.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?ResetAuxiliary@InputState@th18@@QAEXXZ"
+output_dir = "build/match/input-aux-reset"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::InputState::ResetAuxiliary"]
+symbol = "?ResetAuxiliary@InputState@th18@@QAEXXZ"
+target_address = 0x00418CE0
+size = 116
+linkages = [
+  { offset = 0x12, type = "REL32", symbol = "_memset", target = 0x0048F8F0 },
+  { offset = 0x25, type = "REL32", symbol = "_memset", target = 0x0048F8F0 },
+]
+
+[units.player-option-reset]
+artifact_kind = "linked-pe"
+source = "src/PlayerOptions.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?ResetOptionAnimations@Player@th18@@QAEXXZ"
+output_dir = "build/match/player-option-reset"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::Player::ResetOptionAnimations"]
+symbol = "?ResetOptionAnimations@Player@th18@@QAEXXZ"
+target_address = 0x00416D50
+size = 120
+linkages = [
+  { offset = 0x26, type = "REL32", symbol = "?InterruptAnm@th18@@YGXIH@Z", target = 0x00488BE0 },
+  { offset = 0x2F, type = "REL32", symbol = "?InterruptAnm@th18@@YGXIH@Z", target = 0x00488BE0 },
+  { offset = 0x56, type = "REL32", symbol = "?InterruptAnm@th18@@YGXIH@Z", target = 0x00488BE0 },
+  { offset = 0x5F, type = "REL32", symbol = "?InterruptAnm@th18@@YGXIH@Z", target = 0x00488BE0 },
+]

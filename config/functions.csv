@@ -470,7 +470,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00416C10,110,0x00416C7D,FUN_00416c10,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00416C80,75,0x00416CCA,FUN_00416c80,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00416CD0,120,0x00416D47,FUN_00416cd0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00416D50,120,0x00416DC7,FUN_00416d50,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00416D50,120,0x00416DC7,FUN_00416d50,th18::Player::ResetOptionAnimations,Player,exact,100.00,__thiscall / RET,void (),false,src/PlayerOptions.cpp,Resets option state and sends interrupt 2 to both animation handles of each of the two groups of options.,authored,"Complete 120-byte owner and four InterruptAnm linkages; option record start is provisional, handle offsets and stride are verified."
 0x00416DD0,57,0x00416E08,FUN_00416dd0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00416E10,257,0x00416F10,FUN_00416e10,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00416F50,605,0x004171AC,FUN_00416f50,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -481,7 +481,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00417CC0,3238,0x00418965,FUN_00417cc0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00418C40,48,0x00418C6F,FUN_00418c40,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00418C70,97,0x00418CD0,FUN_00418c70,th18::SaveAbilityCardIds,AbilityCards,unclassified,0.00,__stdcall / RET 8,"int (int*, int)",false,src/AbilityCards.cpp,"Saves up to 255 card ids and a sentinel, returning the selected id.",authored,92-byte candidate after restoring the single-loop structure; stack and return scheduling differ.
-0x00418CE0,116,0x00418D53,FUN_00418ce0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00418CE0,116,0x00418D53,FUN_00418ce0,th18::InputState::ResetAuxiliary,Input,exact,100.00,__thiscall / RET,void (),false,src/InputReset.cpp,Clears the second bank of button hold counters and the associated state words.,authored,Complete 116-byte owner and two memset linkages.
 0x00418D60,4,0x00418D63,FUN_00418d60,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00418D70,97,0x00418DD0,FUN_00418d70,th18::TrophyNotice::SetState,Trophy,exact,100.00,__thiscall / RET 4,void (int),false,src/TrophyQueue.cpp,"Changes the notification state, saves the previous state and resets its frame timer.",authored,Complete 97-byte owner using the real timer reset semantics.
 0x00418DE0,684,0x0041908B,FUN_00418de0,th18::NotifyCardUnlock,Trophy,unclassified,0.00,__fastcall / RET,"TrophyNotice* (unsigned int, int)",false,src/TrophyCreate.cpp,"Records a newly unlocked card, checks completion, and creates or enqueues the notification manager.",authored,"647-byte rolled-loop candidate; constructors, callback allocation and stack layout differ."

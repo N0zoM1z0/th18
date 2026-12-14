@@ -29,9 +29,11 @@ struct InputState {
     unsigned int current, previous, repeat, rising, falling;
     unsigned int holdFrames[64];
     unsigned int totalHoldFrames[64];
-    unsigned char unknown214[0x18];
+    unsigned int auxiliaryState[6]; // +0x214
     unsigned int heldLong;
+    unsigned int auxiliaryLong; // +0x230
 
+    void ResetAuxiliary(); // 0x00418CE0
     void UpdateRepeats(); // 0x00404E90
 };
 extern InputState g_HardwareInput; // 0x004CA210

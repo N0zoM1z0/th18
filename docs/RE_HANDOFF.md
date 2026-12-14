@@ -76,6 +76,19 @@ public at https://github.com/N0zoM1z0/th18 and registered in the Factory
 | `laser-beam-init` | `th18::LaserBeamInf::Initialize` | 0x004527D0 | 916 | 1 |
 | `game-run-copy` | `th18::GameRunState::operator=` | 0x00417A60 | 601 | 0 |
 
+| `card-refresh` | `th18::RefreshAbilityCards` | 0x00408AD0 | 38 | 1 |
+| `card-save-states` | `th18::SaveAbilityCardStates` | 0x00408BA0 | 70 | 1 |
+| `card-select` | `th18::AbilityCardManager::Select` | 0x00408B00 | 153 | 1 |
+| `anm-delete-file-vms` | `th18::AnmManager::DeleteFileVms` | 0x00488DA0 | 131 | 0 |
+| `trophy-pop` | `th18::TrophyQueue::Pop` | 0x00419360 | 40 | 0 |
+| `trophy-state` | `th18::TrophyNotice::SetState` | 0x00418D70 | 97 | 0 |
+| `trophy-destroy` | `th18::TrophyNotice::Destroy` | 0x00419090 | 214 | 24 |
+| `card-lookup` | `th18::LookupCardDefinition` | 0x00407D70 | 37 | 4 |
+| `anm-release-vm` | `th18::AnmManager::ReleaseVm` | 0x004885D0 | 403 | 4 |
+| `anm-release-data` | `th18::AnmVm::ReleaseCustomData` | 0x0041B6F0 | 82 | 1 |
+| `input-aux-reset` | `th18::InputState::ResetAuxiliary` | 0x00418CE0 | 116 | 2 |
+| `player-option-reset` | `th18::Player::ResetOptionAnimations` | 0x00416D50 | 120 | 4 |
+
 ## Resume
 
 ```sh
@@ -161,6 +174,27 @@ The VM sprite dispatcher is exact in its isolated canonical graph. Linking the a
 | `th18::ScoreSectionHeader::ComputeChecksum` | 0x00463250 | `src/ScoreFile.cpp` | 254 vs 254; 80 differing bytes, vectorized loop |
 
 | `th18::ReplayManager::NewChunk` | 0x004630E0 | `src/ReplayChunks.cpp` | 154 vs 160; allocation stack home and store order |
+
+| `th18::SaveAbilityCardIds` | 0x00418C70 | `src/AbilityCards.cpp` | 92 vs 97; frame scheduling |
+| `th18::AbilityCardManager::RefreshSelectedIcon` | 0x00408C30 | `src/AbilityCardIcon.cpp` | 206 vs 206; six bytes differ |
+| `th18::ResetAbilityCardsForStage` | 0x004080E0 | `src/AbilityCardStage.cpp` | 440 vs 461 in real hierarchy graph |
+| `th18::AbilityCardManager::UpdateGauge` | 0x00408890 | `src/AbilityCardGauge.cpp` | 515 vs 502; FP scheduling and trig ABI |
+| `th18::NotifyCardUnlock` | 0x00418DE0 | `src/TrophyCreate.cpp` | 647 vs 684; constructor and callback allocation |
+| `th18::TrophyNotice::Run` | 0x00419170 | `src/TrophyRun.cpp` | 453 vs 463; frame and stack slots |
+| `th18::AnmLoaded::CreateOverlayScript` | 0x00416A10 | `src/AnmOverlayCreate.cpp` | 188 vs 193; vector stores and frame |
+| `th18::InsertOverlayVm` | 0x00488490 | `src/AnmListInsert.cpp` | 168 vs 167; generation and frame |
+| `th18::InsertWorldVmFront` | 0x00488400 | `src/AnmListInsert.cpp` | 142 vs 135; generation and frame |
+| `th18::AnmVm::UpdateRing` | 0x00483560 | `src/AnmRing.cpp` | 650 vs 631 isolated; 744 with natural polar callee |
+| `th18::RingVertex::SetPolarPosition` | 0x00483800 | `src/AnmRingPolar.cpp` | 81 vs 32; original x87 fsincos |
+| `th18::Vec2Interpolator::StepInto` | 0x004396A0 | `src/InterpolationOutput.cpp` | 617 vs 604; timer registers and local alignment |
+
+The ability-card lookup and state traversal, trophy queue/state/destruction,
+and VM release are exact. The card definition table now has its true
+containing-record base at 0x004C53C0. Trophy creation/tick, overlay
+creation/insertion and ring update remain candidates. The shared free-list
+sentinel is at manager+0x3120718. The custom-data release owner is exact,
+including the original nonprogressing branch on an unmapped field.
+Input auxiliary reset and option-animation reset are exact.
 
 The replay chunk append/free and game mode setter are exact. The beam
 initialization owner (916 bytes) naturally inlines the real VM reset

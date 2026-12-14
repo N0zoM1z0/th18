@@ -64,3 +64,5 @@ address,name,size,status,match_percent,unit,evidence
 0x00407D70,th18::LookupCardDefinition,37,exact,100.00,card-lookup,Complete 37-byte owner and four table-relative linkages; containing record begins at 0x004C53C0.
 0x004885D0,th18::AnmManager::ReleaseVm,403,exact,100.00,anm-release-vm,Complete 403-byte owner and four resolved fields. Shared inline unlink helper reproduces the original store/load order.
 0x0041B6F0,th18::AnmVm::ReleaseCustomData,82,exact,100.00,anm-release-data,Complete 82-byte owner and free linkage. Preserves the original nonprogressing branch if unmapped field +0x5B4 is nonzero.
+0x00418CE0,th18::InputState::ResetAuxiliary,116,exact,100.00,input-aux-reset,Complete 116-byte owner and two memset linkages.
+0x00416D50,th18::Player::ResetOptionAnimations,120,exact,100.00,player-option-reset,"Complete 120-byte owner and four InterruptAnm linkages; option record start is provisional, handle offsets and stride are verified."
