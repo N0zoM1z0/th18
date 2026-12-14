@@ -509,6 +509,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0041B430,authored_game,AnmVm,authored,high,canonical-anm-vm-reset-2026-12-14
 0x0041B6F0,authored_game,AnmVm,authored,high,r9-0041B6F0-2026-12-14
 0x0041B750,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0041B760,authored_game,AnmManager,authored,high,anm-vm-lifetime-2026-12-14
 0x0041B790,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0041B7A0,authored_game,Stage,authored,high,r9-0041B7A0-2026-12-14
 0x0041B850,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

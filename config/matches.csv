@@ -168,3 +168,4 @@ address,name,size,status,match_percent,unit,evidence
 0x00487A10,th18::DrawShiftedLayer23,197,exact,100.00,anm-draw-shifted23,Complete canonical contribution and all fields; two scoped strict cold replays passed.
 0x00487AE0,th18::DrawFullScreenLayer24,222,exact,100.00,anm-draw-full24,Complete canonical contribution and all fields; two scoped strict cold replays passed.
 0x00487CE0,th18::DrawFullScreenLayer37,197,exact,100.00,anm-draw-full37,Complete canonical contribution and all fields; two scoped strict cold replays passed.
+0x0041B760,th18::AnmVm::AnmVm,37,exact,100.00,anm-vm-ctor,Complete optimized constructor and memset linkage; two scoped strict cold replays passed.

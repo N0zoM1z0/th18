@@ -62,7 +62,6 @@ int AnmManager::ReleaseVm(AnmVm* vm)
         return 0;
     }
 
-    vm->ReleaseCustomData();
     delete vm;
     return 0;
 }

@@ -49,9 +49,6 @@ AnmVm* AllocateAnmVm()
     }
 
     AnmVm* vm = new AnmVm;
-    memset(vm, 0, sizeof(*vm));
-    vm->spriteId = -1;
-    vm->instructionOffset = -1;
     vm->Reset();
     vm->poolIndex = 0x7fff;
     return vm;

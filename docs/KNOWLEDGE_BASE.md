@@ -1489,3 +1489,18 @@ manager constructor reconstruction. Constructor registration
 operands identify nine newly inventoried draw callback owners;
 the five exact callbacks and four remaining three-byte-difference
 candidates do not constitute a reconstructed manager constructor.
+
+### VM object lifetime
+
+The optimized AnmVm constructor at 0x0041B760 matches 37 bytes
+and its memset linkage. The manager constructor passes its address
+at 0x004839CB to the scratch-array construction iterator. The native
+pool construction context at 0x00484E00 still has extra preliminary
+timer-flag clears; do not claim that owner from the optimized match.
+The C++ destructor calls ReleaseCustomData. The original exception
+semantics are reproduced by a potentially throwing destructor
+(noexcept(false)); the implicit modern nonthrowing destructor added
+an unwanted termination guard to ReleaseVm. Ordinary delete now
+reproduces the existing 403-byte exact ReleaseVm and avoids duplicate
+cleanup. The actual overlay tick and incremental load graphs and
+VM reset/prototype/unload replayed successfully.

@@ -509,6 +509,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0041B430,0x0041B6EF,reviewed,high,canonical-anm-vm-reset-2026-12-14,Complete 704-byte instruction extent and terminal return.
 0x0041B6F0,0x0041B741,reviewed,high,r9-0041B6F0-2026-12-14,Complete 82-byte instruction extent and return.
 0x0041B750,0x0041B754,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x0041B760,0x0041B784,reviewed,high,anm-vm-lifetime-2026-12-14,"37-byte complete constructor through RET, array-constructor operand at 0x004839CB."
 0x0041B790,0x0041B797,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0041B7A0,0x0041B840,reviewed,high,r9-0041B7A0-2026-12-14,Complete 161-byte instruction extent and return.
 0x0041B850,0x0041BB4F,provisional,unknown,ghidra-12.1.3-initial-inventory,
