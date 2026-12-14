@@ -12,9 +12,17 @@ struct AnmTexture {
     unsigned char unknown04[0x14];
 };
 
+struct AnmPoolEntry;
+struct AnmFreeNode {
+    AnmPoolEntry* entry;
+    AnmFreeNode* next;
+    AnmFreeNode* previous;
+    AnmFreeNode* alternate;
+};
+
 struct AnmPoolEntry {
     AnmVm vm;
-    unsigned char unknown60C[0x10];
+    AnmFreeNode freeNode; // +0x60C
     bool alive;
     unsigned char unknown61D[3];
     int poolIndex;
@@ -24,6 +32,8 @@ static_assert(offsetof(AnmPoolEntry, alive) == 0x61C, "ANM pool alive offset");
 
 struct AnmId {
     unsigned int value;
+    AnmId() : value(0) {}
+    explicit AnmId(unsigned int id) : value(id) {}
     AnmVm* Resolve(); // 0x00488E30
     void EnableHierarchy(); // 0x00488E70
     void DisableHierarchy(); // 0x00488EB0
@@ -44,13 +54,20 @@ struct AnmLoadedSprite {
 };
 
 struct AnmLoaded {
-    unsigned char unknown000[0x108];
+    int slot;
+    unsigned char unknown004[0x108 - 4];
     void* anmFile; // +0x108
-    unsigned char unknown10C[0x11C - 0x10C];
+    AnmVm* prototypes; // +0x10C
+    unsigned char unknown110[0x11C - 0x110];
     AnmLoadedSprite* sprites; // +0x11C
     unsigned char unknown120[4];
     AnmTexture* textures; // +0x124
 
+    unsigned char unknown128[0x134 - 0x128];
+    int numCreated; // +0x134
+
+    void LoadPrototype(AnmVm* vm, int script); // 0x00407420
+    AnmId CreateScript(int script, int layer, AnmVm** result); // 0x00405BF0
     int SetSprite(AnmVm* vm, int sprite); // 0x00477B00
 };
 
@@ -76,11 +93,13 @@ struct AnmManager {
     int spriteDrawCalls; // +0xCC
     unsigned char unknown00000D0[0x6F0 - 0xD0];
     AnmVmNode* dynamicList; // +0x6F0
-    unsigned char unknown6F4[4];
+    AnmVmNode* dynamicListTail; // +0x6F4
     AnmVmNode* secondaryDynamicList; // +0x6F8
     unsigned char unknown6FC[4];
     AnmPoolEntry pool[0x8000]; // +0x700, slot 0x7FFF denotes dynamic allocation
-    unsigned char unknown3120700[0x2C];
+    unsigned char unknown3120700[0x1C];
+    AnmFreeNode* freeList; // +0x312071C
+    unsigned char unknown3120720[0xC];
     AnmLoaded* loaded[1]; // +0x312072C, length unknown
     unsigned char unknown3120730[0x3120E0F - 0x3120730];
     unsigned char textureStageMode; // +0x3120E0F
@@ -93,6 +112,8 @@ struct AnmManager {
     unsigned char otherVertexBuffer[0x140000]; // +0x3820E7C, stride not yet established
     void* otherVertices; // +0x3960E7C
     void* otherBatchVertices; // +0x3960E80
+    unsigned char unknown3960E84[0x39724AC - 0x3960E84];
+    unsigned int lastDiscriminator; // +0x39724AC
 
     AnmVm* FindVm(unsigned int id); // 0x00488B40
     void DeleteVm(AnmVm* vm); // 0x00488D50
@@ -108,8 +129,14 @@ struct AnmManager {
 };
 
 static_assert(offsetof(AnmManager, pool) == 0x700, "ANM pool offset");
+static_assert(offsetof(AnmManager, freeList) == 0x312071C, "ANM free list");
+static_assert(offsetof(AnmManager, lastDiscriminator) == 0x39724AC, "ANM generation counter");
+static_assert(offsetof(AnmLoaded, prototypes) == 0x10C, "ANM prototype table");
+static_assert(offsetof(AnmLoaded, numCreated) == 0x134, "ANM creation count");
 static_assert(offsetof(AnmManager, loaded) == 0x312072C, "ANM loaded files offset");
 
+AnmVm* AllocateAnmVm(); // 0x00489320
+AnmId __stdcall InsertWorldVm(AnmVm* vm); // 0x00488350
 void __stdcall DeleteAnm(unsigned int id); // 0x00488CF0
 void __stdcall InterruptAnm(unsigned int id, int interrupt); // 0x00488BE0
 extern AnmInterruptCallback g_AnmInterruptCallbacks[]; // 0x004B4308

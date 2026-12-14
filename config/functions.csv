@@ -91,7 +91,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00405AD0,181,0x00405B84,FUN_00405ad0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00405B90,27,0x00405BAA,FUN_00405b90,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00405BB0,49,0x00405BE0,FUN_00405bb0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00405BF0,236,0x00405CDB,FUN_00405bf0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00405BF0,236,0x00405CDB,FUN_00405bf0,th18::AnmLoaded::CreateScript,AnmManager,unclassified,0.00,__thiscall / RET 16 (hidden result),"AnmId (int, int, AnmVm**)",false,src/AnmScriptCreate.cpp,"Allocates a VM under lock, initializes script and layer, runs its first instructions, inserts it into the world list.",authored,225-byte isolated candidate; frame and vector initialization differ; script interpreter still unresolved.
 0x00405CE0,6,0x00405CE5,FUN_00405ce0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00405CF0,32,0x00405D0F,FUN_00405cf0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00405D10,48,0x00405D3F,FUN_00405d10,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -114,7 +114,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00406C80,123,0x00406CFA,FUN_00406c80,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00406D00,1428,0x00407293,FUN_00406d00,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004072B0,325,0x004073F4,FUN_004072b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00407420,355,0x00407582,FUN_00407420,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00407420,355,0x00407582,FUN_00407420,th18::AnmLoaded::LoadPrototype,AnmManager,exact,100.00,__thiscall / RET 8,"void (AnmVm*, int)",false,src/AnmVmCreate.cpp,"Clears the VM suffix, restores pool index and position, initializes list nodes, copies the template prefix, and resets both timers.",authored,Complete 355-byte linked contribution with memset linkage in actual script creation graph.
 0x00407590,818,0x004078C1,FUN_00407590,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004078D0,946,0x00407C81,FUN_004078d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00407D50,7,0x00407D56,FUN_00407d50,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -1351,7 +1351,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00487FE0,301,0x0048810C,FUN_00487fe0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00488110,265,0x00488218,FUN_00488110,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00488260,238,0x0048834D,FUN_00488260,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00488350,167,0x004883F6,FUN_00488350,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00488350,167,0x004883F6,FUN_00488350,th18::InsertWorldVm,AnmManager,unclassified,0.00,__stdcall / RET 8 (hidden result),AnmId (AnmVm*),false,src/AnmVmCreate.cpp,Appends a VM to the world list and creates a generation-checked handle.,authored,172-byte isolated candidate; 162-byte real-caller trial changes stack home and counter scheduling.
 0x00488400,135,0x00488486,FUN_00488400,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00488490,167,0x00488536,FUN_00488490,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00488540,135,0x004885C6,FUN_00488540,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -1381,7 +1381,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00489230,170,0x004892D9,FUN_00489230,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004892E0,13,0x004892EC,FUN_004892e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004892F0,46,0x0048931D,FUN_004892f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00489320,420,0x004894C3,FUN_00489320,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00489320,420,0x004894C3,FUN_00489320,th18::AllocateAnmVm,AnmManager,unclassified,0.00,__cdecl / RET,AnmVm* (),false,src/AnmVmCreate.cpp,Takes a VM from the free pool or allocates a new dynamic VM.,authored,308-byte isolated candidate; heap constructor does not retain the original timer flag initialization stores.
 0x004894D0,16,0x004894DF,FUN_004894d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004894E0,171,0x0048958A,FUN_004894e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00489590,3,0x00489592,FUN_00489590,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

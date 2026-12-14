@@ -91,7 +91,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00405AD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00405B90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00405BB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00405BF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00405BF0,authored_game,AnmManager,authored,high,anm-create-00405BF0-2026-12-14
 0x00405CE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00405CF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00405D10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -114,7 +114,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00406C80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00406D00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004072B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00407420,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00407420,authored_game,AnmManager,authored,high,anm-create-00407420-2026-12-14
 0x00407590,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004078D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00407D50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -1351,7 +1351,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00487FE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00488110,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00488260,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00488350,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00488350,authored_game,AnmManager,authored,high,anm-create-00488350-2026-12-14
 0x00488400,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00488490,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00488540,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -1381,7 +1381,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00489230,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004892E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004892F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00489320,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00489320,authored_game,AnmManager,authored,high,anm-create-00489320-2026-12-14
 0x004894D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004894E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00489590,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

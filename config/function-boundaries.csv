@@ -91,7 +91,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00405AD0,0x00405B84,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00405B90,0x00405BAA,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00405BB0,0x00405BE0,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00405BF0,0x00405CDB,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00405BF0,0x00405CDB,reviewed,high,anm-create-00405BF0-2026-12-14,Complete 236-byte instruction extent and terminal return.
 0x00405CE0,0x00405CE5,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00405CF0,0x00405D0F,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00405D10,0x00405D3F,provisional,unknown,ghidra-12.1.3-initial-inventory,
@@ -114,7 +114,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00406C80,0x00406CFA,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00406D00,0x00407293,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004072B0,0x004073F4,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00407420,0x00407582,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00407420,0x00407582,reviewed,high,anm-create-00407420-2026-12-14,Complete 355-byte instruction extent and terminal return.
 0x00407590,0x004078C1,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004078D0,0x00407C81,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00407D50,0x00407D56,provisional,unknown,ghidra-12.1.3-initial-inventory,
@@ -1351,7 +1351,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00487FE0,0x0048810C,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00488110,0x00488218,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00488260,0x0048834D,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00488350,0x004883F6,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00488350,0x004883F6,reviewed,high,anm-create-00488350-2026-12-14,Complete 167-byte instruction extent and terminal return.
 0x00488400,0x00488486,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00488490,0x00488536,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00488540,0x004885C6,provisional,unknown,ghidra-12.1.3-initial-inventory,
@@ -1381,7 +1381,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00489230,0x004892D9,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004892E0,0x004892EC,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004892F0,0x0048931D,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00489320,0x004894C3,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00489320,0x004894C3,reviewed,high,anm-create-00489320-2026-12-14,Complete 420-byte instruction extent and terminal return.
 0x004894D0,0x004894DF,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004894E0,0x0048958A,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00489590,0x00489592,provisional,unknown,ghidra-12.1.3-initial-inventory,

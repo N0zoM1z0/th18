@@ -882,3 +882,20 @@ target_address = 0x00404E90
 size = 129
 linkages = [
 ]
+
+[units.anm-load-prototype]
+artifact_kind = "linked-pe"
+source = "src/AnmVmCreate.cpp"
+support_sources = ["src/AnmScriptCreate.cpp", "src/AnmVmReset.cpp"]
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?CreateScript@AnmLoaded@th18@@QAE?AUAnmId@2@HHPAPAUAnmVm@2@@Z"
+output_dir = "build/match/anm-load-prototype"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::AnmLoaded::LoadPrototype"]
+symbol = "?LoadPrototype@AnmLoaded@th18@@QAEXPAUAnmVm@2@H@Z"
+target_address = 0x00407420
+size = 355
+linkages = [
+  { offset = 0x39, type = "REL32", symbol = "_memset", target = 0x0048F8F0 },
+]

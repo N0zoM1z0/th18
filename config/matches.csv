@@ -39,3 +39,4 @@ address,name,size,status,match_percent,unit,evidence
 0x00488E70,th18::AnmId::EnableHierarchy,49,exact,100.00,anm-id-enable,Complete 49-byte linked contribution and three resolved fields in actual FindVm and recursive hierarchy source graph.
 0x00488EB0,th18::AnmId::DisableHierarchy,49,exact,100.00,anm-id-disable,Complete 49-byte linked contribution and three resolved fields in actual FindVm and recursive hierarchy source graph.
 0x00404E90,th18::InputState::UpdateRepeats,129,exact,100.00,input-repeat,Complete 129-byte canonical linked contribution.
+0x00407420,th18::AnmLoaded::LoadPrototype,355,exact,100.00,anm-load-prototype,Complete 355-byte linked contribution with memset linkage in actual script creation graph.

@@ -42,7 +42,9 @@ struct AnmVmRenderFlags {
     unsigned int unknown0 : 7;
     unsigned int pendingDeletion : 1;
     unsigned int unknown8Flag : 1;
-    unsigned int unknown9 : 5;
+    unsigned int unknown9 : 3;
+    unsigned int activeScript : 1;
+    unsigned int unknown13 : 1;
     unsigned int textNoOutline : 1;
     unsigned int unknown15 : 1;
     unsigned int freezesWithWorld : 1;
@@ -59,12 +61,14 @@ struct AnmVmRenderFlags {
 
 // Only the members used by quad geometry and position composition are mapped.
 struct AnmVm {
-    unsigned char unknown000[0x18];
+    FrameTimer interruptReturnTime;
+    int interruptReturnOffset;
     int renderMode; // +0x18
     int anmSlot; // +0x1C
     int spriteAnmSlot; // +0x20
     int spriteId; // +0x24
-    unsigned char unknown028[0x30 - 0x28];
+    int scriptIndex;
+    int instructionOffset;
     Vec3 position; // +0x30
     Vec3 rotation; // +0x3C
     Vec3 angularVelocity; // +0x48
@@ -101,7 +105,8 @@ struct AnmVm {
     float randomScalePi;
     int textureCycles;
     Vec3 positionOffset; // +0x4E4
-    unsigned char unknown4F0[0x524 - 0x4F0];
+    unsigned char unknown4F0[0x520 - 0x4F0];
+    int createMode; // +0x520
     union Color {
         D3DCOLOR packed;
         struct {
@@ -134,6 +139,7 @@ struct AnmVm {
     unsigned char unknown5FC[4];
     Vec3 combinedRotation; // +0x600
 
+    int RunScript(); // 0x00478580, not reconstructed yet
     void Reset(); // 0x0041B430
     void EnableHierarchy(); // 0x00488EF0
     void DisableHierarchy(); // 0x00488F20

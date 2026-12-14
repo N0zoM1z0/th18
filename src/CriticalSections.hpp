@@ -15,6 +15,7 @@ enum CriticalSectionId {
     // Guards appends to a LogBuffer (see DebugLog.cpp).
     kLogLock = 3,
     kScreenshotLock = 6,
+    kAnmAllocationLock = 9,
     kRngLock = 10,
     kCriticalSectionCount = 14,
 };
