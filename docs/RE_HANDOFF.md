@@ -30,10 +30,14 @@ any toolchain or Wine change.
 ## Next useful work
 
 1. **LTCG private-ABI owners.** The rest of the file-stream API (0x00402220,
-   0x004023E0, 0x004024A0) takes its argument in ECX. Reproduce that ABI with a
-   real caller as the link entry (for example the replay loader at 0x00462680,
-   or a smaller caller found with `ghidra.py query ... callers`), and record the
-   method in the knowledge base. This is the lane most TH18 owners need.
+   0x004023E0, 0x004024A0) takes its argument in ECX. A direct caller as the
+   link entry reproduces that ABI: `th18::FileExists` (0x00402220, source in
+   `src/FileStream.cpp`) already matches all 128 bytes masked under a probe
+   caller. Promote it by reconstructing one real caller (0x004731B0, 474
+   bytes, is the smallest of 0x00452CB0/0x00462680/0x004731B0/0x00474400) and
+   using it as the entry with `FileStream.cpp` as a support source. The replay
+   loader 0x00462680 would also cover 0x004024A0 and 0x00402500's callers.
+   This is the lane most TH18 owners need.
 2. **Profile evidence.** Find an owner that distinguishes `/Oy-` (see the EBP
    frame at 0x00401150), `/fp:` mode and the C++ language mode, and record the
    result before matching many owners with an untested profile.

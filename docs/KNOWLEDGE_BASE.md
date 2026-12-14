@@ -30,8 +30,13 @@ search rather than reading the whole file.
   0x004C4A4C and call `__security_check_cookie` (for example 0x00462680).
 - LTCG private ABIs are common. 0x00402220, 0x004023E0 and 0x004024A0 take
   their only argument in ECX; 0x00402A60 takes `this` in ECX and a float in
-  XMM1. A unit for such a function needs a caller context that reproduces the
-  ABI, not the function as the link entry.
+  XMM1. The harness reproduces this when the callee is only called directly
+  from another function in the LTCG graph: with a two-call probe caller as the
+  entry and `src/FileStream.cpp` as a support source, the 19.28 optimizer moved
+  `FileExists`'s pointer argument to ECX (`mov esi, ecx`) and the 128-byte body
+  matched with all 14 fields masked. Making the callee itself the entry keeps
+  the stack ABI. A canonical unit still needs a real maintained caller as the
+  entry; the probe caller lives only in `.analysis/abi-probe/`.
 - 0x00404E80 is a three-byte `ret 0` (C2 00 00) called after both CreateFileA
   outcomes and from many other sites: probably the release-build stub of a
   variadic debug logger whose identical COMDATs were folded, which implies the
@@ -69,7 +74,7 @@ small file API guarded by critical section 2:
 
 | Address | Behavior |
 | --- | --- |
-| 0x00402220 | Exists check: enter lock, CreateFileA(read, OPEN_EXISTING, sequential scan), close, leave; returns 1/0 |
+| 0x00402220 | Exists check: enter lock, CreateFileA(read, OPEN_EXISTING, sequential scan), close, leave; returns 1/0 (source present, `th18::FileExists`) |
 | 0x004023E0 | Open for writing: enter lock, CreateFileA(write, CREATE_ALWAYS); on failure format the error, log, leave and return -1; on success keep the lock and return 0 |
 | 0x004024A0 | Read N bytes into a new allocation (0x00491A34); closes the handle if the allocation fails |
 | 0x00402500 | Close: if the handle is valid, CloseHandle and leave lock 2; returns 0 (exact, `th18::CloseFileStream`) |

@@ -10,6 +10,7 @@ namespace th18 {
 
 extern HANDLE g_FileStreamHandle; // 0x004CA96C, initially INVALID_HANDLE_VALUE
 
+int FileExists(const char* path); // 0x00402220
 int CloseFileStream(); // 0x00402500
 
 } // namespace th18
