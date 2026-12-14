@@ -505,7 +505,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0041B2D0,0x0041B30C,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0041B310,0x0041B327,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0041B330,0x0041B3AE,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x0041B3B0,0x0041B420,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x0041B3B0,0x0041B420,reviewed,high,anm-camera-callback-0x0041B3B0-2026-12-14,Complete 113-byte extent through native RET; Native caller references include 0x00487BC5.
 0x0041B430,0x0041B6EF,reviewed,high,canonical-anm-vm-reset-2026-12-14,Complete 704-byte instruction extent and terminal return.
 0x0041B6F0,0x0041B741,reviewed,high,r9-0041B6F0-2026-12-14,Complete 82-byte instruction extent and return.
 0x0041B750,0x0041B754,provisional,unknown,ghidra-12.1.3-initial-inventory,
@@ -1354,6 +1354,15 @@ address,span_end,state,confidence,evidence_id,notes
 0x00487270,0x004873EF,reviewed,high,anm-text-00487270-2026-12-14,Complete 384-byte instruction extent and terminal return.
 0x004873F0,0x0048757B,reviewed,high,anm-text-004873F0-2026-12-14,Complete 396-byte instruction extent and terminal return.
 0x00487580,0x0048766E,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x004876B0,0x00487761,reviewed,high,anm-camera-callback-0x004876B0-2026-12-14,Complete 178-byte extent through native RET; Constructor callback operand 0x00483EA3.
+0x00487940,0x00487A04,reviewed,high,anm-camera-callback-0x00487940-2026-12-14,Complete 197-byte extent through native RET; Constructor callback operand 0x00484523.
+0x00487A10,0x00487AD4,reviewed,high,anm-camera-callback-0x00487A10-2026-12-14,Complete 197-byte extent through native RET; Constructor callback operand 0x0048465B.
+0x00487AE0,0x00487BBD,reviewed,high,anm-camera-callback-0x00487AE0-2026-12-14,Complete 222-byte extent through native RET; Constructor callback operand 0x00484933.
+0x00487BC0,0x00487C49,reviewed,high,anm-camera-callback-0x00487BC0-2026-12-14,Complete 138-byte extent through native RET; Constructor callback operand 0x0048499B.
+0x00487C50,0x00487CD9,reviewed,high,anm-camera-callback-0x00487C50-2026-12-14,Complete 138-byte extent through native RET; Constructor callback operand 0x00484A03.
+0x00487CE0,0x00487DA4,reviewed,high,anm-camera-callback-0x00487CE0-2026-12-14,Complete 197-byte extent through native RET; Constructor callback operand 0x00484A6B.
+0x00487DB0,0x00487E39,reviewed,high,anm-camera-callback-0x00487DB0-2026-12-14,Complete 138-byte extent through native RET; Constructor callback operand 0x00484C0B.
+0x00487E40,0x00487EC9,reviewed,high,anm-camera-callback-0x00487E40-2026-12-14,Complete 138-byte extent through native RET; Constructor callback operand 0x00484C73.
 0x00487ED0,0x00487FDA,reviewed,high,anm-frame-lifecycle-0x00487ED0-2026-12-14,Complete 267-byte inventory extent and native return paths reviewed.
 0x00487FE0,0x0048810C,reviewed,high,anm-frame-lifecycle-0x00487FE0-2026-12-14,Complete 301-byte inventory extent and native return paths reviewed.
 0x00488110,0x00488218,reviewed,high,anm-frame-lifecycle-0x00488110-2026-12-14,Complete 265-byte inventory extent and native return paths reviewed.

@@ -20,10 +20,10 @@ struct AnmRenderContext {
     D3DVIEWPORT9 projectionViewport; // +0xE0
     int viewportMode; // +0xF8
     Vec2 drawOffset; // +0xFC
-    Vec2 clipOffset; // +0x104
+    struct { int x, y; } clipOffset; // +0x104, converted to float when applying camera
     D3DVIEWPORT9 viewport; // +0x10C
-    int gameAreaX, gameAreaY, gameAreaWidth, gameAreaHeight; // +0x124
-    unsigned char unknown134[0x148 - 0x134];
+    D3DVIEWPORT9 gameViewport; // +0x124
+    unsigned char unknown13C[0x148 - 0x13C];
     float fogStart, fogEnd;
     float fogBlue, fogGreen, fogRed;
     float unknown15C;
@@ -39,6 +39,7 @@ void __stdcall BuildAnmCameraMatrices(AnmRenderContext* context); // 0x00454950
 float CameraTangent(float angle); // 0x00456240, native LTCG XMM convention
 void __stdcall SetAnmCameraTransforms(const AnmRenderContext* context); // 0x004548E0
 
+void __stdcall SetGameAreaCamera(void* unused); // 0x0041B3B0
 extern AnmRenderContext* g_AnmRenderContext; // 0x004CD5DC
 extern SpriteVertex g_AnmQuad[4]; // 0x00570520
 int __stdcall CalculateProjectedQuad(AnmVm* vm); // 0x0047F090

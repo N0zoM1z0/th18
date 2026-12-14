@@ -17,7 +17,9 @@ struct Supervisor {
     IDirect3DSurface9* backBuffer; // +0x1B4
     unsigned char unknown1B8[0x25C - 0x1B8];
     AnmRenderContext cameras[4]; // +0x25C
-    unsigned char unknown7EC[0x834 - 0x7EC];
+    AnmRenderContext* activeCamera; // +0x7EC
+    int activeCameraMode; // +0x7F0
+    unsigned char unknown7F4[0x834 - 0x7F4];
     unsigned int resourceWaitFlags; // +0x834
     unsigned char unknown838[0xB28 - 0x838];
     int fogEnabled; // +0xB28

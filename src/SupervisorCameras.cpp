@@ -26,15 +26,15 @@ void Supervisor::InitializeCameras()
     full.projectionViewport.MaxZ = 1.0f;
     full.viewportMode = 2;
     full.viewport = full.projectionViewport;
-    full.clipOffset.x = full.clipOffset.y = 0.0f;
+    full.clipOffset.x = full.clipOffset.y = 0;
     full.viewport.X = 0;
     full.viewport.Y = 0;
     full.viewport.Width = g_RenderOriginX;
     full.viewport.Height = g_RenderOriginY;
-    full.gameAreaX = (int)(g_ResolutionScale * 32.0f);
-    full.gameAreaY = (int)(g_ResolutionScale * 16.0f);
-    full.gameAreaWidth = (int)(g_ResolutionScale * 384.0f);
-    full.gameAreaHeight = (int)(g_ResolutionScale * 448.0f);
+    full.gameViewport.X = (int)(g_ResolutionScale * 32.0f);
+    full.gameViewport.Y = (int)(g_ResolutionScale * 16.0f);
+    full.gameViewport.Width = (int)(g_ResolutionScale * 384.0f);
+    full.gameViewport.Height = (int)(g_ResolutionScale * 448.0f);
     BuildAnmCameraMatrices(&full);
 
     AnmRenderContext& playfield = cameras[0];
@@ -44,7 +44,7 @@ void Supervisor::InitializeCameras()
     playfield.projectionViewport.Y = (int)(g_ResolutionScale * 16.0f);
     playfield.projectionViewport.Width = (int)(g_ResolutionScale * 384.0f);
     playfield.projectionViewport.Height = (int)(g_ResolutionScale * 448.0f);
-    playfield.clipOffset.x = playfield.clipOffset.y = 0.0f;
+    playfield.clipOffset.x = playfield.clipOffset.y = 0;
     playfield.viewport = playfield.projectionViewport;
     BuildAnmCameraMatrices(&playfield);
 
@@ -55,7 +55,7 @@ void Supervisor::InitializeCameras()
     shifted.projectionViewport.Y = (int)(g_ResolutionScale * 16.0f);
     shifted.projectionViewport.Width = (int)(g_ResolutionScale * 384.0f);
     shifted.projectionViewport.Height = (int)(g_ResolutionScale * 448.0f);
-    shifted.clipOffset.x = shifted.clipOffset.y = 0.0f;
+    shifted.clipOffset.x = shifted.clipOffset.y = 0;
     shifted.viewport = shifted.projectionViewport;
     BuildAnmCameraMatrices(&shifted);
 
@@ -66,7 +66,7 @@ void Supervisor::InitializeCameras()
     centered.projectionViewport.Y = (int)(((float)g_RenderOriginY - 472.0f) * 0.5f);
     centered.projectionViewport.Width = 408;
     centered.projectionViewport.Height = 472;
-    centered.clipOffset.x = centered.clipOffset.y = 0.0f;
+    centered.clipOffset.x = centered.clipOffset.y = 0;
     centered.viewport = centered.projectionViewport;
     BuildAnmCameraMatrices(&centered);
     g_DisplayOriginX = g_RenderOriginX / 2;

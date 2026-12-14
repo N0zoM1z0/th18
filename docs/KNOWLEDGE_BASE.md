@@ -1446,3 +1446,27 @@ initialization and aggregate assignment. The original is 1985
 bytes; 1568 masked differences remain, largely due to scheduling.
 Seven relevant existing exact units, including the actual overlay
 tick and incremental loading graphs, passed scoped regression.
+
+### Camera selection and draw-phase callbacks
+
+The camera pointer at 0x004CD5DC and mode at 0x004CD5E0 belong
+to Supervisor at +0x7EC/+0x7F0. The viewport offset components
+at camera+0x104/+0x108 are integers, unlike the float draw offset
+at +0xFC/+0x100. Camera+0x124 is a D3DVIEWPORT9 used for the
+game-area clip; its first four fields are the previously recovered
+game-area rectangle. These typed owners reproduce the target loads,
+conversion and store order without volatile or artificial spills.
+
+SetGameAreaCamera (0x0041B3B0, 113 bytes) and the five draw callbacks
+at 0x004876B0/0x00487940/0x00487A10/0x00487AE0/0x00487CE0 match
+178/197/197/222/197 bytes respectively. All six passed two strict
+scoped replays (the second run was restarted in two batches after
+an interrupted process). Their isolated contributions have 100
+resolved fields in total. The callback addresses and complete RET
+boundaries are supported by the 0x00483820 constructor's explicit
+registration operands. Four other callbacks at 0x00487BC0,
+0x00487C50, 0x00487DB0 and 0x00487E40 are natural 138-byte candidates
+with three mismatched bytes in the initial argument/register move.
+They remain non-exact. Actual SetAnmCameraTransforms support
+inlines into the SetGameAreaCamera probe (201 bytes); full
+production call graph still needs work.

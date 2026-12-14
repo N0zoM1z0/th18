@@ -162,3 +162,9 @@ address,name,size,status,match_percent,unit,evidence
 0x00486920,th18::AnmManager::AdvanceFileLoad,666,exact,100.00,anm-advance-file-load,"Complete 666-byte canonical contribution and five linkages with actual loader, VM reset, interpreter and frame timer support; two scoped strict cold replays passed."
 0x00488110,th18::AnmManager::QueueVmRelease,265,exact,100.00,anm-queue-release,Complete recursive owner including its local call; two scoped strict cold replays passed.
 0x00487FE0,th18::AnmManager::TickOverlay,301,exact,100.00,anm-tick-overlay-real-final,Complete 301-byte owner and 11 linkages with actual QueueVmRelease/RunScript/ReleaseVm support; two scoped strict cold replays passed.
+0x0041B3B0,th18::SetGameAreaCamera,113,exact,100.00,anm-game-area-camera,Complete canonical contribution and all fields; two scoped strict cold replays passed.
+0x004876B0,th18::DrawCenteredCamera,178,exact,100.00,anm-draw-centered-camera,Complete canonical contribution and all fields; two scoped strict cold replays passed.
+0x00487940,th18::DrawShiftedLayer20,197,exact,100.00,anm-draw-shifted20,Complete canonical contribution and all fields; two scoped strict cold replays passed.
+0x00487A10,th18::DrawShiftedLayer23,197,exact,100.00,anm-draw-shifted23,Complete canonical contribution and all fields; two scoped strict cold replays passed.
+0x00487AE0,th18::DrawFullScreenLayer24,222,exact,100.00,anm-draw-full24,Complete canonical contribution and all fields; two scoped strict cold replays passed.
+0x00487CE0,th18::DrawFullScreenLayer37,197,exact,100.00,anm-draw-full37,Complete canonical contribution and all fields; two scoped strict cold replays passed.
