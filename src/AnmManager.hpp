@@ -68,6 +68,7 @@ struct AnmLoaded {
     int numCreated; // +0x134
 
     void LoadPrototype(AnmVm* vm, int script); // 0x00407420
+    AnmId CreateOverlayScript(int script, int unused); // 0x00416A10
     AnmId CreateScript(int script, int layer, AnmVm** result); // 0x00405BF0
     int SetSprite(AnmVm* vm, int sprite); // 0x00477B00
 };
@@ -96,7 +97,7 @@ struct AnmManager {
     AnmVmNode* dynamicList; // +0x6F0
     AnmVmNode* dynamicListTail; // +0x6F4
     AnmVmNode* secondaryDynamicList; // +0x6F8
-    unsigned char unknown6FC[4];
+    AnmVmNode* secondaryDynamicListTail; // +0x6FC
     AnmPoolEntry pool[0x8000]; // +0x700, slot 0x7FFF denotes dynamic allocation
     unsigned char unknown3120700[0x1C];
     AnmFreeNode* freeList; // +0x312071C
@@ -138,6 +139,8 @@ static_assert(offsetof(AnmLoaded, numCreated) == 0x134, "ANM creation count");
 static_assert(offsetof(AnmManager, loaded) == 0x312072C, "ANM loaded files offset");
 
 AnmVm* AllocateAnmVm(); // 0x00489320
+AnmId __stdcall InsertOverlayVm(AnmVm* vm); // 0x00488490
+AnmId __stdcall InsertWorldVmFront(AnmVm* vm); // 0x00488400
 AnmId __stdcall InsertWorldVm(AnmVm* vm); // 0x00488350
 void __stdcall DeleteAnm(unsigned int id); // 0x00488CF0
 void __stdcall InterruptAnm(unsigned int id, int interrupt); // 0x00488BE0

@@ -1,28 +1,10 @@
 #include "ScoreFile.hpp"
+#include "CardDefinition.hpp"
 #include "Rng.hpp"
 #include "CriticalSections.hpp"
 #include <string.h>
 
 namespace th18 {
-
-// Only the two fields consumed by score initialization are recovered.
-struct CardDefinition {
-    int id;
-    unsigned char unknown04[0x20 - 4];
-    unsigned char initialFlag;
-    unsigned char unknown21[0x34 - 0x21];
-};
-extern CardDefinition g_CardDefinitions[58]; // 0x004C53C4
-
-static inline const CardDefinition& FindCardDefinition(int id)
-{
-    for (int i = 0; i < 58; ++i) {
-        if (g_CardDefinitions[i].id == id) {
-            return g_CardDefinitions[i];
-        }
-    }
-    return g_CardDefinitions[56];
-}
 
 // 0x00463670
 void ScoreStatus::Initialize()

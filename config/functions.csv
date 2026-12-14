@@ -119,7 +119,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x004078D0,946,0x00407C81,FUN_004078d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00407D50,7,0x00407D56,FUN_00407d50,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00407D60,12,0x00407D6B,FUN_00407d60,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00407D70,37,0x00407D94,FUN_00407d70,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00407D70,37,0x00407D94,FUN_00407d70,th18::LookupCardDefinition,AbilityCards,exact,100.00,__fastcall / RET,const CardDefinition* (int),false,src/CardDefinition.cpp,Looks up an ability card definition by id and returns record 56 on failure.,authored,Complete 37-byte owner and four table-relative linkages; containing record begins at 0x004C53C0.
 0x00407DA0,368,0x00407F0F,FUN_00407da0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00407F10,271,0x0040801E,FUN_00407f10,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00408020,179,0x004080D2,FUN_00408020,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -463,7 +463,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00416540,863,0x0041689E,FUN_00416540,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004168A0,148,0x00416933,FUN_004168a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00416940,195,0x00416A02,FUN_00416940,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00416A10,193,0x00416AD0,FUN_00416a10,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00416A10,193,0x00416AD0,FUN_00416a10,th18::AnmLoaded::CreateOverlayScript,AnmManager,unclassified,0.00,__thiscall / RET 12 (hidden result),"AnmId (int, int)",false,src/AnmOverlayCreate.cpp,"Creates an overlay animation under the allocation lock, runs its script, inserts it and clears freeze flags.",authored,"188-byte separate-callee candidate; vector copy, stack layout and store schedule differ."
 0x00416AE0,133,0x00416B64,FUN_00416ae0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00416B70,37,0x00416B94,FUN_00416b70,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00416BA0,98,0x00416C01,FUN_00416ba0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -484,9 +484,9 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00418CE0,116,0x00418D53,FUN_00418ce0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00418D60,4,0x00418D63,FUN_00418d60,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00418D70,97,0x00418DD0,FUN_00418d70,th18::TrophyNotice::SetState,Trophy,exact,100.00,__thiscall / RET 4,void (int),false,src/TrophyQueue.cpp,"Changes the notification state, saves the previous state and resets its frame timer.",authored,Complete 97-byte owner using the real timer reset semantics.
-0x00418DE0,684,0x0041908B,FUN_00418de0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00418DE0,684,0x0041908B,FUN_00418de0,th18::NotifyCardUnlock,Trophy,unclassified,0.00,__fastcall / RET,"TrophyNotice* (unsigned int, int)",false,src/TrophyCreate.cpp,"Records a newly unlocked card, checks completion, and creates or enqueues the notification manager.",authored,"647-byte rolled-loop candidate; constructors, callback allocation and stack layout differ."
 0x00419090,214,0x00419165,FUN_00419090,th18::TrophyNotice::Destroy,Trophy,exact,100.00,__thiscall / RET 4,TrophyNotice* (int),false,src/TrophyDestroy.cpp,"Unregisters tick/draw callbacks under lock, marks file VMs for deletion and releases the notice.",authored,Complete 214-byte owner and 24 resolved fields. Return value reflects the original deletion convention and must not be dereferenced.
-0x00419170,463,0x0041933E,FUN_00419170,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00419170,463,0x0041933E,FUN_00419170,th18::TrophyNotice::Run,Trophy,unclassified,0.00,__thiscall / RET,int (),false,src/TrophyRun.cpp,"Consumes pending card notices, creates and draws the text and banner animations, plays a sound and advances the display state.",authored,453-byte candidate in both isolated and actual notification caller graph; frame alignment and argument scheduling differ.
 0x00419360,40,0x00419387,FUN_00419360,th18::TrophyQueue::Pop,Trophy,exact,100.00,__thiscall / RET,unsigned int (),false,src/TrophyQueue.cpp,Pops the first pending notification and shifts the remaining 127 entries.,authored,"Complete 40-byte owner, natural forward array shift compiled to rep movsd."
 0x00419390,768,0x0041968F,FUN_00419390,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00419690,536,0x004198A7,FUN_00419690,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -1109,7 +1109,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00463180,111,0x004631EE,FUN_00463180,th18::ReplayManager::FreeChunks,Replay,exact,100.00,__thiscall / RET 4,void (int),false,src/ReplayChunks.cpp,Unlinks and deletes recorded input chunks for a stage.,authored,Complete 111-byte owner and sized delete linkage.
 0x00463250,254,0x0046334D,FUN_00463250,th18::ScoreSectionHeader::ComputeChecksum,ScoreFile,unclassified,0.00,__thiscall / RET 4,unsigned int (int),false,src/ScoreFile.cpp,Sums the section bytes after the first eight header bytes.,authored,254-byte candidate with 80 differing instruction bytes; auto-vectorization and register scheduling differ.
 0x00463350,800,0x0046366F,FUN_00463350,th18::CharacterScores::Initialize,ScoreFile,exact,100.00,__thiscall / RET,void (),false,src/ScoreFile.cpp,"Clears a 0x130F0-byte character section, sets CR version 3, initializes six top-ten tables and 97 spell record identifiers and difficulty values.",authored,Complete 800-byte linked contribution and 22 link-resolved fields. Default scores across six difficulties and 97 spell records; name literal verified at 0x004B71C4.
-0x00463670,340,0x004637C3,FUN_00463670,th18::ScoreStatus::Initialize,ScoreFile,exact,100.00,__thiscall / RET,void (),false,src/ScoreStatus.cpp,"Initializes status section ST version 6, card defaults, and 256 random halfwords.",authored,"Complete 340-byte linked contribution with 20 link-resolved fields. Definition table extent, fallback flag and name literal checked against target."
+0x00463670,340,0x004637C3,FUN_00463670,th18::ScoreStatus::Initialize,ScoreFile,exact,100.00,__thiscall / RET,void (),false,src/ScoreStatus.cpp,"Initializes status section ST version 6, card defaults, and 256 random halfwords.",authored,"Complete 340-byte linked contribution with 20 resolved fields. Card definition containing record base corrected to 0x004C53C0, id +4 and initial flag +0x24. Fallback is record 56."
 0x004637D0,477,0x004639AC,FUN_004637d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004639B0,374,0x00463B25,FUN_004639b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00463B30,667,0x00463DCA,FUN_00463b30,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -1352,8 +1352,8 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00488110,265,0x00488218,FUN_00488110,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00488260,238,0x0048834D,FUN_00488260,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00488350,167,0x004883F6,FUN_00488350,th18::InsertWorldVm,AnmManager,unclassified,0.00,__stdcall / RET 8 (hidden result),AnmId (AnmVm*),false,src/AnmVmCreate.cpp,Appends a VM to the world list and creates a generation-checked handle.,authored,172-byte isolated candidate; 162-byte real-caller trial changes stack home and counter scheduling.
-0x00488400,135,0x00488486,FUN_00488400,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00488490,167,0x00488536,FUN_00488490,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00488400,135,0x00488486,FUN_00488400,th18::InsertWorldVmFront,AnmManager,unclassified,0.00,__stdcall / RET 8 (hidden result),AnmId (AnmVm*),false,src/AnmListInsert.cpp,Prepends a VM to the primary animation list and issues a generation-checked handle.,authored,142-byte candidate; frame and counter scheduling differ.
+0x00488490,167,0x00488536,FUN_00488490,th18::InsertOverlayVm,AnmManager,unclassified,0.00,__stdcall / RET 8 (hidden result),AnmId (AnmVm*),false,src/AnmListInsert.cpp,Appends a VM to the secondary animation list and issues a generation-checked handle.,authored,168-byte candidate; stack home and generation arithmetic scheduling differ.
 0x00488540,135,0x004885C6,FUN_00488540,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004885D0,403,0x00488762,FUN_004885d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00488770,383,0x004888EE,FUN_00488770,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

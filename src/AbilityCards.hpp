@@ -55,7 +55,9 @@ struct AbilityCard {
 };
 
 struct AbilityCardManager {
-    unsigned char unknown000[0x18];
+    unsigned char unknown000[0x10];
+    AnmLoaded* cardAnm; // +0x10
+    unsigned char unknown014[4];
     AbilityCardNode cards;
     int cardCount;
     int activeCount;
@@ -68,6 +70,8 @@ struct AbilityCardManager {
     AnmId cardIcons[256]; // +0x58
     AnmId activeIcons[256]; // +0x458
     AbilityCard* activeCards[256]; // +0x858
+    unsigned char unknownC58[8];
+    int initialized; // +0xC60
 
     void UpdateGauge(AnmId root, int fillScript, int overlayScript, AbilityCard* card, int move); // 0x00408890
 

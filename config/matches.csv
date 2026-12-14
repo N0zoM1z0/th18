@@ -61,3 +61,4 @@ address,name,size,status,match_percent,unit,evidence
 0x00419360,th18::TrophyQueue::Pop,40,exact,100.00,trophy-pop,"Complete 40-byte owner, natural forward array shift compiled to rep movsd."
 0x00418D70,th18::TrophyNotice::SetState,97,exact,100.00,trophy-state,Complete 97-byte owner using the real timer reset semantics.
 0x00419090,th18::TrophyNotice::Destroy,214,exact,100.00,trophy-destroy,Complete 214-byte owner and 24 resolved fields. Return value reflects the original deletion convention and must not be dereferenced.
+0x00407D70,th18::LookupCardDefinition,37,exact,100.00,card-lookup,Complete 37-byte owner and four table-relative linkages; containing record begins at 0x004C53C0.

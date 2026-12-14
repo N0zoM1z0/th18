@@ -119,7 +119,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004078D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00407D50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00407D60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00407D70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00407D70,authored_game,AbilityCards,authored,high,r9-00407D70-2026-12-14
 0x00407DA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00407F10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00408020,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -463,7 +463,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00416540,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004168A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00416940,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00416A10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00416A10,authored_game,AnmManager,authored,high,r9-00416A10-2026-12-14
 0x00416AE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00416B70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00416BA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -484,9 +484,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00418CE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00418D60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00418D70,authored_game,Trophy,authored,high,r9-00418D70-2026-12-14
-0x00418DE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00418DE0,authored_game,Trophy,authored,high,r9-00418DE0-2026-12-14
 0x00419090,authored_game,Trophy,authored,high,r9-00419090-2026-12-14
-0x00419170,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00419170,authored_game,Trophy,authored,high,r9-00419170-2026-12-14
 0x00419360,authored_game,Trophy,authored,high,r9-00419360-2026-12-14
 0x00419390,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00419690,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -1352,8 +1352,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00488110,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00488260,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00488350,authored_game,AnmManager,authored,high,anm-create-00488350-2026-12-14
-0x00488400,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00488490,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00488400,authored_game,AnmManager,authored,high,r9-00488400-2026-12-14
+0x00488490,authored_game,AnmManager,authored,high,r9-00488490-2026-12-14
 0x00488540,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004885D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00488770,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
