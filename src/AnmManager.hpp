@@ -99,9 +99,9 @@ struct AnmManager {
     AnmVmNode* secondaryDynamicList; // +0x6F8
     AnmVmNode* secondaryDynamicListTail; // +0x6FC
     AnmPoolEntry pool[0x8000]; // +0x700, slot 0x7FFF denotes dynamic allocation
-    unsigned char unknown3120700[0x1C];
-    AnmFreeNode* freeList; // +0x312071C
-    unsigned char unknown3120720[0xC];
+    unsigned char unknown3120700[0x18];
+    AnmFreeNode freeListHead; // +0x3120718
+    unsigned char unknown3120728[4];
     AnmLoaded* loaded[33]; // +0x312072C, at least slots 0..32 are used
     unsigned char unknown31207B0[0x3120E0F - 0x31207B0];
     unsigned char textureStageMode; // +0x3120E0F
@@ -118,6 +118,7 @@ struct AnmManager {
     unsigned int lastDiscriminator; // +0x39724AC
 
     AnmVm* FindVm(unsigned int id); // 0x00488B40
+    int ReleaseVm(AnmVm* vm); // 0x004885D0
     void DeleteFileVms(AnmLoaded* file); // 0x00488DA0
     void DeleteVm(AnmVm* vm); // 0x00488D50
     void DrawFormattedText(AnmVm* vm, D3DCOLOR color, D3DCOLOR shadow, int fontId,
@@ -132,7 +133,7 @@ struct AnmManager {
 };
 
 static_assert(offsetof(AnmManager, pool) == 0x700, "ANM pool offset");
-static_assert(offsetof(AnmManager, freeList) == 0x312071C, "ANM free list");
+static_assert(offsetof(AnmManager, freeListHead) + offsetof(AnmFreeNode, next) == 0x312071C, "ANM free list");
 static_assert(offsetof(AnmManager, lastDiscriminator) == 0x39724AC, "ANM generation counter");
 static_assert(offsetof(AnmLoaded, prototypes) == 0x10C, "ANM prototype table");
 static_assert(offsetof(AnmLoaded, numCreated) == 0x134, "ANM creation count");

@@ -504,7 +504,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0041B330,127,0x0041B3AE,FUN_0041b330,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041B3B0,113,0x0041B420,FUN_0041b3b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041B430,704,0x0041B6EF,FUN_0041b430,th18::AnmVm::Reset,AnmVm,exact,100.00,__thiscall / RET,void (),false,src/AnmVmReset.cpp,Wipes and initializes a reused animation VM while retaining its identity-related state.,authored,"Complete 704-byte linked contribution including the memset call. Retains pool index, draw layer, inherited position; reinitializes typed fields, matrices, timers and list nodes."
-0x0041B6F0,82,0x0041B741,FUN_0041b6f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0041B6F0,82,0x0041B741,FUN_0041b6f0,th18::AnmVm::ReleaseCustomData,AnmVm,exact,100.00,__thiscall / RET,void (),false,src/AnmReleaseData.cpp,Frees the optional custom buffer and clears the VM id and instruction offset.,authored,Complete 82-byte owner and free linkage. Preserves the original nonprogressing branch if unmapped field +0x5B4 is nonzero.
 0x0041B750,5,0x0041B754,FUN_0041b750,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041B790,8,0x0041B797,FUN_0041b790,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041B7A0,161,0x0041B840,FUN_0041b7a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -767,7 +767,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00439650,21,0x00439664,FUN_00439650,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00439670,20,0x00439683,FUN_00439670,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00439690,13,0x0043969C,FUN_00439690,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x004396A0,604,0x004398FB,FUN_004396a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x004396A0,604,0x004398FB,FUN_004396a0,th18::Vec2Interpolator::StepInto,Interpolation,unclassified,0.00,__thiscall / RET 4,void (Vec2*),false,src/InterpolationOutput.cpp,Advances vector interpolation and writes the current value through an output pointer.,authored,"617-byte candidate with actual easing source; timer register allocation, local alignment and instruction scheduling differ."
 0x00439900,8,0x00439907,FUN_00439900,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00439910,42,0x00439939,FUN_00439910,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00439940,13,0x0043994C,FUN_00439940,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -1326,8 +1326,8 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00483060,612,0x004832C3,FUN_00483060,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004832D0,32,0x004832EF,FUN_004832d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004832F0,620,0x0048355B,FUN_004832f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00483560,631,0x004837D6,FUN_00483560,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00483800,32,0x0048381F,FUN_00483800,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00483560,631,0x004837D6,FUN_00483560,th18::AnmVm::UpdateRing,AnmVm,unclassified,0.00,__thiscall / RET,int (),false,src/AnmRing.cpp,"Updates center and 31 outer ring vertices, wraps the 33 texture coordinates, advances radii and closes the ring.",authored,650-byte isolated candidate; 744 with real polar source. FP register preservation and scheduling differ.
+0x00483800,32,0x0048381F,FUN_00483800,th18::RingVertex::SetPolarPosition,AnmVm,unclassified,0.00,__thiscall / RET 8,"void (float, float)",false,src/AnmRingPolar.cpp,Computes the position of a ring vertex from its angle and radius.,authored,81-byte natural standard C++ candidate; original x87 fsincos has no matched natural lowering yet.
 0x00483820,5587,0x00484DF2,FUN_00483820,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00484E00,159,0x00484E9E,FUN_00484e00,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00484EB0,593,0x00485100,FUN_00484eb0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -1355,7 +1355,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00488400,135,0x00488486,FUN_00488400,th18::InsertWorldVmFront,AnmManager,unclassified,0.00,__stdcall / RET 8 (hidden result),AnmId (AnmVm*),false,src/AnmListInsert.cpp,Prepends a VM to the primary animation list and issues a generation-checked handle.,authored,142-byte candidate; frame and counter scheduling differ.
 0x00488490,167,0x00488536,FUN_00488490,th18::InsertOverlayVm,AnmManager,unclassified,0.00,__stdcall / RET 8 (hidden result),AnmId (AnmVm*),false,src/AnmListInsert.cpp,Appends a VM to the secondary animation list and issues a generation-checked handle.,authored,168-byte candidate; stack home and generation arithmetic scheduling differ.
 0x00488540,135,0x004885C6,FUN_00488540,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x004885D0,403,0x00488762,FUN_004885d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x004885D0,403,0x00488762,FUN_004885d0,th18::AnmManager::ReleaseVm,AnmManager,exact,100.00,__thiscall / RET 4,int (AnmVm*),false,src/AnmRelease.cpp,"Removes the VM from live/deletion lists, invokes its release callback, returns a fixed-pool entry to the free list or deletes heap storage.",authored,Complete 403-byte owner and four resolved fields. Shared inline unlink helper reproduces the original store/load order.
 0x00488770,383,0x004888EE,FUN_00488770,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004888F0,329,0x00488A38,FUN_004888f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00488A40,246,0x00488B35,FUN_00488a40,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

@@ -25,8 +25,8 @@ void AnmLoaded::LoadPrototype(AnmVm* vm, int script)
 AnmVm* AllocateAnmVm()
 {
     AnmManager* manager = g_AnmManager;
-    if (manager->freeList != NULL) {
-        AnmPoolEntry* entry = manager->freeList->entry;
+    if (manager->freeListHead.next != NULL) {
+        AnmPoolEntry* entry = manager->freeListHead.next->entry;
         AnmFreeNode* node = &entry->freeNode;
         if (node->next != NULL) {
             node->next->previous = node->previous;

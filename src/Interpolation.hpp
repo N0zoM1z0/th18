@@ -67,6 +67,7 @@ struct Vec2Interpolator {
     int mode;
 
     Vec2 Step(); // 0x0047C960
+    void StepInto(Vec2* result); // 0x004396A0
 };
 
 struct Vec3Interpolator {

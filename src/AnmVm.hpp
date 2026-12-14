@@ -133,16 +133,23 @@ struct AnmVm {
     AnmVmNode parentNode; // +0x584
     AnmVmNode childList; // +0x594
     AnmVmNode deleteNode; // +0x5A4
-    unsigned char unknown5B4[8];
+    void* unknown5B4;
+    unsigned char unknown5B8[4];
     AnmVm* transformParent; // +0x5BC
     AnmVm* parent; // +0x5C0
-    unsigned char unknown5C4[0x5E0 - 0x5C4];
+    unsigned char unknown5C4[4];
+    void* customData; // +0x5C8
+    unsigned int customDataSize;
+    unsigned char unknown5D0[0x5DC - 0x5D0];
+    int releaseCallback; // +0x5DC
     int interruptCallback; // +0x5E0
     unsigned char unknown5E4[0x5F0 - 0x5E4];
     Vec3 inheritedPosition; // +0x5F0
     unsigned char unknown5FC[4];
     Vec3 combinedRotation; // +0x600
 
+    void ReleaseCustomData(); // 0x0041B6F0
+    int UpdateRing(); // 0x00483560
     int RunScript(); // 0x00478580, not reconstructed yet
     void Reset(); // 0x0041B430
     void EnableHierarchy(); // 0x00488EF0
