@@ -289,3 +289,32 @@ the `t81r` magic (0x72383174) and version 6, and closes through 0x00402500.
   formatted text routines are candidates because the CRT formatting
   wrapper inlines and stack/register scheduling differs. No runtime
   validation is claimed.
+
+### RNG, font setup and collision geometry (2026-12-14)
+
+- The game RNG has a 16-bit seed at +0 and generation counter at +4.
+  Both Next16 (101 bytes) and Next32 (139 bytes) replay exactly with
+  critical section 10. Next32 returns the two pre-rotation halfwords,
+  not the final seeds. Computing the first intermediate before updating
+  the generation count fixes the nine-byte scheduling difference.
+- InitializeTextFonts uses the effects RNG at 0x004CF280 and the random
+  table in TextHelper. Its real LTCG graph matches the enumeration and
+  random loop, but elides the unused width/height call slots in
+  AllocateTextBuffer. The allocation owner also inlines ReleaseBuffer
+  and constant-folds its format branches. The 1384/1397 and 474/396
+  candidates are not exact.
+- TH18 collision geometry uses the actual four-edge table at 0x004B35A0,
+  the 0.01 vertical-line tolerance and 0.001 angular tolerance. The
+  reconstructed segment and line-rectangle graph naturally uses ECX,
+  EDX and XMM2/XMM3 for the segment owner. The rotated rectangle tests
+  preserve the observed collinear extent rule and the two actual
+  point-test calls. TH16 Collision.cpp suggested the algorithm names;
+  TH18 control flow, constants and table were checked against its own
+  disassembly. Explicit four-point comparisons produce a 553-byte
+  candidate instead of 433 bytes, but cause the rectangle root to expand
+  from 1790 to 3059 bytes. Retain the rolled implementation until the
+  call graph and stack constraints are better understood.
+- The original polar helper uses x87 fsincos. The reconstructed standard
+  C++ trig implementation is provisional and does not claim exact
+  floating-point rounding or runtime behavior. No handwritten assembly,
+  synthetic frames or padding were introduced.

@@ -41,6 +41,8 @@ public at https://github.com/N0zoM1z0/th18 and registered in the Factory
 | `text-invert-alpha` | `th18::InvertTextAlpha` | 0x004703A0 | 193 | 3 DIR32 |
 | `text-release-buffer` | `th18::TextHelper::ReleaseBuffer` | 0x0046FE00 | 128 | 3 DIR32 |
 | `text-find-meiryo` | `th18::FindMeiryo` | 0x00470470 | 80 | 2 DIR32 |
+| `rng-next16` | `th18::Rng::Next16` | 0x004026D0 | 101 | 8 DIR32 |
+| `rng-next32` | `th18::Rng::Next32` | 0x00402740 | 139 | 8 DIR32 |
 
 ## Resume
 
@@ -88,11 +90,19 @@ The VM sprite dispatcher is exact in its isolated canonical graph. Linking the a
 | `th18::FloatInterpolator::Step` | 0x0041F640 | `src/FloatInterpolator.cpp` | 489 vs 496; real ANM caller graph |
 | `th18::AnmVm::UpdateInterpolators` | 0x0047C750 | `src/AnmInterpolation.cpp` | 571 vs 517; stack, cookie, copies |
 | `th18::BleedTextColor` | 0x00470010 | `src/TextPixels.cpp` | 834 vs 902; locals and registers |
-| `th18::AllocateTextBuffer` | 0x0046FE80 | `src/TextBuffer.cpp` | 505 vs 396; fixed dimensions in original caller, release inlined |
+| `th18::AllocateTextBuffer` | 0x0046FE80 | `src/TextBuffer.cpp` | 474 vs 396 in real font setup graph; release inlined and unused argument slots removed |
 | `th18::DrawTextToTexture` | 0x00470A40 | `src/TextDraw.cpp` | 1232 vs 1308 with switch table; private ABI now matches, stack layout differs |
 | `th18::AnmManager::DrawFormattedText` | 0x00487140 | `src/AnmText.cpp` | 316 vs 299; CRT inlining |
 | `th18::AnmManager::DrawTextRight` | 0x00487270 | `src/AnmText.cpp` | 402 vs 384; CRT and float lowering |
 | `th18::AnmManager::DrawTextCentered` | 0x004873F0 | `src/AnmText.cpp` | 425 vs 396; CRT and float lowering |
+| `th18::InitializeTextFonts` | 0x004704C0 | `src/TextFonts.cpp` | 1384 vs 1397; DIB call slots and scheduling |
+| `th18::SegmentIntersection` | 0x004038A0 | `src/CollisionGeometry.cpp` | 781 vs 786; private ABI matches, registers differ |
+| `th18::LineIntersection` | 0x00403BC0 | `src/CollisionGeometry.cpp` | 994 vs 870; polar-vector lowering |
+| `th18::RayCircleIntersection` | 0x00403F30 | `src/CollisionGeometry.cpp` | 335 vs 334; trig inlining and private ABI |
+| `th18::LineRectangleIntersection` | 0x00404080 | `src/CollisionGeometry.cpp` | 966 vs 959; FP and frame |
+| `th18::PointsInsideRectangle` | 0x00403660 | `src/CollisionGeometry.cpp` | 433 vs 567; unrolled 553-byte trial changes caller inlining |
+| `th18::RectanglesIntersect` | 0x00404440 | `src/CollisionGeometry.cpp` | 1790 vs 1763; preserves point-test calls |
+| `th18::PolarVector`, `Cos`, `Sin` | 0x00404DD0/DF0/E10 | `src/Trig.cpp` | x87 and LTCG frame/lowering differences |
 
 The 1700-byte easing contribution includes the target's compiler-generated
 alignment and 31-entry switch table; no handwritten padding is used. Alpha

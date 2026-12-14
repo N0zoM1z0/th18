@@ -52,12 +52,12 @@ address,span_end,state,confidence,evidence_id,notes
 0x00402CC0,0x00402F73,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00402F90,0x00402FAC,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00402FB0,0x00403653,reviewed,high,canonical-interp-easing-2026-12-14,"Final ret at 0x4035D6, alignment at 0x4035D7, 31 local destinations at 0x4035D8-0x403653; next owner begins at 0x403660."
-0x00403660,0x00403896,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x004038A0,0x00403BB1,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00403BC0,0x00403F25,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00403F30,0x0040407D,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00404080,0x0040443E,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00404440,0x00404B22,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00403660,0x00403896,reviewed,high,collision-geometry-00403660-2026-12-14,Complete 567-byte instruction extent and terminal return.
+0x004038A0,0x00403BB1,reviewed,high,collision-geometry-004038A0-2026-12-14,Complete 786-byte instruction extent and terminal return.
+0x00403BC0,0x00403F25,reviewed,high,collision-geometry-00403BC0-2026-12-14,Complete 870-byte instruction extent and terminal return.
+0x00403F30,0x0040407D,reviewed,high,collision-geometry-00403F30-2026-12-14,Complete 334-byte instruction extent and terminal return.
+0x00404080,0x0040443E,reviewed,high,collision-geometry-00404080-2026-12-14,Complete 959-byte instruction extent and terminal return.
+0x00404440,0x00404B22,reviewed,high,collision-geometry-00404440-2026-12-14,Complete 1763-byte instruction extent and terminal return.
 0x00404B30,0x00404B37,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00404B40,0x00404B76,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00404B80,0x00404BB8,provisional,unknown,ghidra-12.1.3-initial-inventory,
@@ -68,9 +68,9 @@ address,span_end,state,confidence,evidence_id,notes
 0x00404D10,0x00404D67,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00404D70,0x00404DBC,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00404DC0,0x00404DC4,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00404DD0,0x00404DEF,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00404DF0,0x00404E06,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00404E10,0x00404E26,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00404DD0,0x00404DEF,reviewed,high,collision-geometry-00404DD0-2026-12-14,Complete 32-byte instruction extent and terminal return.
+0x00404DF0,0x00404E06,reviewed,high,collision-geometry-00404DF0-2026-12-14,Complete 23-byte instruction extent and terminal return.
+0x00404E10,0x00404E26,reviewed,high,collision-geometry-00404E10-2026-12-14,Complete 23-byte instruction extent and terminal return.
 0x00404E30,0x00404E35,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00404E40,0x00404E72,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00404E80,0x00404E82,provisional,unknown,ghidra-12.1.3-initial-inventory,
