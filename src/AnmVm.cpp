@@ -21,6 +21,79 @@ extern int g_DisplayOriginY; // 0x0056ACB8
 extern int g_AlternateOriginX; // 0x0056ACBC
 extern int g_AlternateOriginY; // 0x0056ACC0
 
+// 0x00406630
+void AnmVm::StartAlphaInterpolation(int duration, int mode, unsigned char start, unsigned char end)
+{
+    alphaInterpolation.duration = duration;
+    alphaInterpolation.interpolationMode = mode;
+    alphaInterpolation.startAlpha = start;
+    alphaInterpolation.endAlpha = end;
+    alphaInterpolation.currentFrame = 0;
+    alphaInterpolation.fractionalFrame = 0;
+    if (!(alphaInterpolation.timerFlags & 1)) {
+        alphaInterpolation.timerValue = 0;
+        alphaInterpolation.timerFlags |= 1;
+    }
+    alphaInterpolation.elapsedFrames = 0;
+    alphaInterpolation.subframe = 0;
+    alphaInterpolation.previousFrame = -1;
+}
+
+// 0x004066B0
+void AnmVm::SetRenderMode(int mode)
+{
+    renderMode = mode;
+    if (mode >= 3 && mode <= 19) {
+        renderFlags.coordinateMode = 1;
+    } else if (mode >= 20 && mode <= 23) {
+        renderFlags.coordinateMode = 2;
+    } else {
+        renderFlags.coordinateMode = 0;
+    }
+    if ((mode >= 20 && mode <= 32) || (mode >= 37 && mode <= 45)) {
+        renderFlags.resolutionMode = 1;
+    }
+}
+
+// 0x00406730
+void AnmVm::SetInheritedPosition(const Vec3* value)
+{
+    inheritedPosition = *value;
+}
+
+static inline float NormalizeRotation(float angle)
+{
+    int i = 0;
+    while (angle > 3.1415927f) {
+        angle -= 6.2831855f;
+        if (i++ > 32) break;
+    }
+    while (angle < -3.1415927f) {
+        angle += 6.2831855f;
+        if (i++ > 32) break;
+    }
+    return angle;
+}
+
+// 0x004097D0
+Vec3* AnmVm::GetRotation()
+{
+    Vec3* combined = &combinedRotation;
+    Vec3 localRotation = rotation;
+    AnmVm* ancestor = transformParent;
+    *combined = localRotation;
+    if (ancestor != NULL && !renderFlags.ignoreParentScale) {
+        const Vec3* parentRotation = ancestor->GetRotation();
+        combined->x = parentRotation->x + combined->x;
+        combined->y = parentRotation->y + combined->y;
+        combined->z = parentRotation->z + combined->z;
+        rotation.x = NormalizeRotation(rotation.x);
+        rotation.y = NormalizeRotation(rotation.y);
+        rotation.z = NormalizeRotation(rotation.z);
+    }
+    return combined;
+}
+
 // 0x004063D0
 Vec3* AnmVm::TransformPosition(Vec3* result)
 {
@@ -36,8 +109,8 @@ Vec3* AnmVm::TransformPosition(Vec3* result)
     AnmVm* ancestor = transformParent;
     if (ancestor != NULL && !renderFlags.ignoreParentScale) {
         if (renderFlags.rotateWithParent) {
-            const float sine = (float)sin((double)ancestor->rotationZ);
-            const float cosine = (float)cos((double)ancestor->rotationZ);
+            const float sine = (float)sin((double)ancestor->rotation.z);
+            const float cosine = (float)cos((double)ancestor->rotation.z);
             const float x = result->x;
             const float y = result->y;
             result->y = y * cosine + x * sine;

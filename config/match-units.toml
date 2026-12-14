@@ -118,3 +118,36 @@ linkages = [
   { offset = 0x1D, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x004AD07C },
   { offset = 0x23, type = "DIR32", symbol = "?g_CriticalSections@th18@@3UCriticalSectionTable@1@A", target = 0x00521660, addend = 0x150 },
 ]
+
+[units.anm-get-rotation]
+artifact_kind = "linked-pe"
+source = "src/AnmVm.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?GetRotation@AnmVm@th18@@QAEPAUVec3@2@XZ"
+output_dir = "build/match/anm-get-rotation"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::AnmVm::GetRotation"]
+symbol = "?GetRotation@AnmVm@th18@@QAEPAUVec3@2@XZ"
+target_address = 0x004097D0
+size = 305
+linkages = [
+  { offset = 0x40, type = "DIR32", symbol = "__real@40490fdb", target = 0x004B922C },
+  { offset = 0x4A, type = "DIR32", symbol = "__real@40c90fdb", target = 0x004B9260 },
+  { offset = 0x97, type = "DIR32", symbol = "__real@c0490fdb", target = 0x004B9430 },
+]
+
+[units.anm-inherited-position]
+artifact_kind = "linked-pe"
+source = "src/AnmVm.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?SetInheritedPosition@AnmVm@th18@@QAEXPBUVec3@2@@Z"
+output_dir = "build/match/anm-inherited-position"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::AnmVm::SetInheritedPosition"]
+symbol = "?SetInheritedPosition@AnmVm@th18@@QAEXPBUVec3@2@@Z"
+target_address = 0x00406730
+size = 31
+linkages = [
+]

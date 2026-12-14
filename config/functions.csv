@@ -103,9 +103,9 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x004063D0,463,0x0040659E,FUN_004063d0,th18::AnmVm::TransformPosition,AnmVm,unclassified,0.00,__thiscall / RET 4,Vec3* (Vec3*),false,src/AnmVm.cpp,"Resolution modes, parent rotation/translation, and signed display-origin adjustments recovered from the complete owner.",authored,"Compiled 427 bytes; stack frame, branch layout, trig calls and code generation differ."
 0x004065A0,103,0x00406606,FUN_004065a0,th18::AnmVm::GetPosition,AnmVm,unclassified,0.00,__thiscall / RET 4,Vec3* (Vec3*),false,src/AnmVm.cpp,"Composes local, inherited and secondary position vectors, calls TransformPosition and returns result.",authored,Composed graph inlines TransformPosition into 503 bytes; target keeps it out of line.
 0x00406610,32,0x0040662F,FUN_00406610,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00406630,124,0x004066AB,FUN_00406630,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x004066B0,125,0x0040672C,FUN_004066b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00406730,31,0x0040674E,FUN_00406730,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00406630,124,0x004066AB,FUN_00406630,th18::AnmVm::StartAlphaInterpolation,AnmVm,unclassified,0.00,__thiscall / RET 16,"void (int, int, unsigned char, unsigned char)",false,src/AnmVm.cpp,"Initializes interpolation endpoints, counters, timer and duration.",authored,124-byte candidate; 22 differing instruction bytes in the endpoint/counter store scheduling.
+0x004066B0,125,0x0040672C,FUN_004066b0,th18::AnmVm::SetRenderMode,AnmVm,unclassified,0.00,__thiscall / RET 4,void (int),false,src/AnmVm.cpp,Stores mode and selects coordinate and resolution modes for the observed ranges.,authored,137-byte candidate; range-check lowering and bitfield addressing differ.
+0x00406730,31,0x0040674E,FUN_00406730,th18::AnmVm::SetInheritedPosition,AnmVm,exact,100.00,__thiscall / RET 4,void (const Vec3*),false,src/AnmVm.cpp,Copies inherited position vector.,authored,Complete 31-byte contribution without linkages.
 0x00406750,823,0x00406A86,FUN_00406750,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00406A90,12,0x00406A9B,FUN_00406a90,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00406AA0,4,0x00406AA3,FUN_00406aa0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -142,7 +142,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00409590,217,0x00409668,FUN_00409590,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00409670,217,0x00409748,FUN_00409670,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00409750,119,0x004097C6,FUN_00409750,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x004097D0,305,0x00409900,FUN_004097d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x004097D0,305,0x00409900,FUN_004097d0,th18::AnmVm::GetRotation,AnmVm,exact,100.00,__thiscall / RET,Vec3* (),false,src/AnmVm.cpp,"Recursive parent rotation composition, bounded angle normalization and cached rotation vector.",authored,Complete 305-byte contribution with three float constant DIR32 fields.
 0x00409910,27,0x0040992A,FUN_00409910,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00409930,9,0x00409938,FUN_00409930,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00409940,57,0x00409978,FUN_00409940,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

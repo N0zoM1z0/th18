@@ -39,10 +39,11 @@ struct AnmVmRenderFlags {
 
 // Only the members used by quad geometry and position composition are mapped.
 struct AnmVm {
-    unsigned char unknown000[0x30];
+    unsigned char unknown000[0x18];
+    int renderMode; // +0x18
+    unsigned char unknown01C[0x30 - 0x1C];
     Vec3 position; // +0x30
-    unsigned char unknown03C[0x44 - 0x3C];
-    float rotationZ; // +0x44
+    Vec3 rotation; // +0x3C
     unsigned char unknown048[0x54 - 0x48];
     Vec2 scale; // +0x54
     Vec2 secondaryScale; // +0x5C
@@ -50,7 +51,18 @@ struct AnmVm {
     Vec2 spriteSize; // +0x74
     unsigned char unknown07C[0x84 - 0x7C];
     Vec2 anchorOffset; // +0x84
-    unsigned char unknown08C[0x4E4 - 0x8C];
+    unsigned char unknown08C[0x140 - 0x8C];
+    // Fade channel interpolation state; exact role of individual counters is provisional.
+    struct {
+        int startAlpha, endAlpha;
+        int currentFrame, fractionalFrame;
+        int unknown10;
+        int previousFrame, elapsedFrames, subframe;
+        int timerValue;
+        unsigned int timerFlags;
+        int duration, interpolationMode;
+    } alphaInterpolation; // +0x140
+    unsigned char unknown170[0x4E4 - 0x170];
     Vec3 positionOffset; // +0x4E4
     unsigned char unknown4F0[0x534 - 0x4F0];
     AnmVmAnchorFlags anchorFlags; // +0x534
@@ -60,6 +72,13 @@ struct AnmVm {
     AnmVm* parent; // +0x5C0
     unsigned char unknown5C4[0x5F0 - 0x5C4];
     Vec3 inheritedPosition; // +0x5F0
+    unsigned char unknown5FC[4];
+    Vec3 combinedRotation; // +0x600
+
+    void SetInheritedPosition(const Vec3* position); // 0x00406730
+    void SetRenderMode(int mode); // 0x004066B0
+    void StartAlphaInterpolation(int duration, int mode, unsigned char start, unsigned char end); // 0x00406630
+    Vec3* GetRotation(); // 0x004097D0
 
     Vec3* GetPosition(Vec3* result); // 0x004065A0
     Vec3* TransformPosition(Vec3* result); // 0x004063D0
@@ -67,9 +86,11 @@ struct AnmVm {
 
 static_assert(offsetof(AnmVm, anchorFlags) == 0x534, "ANM anchor flags offset");
 static_assert(offsetof(AnmVm, renderFlags) == 0x538, "ANM render flags offset");
-static_assert(offsetof(AnmVm, rotationZ) == 0x44, "ANM Z rotation offset");
+static_assert(offsetof(AnmVm, rotation) + offsetof(Vec3, z) == 0x44, "ANM Z rotation offset");
 static_assert(offsetof(AnmVm, transformParent) == 0x5BC, "ANM transform parent offset");
 static_assert(offsetof(AnmVm, parent) == 0x5C0, "ANM parent offset");
+static_assert(offsetof(AnmVm, alphaInterpolation) == 0x140, "ANM alpha interpolation offset");
+static_assert(offsetof(AnmVm, combinedRotation) == 0x600, "ANM composed rotation offset");
 static_assert(offsetof(AnmVm, inheritedPosition) == 0x5F0, "ANM position offset");
 
 extern float g_QuadAnchorX[3][4]; // 0x004CDB00
