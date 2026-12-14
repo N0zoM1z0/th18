@@ -10,3 +10,11 @@ address,name,size,status,match_percent,unit,evidence
 0x00477B00,th18::AnmLoaded::SetSprite,606,exact,100.00,anm-set-sprite,Complete 606-byte canonical linked-PE PDB contribution and both DIR32 constant fields replay zero-difference.
 0x00488FA0,th18::AnmVm::SetSprite,37,exact,100.00,anm-vm-set-sprite,Complete 37-byte canonical linked-PE PDB contribution with one DIR32 and one REL32 anchor replay zero-difference; integrated callee graph inlines and is not exact.
 0x00402FB0,th18::InterpolationFactor,1700,exact,100.00,interp-easing,"Canonical PDB contribution includes 1575 instruction bytes, one compiler alignment byte, and the 31-entry switch table. All 132 link-resolved fields, including local destinations, are verified."
+0x0047CBC0,th18::AngleInterpolator::Reset,42,exact,100.00,angle-reset,Complete canonical linked-PE contribution and all link-resolved fields.
+0x0047CBF0,th18::AngleInterpolator::SetDuration,13,exact,100.00,angle-duration,Complete canonical linked-PE contribution and all link-resolved fields.
+0x0047CC00,th18::AngleInterpolator::SetTangentEnd,15,exact,100.00,angle-tangent-end,Complete canonical linked-PE contribution and all link-resolved fields.
+0x0047CC10,th18::AngleInterpolator::SetTangentStart,15,exact,100.00,angle-tangent-start,Complete canonical linked-PE contribution and all link-resolved fields.
+0x0047CC20,th18::AngleInterpolator::SetGoal,15,exact,100.00,angle-goal,Complete canonical linked-PE contribution and all link-resolved fields.
+0x0047CC30,th18::AngleInterpolator::SetInitial,14,exact,100.00,angle-initial,Complete canonical linked-PE contribution and all link-resolved fields.
+0x0047CC40,th18::AngleInterpolator::SetMode,13,exact,100.00,angle-mode,Complete canonical linked-PE contribution and all link-resolved fields.
+0x0045E2A0,th18::Angle::operator+,95,exact,100.00,angle-add,Complete canonical linked-PE contribution and all link-resolved fields.

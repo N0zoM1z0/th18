@@ -63,7 +63,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00404B80,57,0x00404BB8,FUN_00404b80,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00404BC0,92,0x00404C1B,FUN_00404bc0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00404C20,77,0x00404C6C,FUN_00404c20,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00404C70,142,0x00404CFD,FUN_00404c70,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00404C70,142,0x00404CFD,FUN_00404c70,th18::Angle::operator-,Interpolation,unclassified,0.00,__thiscall / RET 8 (hidden result),Angle (const Angle&) const,false,src/Angle.cpp,Computes and normalizes the shortest angular difference.,authored,140-byte candidate; floating-point operand ordering and scheduling differ.
 0x00404D00,3,0x00404D02,FUN_00404d00,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00404D10,88,0x00404D67,FUN_00404d10,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00404D70,77,0x00404DBC,FUN_00404d70,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -1069,7 +1069,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0045DE40,345,0x0045DF98,FUN_0045de40,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0045DFA0,440,0x0045E157,FUN_0045dfa0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0045E160,307,0x0045E292,FUN_0045e160,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0045E2A0,95,0x0045E2FE,FUN_0045e2a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0045E2A0,95,0x0045E2FE,FUN_0045e2a0,th18::Angle::operator+,Interpolation,exact,100.00,__thiscall / RET 8 (hidden result),Angle (const Angle&) const,false,src/Angle.cpp,Adds two angles and normalizes the sum with bounded +/-pi loops.,authored,Complete canonical linked-PE contribution and all link-resolved fields.
 0x0045E300,32,0x0045E31F,FUN_0045e300,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0045E320,1546,0x0045E929,FUN_0045e320,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0045E930,208,0x0045E9FF,FUN_0045e930,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -1090,7 +1090,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x004613B0,246,0x004614A5,FUN_004613b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004614B0,128,0x0046152F,FUN_004614b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00461530,12,0x0046153B,FUN_00461530,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00461540,92,0x0046159B,FUN_00461540,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00461540,92,0x0046159B,FUN_00461540,th18::Angle::operator*,Interpolation,unclassified,0.00,"LTCG private (ECX, XMM2) / RET 4 (hidden result)",Angle (float) const,false,src/Angle.cpp,Scales and normalizes the angle.,authored,"Source recovered; private float ABI requires real caller context, not yet exact."
 0x004615A0,31,0x004615BE,FUN_004615a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004615C0,32,0x004615DF,FUN_004615c0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004615E0,1259,0x00461ACA,FUN_004615e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -1276,14 +1276,14 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0047BEF0,2098,0x0047C721,FUN_0047bef0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0047C750,517,0x0047C954,FUN_0047c750,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0047C960,604,0x0047CBBB,FUN_0047c960,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0047CBC0,42,0x0047CBE9,FUN_0047cbc0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0047CBF0,13,0x0047CBFC,FUN_0047cbf0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0047CC00,15,0x0047CC0E,FUN_0047cc00,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0047CC10,15,0x0047CC1E,FUN_0047cc10,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0047CC20,15,0x0047CC2E,FUN_0047cc20,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0047CC30,14,0x0047CC3D,FUN_0047cc30,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0047CC40,13,0x0047CC4C,FUN_0047cc40,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0047CC50,739,0x0047CF32,FUN_0047cc50,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0047CBC0,42,0x0047CBE9,FUN_0047cbc0,th18::AngleInterpolator::Reset,Interpolation,exact,100.00,__thiscall / RET,void (),false,src/AngleInterpolator.cpp,Resets the interpolation timer.,authored,Complete canonical linked-PE contribution and all link-resolved fields.
+0x0047CBF0,13,0x0047CBFC,FUN_0047cbf0,th18::AngleInterpolator::SetDuration,Interpolation,exact,100.00,__thiscall / RET 4,void (int),false,src/AngleInterpolator.cpp,Sets interpolation duration.,authored,Complete canonical linked-PE contribution and all link-resolved fields.
+0x0047CC00,15,0x0047CC0E,FUN_0047cc00,th18::AngleInterpolator::SetTangentEnd,Interpolation,exact,100.00,__thiscall / RET 4,void (const Angle&),false,src/AngleInterpolator.cpp,Copies the end tangent.,authored,Complete canonical linked-PE contribution and all link-resolved fields.
+0x0047CC10,15,0x0047CC1E,FUN_0047cc10,th18::AngleInterpolator::SetTangentStart,Interpolation,exact,100.00,__thiscall / RET 4,void (const Angle&),false,src/AngleInterpolator.cpp,Copies the start tangent.,authored,Complete canonical linked-PE contribution and all link-resolved fields.
+0x0047CC20,15,0x0047CC2E,FUN_0047cc20,th18::AngleInterpolator::SetGoal,Interpolation,exact,100.00,__thiscall / RET 4,void (const Angle&),false,src/AngleInterpolator.cpp,Copies the goal angle.,authored,Complete canonical linked-PE contribution and all link-resolved fields.
+0x0047CC30,14,0x0047CC3D,FUN_0047cc30,th18::AngleInterpolator::SetInitial,Interpolation,exact,100.00,__thiscall / RET 4,void (const Angle&),false,src/AngleInterpolator.cpp,Copies the initial angle.,authored,Complete canonical linked-PE contribution and all link-resolved fields.
+0x0047CC40,13,0x0047CC4C,FUN_0047cc40,th18::AngleInterpolator::SetMode,Interpolation,exact,100.00,__thiscall / RET 4,void (int),false,src/AngleInterpolator.cpp,Sets the interpolation curve mode.,authored,Complete canonical linked-PE contribution and all link-resolved fields.
+0x0047CC50,739,0x0047CF32,FUN_0047cc50,th18::AngleInterpolator::Step,Interpolation,unclassified,0.00,__thiscall / RET 4 (hidden result),Angle (),false,src/AngleInterpolator.cpp,"Evaluates angular interpolation with bounded normalized arithmetic, timing, velocity and Hermite modes.",authored,879-byte candidate with actual support functions; inlining and register allocation remain.
 0x0047CF40,478,0x0047D11D,FUN_0047cf40,th18::IntInterpolator::Step,Interpolation,unclassified,0.00,__thiscall / RET,int (),false,src/Interpolation.cpp,"Advances the timer and evaluates integer interpolation, velocity, acceleration or cubic Hermite.",authored,"472-byte candidate with real easing callee in LTCG; prologue, control flow and register scheduling differ."
 0x0047D120,845,0x0047D46C,FUN_0047d120,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0047D470,39,0x0047D496,FUN_0047d470,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

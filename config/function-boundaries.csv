@@ -63,7 +63,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00404B80,0x00404BB8,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00404BC0,0x00404C1B,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00404C20,0x00404C6C,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00404C70,0x00404CFD,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00404C70,0x00404CFD,reviewed,high,angle-00404C70-2026-12-14,Dense decode 142/142; complete return.
 0x00404D00,0x00404D02,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00404D10,0x00404D67,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00404D70,0x00404DBC,provisional,unknown,ghidra-12.1.3-initial-inventory,
@@ -1069,7 +1069,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0045DE40,0x0045DF98,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0045DFA0,0x0045E157,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0045E160,0x0045E292,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x0045E2A0,0x0045E2FE,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x0045E2A0,0x0045E2FE,reviewed,high,canonical-angle-add-2026-12-14,Dense decode 95/95; full return and canonical extent.
 0x0045E300,0x0045E31F,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0045E320,0x0045E929,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0045E930,0x0045E9FF,provisional,unknown,ghidra-12.1.3-initial-inventory,
@@ -1090,7 +1090,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004613B0,0x004614A5,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004614B0,0x0046152F,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00461530,0x0046153B,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00461540,0x0046159B,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00461540,0x0046159B,reviewed,high,angle-00461540-2026-12-14,Dense decode 92/92; complete return.
 0x004615A0,0x004615BE,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004615C0,0x004615DF,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004615E0,0x00461ACA,provisional,unknown,ghidra-12.1.3-initial-inventory,
@@ -1276,14 +1276,14 @@ address,span_end,state,confidence,evidence_id,notes
 0x0047BEF0,0x0047C721,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0047C750,0x0047C954,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0047C960,0x0047CBBB,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x0047CBC0,0x0047CBE9,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x0047CBF0,0x0047CBFC,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x0047CC00,0x0047CC0E,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x0047CC10,0x0047CC1E,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x0047CC20,0x0047CC2E,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x0047CC30,0x0047CC3D,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x0047CC40,0x0047CC4C,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x0047CC50,0x0047CF32,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x0047CBC0,0x0047CBE9,reviewed,high,canonical-angle-reset-2026-12-14,Dense decode 42/42; full return and canonical extent.
+0x0047CBF0,0x0047CBFC,reviewed,high,canonical-angle-duration-2026-12-14,Dense decode 13/13; full return and canonical extent.
+0x0047CC00,0x0047CC0E,reviewed,high,canonical-angle-tangent-end-2026-12-14,Dense decode 15/15; full return and canonical extent.
+0x0047CC10,0x0047CC1E,reviewed,high,canonical-angle-tangent-start-2026-12-14,Dense decode 15/15; full return and canonical extent.
+0x0047CC20,0x0047CC2E,reviewed,high,canonical-angle-goal-2026-12-14,Dense decode 15/15; full return and canonical extent.
+0x0047CC30,0x0047CC3D,reviewed,high,canonical-angle-initial-2026-12-14,Dense decode 14/14; full return and canonical extent.
+0x0047CC40,0x0047CC4C,reviewed,high,canonical-angle-mode-2026-12-14,Dense decode 13/13; full return and canonical extent.
+0x0047CC50,0x0047CF32,reviewed,high,angle-0047CC50-2026-12-14,Dense decode 739/739; complete return.
 0x0047CF40,0x0047D11D,reviewed,high,interpolation-0047CF40-2026-12-14,Complete 478-byte instruction extent with terminal return.
 0x0047D120,0x0047D46C,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0047D470,0x0047D496,provisional,unknown,ghidra-12.1.3-initial-inventory,

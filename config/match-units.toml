@@ -333,3 +333,126 @@ linkages = [
   { offset = 0x69C, type = "DIR32", local = true, target = 0x00403555 },
   { offset = 0x6A0, type = "DIR32", local = true, target = 0x00403590 },
 ]
+
+[units.angle-reset]
+artifact_kind = "linked-pe"
+source = "src/AngleInterpolator.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?Reset@AngleInterpolator@th18@@QAEXXZ"
+output_dir = "build/match/angle-reset"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::AngleInterpolator::Reset"]
+symbol = "?Reset@AngleInterpolator@th18@@QAEXXZ"
+target_address = 0x0047CBC0
+size = 42
+linkages = [
+]
+
+[units.angle-duration]
+artifact_kind = "linked-pe"
+source = "src/AngleInterpolator.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?SetDuration@AngleInterpolator@th18@@QAEXH@Z"
+output_dir = "build/match/angle-duration"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::AngleInterpolator::SetDuration"]
+symbol = "?SetDuration@AngleInterpolator@th18@@QAEXH@Z"
+target_address = 0x0047CBF0
+size = 13
+linkages = [
+]
+
+[units.angle-tangent-end]
+artifact_kind = "linked-pe"
+source = "src/AngleInterpolator.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?SetTangentEnd@AngleInterpolator@th18@@QAEXABUAngle@2@@Z"
+output_dir = "build/match/angle-tangent-end"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::AngleInterpolator::SetTangentEnd"]
+symbol = "?SetTangentEnd@AngleInterpolator@th18@@QAEXABUAngle@2@@Z"
+target_address = 0x0047CC00
+size = 15
+linkages = [
+]
+
+[units.angle-tangent-start]
+artifact_kind = "linked-pe"
+source = "src/AngleInterpolator.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?SetTangentStart@AngleInterpolator@th18@@QAEXABUAngle@2@@Z"
+output_dir = "build/match/angle-tangent-start"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::AngleInterpolator::SetTangentStart"]
+symbol = "?SetTangentStart@AngleInterpolator@th18@@QAEXABUAngle@2@@Z"
+target_address = 0x0047CC10
+size = 15
+linkages = [
+]
+
+[units.angle-goal]
+artifact_kind = "linked-pe"
+source = "src/AngleInterpolator.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?SetGoal@AngleInterpolator@th18@@QAEXABUAngle@2@@Z"
+output_dir = "build/match/angle-goal"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::AngleInterpolator::SetGoal"]
+symbol = "?SetGoal@AngleInterpolator@th18@@QAEXABUAngle@2@@Z"
+target_address = 0x0047CC20
+size = 15
+linkages = [
+]
+
+[units.angle-initial]
+artifact_kind = "linked-pe"
+source = "src/AngleInterpolator.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?SetInitial@AngleInterpolator@th18@@QAEXABUAngle@2@@Z"
+output_dir = "build/match/angle-initial"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::AngleInterpolator::SetInitial"]
+symbol = "?SetInitial@AngleInterpolator@th18@@QAEXABUAngle@2@@Z"
+target_address = 0x0047CC30
+size = 14
+linkages = [
+]
+
+[units.angle-mode]
+artifact_kind = "linked-pe"
+source = "src/AngleInterpolator.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?SetMode@AngleInterpolator@th18@@QAEXH@Z"
+output_dir = "build/match/angle-mode"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::AngleInterpolator::SetMode"]
+symbol = "?SetMode@AngleInterpolator@th18@@QAEXH@Z"
+target_address = 0x0047CC40
+size = 13
+linkages = [
+]
+
+[units.angle-add]
+artifact_kind = "linked-pe"
+source = "src/Angle.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "??HAngle@th18@@QBE?AU01@ABU01@@Z"
+output_dir = "build/match/angle-add"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::Angle::operator+"]
+symbol = "??HAngle@th18@@QBE?AU01@ABU01@@Z"
+target_address = 0x0045E2A0
+size = 95
+linkages = [
+  { offset = 0xA, type = "DIR32", symbol = "__real@40490fdb", target = 0x004B922C },
+  { offset = 0x12, type = "DIR32", symbol = "__real@40c90fdb", target = 0x004B9260 },
+  { offset = 0x3A, type = "DIR32", symbol = "__real@c0490fdb", target = 0x004B9430 },
+]
