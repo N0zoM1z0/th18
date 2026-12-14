@@ -1654,3 +1654,27 @@ masked differences (previous 555 bytes, 401 differences).
 The original 0x228-byte stack frame, allocation call scheduling
 and local register layout remain unresolved. Alternative buffer
 sizes did not improve the comparison. No exact credit.
+
+### Manager destruction exception semantics
+
+AnmManager::~AnmManager (0x00484EB0) uses the original EH handler
+at 0x004AC5D0 and FuncInfo at 0x004C156C. The native maxState is
+zero and EHFlags is 5 (synchronous handling plus noexcept).
+Declaring the real C++ destructor noexcept, rather than
+noexcept(false), removes the unnecessary member-unwind states.
+With actual ReleaseVm and AnmVm lifetime support under the local
+/Zc:throwingNew profile, every one of the 593 bytes through the
+native RET matches after separately reviewing all 15 linkage
+fields, including the static EH handler. The PDB contribution
+is nevertheless 598 bytes: five naturally emitted INT3 bytes
+follow RET. The original has a gap before the next owner, but
+the reviewed native extent is 593 bytes. Do not enlarge that
+extent merely to claim a match. This remains non-exact under
+the complete-contribution oracle. Explicit empty/defaulted
+AnmPoolEntry destructors did not resolve the 16/5-byte pool
+destructor discrepancy and were discarded.
+
+The shared actual manager constructor graph replayed all 38
+existing exact owners, including the 5587-byte constructor.
+ReleaseVm, AllocateAnmVm, AdvanceFileLoad, TickOverlay and
+UnloadFile also passed their selected cold replays.

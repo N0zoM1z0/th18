@@ -197,7 +197,7 @@ struct AnmManager {
     int tintEnabled; // +0x39724B4
 
     AnmManager(); // 0x00483820
-    ~AnmManager() noexcept(false); // 0x00484EB0
+    ~AnmManager() noexcept; // 0x00484EB0
 
     AnmVm* FindVm(unsigned int id); // 0x00488B40
     void QueueVmRelease(AnmVm* vm, AnmVmNode* releaseList); // 0x00488110

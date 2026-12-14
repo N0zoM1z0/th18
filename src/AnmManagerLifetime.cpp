@@ -172,7 +172,7 @@ AnmManager::AnmManager()
     unknown3120704 = 0;
 }
 
-AnmManager::~AnmManager() noexcept(false)
+AnmManager::~AnmManager() noexcept
 {
     for (AnmVmNode* node = dynamicList; node;) {
         AnmVmNode* next = node->next;

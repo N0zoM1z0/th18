@@ -828,6 +828,30 @@ owners have canonical entries and pass scoped replay.
 - The original 33 omitted layer callbacks are inventoried through
   constructor linkage, not new source-only functions. No full replay.
 
+## Child search, preload and manager destructor checkpoint
+
+- AnmVm::FindChild (0x004890B0, 142 bytes) is exact. Reload the
+  terminal node's VM after recursive search in the scriptId=-2
+  fallback. Two cold replays and eight related exact entries passed.
+- Preload (0x004865B0) now has a 530/546-byte candidate, 293
+  masked differences versus 401 previously. The original direct
+  checked-offset traversal and external texture name lifetime
+  are represented. Real ArchiveReadAll support gives the same
+  candidate. Still non-exact.
+- AnmManager::~AnmManager's native EHFlags=5 and maxState=0
+  establish its noexcept semantics. With the actual ReleaseVm
+  and VM lifetime graph all 593 instruction bytes match after
+  reviewing the 15 linkage fields, but the complete compiler
+  contribution is 598 bytes (five trailing INT3). Keep the
+  reviewed 593-byte boundary and non-exact status. No oracle
+  relaxation, artificial padding or ASM.
+- The 38 existing exact manager lifetime/callback entries and
+  five selected resource/lifetime owners passed regression.
+  DrawLayer, TickWorld, register insertion (one operand byte
+  each), and pool destructor remain unresolved. Attempts on
+  child handle calls and the large texture/color loops did not
+  improve their existing candidates.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger
