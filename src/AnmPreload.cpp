@@ -24,11 +24,13 @@ int AnmLoaded::Preload(const char* path)
     int scriptCount = first->scriptCount;
     int entryCount = 1;
     AnmFileEntry* entry = first;
-    while (entry->nextOffset) {
-        entry = entry->Next();
+    unsigned int nextOffset = entry->nextOffset;
+    while (nextOffset) {
+        entry = reinterpret_cast<AnmFileEntry*>(reinterpret_cast<char*>(entry) + nextOffset);
         ++entryCount;
         scriptCount += entry->scriptCount;
         spriteCount += entry->spriteCount;
+        nextOffset = entry->nextOffset;
     }
     numEntries = entryCount;
     textures = static_cast<AnmTexture*>(malloc(entryCount * sizeof(AnmTexture)));
@@ -49,25 +51,29 @@ int AnmLoaded::Preload(const char* path)
             g_LogBuffer.PrintError(ANM_BAD_VERSION);
             break;
         }
-        if (!entry->hasData && entry->Name()[0] != '@') {
-            char imagePath[260];
-            sprintf(imagePath, "%s", entry->Name());
-            unsigned int size;
-            unsigned char* data = ReadGameFile(imagePath, &size, 1);
-            if (!data) {
-                g_LogBuffer.PrintError(ANM_MISSING_TEXTURE, entry->Name());
-                break;
+        if (!entry->hasData) {
+            const char* name = entry->Name();
+            if (name[0] != '@') {
+                char imagePath[260];
+                sprintf(imagePath, "%s", name);
+                unsigned int size;
+                unsigned char* data = ReadGameFile(imagePath, &size, 1);
+                if (!data) {
+                    g_LogBuffer.PrintError(ANM_MISSING_TEXTURE, name);
+                    break;
+                }
+                textures[index].fileSize = size;
+                textures[index].fileData = data;
             }
-            textures[index].fileSize = size;
-            textures[index].fileData = data;
         }
-        if (!entry->nextOffset) {
+        nextOffset = entry->nextOffset;
+        ++index;
+        if (!nextOffset) {
             prototypes = static_cast<AnmVm*>(malloc(scriptCount * sizeof(AnmVm)));
             memset(prototypes, 0, scriptCount * sizeof(AnmVm));
             break;
         }
-        entry = entry->Next();
-        ++index;
+        entry = reinterpret_cast<AnmFileEntry*>(reinterpret_cast<char*>(entry) + nextOffset);
     }
     return 0;
 }

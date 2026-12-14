@@ -1640,3 +1640,17 @@ This natural change preserves the distinct native return paths and
 resolves the 136-byte candidate's differences. The self-recursive
 call is internal to the contribution. Two cold replays and the
 eight selected existing handle/hierarchy/deletion units passed.
+
+### Preload entry traversal refinement
+
+AnmLoaded::Preload (0x004865B0) now advances using the checked
+nonzero nextOffset directly, matching the native first-pass count
+loop instead of rechecking the offset inside Next(). The second
+pass retains the external texture name across the read and advances
+the entry index before testing the next offset. It only resolves
+the name for entries without embedded data. The isolated and
+actual ArchiveReadAll graphs both produce 530/546 bytes with 293
+masked differences (previous 555 bytes, 401 differences).
+The original 0x228-byte stack frame, allocation call scheduling
+and local register layout remain unresolved. Alternative buffer
+sizes did not improve the comparison. No exact credit.
