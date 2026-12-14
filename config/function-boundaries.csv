@@ -827,10 +827,10 @@ address,span_end,state,confidence,evidence_id,notes
 0x00441900,0x004419EF,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004419F0,0x00441A4F,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00441A50,0x00441EAA,reviewed,high,gui-00441A50-2026-12-14,Complete 1115-byte instruction extent and terminal return. Seven-entry table at 0x441EAC remains outside the instruction inventory until exact promotion.
-0x00441ED0,0x00441F04,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00441ED0,0x00441F04,reviewed,high,gui-00441ED0-2026-12-14,Complete 53-byte instruction extent and terminal return.
 0x00441F10,0x004420DE,reviewed,high,gui-00441F10-2026-12-14,Complete 463-byte instruction extent and terminal return.
-0x004420E0,0x004422BC,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x004422C0,0x00442326,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x004420E0,0x004422BC,reviewed,high,gui-004420E0-2026-12-14,Complete 477-byte instruction extent and terminal return.
+0x004422C0,0x00442326,reviewed,high,gui-004422C0-2026-12-14,Complete 103-byte instruction extent and terminal return.
 0x00442330,0x0044236E,reviewed,high,gui-00442330-2026-12-14,Complete 63-byte instruction extent and terminal return.
 0x00442370,0x004423AE,reviewed,high,gui-00442370-2026-12-14,Complete 63-byte instruction extent and terminal return.
 0x004423B0,0x004423DC,provisional,unknown,ghidra-12.1.3-initial-inventory,

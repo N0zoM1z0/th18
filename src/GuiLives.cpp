@@ -38,4 +38,32 @@ void Gui::UpdateLives(int lives, int fragments, unsigned int capacity)
     }
 }
 
+extern int g_BombFragmentInterrupts[]; // 0x004B6600
+
+// 0x004420E0
+void Gui::UpdateBombs(int bombs, int fragments, unsigned int capacity)
+{
+    if (bombIcons[0] == NULL) {
+        return;
+    }
+    Vec3 offset = {(float)(int)(7 - capacity) * 28.0f, 0.0f, 0.0f};
+    for (int i = 0; i < 7; ++i) {
+        bombIcons[i]->SetInheritedPosition(&offset);
+    }
+    int i = 0;
+    for (; i < bombs; ++i) {
+        InterruptVm(bombIcons[i], 2);
+    }
+    if (i < (int)capacity) {
+        InterruptVm(bombIcons[i], g_BombFragmentInterrupts[fragments] + 7);
+        ++i;
+        for (; i < (int)capacity; ++i) {
+            InterruptVm(bombIcons[i], 3);
+        }
+    }
+    for (; (unsigned int)i < 7; ++i) {
+        InterruptVm(bombIcons[i], 5);
+    }
+}
+
 } // namespace th18

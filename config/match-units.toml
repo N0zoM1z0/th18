@@ -961,3 +961,44 @@ linkages = [
   { offset = 0x12, type = "REL32", symbol = "?FindVm@AnmManager@th18@@QAEPAUAnmVm@2@I@Z", target = 0x00488B40 },
   { offset = 0x33, type = "REL32", symbol = "?EnableHierarchy@AnmVm@th18@@QAEXXZ", target = 0x00488EF0 },
 ]
+
+[units.gui-update-bombs]
+artifact_kind = "linked-pe"
+source = "src/GuiLives.cpp"
+support_sources = ["src/AnmVm.cpp"]
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?UpdateBombs@Gui@th18@@QAEXHHI@Z"
+output_dir = "build/match/gui-update-bombs"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::Gui::UpdateBombs"]
+symbol = "?UpdateBombs@Gui@th18@@QAEXHHI@Z"
+target_address = 0x004420E0
+size = 477
+linkages = [
+  { offset = 0x3E, type = "DIR32", symbol = "__real@41e00000", target = 0x004B92AC },
+  { offset = 0xD4, type = "DIR32", symbol = "?g_AnmInterruptCallbacks@th18@@3PAP6IXPAUAnmVm@1@H@ZA", target = 0x004B4308 },
+  { offset = 0x10F, type = "DIR32", symbol = "?g_BombFragmentInterrupts@th18@@3PAHA", target = 0x004B6600 },
+  { offset = 0x123, type = "DIR32", symbol = "?g_AnmInterruptCallbacks@th18@@3PAP6IXPAUAnmVm@1@H@ZA", target = 0x004B4308 },
+  { offset = 0x15F, type = "DIR32", symbol = "?g_AnmInterruptCallbacks@th18@@3PAP6IXPAUAnmVm@1@H@ZA", target = 0x004B4308 },
+  { offset = 0x1AF, type = "DIR32", symbol = "?g_AnmInterruptCallbacks@th18@@3PAP6IXPAUAnmVm@1@H@ZA", target = 0x004B4308 },
+]
+
+[units.gui-stage-logo]
+artifact_kind = "linked-pe"
+source = "src/GuiStage.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?ShowStageLogo@th18@@YAXXZ"
+output_dir = "build/match/gui-stage-logo"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::ShowStageLogo"]
+symbol = "?ShowStageLogo@th18@@YAXXZ"
+target_address = 0x00441ED0
+size = 53
+linkages = [
+  { offset = 0x6, type = "DIR32", symbol = "?g_NextGameMode@th18@@3HA", target = 0x004CD5E8 },
+  { offset = 0xF, type = "DIR32", symbol = "?g_GameModeFlags@th18@@3IA", target = 0x004CCCC8 },
+  { offset = 0x18, type = "DIR32", symbol = "?g_Gui@th18@@3PAUGui@1@A", target = 0x004CF2E0 },
+  { offset = 0x2D, type = "REL32", symbol = "?CreateScript@AnmLoaded@th18@@QAE?AUAnmId@2@HHPAPAUAnmVm@2@@Z", target = 0x00405BF0 },
+]

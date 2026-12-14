@@ -43,3 +43,5 @@ address,name,size,status,match_percent,unit,evidence
 0x00441F10,th18::Gui::UpdateLives,463,exact,100.00,gui-update-lives,Complete 463-byte owner and six resolved fields; actual SetInheritedPosition callee naturally inlined.
 0x00442330,th18::HideGuiOverlay,63,exact,100.00,gui-hide-overlay,Complete 63-byte linked owner and four resolved fields in actual handle graph.
 0x00442370,th18::ShowGuiOverlay,63,exact,100.00,gui-show-overlay,Complete 63-byte linked owner and four resolved fields in actual handle graph.
+0x004420E0,th18::Gui::UpdateBombs,477,exact,100.00,gui-update-bombs,Complete 477-byte owner and six resolved fields with actual SetInheritedPosition callee.
+0x00441ED0,th18::ShowStageLogo,53,exact,100.00,gui-stage-logo,Complete 53-byte linked owner with four resolved fields; CreateScript remains a diagnostic callee binding.

@@ -349,3 +349,40 @@ the `t81r` magic (0x72383174) and version 6, and closes through 0x00402500.
   real caller/callee source. RegisterTick/RegisterDraw remain 171-byte
   candidates with 12 differing register operand bytes each; heap
   creation is a candidate with constructor-store scheduling differences.
+
+### Hardware input, ANM script prototypes, and HUD counters
+
+- InputState::UpdateRepeats at 0x00404E90 is exact (129 bytes). It
+  updates 32 hardware buttons using hold counters at +0x14 and total
+  counters at +0x114, the long-hold threshold 8, repeat threshold 26
+  and repeat interval 8. XInput, DirectInput, key binding polling and
+  keyboard merge are source-present candidates. The XInput mapping
+  body aligns operationally, but its local XINPUT_STATE is realigned
+  to 16 bytes in the probe. Both aggregate initialization and memset
+  and explicit field initialization were tried. Keyboard Home/P
+  produces mask 0x40000, End/R produces 0x200000.
+- ANM prototype loading at 0x00407420 is exact (355 bytes) even with
+  the actual script creation and VM reset source in the canonical
+  graph. The copied prefix extends through +0x543; the cleared
+  suffix is 0xC8 bytes. The function retains the pool index and
+  inherited position and initializes three intrusive list nodes
+  before copying the prototype and resetting the two timers.
+  The pool free-list head is at manager+0x312071C and the generation
+  counter at +0x39724AC. Allocation, world-list insertion and script
+  creation have natural candidates; the original retains timer
+  constructor writes on the heap branch, and the actual script
+  interpreter at 0x00478580 is still unresolved.
+- GUI life/bomb counters at +0x4C/+0x68 each have seven VM pointers.
+  The two full owners at 0x00441F10/0x004420E0 match 463/477 bytes.
+  Calling SetInheritedPosition rather than directly assigning the
+  vector makes the actual LTCG graph pack all seven coordinates
+  correctly. The life and bomb fragment tables are at 0x004B660C
+  and 0x004B6600. The callback values 2, 3, 5 and fragment+7 match
+  the target. The overlay show/hide functions also match with real
+  ANM lookup and tree functions in their graphs. ShowStageLogo is
+  exact in the isolated graph. The 1115-instruction-byte notice
+  owner restores eight bonus digits and two comma handles, notices,
+  and the bonus backdrop; it is not exact. ShowBossMarker has an
+  eight-byte scheduling frontier after branch order adjustment;
+  linking FindVm inlines it. No whole-game runtime equivalence has
+  been established.

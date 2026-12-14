@@ -13,18 +13,25 @@ extern AsciiManager* g_AsciiManager; // 0x004CF2AC
 struct Gui {
     unsigned char unknown000[0x4C];
     AnmVm* lifeIcons[7]; // +0x4C
-    unsigned char unknown068[0x90 - 0x68];
+    AnmVm* bombIcons[7]; // +0x68
+    unsigned char unknown084[0x90 - 0x84];
     AnmId bonusDigits[10]; // +0x90, eight digits and two commas
     AnmId spellNotice; // +0xB8
     AnmId notice; // +0xBC
-    unsigned char unknown0C0[0x110 - 0xC0];
+    unsigned char unknown0C0[8];
+    AnmId bossMarker; // +0xC8
+    unsigned char unknown0CC[0x110 - 0xCC];
     AnmId spellBonusBackdrop; // +0x110
     AnmId secondaryOverlay; // +0x114
     unsigned char unknown118[0x134 - 0x118];
     int spellBonusShown; // +0x134
-    unsigned char unknown138[0x2C0 - 0x138];
+    unsigned char unknown138[0x160 - 0x138];
+    AnmLoaded* stageLogoAnm; // +0x160
+    unsigned char unknown164[0x2C0 - 0x164];
     AnmLoaded* frontAnm; // +0x2C0
 
+    void UpdateBombs(int bombs, int fragments, unsigned int capacity); // 0x004420E0
+    void ShowBossMarker(); // 0x004422C0
     void UpdateLives(int lives, int fragments, unsigned int capacity); // 0x00441F10
 };
 
@@ -40,6 +47,7 @@ enum GuiNotice {
 };
 
 void __stdcall ShowGuiNotice(int kind, int bonus); // 0x00441A50
+void ShowStageLogo(); // 0x00441ED0
 void HideGuiOverlay(); // 0x00442330
 void ShowGuiOverlay(); // 0x00442370
 

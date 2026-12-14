@@ -57,6 +57,14 @@ public at https://github.com/N0zoM1z0/th18 and registered in the Factory
 | `anm-id-enable` | `th18::AnmId::EnableHierarchy` | 0x00488E70 | 49 | 3 |
 | `anm-id-disable` | `th18::AnmId::DisableHierarchy` | 0x00488EB0 | 49 | 3 |
 
+| `input-repeat` | `th18::InputState::UpdateRepeats` | 0x00404E90 | 129 | 0 |
+| `anm-load-prototype` | `th18::AnmLoaded::LoadPrototype` | 0x00407420 | 355 | 1 |
+| `gui-update-lives` | `th18::Gui::UpdateLives` | 0x00441F10 | 463 | 6 |
+| `gui-hide-overlay` | `th18::HideGuiOverlay` | 0x00442330 | 63 | 4 |
+| `gui-show-overlay` | `th18::ShowGuiOverlay` | 0x00442370 | 63 | 4 |
+| `gui-update-bombs` | `th18::Gui::UpdateBombs` | 0x004420E0 | 477 | 6 |
+| `gui-stage-logo` | `th18::ShowStageLogo` | 0x00441ED0 | 53 | 4 |
+
 ## Resume
 
 ```sh
@@ -124,6 +132,21 @@ The VM sprite dispatcher is exact in its isolated canonical graph. Linking the a
 | `th18::RegisterTick` | 0x00401180 | `src/UpdateRegistration.cpp` | 171 vs 171; 12 register operand bytes |
 | `th18::RegisterDraw` | 0x00401230 | `src/UpdateRegistration.cpp` | 171 vs 171; 12 register operand bytes |
 | `th18::CreateUpdateFunction` | 0x00401530 | `src/UpdateRegistration.cpp` | Constructor store scheduling |
+
+| `th18::ReadDirectInput` | 0x00401650 | `src/InputDevices.cpp` | 469 vs 513; stack and input writebacks |
+| `th18::ReadXInput` | 0x00401860 | `src/InputDevices.cpp` | 403 vs 385; stack alignment |
+| `th18::ReadBindingState` | 0x004019F0 | `src/InputDevices.cpp` | 643 vs 599; frame and branches |
+| `th18::ReadHardwareInput` | 0x00401C50 | `src/InputHardware.cpp` | Initial 534 vs 491; keyboard masks and frame |
+| `th18::AllocateAnmVm` | 0x00489320 | `src/AnmVmCreate.cpp` | 308 vs 420; heap constructor stores |
+| `th18::InsertWorldVm` | 0x00488350 | `src/AnmVmCreate.cpp` | 172 vs 167 isolated; counter and frame |
+| `th18::AnmLoaded::CreateScript` | 0x00405BF0 | `src/AnmScriptCreate.cpp` | 225 vs 236; frame and unresolved interpreter |
+| `th18::ShowGuiNotice` | 0x00441A50 | `src/GuiNotice.cpp` | 1172 vs 1144 with switch table; inlined lookup and frame |
+| `th18::Gui::ShowBossMarker` | 0x004422C0 | `src/GuiStage.cpp` | 103 vs 103; 8 differing instruction bytes |
+
+Input repeat, prototype copying, and the life/bomb HUD counters are exact.
+The HUD counters naturally inline the actual SetInheritedPosition method
+in their canonical graphs. The complete ANM interpreter at 0x00478580
+remains a declared dependency, not reconstructed source.
 
 The VM reset and the tick/draw dispatchers now replay exactly. The latter
 include their complete compiler switch tables (9 and 6 entries) and link
