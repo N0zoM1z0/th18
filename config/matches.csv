@@ -213,3 +213,6 @@ address,name,size,status,match_percent,unit,evidence
 0x0041B750,th18::AnmVm::~AnmVm,5,exact,100.00,vm-dtor,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
 0x004890B0,th18::AnmVm::FindChild,142,exact,100.00,anm-find-child,Complete recursive contribution including local call; two scoped cold replays passed.
 0x00402BB0,th18::WorkerThread::Start,61,exact,100.00,worker-start,Complete canonical owner and Wait/_beginthreadex linkages; two scoped cold replays passed.
+0x00402220,th18::FileExists,128,exact,100.00,file-exists,Exact in the actual ReplayManager::LoadPlayback caller graph with the FileStream support object as PDB producer; 14 fields and two scoped cold replays passed.
+0x004022A0,th18::WriteFileBuffer,310,exact,100.00,file-buffer-write,"Complete 310-byte canonical owner; 29 fields, original size != written comparison order, two scoped cold replays passed."
+0x004024A0,th18::ReadFileStream,87,exact,100.00,file-stream-read,"Complete 87-byte canonical owner, six fields and two scoped cold replays passed; actual LoadPlayback call sites confirm ECX size."

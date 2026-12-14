@@ -25,10 +25,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00401E40,authored_game,Archive,authored,high,r9-00401E40-2026-12-14
 0x00401F50,authored_game,Archive,authored,high,r9-00401F50-2026-12-14
 0x00402060,authored_game,Archive,authored,high,r9-00402060-2026-12-14
-0x00402220,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004022A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00402220,authored_game,FileStream,authored,high,replay-stream-0x00402220-2026-12-14
+0x004022A0,authored_game,FileStream,authored,high,replay-stream-0x004022A0-2026-12-14
 0x004023E0,authored_game,FileStream,authored,high,screenshot-worker-004023E0-2026-12-14
-0x004024A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004024A0,authored_game,FileStream,authored,high,replay-stream-0x004024A0-2026-12-14
 0x00402500,authored_game,FileStream,authored,high,file-stream-close-2026-12-14
 0x00402530,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00402600,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -1103,7 +1103,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00461DB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00461E40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00461E90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00462680,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00462680,authored_game,Replay,authored,high,replay-stream-0x00462680-2026-12-14
 0x00462C50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00462D20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00462EA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

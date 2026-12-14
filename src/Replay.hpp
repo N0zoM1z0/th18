@@ -38,12 +38,35 @@ struct ReplayChunk {
     int AppendFrame(unsigned short input, unsigned short rising, unsigned short falling); // 0x00463060
 };
 
+struct ReplayFileHeader {
+    unsigned int magic;
+    unsigned short version;
+    unsigned char unknown006[0x10 - 6];
+    unsigned int unknown010;
+    unsigned char unknown014[8];
+    unsigned int compressedSize;
+    unsigned int decompressedSize;
+};
+static_assert(sizeof(ReplayFileHeader) == 0x24, "Replay file header");
+
+struct ReplayDataHeader {
+    unsigned char unknown000[0xA8];
+    int stageCount;
+    unsigned char unknown0AC[0xC8 - 0xAC];
+};
+static_assert(sizeof(ReplayDataHeader) == 0xC8, "Replay data header");
+
 struct ReplaySnapshot {
-    unsigned char unknown000[0x968];
+    short stage;
+    short unknown002;
+    int frameCount;
+    int inputBytes;
+    unsigned char unknown00C[0x968 - 0xC];
     GameRunState run;
     int cardIds[256];
     int cardStates[256];
     int selectedCard;
+    int unknown1268;
 };
 
 struct ReplayStageData {
@@ -57,17 +80,28 @@ struct ReplayStageData {
 };
 
 struct ReplayManager {
-    unsigned char unknown000[0x1C];
+    unsigned char unknown000[0x14];
+    ReplayFileHeader* fileHeader; // +0x14
+    ReplayDataHeader* dataHeader; // +0x18
     ReplaySnapshot* snapshots[8]; // +0x1C
     ReplayChunkNode chunksByStage[8];
     ReplayChunkNode* currentChunk;
     int chunkCount;
     ReplayStageData playbackStages[8]; // +0xC4
+    unsigned char* playbackData; // +0x204
+    unsigned char unknown208[0x21C - 0x208];
+    char filename[256]; // +0x21C
+
+    int LoadPlayback(const char* path); // 0x00462680
 
     ReplayChunkNode* NewChunk(int stage); // 0x004630E0
     void FreeChunks(int stage); // 0x00463180
 };
 
+static_assert(sizeof(ReplaySnapshot) == 0x126C, "Replay stage record extent");
+static_assert(offsetof(ReplayManager, playbackData) == 0x204, "Replay decoded data");
+static_assert(offsetof(ReplayManager, filename) == 0x21C, "Replay filename");
+static_assert(sizeof(ReplayManager) == 0x31C, "Replay manager extent");
 static_assert(offsetof(ReplaySnapshot, cardIds) == 0xA64, "Replay card ids");
 static_assert(offsetof(ReplaySnapshot, selectedCard) == 0x1264, "Replay selected card");
 static_assert(sizeof(ReplayStageData) == 0x28, "Replay playback stage extent");

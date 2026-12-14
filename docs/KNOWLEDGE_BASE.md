@@ -1689,3 +1689,36 @@ small source objects in an LTCG probe inlines Wait and expands Start
 to 167 bytes; a normal non-LTCG support probe confirms the original
 call boundary but is not the canonical acceptance graph. The
 production inlining decision remains a later integration question.
+
+### Replay stream I/O and playback loading
+
+WriteFileBuffer (0x004022A0, 310 bytes) and ReadFileStream
+(0x004024A0, 87 bytes) match in their complete isolated LTCG
+contributions. The write helper takes path/data in ECX/EDX and
+size on the stack; its native comparison is size != written.
+The read helper accepts size in ECX; on allocation failure it
+closes the global stream without releasing the retained lock.
+The original trusted file/resource contract is preserved.
+The write diagnostics were checked against their original
+NUL-terminated string data. All 35 linkages and two cold replays
+passed for these two owners.
+
+ReplayManager::LoadPlayback (0x00462680) is now represented by
+a natural 696/691-byte candidate. It validates the disk replay
+header (magic t18r, version 6), loads the compressed payload or
+uses the archive resource, applies the two existing game resource
+decode calls and LZSS decompression, and indexes the native
+stage records. ReplayFileHeader is 0x24 bytes, data header 0xC8
+with stageCount at +0xA8, stage records 0x126C bytes with frame
+count +4 and payload bytes +8. The ReplayManager's decoded
+allocation is +0x204, filename +0x21C; its size 0x31C is
+confirmed by the allocating caller at 0x00461CF0.
+
+The real LoadPlayback caller graph establishes the private ECX
+ABI of FileExists (0x00402220), matching all 128 bytes and 14
+linkages. Its canonical unit uses pdb_source=src/FileStream.cpp
+because the producer is the support object, not ReplayLoad.cpp.
+Two strict replays passed after qualifying the producer; no
+comparator change. The complete LoadPlayback graph itself is
+not exact (789 bytes with actual FileStream/FileBuffer support).
+Existing stream close, replay append and chunk release passed.
