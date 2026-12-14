@@ -5,10 +5,6 @@
 
 namespace th18 {
 
-extern int g_SoundLoaderState; // 0x005704A4
-
-void SoundLog(const char* format, ...); // 0x00477AF0
-
 int SoundBufferEntry::LoadWave(const char* filename)
 {
     int chunkSize;
@@ -39,7 +35,7 @@ int SoundBufferEntry::LoadWave(const char* filename)
     while (g_SoundManager.waveFiles[data->fileIndex] == 0) {
         Sleep(10);
         // The sound loader publishes state 2 when it stops.
-        if (g_SoundLoaderState == 2) {
+        if (g_SoundManager.loaderState == 2) {
             return 0;
         }
     }

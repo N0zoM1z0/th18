@@ -656,3 +656,29 @@ zero stores. The residual differences are stack-slot assignment and
 descriptor initialization order. Including the actual FindWaveChunk
 source in the linked graph gives 676/673 bytes; LTCG context remains
 a blocker. Neither probe is exact.
+
+### BGM cache and stream lifetime
+
+The four 16-entry cache arrays occupy sound-manager offsets
++0x187C (metadata), +0x18BC (data), +0x18FC (read cursor) and +0x193C
+(size). The cached names start at +0x4604 and the archive path at
++0x5604. The 0x10 bit at 0x004CD014 gates BGM loading; its full
+configuration owner is not yet established. LoadBgmFile at 0x00476970
+is a complete 474/463-byte candidate, with the actual read and both error
+paths; its original addressing and register allocation remain unresolved.
+
+The span of the command array before the cached names is 32 records;
+QueueCommand deliberately scans only 31. The stream pointer is +0x5704,
+event +0x570C, and loader state +0x5724. Using the manager's loader
+state member rather than an independent global preserves the 673-byte
+LoadWave candidate and its 45 masked differences.
+
+BgmStream::Reset at 0x0048A620 matches all 128 bytes: capture the
+reader pointer once across CloseHandle, rather than reloading the
+member after the call. The reader's source type is +0x78, file handle
++0x8C. StopBgmThread at 0x00476B40 matches 150 bytes with an explicit
+second stream-null check before deleting and clearing the pointer.
+The isolated canonical graph passes; real Reset support inlines the
+callee (242/150), so composition remains unresolved. The 180/172-byte
+BgmThreadProc candidate uses the observed MsgWait/PeekMessage loop;
+stream updates use the playing flag at +0x58 and busy flag at +0xA4.

@@ -378,6 +378,23 @@ owners have canonical entries and pass scoped replay.
   are implemented; stack and descriptor-store scheduling remain open.
   Do not promote this owner without a complete strict replay.
 
+## BGM cache and streaming checkpoint
+
+- BgmStream::Reset (0x0048A620, 128 bytes, one field) and
+  SoundManager::StopBgmThread (0x00476B40, 150 bytes, four fields)
+  pass two scoped canonical replays. Reset inlines in the combined
+  graph; the 242/150-byte combined stop owner is not exact.
+- LoadBgmFile (0x00476970) has a 474/463-byte compiled candidate.
+  BgmThreadProc (0x004779A0) has a 180/172-byte compiled candidate.
+  Cache metadata, filenames, archive reads, message pumping, stream
+  lifetime, DirectSound calls and error paths are implemented.
+- The exact sound owners affected by SoundWave.hpp changes were all
+  rechecked: wave-chunk, sound-queue-command, sound-bgm-entry,
+  sound-bgm-reset, sound-bgm-stop (5/5).
+- Next: recover more streaming owners, especially the 900-byte
+  BgmStream::Update at 0x0048A730 and the 2473-byte sound manager tick
+  at 0x00476D20. The composed LTCG graphs and product runtime remain open.
+
 ## Next useful work
 
 1. **Whole-program inlining.** Read "Inlining depends on the whole program" in
