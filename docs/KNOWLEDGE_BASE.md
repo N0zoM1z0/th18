@@ -1002,3 +1002,29 @@ FrameTimer::Reset. Unlike the vector Hermite setup, these four do not
 clear the interpolation tangent fields. The staged interpreter now
 calls the recovered owners, preserving those fields. Two scoped
 replays passed for all four; VM reset and sprite setter also replayed.
+
+### Remaining ANM dispatch branches and child effects
+
+The staged opcode switch now covers the 136 nondefault opcode numbers
+from the two original dispatch tables (including the separate opcode
+300), plus explicit default marker 5. A table-versus-source audit
+found no missing nondefault labels. This is coverage of reconstructed
+branches, not runtime equivalence. The remaining default opcodes
+advance by instruction length, as in the native dispatch.
+
+Child creation 0x004888F0 is a 329/329-byte candidate (46 masked
+differences); independent creation from a VM at 0x00488A40 is 246/246
+with eight differences after loading the layer before setting the
+active-script bit. The latter differences are in storing the resulting
+handle and rechecking the critical-section initialization flag.
+The 32-byte effect definition table at 0x004CCBF8 drives 0x0042AF70,
+with a setup callback and six callback/state indices. The candidate
+with actual FindVm support is 298/300 bytes. Quad dispatch and ancestor
+slowdown have compiled candidates, 100/100 and 52/49 bytes, not exact.
+The ancestor slowdown original uses a private XMM0 return convention.
+
+The VM fields +0x498, +0x53C/+0x540, +0x5D0 and +0x5EC are now
+typed for sprite frame, two render parameters, post-tick callback,
+and sprite selection callback respectively. GameThread+0xB0 bit 1
+is the script-freeze test. The complete frame owner remains to be
+connected and probed.

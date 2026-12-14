@@ -72,6 +72,8 @@ struct AnmLoaded {
     unsigned char unknown12C[8];
     int numCreated; // +0x134
 
+    AnmId CreateChild(int script, AnmVm* parent, int mode); // 0x004888F0
+    AnmId CreateFromVm(int script, AnmVm* source, int unused); // 0x00488A40
     AnmInstruction* GetScript(int script); // 0x0047D8F0
     void InitializeScript(AnmVm* vm, int script); // 0x00477D60
     void RestartPrototype(AnmVm* vm, int unused); // 0x004894E0

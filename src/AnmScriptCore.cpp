@@ -1,6 +1,8 @@
 #include "AnmScriptCore.hpp"
 #include "AnmInstruction.hpp"
 #include "AnmManager.hpp"
+#include "AnmEffects.hpp"
+#include "Gui.hpp"
 #include "PosVel.hpp"
 #include "Rng.hpp"
 
@@ -9,6 +11,10 @@
 #include <string.h>
 
 namespace th18 {
+
+typedef int (__fastcall *SpriteSelector)(AnmVm*, int);
+extern SpriteSelector g_AnmSpriteSelectors[]; // 0x004B48C0
+
 namespace {
 
 enum InstructionResult { Advance, Branch, Wait, End, Remove, Unrecovered };
@@ -211,6 +217,9 @@ InstructionResult ExecuteInstruction(AnmVm& vm, AnmInstruction& ins)
     }
     case 124: { float value = a.Float(1); a.FloatRef() = (float)sin((double)value); break; }
     case 125: { float value = a.Float(1); a.FloatRef() = (float)cos((double)value); break; }
+    case 126: { float value = a.Float(1); a.FloatRef() = (float)tan((double)value); break; }
+    case 127: { float value = a.Float(1); a.FloatRef() = (float)acos((double)value); break; }
+    case 128: { float value = a.Float(1); a.FloatRef() = (float)atan((double)value); break; }
     case 129: { float value = a.Float(0); a.FloatRef() = AddNormalizedAngle(value, 0.0f); break; }
     case 130: {
         float radius = a.Float(3), angle = a.Float(2);
@@ -253,7 +262,26 @@ InstructionResult ExecuteInstruction(AnmVm& vm, AnmInstruction& ins)
     case 212: { int lhs = a.Int(0), rhs = a.Int(1); if (lhs >= rhs) return a.Jump(2); break; }
     case 213: { float lhs = a.Float(0), rhs = a.Float(1); if (lhs >= rhs) return a.Jump(2); break; }
 
-    // Render-state instructions.
+    // Sprite selection and render-state instructions.
+    case 300:
+    case 301: {
+        vm.anchorFlags.visible = 1;
+        int sprite = a.Int(0);
+        if (ins.opcode == 301) {
+            unsigned int count = (unsigned int)a.Int(1);
+            sprite += g_EffectsRng.Next32() % count;
+        }
+        if (vm.spriteCallback) {
+            sprite = g_AnmSpriteSelectors[vm.spriteCallback](&vm, sprite);
+        }
+        if (sprite < 0) {
+            g_AsciiManager->asciiAnm->SetSprite(&vm, 0x120);
+        } else {
+            vm.GetLoadedFile()->SetSprite(&vm, sprite);
+        }
+        vm.spriteSetFrame = vm.scriptTime.current;
+        break;
+    }
     case 302:
         vm.anchorFlags.primitiveMode = a.Raw(0);
         if (vm.anchorFlags.primitiveMode == 10) vm.InitializeRing();
@@ -360,6 +388,15 @@ InstructionResult ExecuteInstruction(AnmVm& vm, AnmInstruction& ins)
     case 417:
         vm.StartAlphaInterpolation(a.Int(1), 0, vm.color.alpha, (unsigned char)a.Raw(0));
         break;
+    case 418: {
+        Vec3 corners[4];
+        vm.GetQuadCorners(corners);
+        for (int i = 0; i < 4; ++i) {
+            Vec2 pixel(corners[i].x, corners[i].y);
+            NormalizeTexturePoint(&vm.spriteUvs[i], &pixel);
+        }
+        break;
+    }
     case 419: SetBits(vm.renderFlagsRaw, 0x8000, (unsigned int)a.Int(0) << 15); break;
     case 420: {
         Vec3 startTangent;
@@ -427,6 +464,43 @@ InstructionResult ExecuteInstruction(AnmVm& vm, AnmInstruction& ins)
     case 437: SetBits(vm.renderFlagsRaw, 0x70, (unsigned int)a.Int(0) << 4); break;
     case 438: vm.renderFlags.coordinateMode = (unsigned char)a.Raw(0); break;
 
+    case 439:
+        SetBits(vm.renderFlagsRaw, 0x40000000, (unsigned int)a.Raw(0) << 30);
+        vm.unknown53C = ins.arguments[1].real;
+        vm.unknown540 = ins.arguments[2].real;
+        break;
+
+    case 500:
+    case 501:
+    case 502:
+    case 503: {
+        int script = a.Int(0);
+        int mode = ins.opcode == 501 ? 4 : ins.opcode == 502 ? 2 : ins.opcode == 503 ? 6 : 0;
+        vm.GetLoadedFile()->CreateChild(script, &vm, mode);
+        break;
+    }
+    case 504:
+        vm.GetLoadedFile()->CreateFromVm(a.Int(0), &vm, 0);
+        break;
+    case 505:
+    case 506: {
+        int script = a.Int(0);
+        AnmId id = ins.opcode == 505
+            ? vm.GetLoadedFile()->CreateChild(script, &vm, 0)
+            : vm.GetLoadedFile()->CreateFromVm(script, &vm, 0);
+        AnmVm* child = g_AnmManager->FindVm(id.value);
+        child->positionOffset.x = a.Float(1);
+        child->positionOffset.y = a.Float(2);
+        break;
+    }
+    case 507: vm.renderFlags.ignoreParentScale = a.Int(0); break;
+    case 508: g_AnmEffectManager->ApplyEffect(a.Int(0), &vm, &vm); break;
+    case 509:
+        if (vm.parent) {
+            memcpy(vm.intVariables, vm.parent->intVariables, 0x40);
+        }
+        break;
+
     case 600:
     case 601:
     case 602:
@@ -438,9 +512,37 @@ InstructionResult ExecuteInstruction(AnmVm& vm, AnmInstruction& ins)
         vm.AllocateCustomData(a.Int(0) * (mode < 24 ? 56 : 48));
         break;
     }
+    case 603:
+    case 606:
+    case 607:
+    case 608:
+    case 612:
+    case 613:
+    case 614: {
+        int mode = ins.opcode == 603 ? 16 : ins.opcode == 606 ? 20 :
+                   ins.opcode == 607 ? 21 : ins.opcode == 608 ? 22 :
+                   ins.opcode == 612 ? 27 : ins.opcode == 613 ? 26 : 28;
+        vm.anchorFlags.primitiveMode = mode;
+        vm.spriteSize.x = a.Float(0);
+        vm.spriteSize.y = a.Float(1);
+        break;
+    }
+    case 604:
+    case 605:
+        vm.anchorFlags.primitiveMode = ins.opcode == 604 ? 17 : 18;
+        vm.spriteSize.x = a.Float(0);
+        vm.intVariables[0] = a.Int(1);
+        break;
+    case 611:
+        vm.anchorFlags.primitiveMode = 19;
+        vm.spriteSize.x = a.Float(0);
+        vm.spriteSize.y = a.Float(1);
+        vm.intVariables[0] = a.Int(2);
+        break;
     default:
-        // Unrecovered original cases must not be silently treated as no-ops.
-        return Unrecovered;
+        // The two native dispatch tables map all remaining opcode values
+        // to the common byte-length advance path.
+        break;
     }
     return Advance;
 }

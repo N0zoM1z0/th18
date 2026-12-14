@@ -102,7 +102,8 @@ struct AnmVm {
     D3DXMATRIX worldMatrix; // +0x414
     D3DXMATRIX textureMatrix; // +0x454
     int interrupt; // +0x494
-    unsigned char unknown498[0x4A0 - 0x498];
+    int spriteSetFrame; // +0x498
+    unsigned char unknown49C[4];
     short scriptId; // +0x4A0
     unsigned char unknown4A2[2];
     int intVariables[4]; // +0x4A4
@@ -131,7 +132,7 @@ struct AnmVm {
         AnmVmRenderFlags renderFlags; // +0x538
         unsigned int renderFlagsRaw;
     };
-    unsigned char unknown53C[8];
+    float unknown53C, unknown540;
     unsigned int id; // +0x544
     unsigned int poolIndex; // +0x548
     FrameTimer scriptTime; // +0x54C
@@ -147,12 +148,13 @@ struct AnmVm {
     float timeSlowdown; // +0x5C4
     void* customData; // +0x5C8
     unsigned int customDataSize;
-    int unknown5D0;
+    int postTickCallback; // +0x5D0
     int tickCallback; // +0x5D4
     int drawCallback; // +0x5D8
     int releaseCallback; // +0x5DC
     int interruptCallback; // +0x5E0
-    unsigned char unknown5E4[0x5F0 - 0x5E4];
+    int unknown5E4, unknown5E8;
+    int spriteCallback; // +0x5EC
     Vec3 inheritedPosition; // +0x5F0
     unsigned char unknown5FC[4];
     Vec3 combinedRotation; // +0x600
@@ -166,6 +168,8 @@ struct AnmVm {
     int ReadIntOperand(int operand); // 0x004781E0
     float* ResolveFloatOperand(float* operand, unsigned short variableMask, int argument); // 0x00478340
     int* ResolveIntOperand(int* operand, unsigned short variableMask, int unused); // 0x00478480
+    void GetQuadCorners(Vec3* corners); // 0x00481D20
+    float GetTimeSlowdown(); // 0x00405BB0
     void UpdateStripVertices(); // 0x0047BEF0
     int RunScript(); // 0x00478580, not reconstructed yet
     void Reset(); // 0x0041B430
