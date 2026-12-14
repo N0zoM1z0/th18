@@ -176,3 +176,30 @@ the `t81r` magic (0x72383174) and version 6, and closes through 0x00402500.
   FileExists was in ProcessCaptures. The isolated pixel loop also caches
   width/pitch and uses a countdown rather than the target reloads.
   The source candidates preserve target behavior; none has exact credit.
+
+### ANM quad geometry and coordinate transforms (2026-12-14)
+
+- `0x0047E8F0` (1120 bytes) computes four sprite corners from two mutable
+  3x4 anchor tables at 0x004CDB00 and 0x004CDB30. The mapped ANM VM
+  includes typed position, two scales, sprite dimensions, anchor offsets,
+  rendering bitfields and distinct transform/scale parent pointers
+  (+0x5BC/+0x5C0). Unrecovered members are explicitly unnamed regions.
+- `0x004063D0` (463 bytes) transforms coordinates using resolution modes
+  1/3 (full scale) and 2/4 (half scale), optionally rotates around the
+  transform parent's Z angle, and accumulates its position. When there is
+  no active transform parent, modes select signed integer display offsets.
+  `0x004065A0` (103 bytes) composes three position vectors and applies
+  that transformation. The return pointer is observed in EAX.
+- A first isolated quad probe compiled to 1047 bytes; /GS- produced 1023
+  and aligned the initial anchor block. D3DXVECTOR3, flat float pointers,
+  and grouping the resolution scale in a display-geometry structure did
+  not solve the repeated target loads. These experiments were reverted.
+  The final real three-function graph uses the normal /GS profile and
+  produces a 1024-byte quad owner, a 427-byte transform, and a 503-byte
+  GetPosition (TransformPosition inlined). None is exact.
+- The target calls float sin/cos wrappers at 0x00404E10/0x00404DF0
+  respectively, converting float to double and back around library calls.
+  The candidate expresses the conversions and standard functions naturally;
+  the precise library lowering and full program inline decisions remain
+  open. Do not force repeated loads with unsupported volatile qualifiers,
+  or modify source layout solely to synthesize a stack frame.

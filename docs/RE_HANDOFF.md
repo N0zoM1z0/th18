@@ -48,6 +48,9 @@ any toolchain or Wine change.
 | `th18::WorkerThread::Start` | 0x00402BB0 | `src/WorkerThread.cpp` | Wait inlined (167 vs 61 bytes) |
 | `th18::SaveScreenshot` | 0x00453F40 | `src/Screenshot.cpp` | 537 vs 589 bytes; frame, header and other codegen |
 | `th18::WriteScreenshot` | 0x00454190 | `src/Screenshot.cpp` | 508 vs 520 isolated; inlining and pixel-loop codegen |
+| `th18::CalculateQuadCorners` | 0x0047E8F0 | `src/AnmVm.cpp` | 1024 vs 1120 in composed graph; global-load CSE and FP scheduling |
+| `th18::AnmVm::TransformPosition` | 0x004063D0 | `src/AnmVm.cpp` | 427 vs 463; stack frame, branch layout and trig call lowering |
+| `th18::AnmVm::GetPosition` | 0x004065A0 | `src/AnmVm.cpp` | 503 vs 103; TransformPosition inlined |
 
 Reproduce a frontier:
 
