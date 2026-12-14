@@ -507,7 +507,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0041B6F0,82,0x0041B741,FUN_0041b6f0,th18::AnmVm::ReleaseCustomData,AnmVm,exact,100.00,__thiscall / RET,void (),false,src/AnmReleaseData.cpp,Frees the optional custom buffer and clears the VM id and instruction offset.,authored,Complete 82-byte owner and free linkage. Preserves the original nonprogressing branch if unmapped field +0x5B4 is nonzero.
 0x0041B750,5,0x0041B754,FUN_0041b750,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041B790,8,0x0041B797,FUN_0041b790,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0041B7A0,161,0x0041B840,FUN_0041b7a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0041B7A0,161,0x0041B840,FUN_0041b7a0,th18::StageMotion::StartFog,Stage,exact,100.00,__thiscall / RET 12,"void (int, int, const FogState*)",false,src/StageFog.cpp,Starts the scene fog transition from the current camera fog value and resets the timer.,authored,Complete 161-byte owner; duration and mode assignment before the aggregate copies reproduces the target scheduling.
 0x0041B850,768,0x0041BB4F,FUN_0041b850,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041BB50,748,0x0041BE3B,FUN_0041bb50,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041BE50,305,0x0041BF80,FUN_0041be50,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -768,7 +768,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00439670,20,0x00439683,FUN_00439670,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00439690,13,0x0043969C,FUN_00439690,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004396A0,604,0x004398FB,FUN_004396a0,th18::Vec2Interpolator::StepInto,Interpolation,unclassified,0.00,__thiscall / RET 4,void (Vec2*),false,src/InterpolationOutput.cpp,Advances vector interpolation and writes the current value through an output pointer.,authored,"617-byte candidate with actual easing source; timer register allocation, local alignment and instruction scheduling differ."
-0x00439900,8,0x00439907,FUN_00439900,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00439900,8,0x00439907,FUN_00439900,th18::AxisVectorInterpolator::Stop,Stage,exact,100.00,__thiscall / RET,void (),false,src/AxisInterpolation.cpp,Clears the duration of a per-axis vector interpolation.,authored,Complete 8-byte owner.
 0x00439910,42,0x00439939,FUN_00439910,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00439940,13,0x0043994C,FUN_00439940,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00439950,25,0x00439968,FUN_00439950,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -777,7 +777,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x004399B0,25,0x004399C8,FUN_004399b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004399D0,21,0x004399E4,FUN_004399d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004399F0,17,0x00439A00,FUN_004399f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00439A10,1128,0x00439E77,FUN_00439a10,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00439A10,1128,0x00439E77,FUN_00439a10,th18::AxisVectorInterpolator::StepInto,Stage,unclassified,0.00,__thiscall / RET 4,Vec3* (Vec3*),false,src/AxisInterpolation.cpp,"Advances a camera vector with shared or per-axis modes, including Hermite, velocity and acceleration.",authored,"1095-byte candidate linked against the real easing function. The return pointer, field offsets, and shared/per-axis branches are mapped; register and stack scheduling still differ."
 0x00439E80,24,0x00439E97,FUN_00439e80,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00439EA0,4,0x00439EA3,FUN_00439ea0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00439EB0,16,0x00439EBF,FUN_00439eb0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

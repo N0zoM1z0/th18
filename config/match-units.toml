@@ -1448,3 +1448,33 @@ linkages = [
   { offset = 0x56, type = "REL32", symbol = "?InterruptAnm@th18@@YGXIH@Z", target = 0x00488BE0 },
   { offset = 0x5F, type = "REL32", symbol = "?InterruptAnm@th18@@YGXIH@Z", target = 0x00488BE0 },
 ]
+
+[units.stage-start-fog]
+artifact_kind = "linked-pe"
+source = "src/StageFog.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?StartFog@StageMotion@th18@@QAEXHHPBUFogState@2@@Z"
+output_dir = "build/match/stage-start-fog"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::StageMotion::StartFog"]
+symbol = "?StartFog@StageMotion@th18@@QAEXHHPBUFogState@2@@Z"
+target_address = 0x0041B7A0
+size = 161
+linkages = [
+]
+
+[units.axis-interp-stop]
+artifact_kind = "linked-pe"
+source = "src/AxisInterpolation.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?Stop@AxisVectorInterpolator@th18@@QAEXXZ"
+output_dir = "build/match/axis-interp-stop"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::AxisVectorInterpolator::Stop"]
+symbol = "?Stop@AxisVectorInterpolator@th18@@QAEXXZ"
+target_address = 0x00439900
+size = 8
+linkages = [
+]
