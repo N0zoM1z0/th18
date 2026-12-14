@@ -22,6 +22,7 @@ struct Player {
     unsigned char unknown477A0[0x477E8 - 0x477A0];
     int optionState;
 
+    void ActivateOptionAnimations(); // 0x00416CD0
     void ResetOptionAnimations(); // 0x00416D50
 };
 

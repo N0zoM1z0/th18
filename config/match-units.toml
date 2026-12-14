@@ -1478,3 +1478,67 @@ target_address = 0x00439900
 size = 8
 linkages = [
 ]
+
+[units.menu-cursor-push]
+artifact_kind = "linked-pe"
+source = "src/MenuCursor.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?Push@MenuCursor@th18@@QAEXXZ"
+output_dir = "build/match/menu-cursor-push"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::MenuCursor::Push"]
+symbol = "?Push@MenuCursor@th18@@QAEXXZ"
+target_address = 0x00402940
+size = 65
+linkages = [
+]
+
+[units.menu-cursor-pop]
+artifact_kind = "linked-pe"
+source = "src/MenuCursor.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?Pop@MenuCursor@th18@@QAEXXZ"
+output_dir = "build/match/menu-cursor-pop"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::MenuCursor::Pop"]
+symbol = "?Pop@MenuCursor@th18@@QAEXXZ"
+target_address = 0x00402990
+size = 66
+linkages = [
+]
+
+[units.menu-cursor-select]
+artifact_kind = "linked-pe"
+source = "src/MenuCursor.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?Select@MenuCursor@th18@@QAEHH@Z"
+output_dir = "build/match/menu-cursor-select"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::MenuCursor::Select"]
+symbol = "?Select@MenuCursor@th18@@QAEHH@Z"
+target_address = 0x00416BA0
+size = 98
+linkages = [
+]
+
+[units.player-option-activate]
+artifact_kind = "linked-pe"
+source = "src/PlayerOptions.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?ActivateOptionAnimations@Player@th18@@QAEXXZ"
+output_dir = "build/match/player-option-activate"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::Player::ActivateOptionAnimations"]
+symbol = "?ActivateOptionAnimations@Player@th18@@QAEXXZ"
+target_address = 0x00416CD0
+size = 120
+linkages = [
+  { offset = 0x26, type = "REL32", symbol = "?InterruptAnm@th18@@YGXIH@Z", target = 0x00488BE0 },
+  { offset = 0x2F, type = "REL32", symbol = "?InterruptAnm@th18@@YGXIH@Z", target = 0x00488BE0 },
+  { offset = 0x56, type = "REL32", symbol = "?InterruptAnm@th18@@YGXIH@Z", target = 0x00488BE0 },
+  { offset = 0x5F, type = "REL32", symbol = "?InterruptAnm@th18@@YGXIH@Z", target = 0x00488BE0 },
+]

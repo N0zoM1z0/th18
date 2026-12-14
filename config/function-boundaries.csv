@@ -39,9 +39,9 @@ address,span_end,state,confidence,evidence_id,notes
 0x00402850,0x0040288F,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00402890,0x004028E1,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004028F0,0x00402936,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00402940,0x00402980,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00402990,0x004029D1,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x004029E0,0x00402A58,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00402940,0x00402980,reviewed,high,r9-00402940-2026-12-14,Complete 65-byte instruction extent and return.
+0x00402990,0x004029D1,reviewed,high,r9-00402990-2026-12-14,Complete 66-byte instruction extent and return.
+0x004029E0,0x00402A58,reviewed,high,r9-004029E0-2026-12-14,Complete 121-byte instruction extent and return.
 0x00402A60,0x00402A76,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00402A80,0x00402AE7,reviewed,high,frame-timer-00402A80-2026-12-14,Complete 104-byte instruction extent and return.
 0x00402AF0,0x00402B18,provisional,unknown,ghidra-12.1.3-initial-inventory,
@@ -466,10 +466,10 @@ address,span_end,state,confidence,evidence_id,notes
 0x00416A10,0x00416AD0,reviewed,high,r9-00416A10-2026-12-14,Complete 193-byte instruction extent and return.
 0x00416AE0,0x00416B64,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00416B70,0x00416B94,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00416BA0,0x00416C01,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00416BA0,0x00416C01,reviewed,high,r9-00416BA0-2026-12-14,Complete 98-byte instruction extent and return.
 0x00416C10,0x00416C7D,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00416C80,0x00416CCA,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00416CD0,0x00416D47,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00416CD0,0x00416D47,reviewed,high,r9-00416CD0-2026-12-14,Complete 120-byte instruction extent and return.
 0x00416D50,0x00416DC7,reviewed,high,r9-00416D50-2026-12-14,Complete 120-byte instruction extent and return.
 0x00416DD0,0x00416E08,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00416E10,0x00416F10,provisional,unknown,ghidra-12.1.3-initial-inventory,

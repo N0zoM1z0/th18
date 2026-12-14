@@ -2,6 +2,21 @@
 
 namespace th18 {
 
+// 0x00416CD0
+void Player::ActivateOptionAnimations()
+{
+    optionFlags |= 2u;
+    for (int i = 0; i < 4; ++i) {
+        InterruptAnm(mainOptions[i].animation.value, 3);
+        InterruptAnm(mainOptions[i].secondaryAnimation.value, 3);
+    }
+    for (int i = 0; i < 12; ++i) {
+        InterruptAnm(extraOptions[i].animation.value, 3);
+        InterruptAnm(extraOptions[i].secondaryAnimation.value, 3);
+    }
+    optionState = 0;
+}
+
 // 0x00416D50
 void Player::ResetOptionAnimations()
 {

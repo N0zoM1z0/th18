@@ -68,3 +68,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00416D50,th18::Player::ResetOptionAnimations,120,exact,100.00,player-option-reset,"Complete 120-byte owner and four InterruptAnm linkages; option record start is provisional, handle offsets and stride are verified."
 0x0041B7A0,th18::StageMotion::StartFog,161,exact,100.00,stage-start-fog,Complete 161-byte owner; duration and mode assignment before the aggregate copies reproduces the target scheduling.
 0x00439900,th18::AxisVectorInterpolator::Stop,8,exact,100.00,axis-interp-stop,Complete 8-byte owner.
+0x00402940,th18::MenuCursor::Push,65,exact,100.00,menu-cursor-push,Complete 65-byte owner.
+0x00402990,th18::MenuCursor::Pop,66,exact,100.00,menu-cursor-pop,Complete 66-byte owner.
+0x00416BA0,th18::MenuCursor::Select,98,exact,100.00,menu-cursor-select,"Complete 98-byte owner, including clamp and wrap branches."
+0x00416CD0,th18::Player::ActivateOptionAnimations,120,exact,100.00,player-option-activate,Complete 120-byte owner and four interrupt call fields.
