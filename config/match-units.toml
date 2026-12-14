@@ -3010,3 +3010,63 @@ size = 35
 linkages = [
   { offset = 0x11, type = "REL32", symbol = "_malloc", target = 0x00491A34 },
 ]
+
+[units.anm-scale-start]
+artifact_kind = "linked-pe"
+source = "src/AnmScaleInterpolation.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?StartScaleInterpolation@AnmVm@th18@@QAEXHHABUVec2@2@0@Z"
+output_dir = "build/match/anm-scale-start"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::AnmVm::StartScaleInterpolation"]
+symbol = "?StartScaleInterpolation@AnmVm@th18@@QAEXHHABUVec2@2@0@Z"
+target_address = 0x004614B0
+size = 128
+linkages = [
+]
+
+[units.anm-secondary-scale-start]
+artifact_kind = "linked-pe"
+source = "src/AnmScaleInterpolation.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?StartSecondaryScaleInterpolation@AnmVm@th18@@QAEXHHABUVec2@2@0@Z"
+output_dir = "build/match/anm-secondary-scale-start"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::AnmVm::StartSecondaryScaleInterpolation"]
+symbol = "?StartSecondaryScaleInterpolation@AnmVm@th18@@QAEXHHABUVec2@2@0@Z"
+target_address = 0x0047D580
+size = 128
+linkages = [
+]
+
+[units.anm-uv-scale-start]
+artifact_kind = "linked-pe"
+source = "src/AnmScaleInterpolation.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?StartUvScaleInterpolation@AnmVm@th18@@QAEXHHABUVec2@2@0@Z"
+output_dir = "build/match/anm-uv-scale-start"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::AnmVm::StartUvScaleInterpolation"]
+symbol = "?StartUvScaleInterpolation@AnmVm@th18@@QAEXHHABUVec2@2@0@Z"
+target_address = 0x0047D500
+size = 128
+linkages = [
+]
+
+[units.anm-secondary-alpha-start]
+artifact_kind = "linked-pe"
+source = "src/AnmScaleInterpolation.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?StartSecondaryAlphaInterpolation@AnmVm@th18@@QAEXHHEE@Z"
+output_dir = "build/match/anm-secondary-alpha-start"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::AnmVm::StartSecondaryAlphaInterpolation"]
+symbol = "?StartSecondaryAlphaInterpolation@AnmVm@th18@@QAEXHHEE@Z"
+target_address = 0x0047D600
+size = 133
+linkages = [
+]

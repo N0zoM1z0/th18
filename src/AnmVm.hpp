@@ -178,6 +178,10 @@ struct AnmVm {
     void SetRenderMode(int mode); // 0x004066B0
     void StartColorInterpolation(int duration, int mode, const Color& start, const Color& end); // 0x0047D790
     void StartSecondaryColorInterpolation(int duration, int mode, const Color& start, const Color& end); // 0x0047D690
+    void StartScaleInterpolation(int duration, int mode, const Vec2& start, const Vec2& end); // 0x004614B0
+    void StartSecondaryScaleInterpolation(int duration, int mode, const Vec2& start, const Vec2& end); // 0x0047D580
+    void StartUvScaleInterpolation(int duration, int mode, const Vec2& start, const Vec2& end); // 0x0047D500
+    void StartSecondaryAlphaInterpolation(int duration, int mode, unsigned char start, unsigned char end); // 0x0047D600
     void StartAlphaInterpolation(int duration, int mode, unsigned char start, unsigned char end); // 0x00406630
     void UpdateInterpolators(); // 0x0047C750
     void UpdateMotion(); // 0x0047BCE0

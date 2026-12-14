@@ -992,3 +992,13 @@ calls malloc, and stores the pointer at +0x5C8. Its canonical
 contribution and malloc relocation passed two strict scoped replays.
 The five already exact script/resource/operand dependencies also
 passed their selected regression replay.
+
+### Interpreter interpolation start corrections
+
+The three scale/UV setup methods at 0x004614B0, 0x0047D500 and
+0x0047D580 (128 bytes each), and secondary alpha setup at 0x0047D600
+(133 bytes) are exact with ordinary aggregate assignments and
+FrameTimer::Reset. Unlike the vector Hermite setup, these four do not
+clear the interpolation tangent fields. The staged interpreter now
+calls the recovered owners, preserving those fields. Two scoped
+replays passed for all four; VM reset and sprite setter also replayed.

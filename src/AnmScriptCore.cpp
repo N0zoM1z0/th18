@@ -133,7 +133,6 @@ InstructionResult ExecuteInstruction(AnmVm& vm, AnmInstruction& ins)
 {
     Operands a = {vm, ins};
     const Vec3 zero3 = {0.0f, 0.0f, 0.0f};
-    const Vec2 zero2(0.0f, 0.0f);
 
     switch (ins.opcode) {
     case -1:
@@ -335,7 +334,7 @@ InstructionResult ExecuteInstruction(AnmVm& vm, AnmInstruction& ins)
     }
     case 412: {
         Vec2 goal = a.Pair(2);
-        BeginInterpolation(vm.scaleInterpolation, a.Int(0), (unsigned char)a.Raw(1), vm.scale, goal, zero2);
+        vm.StartScaleInterpolation(a.Int(0), (unsigned char)a.Raw(1), vm.scale, goal);
         vm.anchorFlags.scaleDirty = 1;
         break;
     }
@@ -347,9 +346,7 @@ InstructionResult ExecuteInstruction(AnmVm& vm, AnmInstruction& ins)
     }
     case 414: {
         int goal = (unsigned char)a.Int(2);
-        BeginInterpolation(vm.secondaryAlphaInterpolation, a.Int(0), (unsigned char)a.Raw(1),
-                           (int)vm.secondaryColor.alpha, goal, 0);
-        if ((vm.anchorFlagsRaw & 0xE0000) == 0) vm.anchorFlagsRaw |= 0x20000;
+        vm.StartSecondaryAlphaInterpolation(a.Int(0), (unsigned char)a.Raw(1), vm.secondaryColor.alpha, (unsigned char)goal);
         break;
     }
     case 415:
@@ -400,7 +397,7 @@ InstructionResult ExecuteInstruction(AnmVm& vm, AnmInstruction& ins)
         break;
     case 430: {
         Vec2 goal = a.Pair(2);
-        BeginInterpolation(vm.uvScaleInterpolation, a.Int(0), (unsigned char)a.Raw(1), vm.uvScale, goal, zero2);
+        vm.StartUvScaleInterpolation(a.Int(0), (unsigned char)a.Raw(1), vm.uvScale, goal);
         vm.anchorFlags.uvScaleDirty = 1;
         break;
     }
@@ -422,7 +419,7 @@ InstructionResult ExecuteInstruction(AnmVm& vm, AnmInstruction& ins)
         break;
     case 435: {
         Vec2 goal = a.Pair(2);
-        BeginInterpolation(vm.secondaryScaleInterpolation, a.Int(0), (unsigned char)a.Raw(1), vm.scale, goal, zero2);
+        vm.StartSecondaryScaleInterpolation(a.Int(0), (unsigned char)a.Raw(1), vm.scale, goal);
         vm.anchorFlags.scaleDirty = 1;
         break;
     }

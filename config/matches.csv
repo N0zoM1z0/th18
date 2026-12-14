@@ -141,3 +141,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00405A80,th18::Vec3Interpolator::SetTangentEnd,25,exact,100.00,vec3-interp-end,Complete canonical contribution and all linkages; two scoped strict cold replays passed.
 0x00405AA0,th18::Vec3Interpolator::Reset,42,exact,100.00,vec3-interp-reset,Complete canonical contribution and all linkages; two scoped strict cold replays passed.
 0x00405D40,th18::AnmVm::AllocateCustomData,35,exact,100.00,anm-allocate-custom-data,"Complete canonical contribution, malloc linkage, two scoped strict cold replays passed."
+0x004614B0,th18::AnmVm::StartScaleInterpolation,128,exact,100.00,anm-scale-start,"Complete canonical contribution, two scoped strict cold replays passed."
+0x0047D500,th18::AnmVm::StartUvScaleInterpolation,128,exact,100.00,anm-uv-scale-start,"Complete canonical contribution, two scoped strict cold replays passed."
+0x0047D580,th18::AnmVm::StartSecondaryScaleInterpolation,128,exact,100.00,anm-secondary-scale-start,"Complete canonical contribution, two scoped strict cold replays passed."
+0x0047D600,th18::AnmVm::StartSecondaryAlphaInterpolation,133,exact,100.00,anm-secondary-alpha-start,"Complete canonical contribution, two scoped strict cold replays passed."
