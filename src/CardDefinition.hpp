@@ -9,7 +9,12 @@ namespace th18 {
 struct CardDefinition {
     const char* name;
     int id;
-    unsigned char unknown008[0x24 - 8];
+    unsigned char unknown008[8];
+    int shopTier; // +0x10
+    int shopWeight;
+    int stageRule;
+    int allowDuplicates;
+    int unknown020;
     unsigned char initialFlag;
     unsigned char unknown025[0x2C - 0x25];
     int trophySprite;
@@ -34,5 +39,9 @@ inline const CardDefinition& FindCardDefinition(int id)
 }
 
 const CardDefinition* __fastcall LookupCardDefinition(int id); // 0x00407D70
+
+int __fastcall CardStageAvailability(const CardDefinition* card); // 0x00416E10
+int __fastcall ChooseShopCard(const CardDefinition** result, int minTier, int maxTier,
+                              const CardDefinition* const* excluded, int excludedCount); // 0x00416F50
 
 } // namespace th18
