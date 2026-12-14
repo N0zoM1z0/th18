@@ -961,3 +961,34 @@ duration/mode/initial/goal/tangent setters and timer reset at
 entries pass twice; they are the actual callees of RunScript's
 interrupt scan and vector interpolation cases, rather than placeholder
 functions inserted to influence code generation.
+
+### ANM interpreter staged instruction core
+
+RunScript at 0x00478580 has a 13086-byte instruction body. The lower
+dispatch uses a 53-entry jump table at 0x0047B8A0 and a 215-byte
+selector at 0x0047B974, indexed by opcode + 1. The upper dispatch
+uses an 83-entry table at 0x0047BA4C and a 314-byte selector at
+0x0047BB98, indexed by opcode - 301. Opcode 300 is handled separately.
+The default targets advance the instruction. The exact extent of the
+complete linked contribution still needs confirmation.
+
+src/AnmScriptCore.cpp stages 110 explicit opcode labels in natural C++,
+with masked operand access, arithmetic, conditional and absolute
+branches, interrupt label scan (including the -1 fallback), saved timer
+and offset restoration, rendering flags, vector/color interpolation
+setup and five custom-vertex allocation opcodes. It compiles with the
+pinned MSVC /GL profile. This is a partial implementation with an
+explicit unrecovered-instruction result; it is not the original
+RunScript entry, does not run the original frame prelude or epilogue,
+and is not integrated into the game runtime. No exact or complete
+source-owner credit is assigned to RunScript. The operand evaluation
+order, floating comparisons including unordered values, special sprite
+selection, child creation, other geometric and math opcodes, callbacks
+and inherited time scaling still require completion or validation.
+
+AllocateCustomData at 0x00405D40 is the real 35-byte owner called by the
+geometry allocation branches. It stores the byte count at +0x5CC,
+calls malloc, and stores the pointer at +0x5C8. Its canonical
+contribution and malloc relocation passed two strict scoped replays.
+The five already exact script/resource/operand dependencies also
+passed their selected regression replay.

@@ -584,6 +584,20 @@ owners have canonical entries and pass scoped replay.
 - These entry points are used directly by RunScript's interrupt
   scan and position/rotation interpolation cases.
 
+## ANM interpreter staged core checkpoint
+
+- src/AnmScriptCore.cpp contains a compile-tested, partial C++ implementation
+  of RunScript's instruction loop with 110 explicit opcode labels and
+  interrupt scanning. Unrecovered instructions are reported explicitly.
+  This staging API is not the game runtime entry and receives no exact
+  or complete source-owner credit for 0x00478580.
+- Next: finish the two dispatch tables' remaining cases (sprite/child
+  creation, projection, miscellaneous math and geometry), verify
+  evaluation order and float comparisons, then incorporate the frame
+  prelude and epilogue into the actual native owner.
+- AllocateCustomData (0x00405D40, 35 bytes) passes two strict scoped
+  replays. The selected five existing dependencies also pass.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger

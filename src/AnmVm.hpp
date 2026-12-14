@@ -157,6 +157,7 @@ struct AnmVm {
     unsigned char unknown5FC[4];
     Vec3 combinedRotation; // +0x600
 
+    void AllocateCustomData(unsigned int size); // 0x00405D40
     void ReleaseCustomData(); // 0x0041B6F0
     int InitializeRing(); // 0x004832F0
     int UpdateRing(); // 0x00483560

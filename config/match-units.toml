@@ -2994,3 +2994,19 @@ target_address = 0x00405AA0
 size = 42
 linkages = [
 ]
+
+[units.anm-allocate-custom-data]
+artifact_kind = "linked-pe"
+source = "src/AnmCustomData.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?AllocateCustomData@AnmVm@th18@@QAEXI@Z"
+output_dir = "build/match/anm-allocate-custom-data"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::AnmVm::AllocateCustomData"]
+symbol = "?AllocateCustomData@AnmVm@th18@@QAEXI@Z"
+target_address = 0x00405D40
+size = 35
+linkages = [
+  { offset = 0x11, type = "REL32", symbol = "_malloc", target = 0x00491A34 },
+]
