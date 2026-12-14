@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "GameRunState.hpp"
+#include "GameSettings.hpp"
 
 namespace th18 {
 
@@ -52,29 +53,37 @@ struct ReplayFileHeader {
 static_assert(sizeof(ReplayFileHeader) == 0x24, "Replay file header");
 
 struct ReplayDataHeader {
-    char name[16];
+    char name[10];
+    unsigned char modeFlags; // +0xA
+    unsigned char unknown00B[5];
     int64_t timestamp; // +0x10, 64-bit CRT time
     int score; // +0x18
-    unsigned char unknown01C[0xA4 - 0x1C];
+    GameSettings settings; // +0x1C
     float slowdown;
     int stageCount;
     int character, characterVariant, difficulty;
     int completionStage; // +0xB8
-    unsigned char unknown0BC[0xC8 - 0xBC];
+    int unknown0BC;
+    int spellId; // +0xC0
+    unsigned char unknown0C4[4];
 };
 static_assert(sizeof(ReplayDataHeader) == 0xC8, "Replay data header");
 
 struct ReplaySnapshot {
     short stage;
-    short unknown002;
+    unsigned short rngSeed;
     int frameCount;
     int inputBytes;
-    unsigned char unknown00C[0x968 - 0xC];
+    int playerPositionX, playerPositionY; // +0x0C
+    int playerState; // +0x14
+    unsigned int initialPattern[20]; // +0x18
+    GameRunState initialRun; // +0x68
+    unsigned char unknown164[0x968 - 0x164];
     GameRunState run;
     int cardIds[256];
     int cardStates[256];
     int selectedCard;
-    int unknown1268;
+    unsigned int stageFlags; // +0x1268
 };
 
 struct UpdateFunction;
@@ -104,7 +113,7 @@ struct ReplayManager {
     UpdateFunction* tickCallback; // +0x04
     UpdateFunction* drawCallback; // +0x08
     int mode; // +0x0C
-    int unknown010;
+    int fastForward; // +0x10
     ReplayFileHeader* fileHeader; // +0x14
     ReplayDataHeader* dataHeader; // +0x18
     ReplaySnapshot* snapshots[8]; // +0x1C
@@ -124,6 +133,7 @@ struct ReplayManager {
     ReplayManager();
     ~ReplayManager() noexcept;
 
+    int Initialize(int mode, const char* path); // 0x004615E0
     int LoadPlayback(const char* path); // 0x00462680
 
     ReplayChunkNode* NewChunk(int stage); // 0x004630E0
@@ -134,11 +144,15 @@ ReplayManager* __fastcall CreateReplayInspector(const char* path); // 0x00461CF0
 int __stdcall FinishReplayMetadata(int cleared); // 0x00461E40
 int __fastcall RecordReplayFrame(void* argument); // 0x00462940
 int __fastcall PlayReplayFrame(void* argument); // 0x00462A50
+int __fastcall ReplayAuxiliaryTick(void* argument); // 0x00462C30
+int __fastcall ReplayFastForward(void* argument); // 0x00461DB0
 int __fastcall DrawReplayFps(void* argument); // 0x00462C50
 int __stdcall SaveReplay(const char* path, const char* playerName, int unused, int finishRecording); // 0x00461E90
 
 static_assert(offsetof(ReplayStageData, node) == 0x18, "Replay stage node");
 static_assert(offsetof(ReplayManager, auxiliaryCallback) == 0x210, "Replay auxiliary callback");
+static_assert(offsetof(ReplaySnapshot, initialRun) == 0x68, "Initial run state");
+static_assert(offsetof(ReplayDataHeader, settings) == 0x1C, "Replay config snapshot");
 static_assert(sizeof(ReplaySnapshot) == 0x126C, "Replay stage record extent");
 static_assert(offsetof(ReplayManager, playbackData) == 0x204, "Replay decoded data");
 static_assert(offsetof(ReplayManager, filename) == 0x21C, "Replay filename");

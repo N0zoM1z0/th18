@@ -875,6 +875,33 @@ owners have canonical entries and pass scoped replay.
   length discrepancy even after separating the source. Selected
   existing replay, file, and worker owners passed. No full replay.
 
+## Replay initialization, input and settings checkpoint
+
+- DrawReplayFps (193 bytes), SaveGameSettings (90) and
+  ReplayAuxiliaryTick (29) are exact after two scoped cold
+  replays each. FPS draw uses a per-unit /GS- profile matching
+  the native lack of a stack cookie; no global option change.
+- UpdateGameInputRepeats (0x0042ABC0) is 163/163 bytes with three
+  tail XOR operand differences. RecordReplayFrame and
+  PlayReplayFrame have actual 259/258 and 458/468-byte source
+  candidates. EndReplayPlayback at 0x004588F0 remains a declaration.
+- GameSettings at 0x004CCFC4 is the actual 0x88 configuration
+  object, including the option word at +0x50. Default initialization
+  is 141/138 bytes. Sound option accesses now use this owner;
+  both affected non-exact sound candidates recompiled.
+- Corrected replay timestamps to int64_t / _time64 / _gmtime64.
+  FinishReplayMetadata is 68/76 bytes. Replay initialization
+  (0x004615E0) has a complete 1044-byte isolated candidate and
+  1326/1259-byte actual chunk/settings/load/registration graph.
+  Native initial/second run snapshots at +0x68/+0x968 and settings
+  at dataHeader+0x1C are typed. All three frame registrations
+  now reference real source functions.
+- ReplayFastForward is 128/139 bytes, with private double ABI
+  and inlining unresolved. Continue matching LoadPlayback,
+  SaveReplay and Initialize, and recover the playback-end
+  transition. Both manager destructors' extra five compiler
+  tail bytes remain unresolved; no extent change or full replay.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger

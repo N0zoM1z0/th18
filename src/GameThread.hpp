@@ -1,6 +1,7 @@
 #pragma once
 
 #include <stddef.h>
+#include "GameSettings.hpp"
 
 namespace th18 {
 
@@ -8,7 +9,7 @@ namespace th18 {
 struct GameThread {
     unsigned char unknown000[0x24];
     int chapter;
-    unsigned char unknown028[0xB0 - 0x28];
+    GameSettings settings; // +0x28
     unsigned int anmFreezeFlags; // +0xB0, bit 1 pauses selected ANM scripts
     unsigned char unknown0B4[0xD0 - 0xB4];
     int replayPlayback;

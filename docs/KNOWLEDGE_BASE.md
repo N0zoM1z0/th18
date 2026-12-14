@@ -1810,3 +1810,40 @@ CP932 diagnostic checked against 0x004B6C10. The real small
 FileBuffer support graph inlines the write, so the canonical
 isolated LTCG owner is retained. Two strict cold replays and
 the existing file write and FPS draw replays passed.
+
+### Replay initialization and auxiliary tick
+
+ReplayManager::Initialize (0x004615E0) now has a real C++ owner
+covering recording (0), playback (1), and inspection (2).
+Recording allocates the 0x24 file header, 0xC8 data header and
+0x126C stage snapshot, initializes the deterministic stage
+pattern, and registers the recording, auxiliary and FPS draw
+callbacks at priorities 17, 35 and 77. Playback restores the
+saved settings, RNG seed, initial run and mode flags, then
+registers the playback versions at the same priorities.
+The first run-state record starts at snapshot+0x68 and the
+second at +0x968; the four observed FrameTimer flag clears
+belong to these two actual C++ members. The configuration
+record at dataHeader+0x1C and GameThread+0x28 is the same
+0x88 GameSettings type. Stage initialization also retains
+the 20 original arithmetic-pattern words at +0x18 and
+the flag word at +0x1268.
+
+The candidate is 1044/1259 bytes in isolation, 1102 with the
+actual settings owner, and 1326 with actual chunk/settings/
+load/registration sources. Repeated callback construction,
+allocation exception handling and local scheduling still
+differ. Forcing all callback helpers inline produced 1320
+bytes and more differences; noexcept trials did not resolve
+the native frame, so those experiments were discarded.
+
+ReplayAuxiliaryTick (0x00462C30) is a complete 29-byte match
+with two linkages. Its native registration is in Initialize;
+it returns 1 for the freeze bit and tail-calls ReplayFastForward
+otherwise. The latter has a 128/139-byte candidate. It invokes
+the real BgmStream::SeekSeconds using the 60.0 divisor on
+release of fast-forward input; that small composed graph
+inlines to 372 bytes. The private double ABI is not matched.
+Two strict replays verified the wrapper. The inspector, file
+existence, FPS draw, stage lifetime, chunk and selected game
+mode/ANM callbacks passed scoped regression.

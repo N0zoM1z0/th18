@@ -220,3 +220,4 @@ address,name,size,status,match_percent,unit,evidence
 0x00463220,th18::ReplayStageData::~ReplayStageData,41,exact,100.00,replay-stage-dtor,Complete 41-byte canonical contribution; two scoped cold replays passed. Chained node clearing reproduces native store order.
 0x00462C50,th18::DrawReplayFps,193,exact,100.00,replay-draw-fps,Complete 193-byte canonical contribution and seven fields; two scoped cold replays passed.
 0x004561E0,th18::SaveGameSettings,90,exact,100.00,game-settings-save,Complete 90-byte owner and 13 fields; two scoped strict cold replays passed.
+0x00462C30,th18::ReplayAuxiliaryTick,29,exact,100.00,replay-auxiliary-tick,Complete canonical contribution and two linkages; two scoped strict replays passed.
