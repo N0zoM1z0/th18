@@ -10,6 +10,8 @@ struct ScoreSectionHeader {
     unsigned short version;
     unsigned int checksum;
     unsigned int size;
+
+    unsigned int ComputeChecksum(int sectionSize); // 0x00463250
 };
 
 #pragma pack(push, 4)
@@ -42,7 +44,24 @@ struct CharacterScores {
 
     void Initialize(); // 0x00463350
 };
+struct ScoreStatus {
+    ScoreSectionHeader header;
+    char name[9];
+    unsigned char unknown015[0xD0 - 0x15];
+    unsigned char cardFlags[57]; // +0xD0
+    unsigned char unknown109[0x150 - 0x109];
+    unsigned char defaultCards[3][16]; // +0x150
+    unsigned char unknown180[0x1C0 - 0x180];
+    int defaultCardCount[4]; // +0x1C0
+    unsigned short random[256]; // +0x1D0
+
+    void Initialize(); // 0x00463670
+};
 #pragma pack(pop)
+
+static_assert(sizeof(ScoreStatus) == 0x3D0, "Score status size");
+static_assert(offsetof(ScoreStatus, cardFlags) == 0xD0, "Card state table");
+static_assert(offsetof(ScoreStatus, random) == 0x1D0, "Score filler offset");
 
 static_assert(sizeof(ScoreEntry) == 0x20, "Score entry size");
 static_assert(offsetof(CharacterScores, scores) == 0x10, "Default score table");

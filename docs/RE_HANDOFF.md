@@ -65,6 +65,11 @@ public at https://github.com/N0zoM1z0/th18 and registered in the Factory
 | `gui-update-bombs` | `th18::Gui::UpdateBombs` | 0x004420E0 | 477 | 6 |
 | `gui-stage-logo` | `th18::ShowStageLogo` | 0x00441ED0 | 53 | 4 |
 
+| `gui-dialogue-hide` | `th18::GuiDialogue::Hide` | 0x004412B0 | 514 | 21 |
+| `gui-dialogue-show` | `th18::GuiDialogue::Show` | 0x004414C0 | 514 | 21 |
+| `score-character-init` | `th18::CharacterScores::Initialize` | 0x00463350 | 800 | 22 |
+| `score-status-init` | `th18::ScoreStatus::Initialize` | 0x00463670 | 340 | 20 |
+
 ## Resume
 
 ```sh
@@ -142,6 +147,18 @@ The VM sprite dispatcher is exact in its isolated canonical graph. Linking the a
 | `th18::AnmLoaded::CreateScript` | 0x00405BF0 | `src/AnmScriptCreate.cpp` | 225 vs 236; frame and unresolved interpreter |
 | `th18::ShowGuiNotice` | 0x00441A50 | `src/GuiNotice.cpp` | 1172 vs 1144 with switch table; inlined lookup and frame |
 | `th18::Gui::ShowBossMarker` | 0x004422C0 | `src/GuiStage.cpp` | 103 vs 103; 8 differing instruction bytes |
+
+| `th18::AnmId::FindChild` | 0x00489230 | `src/AnmChildHandle.cpp` | 174 vs 170; repeated lookup inlining and registers |
+| `th18::UpdateTextboxCallout` | 0x00441130 | `src/GuiTextbox.cpp` | 374 vs 371; stack and FP scheduling |
+| `th18::GuiDialogue::SetTextbox` | 0x004416D0 | `src/GuiTextbox.cpp` | 524 vs 558; private float ABI needs actual dialogue interpreter |
+| `th18::GuiDialogue::SetTextboxWidth` | 0x00441900 | `src/GuiTextbox.cpp` | 254 vs 240; private ABI and lookup inlining |
+| `th18::ScoreSectionHeader::ComputeChecksum` | 0x00463250 | `src/ScoreFile.cpp` | 254 vs 254; 80 differing bytes, vectorized loop |
+
+Dialogue visibility and both score section initializers now replay exactly.
+The dialogue geometry candidates need the actual interpreter at 0x0043E550
+to establish its LTCG float argument convention; the ANM interpreter remains
+unresolved as well. The score initializer probes verify the actual name
+literals, spell difficulty table address, and card definition table bounds.
 
 Input repeat, prototype copying, and the life/bomb HUD counters are exact.
 The HUD counters naturally inline the actual SetInheritedPosition method

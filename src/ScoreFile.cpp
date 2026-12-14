@@ -27,4 +27,15 @@ void CharacterScores::Initialize()
     }
 }
 
+// 0x00463250: the checksum excludes the tag, version and checksum itself.
+unsigned int ScoreSectionHeader::ComputeChecksum(int sectionSize)
+{
+    unsigned int checksum = 0;
+    const unsigned char* bytes = reinterpret_cast<const unsigned char*>(this) + 8;
+    for (int i = 0; i < sectionSize - 8; ++i) {
+        checksum += bytes[i];
+    }
+    return checksum;
+}
+
 } // namespace th18

@@ -17,6 +17,7 @@ enum CriticalSectionId {
     kScreenshotLock = 6,
     kAnmAllocationLock = 9,
     kRngLock = 10,
+    kReplayRngLock = 10,
     kCriticalSectionCount = 14,
 };
 

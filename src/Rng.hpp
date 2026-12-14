@@ -11,6 +11,7 @@ struct Rng {
     unsigned int Next32(); // 0x00402740
 };
 
+extern Rng g_ReplayRng; // 0x004CF288
 extern Rng g_EffectsRng; // 0x004CF280
 
 } // namespace th18

@@ -386,3 +386,32 @@ the `t81r` magic (0x72383174) and version 6, and closes through 0x00402500.
   eight-byte scheduling frontier after branch order adjustment;
   linking FindVm inlines it. No whole-game runtime equivalence has
   been established.
+
+### Dialogue visibility and score initialization
+
+- GuiDialogue::Hide and Show (0x004412B0 / 0x004414C0) are both
+  exact at 514 bytes and 21 fields. The four player-face and four
+  enemy-face handles at +0x40/+0x50 are traversed in pairs; the eight
+  remaining handles are processed in the observed order, ending with
+  auxiliary text then textbox. Actual ANM hierarchy source is included
+  in the canonical graph. Textbox creation, width updates and callout
+  coordinates are candidates; the actual dialogue interpreter caller
+  at 0x0043E550 is required to recover the private XMM convention.
+- CharacterScores::Initialize (0x00463350) is exact, 800 bytes with
+  22 linkages. CR version 3 has size 0x130F0 and a 6-by-10 array of
+  0x20-byte score entries at +0x10. Spell records are 0xDC bytes,
+  with ids and difficulty at +0x9A0/+0x9A4 in the first record.
+  Direct two-dimensional member access, rather than a local reference,
+  reproduces the compiler's inner loop unrolling and string copies.
+  The default eight-dash string at 0x004B71C4 and 97-byte difficulty
+  table at 0x004B3F30 have been checked against the target.
+- ScoreStatus::Initialize (0x00463670) is exact, 340 bytes and 20
+  fields. ST version 6 has size 0x3D0; card flags start at +0xD0,
+  three 16-byte default card arrays at +0x150, and random filler
+  at +0x1D0. The card definition table at 0x004C53C4 contains 58
+  0x34-byte records; fallback is the initial flag at record index 56,
+  not 57. Checked the table end and fallback address explicitly.
+  The replay RNG is at 0x004CF288, using lock 10. The score section
+  checksum is a natural byte sum from offset 8; a pointer starting
+  after those eight bytes yields the same 254-byte extent, but 80
+  bytes still differ because of SIMD and register scheduling.

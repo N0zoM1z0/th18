@@ -1107,9 +1107,9 @@ address,span_end,state,confidence,evidence_id,notes
 0x004630B0,0x004630D8,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004630E0,0x0046317F,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00463180,0x004631EE,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00463250,0x0046334D,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00463250,0x0046334D,reviewed,high,score-file-00463250-2026-12-14,Complete 254-byte instruction extent and terminal return.
 0x00463350,0x0046366F,reviewed,high,canonical-score-character-init-2026-12-14,Complete 800-byte instruction extent and terminal return.
-0x00463670,0x004637C3,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00463670,0x004637C3,reviewed,high,score-file-00463670-2026-12-14,Complete 340-byte instruction extent and terminal return.
 0x004637D0,0x004639AC,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004639B0,0x00463B25,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00463B30,0x00463DCA,provisional,unknown,ghidra-12.1.3-initial-inventory,
