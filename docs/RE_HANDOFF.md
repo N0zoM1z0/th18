@@ -24,6 +24,8 @@ public at https://github.com/N0zoM1z0/th18 and registered in the Factory
 | `lock-leave` | `th18::LeaveCriticalSectionById` | 0x00404F60 | 44 | 4 DIR32 |
 | `anm-get-rotation` | `th18::AnmVm::GetRotation` | 0x004097D0 | 305 | 3 DIR32 |
 | `anm-inherited-position` | `th18::AnmVm::SetInheritedPosition` | 0x00406730 | 31 | 0 |
+| `anm-set-sprite` | `th18::AnmLoaded::SetSprite` | 0x00477B00 | 606 | 2 DIR32 |
+| `anm-vm-set-sprite` | `th18::AnmVm::SetSprite` | 0x00488FA0 | 37 | 1 DIR32, 1 REL32 |
 
 ## Resume
 
@@ -36,6 +38,8 @@ scripts/repo-python scripts/replay-exact-units.py --unit file-stream-close
 
 Run `scripts/repo-python scripts/verify-toolchain.py --check --execute` after
 any toolchain or Wine change.
+
+The VM sprite dispatcher is exact in its isolated canonical graph. Linking the actual loaded-sprite callee into the dispatcher graph currently inlines it (620 vs 37 bytes), so the composed graph is not exact.
 
 ## Source present, not exact
 
@@ -58,7 +62,6 @@ any toolchain or Wine change.
 | `th18::AnmVm::UpdateMotion` | 0x0047BCE0 | `src/AnmVm.cpp` | 492 vs 514; global-load CSE |
 | `th18::CalculateRotatedQuadCorners` | 0x0047ED50 | `src/AnmGeometry.cpp` | x87 sincos and SIMD/stack layout |
 | `th18::GameWindow::ConfigureDisplay` | 0x004734E0 | `src/Display.cpp` | 912 vs 937; branch scheduling and registers |
-| `th18::AnmLoaded::SetSprite` | 0x00477B00 | `src/AnmLoaded.cpp` | 606 vs 606, 51 bytes in matrix-copy scheduling |
 
 Reproduce a frontier:
 

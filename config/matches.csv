@@ -7,3 +7,5 @@ address,name,size,status,match_percent,unit,evidence
 0x00404F90,th18::EnterCriticalSectionById,44,exact,100.00,lock-enter,Canonical linked-PE unit: complete PDB contribution and all DIR32 fields.
 0x004097D0,th18::AnmVm::GetRotation,305,exact,100.00,anm-get-rotation,Complete 305-byte contribution with three float constant DIR32 fields.
 0x00406730,th18::AnmVm::SetInheritedPosition,31,exact,100.00,anm-inherited-position,Complete 31-byte contribution without linkages.
+0x00477B00,th18::AnmLoaded::SetSprite,606,exact,100.00,anm-set-sprite,Complete 606-byte canonical linked-PE PDB contribution and both DIR32 constant fields replay zero-difference.
+0x00488FA0,th18::AnmVm::SetSprite,37,exact,100.00,anm-vm-set-sprite,Complete 37-byte canonical linked-PE PDB contribution with one DIR32 and one REL32 anchor replay zero-difference; integrated callee graph inlines and is not exact.

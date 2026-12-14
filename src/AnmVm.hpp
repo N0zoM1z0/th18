@@ -45,7 +45,8 @@ struct AnmVmRenderFlags {
 struct AnmVm {
     unsigned char unknown000[0x18];
     int renderMode; // +0x18
-    unsigned char unknown01C[0x24 - 0x1C];
+    int anmSlot; // +0x1C
+    unsigned char unknown020[4];
     int spriteId; // +0x24
     unsigned char unknown028[0x30 - 0x28];
     Vec3 position; // +0x30
@@ -88,6 +89,7 @@ struct AnmVm {
     unsigned char unknown5FC[4];
     Vec3 combinedRotation; // +0x600
 
+    void SetSprite(int sprite); // 0x00488FA0
     void SetInheritedPosition(const Vec3* position); // 0x00406730
     void SetRenderMode(int mode); // 0x004066B0
     void StartAlphaInterpolation(int duration, int mode, unsigned char start, unsigned char end); // 0x00406630

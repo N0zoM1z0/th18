@@ -227,7 +227,12 @@ the `t81r` magic (0x72383174) and version 6, and closes through 0x00402500.
   final independent matrix-copy scheduling. TH16's named sprite fields
   suggested a layout, confirmed here by the TH18 stride (0x44), offsets,
   and all of the matching target operations. Do not infer unused fields
-  from the other game.
+  from the other game. The sixth variant resolves those 51 bytes by using
+  the pointer returned by D3DXMatrixIdentity for texture scaling. Both
+  the 606-byte loaded-sprite function and 37-byte VM sprite dispatcher
+  now replay exactly in their canonical graphs. The composed dispatcher
+  graph inlines the loaded-sprite function (620 bytes), so whole-program
+  inline decisions remain open.
 - `ConfigureDisplay` uses the observed 640x480 base, 1/1.5/2 scale,
   desktop modes 8/9, and 384x448 viewport reference. The source retains
   even the asymmetric width-constrained mode-8 arithmetic in the target.

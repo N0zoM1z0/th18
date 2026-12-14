@@ -20,11 +20,11 @@ int AnmLoaded::SetSprite(AnmVm* vm, int sprite)
     vm->spriteSize.x = source->spriteWidth;
     vm->spriteSize.y = source->spriteHeight;
     D3DXMatrixIdentity(&vm->spriteMatrix);
-    D3DXMatrixIdentity(&vm->textureMatrix);
+    D3DXMATRIX* texture = D3DXMatrixIdentity(&vm->textureMatrix);
     vm->spriteMatrix._11 = vm->spriteSize.x / 256.0f;
     vm->spriteMatrix._22 = vm->spriteSize.y / 256.0f;
-    vm->textureMatrix._11 = vm->spriteSize.x / source->bitmapWidth * source->pixelScaleX;
-    vm->textureMatrix._22 = vm->spriteSize.y / source->bitmapHeight * source->pixelScaleY;
+    texture->_11 = vm->spriteSize.x / source->bitmapWidth * source->pixelScaleX;
+    texture->_22 = vm->spriteSize.y / source->bitmapHeight * source->pixelScaleY;
     vm->worldMatrix = vm->spriteMatrix;
     return 0;
 }

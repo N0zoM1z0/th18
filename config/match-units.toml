@@ -151,3 +151,37 @@ target_address = 0x00406730
 size = 31
 linkages = [
 ]
+
+[units.anm-set-sprite]
+artifact_kind = "linked-pe"
+source = "src/AnmLoaded.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?SetSprite@AnmLoaded@th18@@QAEHPAUAnmVm@2@H@Z"
+output_dir = "build/match/anm-set-sprite"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::AnmLoaded::SetSprite"]
+symbol = "?SetSprite@AnmLoaded@th18@@QAEHPAUAnmVm@2@H@Z"
+target_address = 0x00477B00
+size = 606
+linkages = [
+  { offset = 0x9E, type = "DIR32", symbol = "__real@3b800000", target = 0x004B9088 },
+  { offset = 0xCF, type = "DIR32", symbol = "__real@3b800000", target = 0x004B9088 },
+]
+
+[units.anm-vm-set-sprite]
+artifact_kind = "linked-pe"
+source = "src/AnmVmSprite.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?SetSprite@AnmVm@th18@@QAEXH@Z"
+output_dir = "build/match/anm-vm-set-sprite"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::AnmVm::SetSprite"]
+symbol = "?SetSprite@AnmVm@th18@@QAEXH@Z"
+target_address = 0x00488FA0
+size = 37
+linkages = [
+  { offset = 0x7, type = "DIR32", symbol = "?g_AnmManager@th18@@3PAUAnmManager@1@A", target = 0x0051F65C },
+  { offset = 0x1D, type = "REL32", symbol = "?SetSprite@AnmLoaded@th18@@QAEHPAUAnmVm@2@H@Z", target = 0x00477B00 },
+]
