@@ -1343,7 +1343,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004860C0,0x00486134,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00486140,0x00486387,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00486390,0x00486555,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00486560,0x004865A3,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00486560,0x004865A3,reviewed,high,anm-texture-handle-0x00486560-2026-12-14,Complete 68-byte inventory extent through native return.
 0x004865B0,0x004867D1,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004867E0,0x0048687C,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00486880,0x00486912,provisional,unknown,ghidra-12.1.3-initial-inventory,
@@ -1373,7 +1373,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00488D50,0x00488D9A,reviewed,high,anm-handles-00488D50-2026-12-14,Complete 75-byte instruction extent and terminal return.
 0x00488DA0,0x00488E22,reviewed,high,r9-00488DA0-2026-12-14,Complete 131-byte instruction extent and return.
 0x00488E30,0x00488E47,reviewed,high,anm-handles-00488E30-2026-12-14,Complete 24-byte instruction extent and terminal return.
-0x00488E50,0x00488E60,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00488E50,0x00488E60,reviewed,high,anm-texture-handle-0x00488E50-2026-12-14,Complete 17-byte inventory extent through native return.
 0x00488E70,0x00488EA0,reviewed,high,canonical-anm-id-enable-2026-12-14,Complete 49-byte linked contribution and three resolved fields in actual FindVm and recursive hierarchy source graph.
 0x00488EB0,0x00488EE0,reviewed,high,canonical-anm-id-disable-2026-12-14,Complete 49-byte linked contribution and three resolved fields in actual FindVm and recursive hierarchy source graph.
 0x00488EF0,0x00488F11,reviewed,high,anm-handles-00488EF0-2026-12-14,Complete 34-byte instruction extent and terminal return.
@@ -1381,8 +1381,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x00488F50,0x00488F61,reviewed,high,anm-handles-00488F50-2026-12-14,Complete 18-byte instruction extent and terminal return.
 0x00488F70,0x00488F9F,reviewed,high,anm-handles-00488F70-2026-12-14,Complete 48-byte instruction extent and terminal return.
 0x00488FA0,0x00488FC4,reviewed,high,canonical-anm-vm-set-sprite-2026-12-14,Dense decode 37/37; complete return and canonical contribution reviewed.
-0x00488FD0,0x0048902B,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00489030,0x004890A4,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00488FD0,0x0048902B,reviewed,high,anm-texture-handle-0x00488FD0-2026-12-14,Complete 92-byte inventory extent through native return.
+0x00489030,0x004890A4,reviewed,high,anm-texture-handle-0x00489030-2026-12-14,Complete 117-byte inventory extent through native return.
 0x004890B0,0x0048913D,reviewed,high,anm-handles-004890B0-2026-12-14,Complete 142-byte instruction extent and terminal return.
 0x00489140,0x00489221,reviewed,high,anm-script-entry-0x00489140-2026-12-14,Complete 226-byte instruction extent through all return paths.
 0x00489230,0x004892D9,reviewed,high,dialogue-00489230-2026-12-14,Complete 170-byte instruction extent and terminal return or tail call.

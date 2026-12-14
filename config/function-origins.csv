@@ -1343,7 +1343,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004860C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00486140,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00486390,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00486560,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00486560,authored_game,AnmManager,authored,high,anm-texture-handle-0x00486560-2026-12-14
 0x004865B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004867E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00486880,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -1373,7 +1373,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00488D50,authored_game,AnmManager,authored,high,anm-handles-00488D50-2026-12-14
 0x00488DA0,authored_game,AnmManager,authored,high,r9-00488DA0-2026-12-14
 0x00488E30,authored_game,AnmManager,authored,high,anm-handles-00488E30-2026-12-14
-0x00488E50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00488E50,authored_game,AnmManager,authored,high,anm-texture-handle-0x00488E50-2026-12-14
 0x00488E70,authored_game,AnmManager,authored,high,canonical-anm-id-enable-2026-12-14
 0x00488EB0,authored_game,AnmManager,authored,high,canonical-anm-id-disable-2026-12-14
 0x00488EF0,authored_game,AnmManager,authored,high,anm-handles-00488EF0-2026-12-14
@@ -1381,8 +1381,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00488F50,authored_game,AnmManager,authored,high,anm-handles-00488F50-2026-12-14
 0x00488F70,authored_game,AnmManager,authored,high,anm-handles-00488F70-2026-12-14
 0x00488FA0,authored_game,AnmVm,authored,high,canonical-anm-vm-set-sprite-2026-12-14
-0x00488FD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00489030,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00488FD0,authored_game,AnmManager,authored,high,anm-texture-handle-0x00488FD0-2026-12-14
+0x00489030,authored_game,AnmManager,authored,high,anm-texture-handle-0x00489030-2026-12-14
 0x004890B0,authored_game,AnmManager,authored,high,anm-handles-004890B0-2026-12-14
 0x00489140,authored_game,AnmManager,authored,high,anm-script-entry-0x00489140-2026-12-14
 0x00489230,authored_game,AnmManager,authored,high,dialogue-00489230-2026-12-14

@@ -9,7 +9,12 @@ namespace th18 {
 
 struct AnmTexture {
     IDirect3DTexture9* texture; // +0x00
-    unsigned char unknown04[0x14];
+    void* fileData; // +0x04
+    unsigned int fileSize; // +0x08
+    int bytesPerPixel; // +0x0C
+    void* entry; // +0x10
+    unsigned int flags; // +0x14
+    void Clear(); // 0x00489030
 };
 
 struct AnmPoolEntry;
@@ -35,6 +40,8 @@ struct AnmId {
     AnmId() : value(0) {}
     explicit AnmId(unsigned int id) : value(id) {}
     AnmId FindChildId(int script, int unused); // 0x00489140
+    void Interrupt(int interrupt); // 0x00488E50
+    void ReplaceScript(int script); // 0x00488FD0
     void SetColor(D3DCOLOR color); // 0x004892F0
     AnmVm* FindChild(int script, int occurrence); // 0x00489230
     AnmVm* Resolve(); // 0x00488E30
@@ -167,6 +174,7 @@ struct AnmManager {
     void DrawTextCentered(AnmVm* vm, D3DCOLOR color, D3DCOLOR shadow, int fontId,
                           int spacing, const char* format, ...); // 0x004873F0
 
+    int CreateRenderTargetTexture(AnmTexture* texture, int width, int height); // 0x00486560
     int DrawVm(AnmVm* vm); // 0x00481210
     // Native draw owners; private LTCG floating argument conventions
     // are still under investigation.

@@ -154,3 +154,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004547E0,th18::Supervisor::EnableZWrite,55,exact,100.00,supervisor-zwrite-enable,Complete canonical contribution and two linkages; two scoped cold replays passed.
 0x00454820,th18::Supervisor::DisableZWrite,55,exact,100.00,supervisor-zwrite-disable,Complete canonical contribution and two linkages; two scoped cold replays passed.
 0x004548E0,th18::SetAnmCameraTransforms,106,exact,100.00,anm-camera-transforms,Complete 106-byte canonical contribution and five linkages; two scoped strict cold replays passed.
+0x00489030,th18::AnmTexture::Clear,117,exact,100.00,anm-texture-clear,Complete canonical contribution and all linkages; two scoped cold replays passed.
+0x00488E50,th18::AnmId::Interrupt,17,exact,100.00,anm-id-interrupt,Complete canonical contribution and all linkages; two scoped cold replays passed.
+0x00488FD0,th18::AnmId::ReplaceScript,92,exact,100.00,anm-replace-script,Complete canonical contribution and all linkages; two scoped cold replays passed.
+0x00486560,th18::AnmManager::CreateRenderTargetTexture,68,exact,100.00,anm-render-target,Complete canonical contribution and all linkages; two scoped cold replays passed.

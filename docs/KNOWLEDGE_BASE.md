@@ -1293,3 +1293,22 @@ non-exact source owners. The eight existing exact units directly
 including Supervisor.hpp all passed scoped replay with the typed
 camera array. World-strip aggregate/result/UV assignment variants
 did not improve the existing 57-byte discrepancy and were discarded.
+
+### ANM texture and handle operations
+
+AnmTexture::Clear (0x00489030, 117 bytes) clears the level-zero
+surface through LockRect and memset(Pitch*Height), then unlocks
+and releases. The texture record has size 0x18, with COM texture
++0, input data +4, input size +8, bytes per pixel +0xC, entry
+pointer +0x10 and flags +0x14. CreateRenderTargetTexture
+(0x00486560, 68 bytes) sets flag bit zero, creates an A8R8G8B8
+default-pool render target and stores bytes per pixel based on
+the Supervisor back-buffer format. Both match.
+
+AnmId::ReplaceScript (0x00488FD0, 92 bytes) resolves the current
+VM, hides it and sets its instruction offset to -1, creates the
+new script in the same file and replaces the handle. The original
+also writes the old VM's two ANM slot fields after creation.
+AnmId::Interrupt (0x00488E50, 17 bytes) is a direct forwarding
+member. All four owners passed two strict scoped cold replays,
+with three existing render/camera/sprite owners also replayed.
