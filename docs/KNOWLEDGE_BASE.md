@@ -1370,3 +1370,26 @@ entry's variable offset table starts at +0x40, followed by
 20-byte sprite records and 8-byte script offset records. The
 resource-lifetime and incremental-load owners match; the full
 resource loader and runtime behavior remain to be verified.
+
+### ANM deferred tree release and frame traversal
+
+QueueVmRelease at 0x00488110 matches 265 bytes, including the local
+recursive call. It recursively collects children before the current
+VM, guards against duplicate insertion using state 0x100, and
+detaches the VM from its parent list. Use a real pointer to the
+parentNode subobject for unlinking, then clear next before previous.
+Direct member accesses caused 21 differing bytes; the subobject
+pointer reduced the difference to two, and the native clear order
+resolved those. Both scoped strict replays passed.
+
+The two tick owners at 0x00487ED0 and 0x00487FE0 clear the draw-link
+fields of 37 world scratch VMs and nine overlay scratch VMs,
+respectively, beginning at manager+0x3960E84 and +0x396EE40.
+They process the corresponding live list and defer actual release
+until traversal completes. The overlay tick resets manager+0xE0,
+the draw count. Candidates are 247/267 and 311/301 bytes.
+DrawLayer (0x00488260) has a 236/238-byte candidate (57 masked
+differences), with world layers 37..45 translated down by 13 and
+overlay layers 24..32 translated up by 13; other overlay layers
+outside 37..45 use 39. All are natural source, not exact yet.
+Six selected VM/resource owners passed scoped regression.

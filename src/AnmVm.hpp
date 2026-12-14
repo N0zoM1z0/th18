@@ -151,7 +151,7 @@ struct AnmVm {
     AnmVmNode childList; // +0x594
     AnmVmNode deleteNode; // +0x5A4
     void* unknown5B4;
-    unsigned char unknown5B8[4];
+    void* unknown5B8;
     AnmVm* transformParent; // +0x5BC
     AnmVm* parent; // +0x5C0
     float timeSlowdown; // +0x5C4

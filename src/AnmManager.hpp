@@ -127,7 +127,7 @@ struct AnmManager {
     int spriteDrawCalls; // +0xCC
     Vec2 drawOffset; // +0xD0
     Vec2 viewportOffset; // +0xD8
-    unsigned char unknown00000E0[4];
+    int drawnVmCount; // +0xE0
     AnmVm fallbackVm; // +0xE4, used when an animation handle cannot be resolved
     AnmVmNode* dynamicList; // +0x6F0
     AnmVmNode* dynamicListTail; // +0x6F4
@@ -162,12 +162,17 @@ struct AnmManager {
     unsigned char otherVertexBuffer[0x140000]; // +0x3820E7C, stride not yet established
     void* otherVertices; // +0x3960E7C
     void* otherBatchVertices; // +0x3960E80
-    unsigned char unknown3960E84[0x39724AC - 0x3960E84];
+    AnmVm worldScratch[37]; // +0x3960E84
+    AnmVm overlayScratch[9]; // +0x396EE40
     unsigned int lastDiscriminator; // +0x39724AC
     AnmVm::Color tint; // +0x39724B0
     int tintEnabled; // +0x39724B4
 
     AnmVm* FindVm(unsigned int id); // 0x00488B40
+    void QueueVmRelease(AnmVm* vm, AnmVmNode* releaseList); // 0x00488110
+    int TickWorld(); // 0x00487ED0
+    int TickOverlay(); // 0x00487FE0
+    int DrawLayer(int layer); // 0x00488260
     int ReleaseVm(AnmVm* vm); // 0x004885D0
     void DeleteFileVms(AnmLoaded* file); // 0x00488DA0
     void DeleteVm(AnmVm* vm); // 0x00488D50
@@ -178,6 +183,8 @@ struct AnmManager {
     void DrawTextCentered(AnmVm* vm, D3DCOLOR color, D3DCOLOR shadow, int fontId,
                           int spacing, const char* format, ...); // 0x004873F0
 
+    AnmLoaded* PreloadFile(int slot, const char* path); // 0x004867E0
+    AnmLoaded* LoadFile(int slot, const char* path); // 0x00486880
     AnmLoaded* AdvanceFileLoad(AnmLoaded* file); // 0x00486920
     int LoadFileEntry(AnmLoaded* file, int entryIndex, int spriteBase, int scriptBase, AnmFileEntry* entry); // 0x00486BC0
     void UnloadFile(int slot); // 0x00486FC0
@@ -220,6 +227,8 @@ struct AnmManager {
     void FlushSprites(); // 0x0047E730
 };
 
+static_assert(offsetof(AnmManager, worldScratch) == 0x3960E84, "World scratch VMs");
+static_assert(offsetof(AnmManager, overlayScratch) == 0x396EE40, "Overlay scratch VMs");
 static_assert(offsetof(AnmManager, worldQuad) == 0x3120E1C, "World quad vertices");
 static_assert(offsetof(AnmManager, preparedWorld) == 0x31207B0, "Prepared world matrix");
 static_assert(offsetof(AnmManager, boundSprite) == 0x3120E14, "Cached sprite");

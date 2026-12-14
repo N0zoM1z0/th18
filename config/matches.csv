@@ -160,3 +160,4 @@ address,name,size,status,match_percent,unit,evidence
 0x00486560,th18::AnmManager::CreateRenderTargetTexture,68,exact,100.00,anm-render-target,Complete canonical contribution and all linkages; two scoped cold replays passed.
 0x00486FC0,th18::AnmManager::UnloadFile,373,exact,100.00,anm-unload-file,Complete 373-byte canonical contribution and ten linkages; two strict scoped cold replays passed.
 0x00486920,th18::AnmManager::AdvanceFileLoad,666,exact,100.00,anm-advance-file-load,"Complete 666-byte canonical contribution and five linkages with actual loader, VM reset, interpreter and frame timer support; two scoped strict cold replays passed."
+0x00488110,th18::AnmManager::QueueVmRelease,265,exact,100.00,anm-queue-release,Complete recursive owner including its local call; two scoped strict cold replays passed.

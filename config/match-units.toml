@@ -3379,3 +3379,18 @@ linkages = [
   { offset = 0x10D, type = "REL32", symbol = "?Reset@AnmVm@th18@@QAEXXZ", target = 0x0041B430 },
   { offset = 0x266, type = "REL32", symbol = "?RunScript@AnmVm@th18@@QAEHXZ", target = 0x00478580 },
 ]
+
+[units.anm-queue-release]
+artifact_kind = "linked-pe"
+source = "src/AnmQueueRelease.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?QueueVmRelease@AnmManager@th18@@QAEXPAUAnmVm@2@PAUAnmVmNode@2@@Z"
+output_dir = "build/match/anm-queue-release"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::AnmManager::QueueVmRelease"]
+symbol = "?QueueVmRelease@AnmManager@th18@@QAEXPAUAnmVm@2@PAUAnmVmNode@2@@Z"
+target_address = 0x00488110
+size = 265
+linkages = [
+]
