@@ -1359,24 +1359,24 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00488770,383,0x004888EE,FUN_00488770,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004888F0,329,0x00488A38,FUN_004888f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00488A40,246,0x00488B35,FUN_00488a40,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00488B40,149,0x00488BD4,FUN_00488b40,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00488BE0,113,0x00488C50,FUN_00488be0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00488B40,149,0x00488BD4,FUN_00488b40,th18::AnmManager::FindVm,AnmManager,unclassified,0.00,__thiscall / RET 4,AnmVm* (unsigned int),false,src/AnmHandles.cpp,Validates the handle against fixed pool or dynamic lists.,authored,132-byte candidate; allocation of EAX/EDX and branch layout differ.
+0x00488BE0,113,0x00488C50,FUN_00488be0,th18::InterruptAnm,AnmManager,exact,100.00,__stdcall / RET 8,"void (unsigned int, int)",false,src/AnmHandleDispatch.cpp,Dispatches registered callbacks and interrupts the VM and direct children.,authored,Complete 113-byte owner with four link-resolved fields. Callback ABI is observed in the target.
 0x00488C60,134,0x00488CE5,FUN_00488c60,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00488CF0,90,0x00488D49,FUN_00488cf0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00488D50,75,0x00488D9A,FUN_00488d50,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00488CF0,90,0x00488D49,FUN_00488cf0,th18::DeleteAnm,AnmManager,unclassified,0.00,__stdcall / RET 4,void (unsigned int),false,src/AnmHandleDispatch.cpp,Resolves a VM and marks its tree for deletion.,authored,89-byte candidate; register allocation differs.
+0x00488D50,75,0x00488D9A,FUN_00488d50,th18::AnmManager::DeleteVm,AnmManager,exact,100.00,__thiscall / RET 4,void (AnmVm*),false,src/AnmHandles.cpp,Marks a nonprotected VM and descendants pending deletion.,authored,Complete 75-byte owner with fixed internal recursive destination.
 0x00488DA0,131,0x00488E22,FUN_00488da0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00488E30,24,0x00488E47,FUN_00488e30,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00488E30,24,0x00488E47,FUN_00488e30,th18::AnmId::Resolve,AnmManager,exact,100.00,__thiscall / RET,AnmVm* (),false,src/AnmHandleDispatch.cpp,Resolves the handle or clears the stale value.,authored,Complete 24-byte linked owner with manager and FindVm bindings.
 0x00488E50,17,0x00488E60,FUN_00488e50,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00488E70,49,0x00488EA0,FUN_00488e70,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00488EB0,49,0x00488EE0,FUN_00488eb0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00488EF0,34,0x00488F11,FUN_00488ef0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00488F20,34,0x00488F41,FUN_00488f20,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00488F50,18,0x00488F61,FUN_00488f50,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00488F70,48,0x00488F9F,FUN_00488f70,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00488E70,49,0x00488EA0,FUN_00488e70,th18::AnmId::EnableHierarchy,AnmManager,unclassified,0.00,__thiscall / RET,void (),false,src/AnmHandleDispatch.cpp,Resolves a handle and enables its hierarchy.,authored,25-byte isolated candidate; target inlines the root operation.
+0x00488EB0,49,0x00488EE0,FUN_00488eb0,th18::AnmId::DisableHierarchy,AnmManager,unclassified,0.00,__thiscall / RET,void (),false,src/AnmHandleDispatch.cpp,Resolves a handle and disables its hierarchy.,authored,25-byte isolated candidate; target inlines the root operation.
+0x00488EF0,34,0x00488F11,FUN_00488ef0,th18::AnmVm::EnableHierarchy,AnmManager,exact,100.00,__thiscall / RET,void (),false,src/AnmHandles.cpp,Recursively enables the VM hierarchy flag.,authored,Complete 34-byte owner with fixed internal recursive destination.
+0x00488F20,34,0x00488F41,FUN_00488f20,th18::AnmVm::DisableHierarchy,AnmManager,exact,100.00,__thiscall / RET,void (),false,src/AnmHandles.cpp,Recursively clears the VM hierarchy flag.,authored,Complete 34-byte owner with fixed internal recursive destination.
+0x00488F50,18,0x00488F61,FUN_00488f50,th18::AnmId::Delete,AnmManager,unclassified,0.00,__thiscall / RET,void (),false,src/AnmHandleDispatch.cpp,Deletes through a handle and clears it.,authored,101-byte candidate; DeleteAnm inlined.
+0x00488F70,48,0x00488F9F,FUN_00488f70,th18::AnmId::SetInheritedPosition,AnmManager,exact,100.00,__thiscall / RET 4,void (const Vec3*),false,src/AnmHandleDispatch.cpp,Copies position through a valid VM handle.,authored,Complete 48-byte linked owner with manager and FindVm bindings.
 0x00488FA0,37,0x00488FC4,FUN_00488fa0,th18::AnmVm::SetSprite,AnmVm,exact,100.00,__thiscall / RET 4,void (int),false,src/AnmVmSprite.cpp,Dispatches sprite selection through the VM ANM slot if the loaded file exists.,authored,Complete 37-byte canonical linked-PE PDB contribution with one DIR32 and one REL32 anchor replay zero-difference; integrated callee graph inlines and is not exact.
 0x00488FD0,92,0x0048902B,FUN_00488fd0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00489030,117,0x004890A4,FUN_00489030,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x004890B0,142,0x0048913D,FUN_004890b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x004890B0,142,0x0048913D,FUN_004890b0,th18::AnmVm::FindChild,AnmManager,unclassified,0.00,__thiscall / RET 8,"AnmVm* (int, int)",false,src/AnmHandles.cpp,Recursively searches child scripts with occurrence selection and sentinel handling.,authored,136-byte candidate; register allocation differs.
 0x00489140,226,0x00489221,FUN_00489140,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00489230,170,0x004892D9,FUN_00489230,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004892E0,13,0x004892EC,FUN_004892e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

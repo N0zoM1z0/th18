@@ -8,9 +8,17 @@
 
 namespace th18 {
 
+struct AnmVm;
+struct AnmVmNode {
+    AnmVm* vm;
+    AnmVmNode* next;
+    AnmVmNode* previous;
+    AnmVmNode* unknown0C;
+};
+
 struct AnmVmAnchorFlags {
     unsigned int visible : 1;
-    unsigned int unknown1 : 1;
+    unsigned int hierarchyEnabled : 1;
     unsigned int rotationDirty : 1;
     unsigned int scaleDirty : 1;
     unsigned int uvScaleDirty : 1;
@@ -23,7 +31,10 @@ struct AnmVmAnchorFlags {
 };
 
 struct AnmVmRenderFlags {
-    unsigned int unknown0 : 14;
+    unsigned int unknown0 : 7;
+    unsigned int pendingDeletion : 1;
+    unsigned int unknown8Flag : 1;
+    unsigned int unknown9 : 5;
     unsigned int textNoOutline : 1;
     unsigned int unknown15 : 3;
     unsigned int ignoreParentScale : 1;
@@ -31,7 +42,9 @@ struct AnmVmRenderFlags {
     unsigned int coordinateMode : 2;
     unsigned int resolutionMode : 3;
     unsigned int rotateWithParent : 1;
-    unsigned int unknown26 : 6;
+    unsigned int unknown26 : 2;
+    unsigned int preventDeletion : 1;
+    unsigned int unknown29 : 3;
 };
 
 // Only the members used by quad geometry and position composition are mapped.
@@ -70,7 +83,10 @@ struct AnmVm {
     D3DXMATRIX spriteMatrix; // +0x3D4
     D3DXMATRIX worldMatrix; // +0x414
     D3DXMATRIX textureMatrix; // +0x454
-    unsigned char unknown494[0x4E4 - 0x494];
+    int interrupt; // +0x494
+    unsigned char unknown498[0x4A0 - 0x498];
+    short scriptId; // +0x4A0
+    unsigned char unknown4A2[0x4E4 - 0x4A2];
     Vec3 positionOffset; // +0x4E4
     unsigned char unknown4F0[0x524 - 0x4F0];
     struct Color {
@@ -80,14 +96,23 @@ struct AnmVm {
     unsigned char unknown52C[8];
     AnmVmAnchorFlags anchorFlags; // +0x534
     AnmVmRenderFlags renderFlags; // +0x538
-    unsigned char unknown53C[0x5BC - 0x53C];
+    unsigned char unknown53C[8];
+    unsigned int id; // +0x544
+    unsigned char unknown548[0x594 - 0x548];
+    AnmVmNode childList; // +0x594
+    unsigned char unknown5A4[0x5BC - 0x5A4];
     AnmVm* transformParent; // +0x5BC
     AnmVm* parent; // +0x5C0
-    unsigned char unknown5C4[0x5F0 - 0x5C4];
+    unsigned char unknown5C4[0x5E0 - 0x5C4];
+    int interruptCallback; // +0x5E0
+    unsigned char unknown5E4[0x5F0 - 0x5E4];
     Vec3 inheritedPosition; // +0x5F0
     unsigned char unknown5FC[4];
     Vec3 combinedRotation; // +0x600
 
+    void EnableHierarchy(); // 0x00488EF0
+    void DisableHierarchy(); // 0x00488F20
+    AnmVm* FindChild(int script, int occurrence); // 0x004890B0
     void SetSprite(int sprite); // 0x00488FA0
     void SetInheritedPosition(const Vec3* position); // 0x00406730
     void SetRenderMode(int mode); // 0x004066B0
@@ -100,6 +125,9 @@ struct AnmVm {
     Vec3* TransformPosition(Vec3* result); // 0x004063D0
 };
 
+static_assert(sizeof(AnmVm) == 0x60C, "ANM VM extent");
+static_assert(offsetof(AnmVm, id) == 0x544, "ANM VM id");
+static_assert(offsetof(AnmVm, childList) == 0x594, "ANM child list");
 static_assert(offsetof(AnmVm, anchorFlags) == 0x534, "ANM anchor flags offset");
 static_assert(offsetof(AnmVm, renderFlags) == 0x538, "ANM render flags offset");
 static_assert(offsetof(AnmVm, rotation) + offsetof(Vec3, z) == 0x44, "ANM Z rotation offset");

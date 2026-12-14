@@ -3,6 +3,7 @@
 #pragma once
 
 #include <d3d9.h>
+#include "AnmVm.hpp"
 
 namespace th18 {
 
@@ -11,7 +12,26 @@ struct AnmTexture {
     unsigned char unknown04[0x14];
 };
 
-struct AnmVm;
+struct AnmPoolEntry {
+    AnmVm vm;
+    unsigned char unknown60C[0x10];
+    bool alive;
+    unsigned char unknown61D[3];
+    int poolIndex;
+};
+static_assert(sizeof(AnmPoolEntry) == 0x624, "ANM pool stride");
+static_assert(offsetof(AnmPoolEntry, alive) == 0x61C, "ANM pool alive offset");
+
+struct AnmId {
+    unsigned int value;
+    AnmVm* Resolve(); // 0x00488E30
+    void EnableHierarchy(); // 0x00488E70
+    void DisableHierarchy(); // 0x00488EB0
+    void Delete(); // 0x00488F50
+    void SetInheritedPosition(const Vec3* position); // 0x00488F70
+};
+
+typedef void (__fastcall *AnmInterruptCallback)(AnmVm*, int);
 
 struct AnmLoadedSprite {
     unsigned char unknown00[8];
@@ -54,7 +74,13 @@ struct AnmManager {
     AnmSurfaceCopy surfaceCopies[4]; // +0x20
     unsigned char unknown00000C0[0xCC - 0xC0];
     int spriteDrawCalls; // +0xCC
-    unsigned char unknown00000D0[0x312072C - 0xD0];
+    unsigned char unknown00000D0[0x6F0 - 0xD0];
+    AnmVmNode* dynamicList; // +0x6F0
+    unsigned char unknown6F4[4];
+    AnmVmNode* secondaryDynamicList; // +0x6F8
+    unsigned char unknown6FC[4];
+    AnmPoolEntry pool[0x8000]; // +0x700, slot 0x7FFF denotes dynamic allocation
+    unsigned char unknown3120700[0x2C];
     AnmLoaded* loaded[1]; // +0x312072C, length unknown
     unsigned char unknown3120730[0x3120E0F - 0x3120730];
     unsigned char textureStageMode; // +0x3120E0F
@@ -68,6 +94,8 @@ struct AnmManager {
     void* otherVertices; // +0x3960E7C
     void* otherBatchVertices; // +0x3960E80
 
+    AnmVm* FindVm(unsigned int id); // 0x00488B40
+    void DeleteVm(AnmVm* vm); // 0x00488D50
     void DrawFormattedText(AnmVm* vm, D3DCOLOR color, D3DCOLOR shadow, int fontId,
                   int x, int spacing, const char* format, ...); // 0x00487140
     void DrawTextRight(AnmVm* vm, D3DCOLOR color, D3DCOLOR shadow, int fontId,
@@ -79,6 +107,12 @@ struct AnmManager {
     void FlushSprites(); // 0x0047E730
 };
 
+static_assert(offsetof(AnmManager, pool) == 0x700, "ANM pool offset");
+static_assert(offsetof(AnmManager, loaded) == 0x312072C, "ANM loaded files offset");
+
+void __stdcall DeleteAnm(unsigned int id); // 0x00488CF0
+void __stdcall InterruptAnm(unsigned int id, int interrupt); // 0x00488BE0
+extern AnmInterruptCallback g_AnmInterruptCallbacks[]; // 0x004B4308
 void ResetSpriteBatches(); // 0x0047E6E0
 
 extern AnmManager* g_AnmManager; // 0x0051F65C
