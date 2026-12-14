@@ -483,11 +483,11 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00418C70,97,0x00418CD0,FUN_00418c70,th18::SaveAbilityCardIds,AbilityCards,unclassified,0.00,__stdcall / RET 8,"int (int*, int)",false,src/AbilityCards.cpp,"Saves up to 255 card ids and a sentinel, returning the selected id.",authored,92-byte candidate after restoring the single-loop structure; stack and return scheduling differ.
 0x00418CE0,116,0x00418D53,FUN_00418ce0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00418D60,4,0x00418D63,FUN_00418d60,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00418D70,97,0x00418DD0,FUN_00418d70,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00418D70,97,0x00418DD0,FUN_00418d70,th18::TrophyNotice::SetState,Trophy,exact,100.00,__thiscall / RET 4,void (int),false,src/TrophyQueue.cpp,"Changes the notification state, saves the previous state and resets its frame timer.",authored,Complete 97-byte owner using the real timer reset semantics.
 0x00418DE0,684,0x0041908B,FUN_00418de0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00419090,214,0x00419165,FUN_00419090,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00419090,214,0x00419165,FUN_00419090,th18::TrophyNotice::Destroy,Trophy,exact,100.00,__thiscall / RET 4,TrophyNotice* (int),false,src/TrophyDestroy.cpp,"Unregisters tick/draw callbacks under lock, marks file VMs for deletion and releases the notice.",authored,Complete 214-byte owner and 24 resolved fields. Return value reflects the original deletion convention and must not be dereferenced.
 0x00419170,463,0x0041933E,FUN_00419170,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00419360,40,0x00419387,FUN_00419360,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00419360,40,0x00419387,FUN_00419360,th18::TrophyQueue::Pop,Trophy,exact,100.00,__thiscall / RET,unsigned int (),false,src/TrophyQueue.cpp,Pops the first pending notification and shifts the remaining 127 entries.,authored,"Complete 40-byte owner, natural forward array shift compiled to rep movsd."
 0x00419390,768,0x0041968F,FUN_00419390,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00419690,536,0x004198A7,FUN_00419690,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004198B0,131,0x00419932,FUN_004198b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

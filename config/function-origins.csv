@@ -483,11 +483,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00418C70,authored_game,AbilityCards,authored,high,r9-00418C70-2026-12-14
 0x00418CE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00418D60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00418D70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00418D70,authored_game,Trophy,authored,high,r9-00418D70-2026-12-14
 0x00418DE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00419090,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00419090,authored_game,Trophy,authored,high,r9-00419090-2026-12-14
 0x00419170,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00419360,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00419360,authored_game,Trophy,authored,high,r9-00419360-2026-12-14
 0x00419390,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00419690,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004198B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

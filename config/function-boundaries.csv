@@ -483,11 +483,11 @@ address,span_end,state,confidence,evidence_id,notes
 0x00418C70,0x00418CD0,reviewed,high,r9-00418C70-2026-12-14,Complete 97-byte instruction extent and return.
 0x00418CE0,0x00418D53,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00418D60,0x00418D63,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00418D70,0x00418DD0,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00418D70,0x00418DD0,reviewed,high,r9-00418D70-2026-12-14,Complete 97-byte instruction extent and return.
 0x00418DE0,0x0041908B,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00419090,0x00419165,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00419090,0x00419165,reviewed,high,r9-00419090-2026-12-14,Complete 214-byte instruction extent and return.
 0x00419170,0x0041933E,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00419360,0x00419387,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00419360,0x00419387,reviewed,high,r9-00419360-2026-12-14,Complete 40-byte instruction extent and return.
 0x00419390,0x0041968F,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00419690,0x004198A7,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004198B0,0x00419932,provisional,unknown,ghidra-12.1.3-initial-inventory,
