@@ -6,7 +6,8 @@ namespace th18 {
 int AnmManager::TickWorld()
 {
     EnterLock(kAnmAllocationLock);
-    AnmVmNode releaseList = {};
+    AnmVmNode releaseList;
+    releaseList.Init(NULL);
     for (int i = 0; i < 37; ++i) {
         worldScratch[i].unknown5B4 = NULL;
     }
@@ -37,7 +38,8 @@ int AnmManager::TickOverlay()
         overlayScratch[i].unknown5B4 = NULL;
     }
     drawnVmCount = 0;
-    AnmVmNode releaseList = {};
+    AnmVmNode releaseList;
+    releaseList.Init(NULL);
     for (AnmVmNode* node = secondaryDynamicList; node != NULL;) {
         AnmVmNode* next = node->next;
         AnmVm* vm = node->vm;

@@ -1393,3 +1393,13 @@ differences), with world layers 37..45 translated down by 13 and
 overlay layers 24..32 translated up by 13; other overlay layers
 outside 37..45 use 39. All are natural source, not exact yet.
 Six selected VM/resource owners passed scoped regression.
+
+TickOverlay now matches all 301 bytes and 11 fields, including the
+actual recursive queue, interpreter and release owners. Initializing
+the stack sentinel via AnmVmNode::Init(NULL), rather than an aggregate
+zero initializer, reproduces the eight-byte aligned frame, traversal
+registers and unaligned node store. TickWorld shares the natural
+node initialization, but is still 237/267 bytes: its native GS frame
+contains additional unexplained locals. No synthetic stack allocation
+was added. The related four units passed regression and the new owner
+passed a second scoped cold replay.
