@@ -1608,3 +1608,24 @@ The implicit pool constructor shares this build graph and still
 matches. This establishes the constructor's code contribution,
 not independent matches for its EH funclets or complete runtime
 closure.
+
+### Actual registered layer and lifetime entries
+
+The exact manager constructor's 33 ordinary DrawAnmLayer
+instantiations correspond to the 33 observed eight-byte original
+callback owners. Each pushes the original layer, calls the actual
+DrawLayer symbol at 0x00488260, and returns. Their identities follow
+the constructor's verified callback fields, not a scan of padding.
+The one shared C++ template generates all these bodies; these are
+not 33 separately authored source implementations.
+
+WorkerThread::~WorkerThread (0x00402B20, 11 bytes), its scalar
+deleting destructor (0x00402AF0, 41 bytes), and AnmVm::~AnmVm
+(0x0041B750, 5 bytes) also match their real contributions from the
+same constructor graph. The scalar deleting wrapper is compiler
+generated. Together these 36 owners contribute 321 exact bytes;
+all were replayed twice using one common cold build per pass.
+The first pass also replayed the 5587-byte manager and 159-byte
+pool constructors. The pool destructor remains 16/5 bytes and
+the full manager destructor remains a 632/593-byte candidate
+with actual ReleaseVm support. No new exact credit for them.

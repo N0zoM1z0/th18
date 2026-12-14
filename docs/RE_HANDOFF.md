@@ -815,6 +815,19 @@ owners have canonical entries and pass scoped replay.
 - Next refine manager destruction and the actual callback graph.
   No full replay or runtime equivalence claim.
 
+## Registered layer and destructor checkpoint
+
+- All 33 ordinary layer callback entries of the verified manager
+  constructor now match eight bytes each, from one natural C++
+  template. Each actual target is independently bound to DrawLayer.
+- WorkerThread destructor (11), compiler-generated scalar deleting
+  destructor (41), and AnmVm destructor (5) match in the same graph.
+  All 36 owners passed twice; the first pass also matched manager
+  and pool constructors. The manager destructor remains 632/593
+  with actual ReleaseVm support, pool destructor 16/5.
+- The original 33 omitted layer callbacks are inventoried through
+  constructor linkage, not new source-only functions. No full replay.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger

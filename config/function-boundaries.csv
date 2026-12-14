@@ -44,8 +44,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x004029E0,0x00402A58,reviewed,high,r9-004029E0-2026-12-14,Complete 121-byte instruction extent and return.
 0x00402A60,0x00402A76,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00402A80,0x00402AE7,reviewed,high,frame-timer-00402A80-2026-12-14,Complete 104-byte instruction extent and return.
-0x00402AF0,0x00402B18,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00402B20,0x00402B2A,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00402AF0,0x00402B18,reviewed,high,anm-manager-callback-lifetime-0x00402AF0-2026-12-14,Complete 41-byte native owner; Native vtable deleting wrapper invokes Wait and conditionally sized delete.
+0x00402B20,0x00402B2A,reviewed,high,anm-manager-callback-lifetime-0x00402B20-2026-12-14,Complete 11-byte native owner; Restores worker vtable then tail-calls Wait.
 0x00402B30,0x00402BAD,reviewed,high,worker-wait-2026-12-14,Dense decode 126/126 ending in ret; subsequent int3 alignment.
 0x00402BB0,0x00402BEC,reviewed,high,screenshot-worker-00402BB0-2026-12-14,Dense decode 61/61 ending in ret; subsequent int3 alignment.
 0x00402BF0,0x00402CA9,reviewed,high,r9-00402BF0-2026-12-14,Complete 186-byte instruction extent and return.
@@ -508,7 +508,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0041B3B0,0x0041B420,reviewed,high,anm-camera-callback-0x0041B3B0-2026-12-14,Complete 113-byte extent through native RET; Native caller references include 0x00487BC5.
 0x0041B430,0x0041B6EF,reviewed,high,canonical-anm-vm-reset-2026-12-14,Complete 704-byte instruction extent and terminal return.
 0x0041B6F0,0x0041B741,reviewed,high,r9-0041B6F0-2026-12-14,Complete 82-byte instruction extent and return.
-0x0041B750,0x0041B754,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x0041B750,0x0041B754,reviewed,high,anm-manager-callback-lifetime-0x0041B750-2026-12-14,Complete 5-byte native owner; Actual scratch-array destructor entry tail-calls ReleaseCustomData.
 0x0041B760,0x0041B784,reviewed,high,anm-vm-lifetime-2026-12-14,"37-byte complete constructor through RET, array-constructor operand at 0x004839CB."
 0x0041B790,0x0041B797,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0041B7A0,0x0041B840,reviewed,high,r9-0041B7A0-2026-12-14,Complete 161-byte instruction extent and return.
@@ -1355,7 +1355,40 @@ address,span_end,state,confidence,evidence_id,notes
 0x00487270,0x004873EF,reviewed,high,anm-text-00487270-2026-12-14,Complete 384-byte instruction extent and terminal return.
 0x004873F0,0x0048757B,reviewed,high,anm-text-004873F0-2026-12-14,Complete 396-byte instruction extent and terminal return.
 0x00487580,0x0048766E,reviewed,high,anm-surface-copy-2026-12-14,Complete 237-byte instruction extent and two inventory trailing bytes; call reference at 0x00458660.
+0x00487670,0x00487677,reviewed,high,anm-manager-callback-lifetime-0x00487670-2026-12-14,"Complete 8-byte native owner; Actual layer 0 draw callback, constructor registration field +0x4E3, calls DrawLayer then returns."
+0x00487680,0x00487687,reviewed,high,anm-manager-callback-lifetime-0x00487680-2026-12-14,"Complete 8-byte native owner; Actual layer 1 draw callback, constructor registration field +0x544, calls DrawLayer then returns."
+0x00487690,0x00487697,reviewed,high,anm-manager-callback-lifetime-0x00487690-2026-12-14,"Complete 8-byte native owner; Actual layer 2 draw callback, constructor registration field +0x5B3, calls DrawLayer then returns."
+0x004876A0,0x004876A7,reviewed,high,anm-manager-callback-lifetime-0x004876A0-2026-12-14,"Complete 8-byte native owner; Actual layer 4 draw callback, constructor registration field +0x61B, calls DrawLayer then returns."
 0x004876B0,0x00487761,reviewed,high,anm-camera-callback-0x004876B0-2026-12-14,Complete 178-byte extent through native RET; Constructor callback operand 0x00483EA3.
+0x00487770,0x00487777,reviewed,high,anm-manager-callback-lifetime-0x00487770-2026-12-14,"Complete 8-byte native owner; Actual layer 5 draw callback, constructor registration field +0x6EB, calls DrawLayer then returns."
+0x00487780,0x00487787,reviewed,high,anm-manager-callback-lifetime-0x00487780-2026-12-14,"Complete 8-byte native owner; Actual layer 6 draw callback, constructor registration field +0x753, calls DrawLayer then returns."
+0x00487790,0x00487797,reviewed,high,anm-manager-callback-lifetime-0x00487790-2026-12-14,"Complete 8-byte native owner; Actual layer 7 draw callback, constructor registration field +0x7BB, calls DrawLayer then returns."
+0x004877A0,0x004877A7,reviewed,high,anm-manager-callback-lifetime-0x004877A0-2026-12-14,"Complete 8-byte native owner; Actual layer 8 draw callback, constructor registration field +0x823, calls DrawLayer then returns."
+0x004877B0,0x004877B7,reviewed,high,anm-manager-callback-lifetime-0x004877B0-2026-12-14,"Complete 8-byte native owner; Actual layer 9 draw callback, constructor registration field +0x88B, calls DrawLayer then returns."
+0x004877C0,0x004877C7,reviewed,high,anm-manager-callback-lifetime-0x004877C0-2026-12-14,"Complete 8-byte native owner; Actual layer 10 draw callback, constructor registration field +0x8F3, calls DrawLayer then returns."
+0x004877D0,0x004877D7,reviewed,high,anm-manager-callback-lifetime-0x004877D0-2026-12-14,"Complete 8-byte native owner; Actual layer 11 draw callback, constructor registration field +0x95B, calls DrawLayer then returns."
+0x004877E0,0x004877E7,reviewed,high,anm-manager-callback-lifetime-0x004877E0-2026-12-14,"Complete 8-byte native owner; Actual layer 13 draw callback, constructor registration field +0xA2B, calls DrawLayer then returns."
+0x004877F0,0x004877F7,reviewed,high,anm-manager-callback-lifetime-0x004877F0-2026-12-14,"Complete 8-byte native owner; Actual layer 14 draw callback, constructor registration field +0xA93, calls DrawLayer then returns."
+0x00487800,0x00487807,reviewed,high,anm-manager-callback-lifetime-0x00487800-2026-12-14,"Complete 8-byte native owner; Actual layer 15 draw callback, constructor registration field +0xAFB, calls DrawLayer then returns."
+0x00487810,0x00487817,reviewed,high,anm-manager-callback-lifetime-0x00487810-2026-12-14,"Complete 8-byte native owner; Actual layer 16 draw callback, constructor registration field +0xB63, calls DrawLayer then returns."
+0x00487820,0x00487827,reviewed,high,anm-manager-callback-lifetime-0x00487820-2026-12-14,"Complete 8-byte native owner; Actual layer 17 draw callback, constructor registration field +0xBCB, calls DrawLayer then returns."
+0x00487830,0x00487837,reviewed,high,anm-manager-callback-lifetime-0x00487830-2026-12-14,"Complete 8-byte native owner; Actual layer 18 draw callback, constructor registration field +0xC33, calls DrawLayer then returns."
+0x00487840,0x00487847,reviewed,high,anm-manager-callback-lifetime-0x00487840-2026-12-14,"Complete 8-byte native owner; Actual layer 12 draw callback, constructor registration field +0x9C3, calls DrawLayer then returns."
+0x00487850,0x00487857,reviewed,high,anm-manager-callback-lifetime-0x00487850-2026-12-14,"Complete 8-byte native owner; Actual layer 19 draw callback, constructor registration field +0xC9B, calls DrawLayer then returns."
+0x00487860,0x00487867,reviewed,high,anm-manager-callback-lifetime-0x00487860-2026-12-14,"Complete 8-byte native owner; Actual layer 21 draw callback, constructor registration field +0xD6B, calls DrawLayer then returns."
+0x00487870,0x00487877,reviewed,high,anm-manager-callback-lifetime-0x00487870-2026-12-14,"Complete 8-byte native owner; Actual layer 22 draw callback, constructor registration field +0xDD3, calls DrawLayer then returns."
+0x00487880,0x00487887,reviewed,high,anm-manager-callback-lifetime-0x00487880-2026-12-14,"Complete 8-byte native owner; Actual layer 31 draw callback, constructor registration field +0xFDB, calls DrawLayer then returns."
+0x00487890,0x00487897,reviewed,high,anm-manager-callback-lifetime-0x00487890-2026-12-14,"Complete 8-byte native owner; Actual layer 32 draw callback, constructor registration field +0x103C, calls DrawLayer then returns."
+0x004878A0,0x004878A7,reviewed,high,anm-manager-callback-lifetime-0x004878A0-2026-12-14,"Complete 8-byte native owner; Actual layer 30 draw callback, constructor registration field +0xF73, calls DrawLayer then returns."
+0x004878B0,0x004878B7,reviewed,high,anm-manager-callback-lifetime-0x004878B0-2026-12-14,"Complete 8-byte native owner; Actual layer 26 draw callback, constructor registration field +0xEA0, calls DrawLayer then returns."
+0x004878C0,0x004878C7,reviewed,high,anm-manager-callback-lifetime-0x004878C0-2026-12-14,"Complete 8-byte native owner; Actual layer 27 draw callback, constructor registration field +0xF0B, calls DrawLayer then returns."
+0x004878D0,0x004878D7,reviewed,high,anm-manager-callback-lifetime-0x004878D0-2026-12-14,"Complete 8-byte native owner; Actual layer 25 draw callback, constructor registration field +0x10AB, calls DrawLayer then returns."
+0x004878E0,0x004878E7,reviewed,high,anm-manager-callback-lifetime-0x004878E0-2026-12-14,"Complete 8-byte native owner; Actual layer 38 draw callback, constructor registration field +0x12B3, calls DrawLayer then returns."
+0x004878F0,0x004878F7,reviewed,high,anm-manager-callback-lifetime-0x004878F0-2026-12-14,"Complete 8-byte native owner; Actual layer 39 draw callback, constructor registration field +0x131B, calls DrawLayer then returns."
+0x00487900,0x00487907,reviewed,high,anm-manager-callback-lifetime-0x00487900-2026-12-14,"Complete 8-byte native owner; Actual layer 40 draw callback, constructor registration field +0x1383, calls DrawLayer then returns."
+0x00487910,0x00487917,reviewed,high,anm-manager-callback-lifetime-0x00487910-2026-12-14,"Complete 8-byte native owner; Actual layer 43 draw callback, constructor registration field +0x14BB, calls DrawLayer then returns."
+0x00487920,0x00487927,reviewed,high,anm-manager-callback-lifetime-0x00487920-2026-12-14,"Complete 8-byte native owner; Actual layer 44 draw callback, constructor registration field +0x1523, calls DrawLayer then returns."
+0x00487930,0x00487937,reviewed,high,anm-manager-callback-lifetime-0x00487930-2026-12-14,"Complete 8-byte native owner; Actual layer 45 draw callback, constructor registration field +0x158B, calls DrawLayer then returns."
 0x00487940,0x00487A04,reviewed,high,anm-camera-callback-0x00487940-2026-12-14,Complete 197-byte extent through native RET; Constructor callback operand 0x00484523.
 0x00487A10,0x00487AD4,reviewed,high,anm-camera-callback-0x00487A10-2026-12-14,Complete 197-byte extent through native RET; Constructor callback operand 0x0048465B.
 0x00487AE0,0x00487BBD,reviewed,high,anm-camera-callback-0x00487AE0-2026-12-14,Complete 222-byte extent through native RET; Constructor callback operand 0x00484933.

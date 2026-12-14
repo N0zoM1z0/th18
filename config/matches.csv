@@ -175,3 +175,39 @@ address,name,size,status,match_percent,unit,evidence
 0x00489320,th18::AllocateAnmVm,420,exact,100.00,anm-allocate-vm,"Complete 420-byte canonical contribution, four fields, real AnmVm lifetime support, local /Zc:throwingNew; two scoped cold replays passed."
 0x00401530,th18::CreateUpdateFunction,106,exact,100.00,update-create,Complete canonical contribution and operator-new linkage; two scoped strict cold replays passed.
 0x00483820,th18::AnmManager::AnmManager,5587,exact,100.00,anm-manager-ctor,"Complete canonical contribution; 170 verified linkages including the compiler static EH label, actual VM lifetime, two strict scoped cold replays passed."
+0x00487670,th18::DrawAnmLayer<0>,8,exact,100.00,anm-draw-layer-0,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
+0x00487680,th18::DrawAnmLayer<1>,8,exact,100.00,anm-draw-layer-1,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
+0x00487690,th18::DrawAnmLayer<2>,8,exact,100.00,anm-draw-layer-2,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
+0x004876A0,th18::DrawAnmLayer<4>,8,exact,100.00,anm-draw-layer-4,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
+0x00487770,th18::DrawAnmLayer<5>,8,exact,100.00,anm-draw-layer-5,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
+0x00487780,th18::DrawAnmLayer<6>,8,exact,100.00,anm-draw-layer-6,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
+0x00487790,th18::DrawAnmLayer<7>,8,exact,100.00,anm-draw-layer-7,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
+0x004877A0,th18::DrawAnmLayer<8>,8,exact,100.00,anm-draw-layer-8,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
+0x004877B0,th18::DrawAnmLayer<9>,8,exact,100.00,anm-draw-layer-9,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
+0x004877C0,th18::DrawAnmLayer<10>,8,exact,100.00,anm-draw-layer-10,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
+0x004877D0,th18::DrawAnmLayer<11>,8,exact,100.00,anm-draw-layer-11,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
+0x00487840,th18::DrawAnmLayer<12>,8,exact,100.00,anm-draw-layer-12,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
+0x004877E0,th18::DrawAnmLayer<13>,8,exact,100.00,anm-draw-layer-13,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
+0x004877F0,th18::DrawAnmLayer<14>,8,exact,100.00,anm-draw-layer-14,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
+0x00487800,th18::DrawAnmLayer<15>,8,exact,100.00,anm-draw-layer-15,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
+0x00487810,th18::DrawAnmLayer<16>,8,exact,100.00,anm-draw-layer-16,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
+0x00487820,th18::DrawAnmLayer<17>,8,exact,100.00,anm-draw-layer-17,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
+0x00487830,th18::DrawAnmLayer<18>,8,exact,100.00,anm-draw-layer-18,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
+0x00487850,th18::DrawAnmLayer<19>,8,exact,100.00,anm-draw-layer-19,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
+0x00487860,th18::DrawAnmLayer<21>,8,exact,100.00,anm-draw-layer-21,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
+0x00487870,th18::DrawAnmLayer<22>,8,exact,100.00,anm-draw-layer-22,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
+0x004878B0,th18::DrawAnmLayer<26>,8,exact,100.00,anm-draw-layer-26,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
+0x004878C0,th18::DrawAnmLayer<27>,8,exact,100.00,anm-draw-layer-27,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
+0x004878A0,th18::DrawAnmLayer<30>,8,exact,100.00,anm-draw-layer-30,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
+0x00487880,th18::DrawAnmLayer<31>,8,exact,100.00,anm-draw-layer-31,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
+0x00487890,th18::DrawAnmLayer<32>,8,exact,100.00,anm-draw-layer-32,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
+0x004878D0,th18::DrawAnmLayer<25>,8,exact,100.00,anm-draw-layer-25,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
+0x004878E0,th18::DrawAnmLayer<38>,8,exact,100.00,anm-draw-layer-38,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
+0x004878F0,th18::DrawAnmLayer<39>,8,exact,100.00,anm-draw-layer-39,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
+0x00487900,th18::DrawAnmLayer<40>,8,exact,100.00,anm-draw-layer-40,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
+0x00487910,th18::DrawAnmLayer<43>,8,exact,100.00,anm-draw-layer-43,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
+0x00487920,th18::DrawAnmLayer<44>,8,exact,100.00,anm-draw-layer-44,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
+0x00487930,th18::DrawAnmLayer<45>,8,exact,100.00,anm-draw-layer-45,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
+0x00402B20,th18::WorkerThread::~WorkerThread,11,exact,100.00,worker-dtor,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
+0x00402AF0,th18::WorkerThread::scalar deleting destructor,41,exact,100.00,worker-delete,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
+0x0041B750,th18::AnmVm::~AnmVm,5,exact,100.00,vm-dtor,Complete canonical contribution and all linkages in actual shared manager graph; two strict scoped replays passed.
