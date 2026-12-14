@@ -225,6 +225,7 @@ extern SoundManager g_SoundManager; // 0x0056AD80
 extern unsigned char g_BgmEnabled; // 0x004CD009
 extern unsigned char g_SoundEffectsEnabled; // 0x004CD00A
 
+void SuspendSoundEffects(); // 0x00444D80
 double GetSoundTime(); // 0x00473390, private LTCG return ABI
 
 DWORD __stdcall SoundInitThreadProc(void* unused); // 0x004763D0

@@ -851,7 +851,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00443E60,0x004443BD,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004443C0,0x0044464F,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00444650,0x00444D57,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00444D80,0x00444DCB,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00444D80,0x00444DCB,reviewed,high,pause-entry-0x00444D80-2026-12-14,Complete 76-byte native extent through return.
 0x00444DD0,0x00444E59,reviewed,high,game-settings-0x00444DD0-2026-12-14,Complete 138-byte native extent through RET.
 0x00444F10,0x004450AE,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004450B0,0x004451B2,provisional,unknown,ghidra-12.1.3-initial-inventory,
@@ -1029,9 +1029,9 @@ address,span_end,state,confidence,evidence_id,notes
 0x004575F0,0x0045768C,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00457690,0x004576DA,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004576E0,0x0045773A,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00457740,0x004577C1,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00457740,0x004577C1,reviewed,high,pause-entry-0x00457740-2026-12-14,Complete 130-byte native extent through return.
 0x004577D0,0x00457808,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00457810,0x00457867,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00457810,0x00457867,reviewed,high,pause-entry-0x00457810-2026-12-14,Complete 88-byte native extent through return.
 0x00457870,0x0045795A,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00457960,0x00457A56,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00457A60,0x00457BDE,provisional,unknown,ghidra-12.1.3-initial-inventory,

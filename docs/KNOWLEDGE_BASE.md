@@ -1847,3 +1847,24 @@ inlines to 372 bytes. The private double ABI is not matched.
 Two strict replays verified the wrapper. The inspector, file
 existence, FPS draw, stage lifetime, chunk and selected game
 mode/ANM callbacks passed scoped regression.
+
+### Pause state and sound suspension
+
+PauseController::SetState (0x00457740) matches 130 bytes. The
+native two FrameTimer members begin at +0xC and +0x20; the
+selection is +0x108, current and previous states +0x1EC/+0x1F0,
+and substate +0x1F4. Both timers use the actual Reset semantics.
+
+SuspendSoundEffects (0x00444D80) matches 76 bytes and three
+linkages. It clears the first sound queue ID and loops through
+the 84 SoundBufferEntry records, saves DSBSTATUS_PLAYING and
+stops each nonnull buffer. The native loop bound compares
+signed 32-bit addresses; intptr_t preserves that observed
+comparison, with both endpoints owned by the real SoundManager.
+
+HidePauseGui (0x00457810) has an 86/88-byte natural candidate
+for the two GUI VM pointers at +0x84/+0x88. The real recursive
+hierarchy support graph inlines the helper to 137 bytes.
+The private register-preservation decision remains open.
+Both exact entries passed twice, along with selected existing
+Replay and ANM callback regressions.

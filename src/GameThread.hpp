@@ -2,6 +2,7 @@
 
 #include <stddef.h>
 #include "GameSettings.hpp"
+#include "FrameTimer.hpp"
 
 namespace th18 {
 
@@ -17,8 +18,17 @@ struct GameThread {
 extern GameThread* g_GameThread; // 0x004CF2E4
 
 struct PauseController {
-    unsigned char unknown000[0x1EC];
+    unsigned char unknown000[0x0C];
+    FrameTimer stateTime; // +0x0C
+    FrameTimer selectionTime; // +0x20
+    unsigned char unknown034[0x108 - 0x34];
+    int selection; // +0x108
+    unsigned char unknown10C[0x1EC - 0x10C];
     int paused;
+    int previousState; // +0x1F0
+    int substate; // +0x1F4
+
+    void SetState(int state); // 0x00457740
 };
 extern PauseController* g_PauseController; // 0x004CF40C
 

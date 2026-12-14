@@ -25,7 +25,9 @@ struct Gui {
     unsigned char unknown000[0x4C];
     AnmVm* lifeIcons[7]; // +0x4C
     AnmVm* bombIcons[7]; // +0x68
-    unsigned char unknown084[0x90 - 0x84];
+    AnmVm* pauseHiddenVm1; // +0x84
+    AnmVm* pauseHiddenVm2; // +0x88
+    unsigned char unknown08C[4];
     AnmId bonusDigits[10]; // +0x90, eight digits and two commas
     AnmId spellNotice; // +0xB8
     AnmId notice; // +0xBC

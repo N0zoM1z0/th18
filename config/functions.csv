@@ -851,7 +851,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00443E60,1374,0x004443BD,FUN_00443e60,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004443C0,656,0x0044464F,FUN_004443c0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00444650,1800,0x00444D57,FUN_00444650,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00444D80,76,0x00444DCB,FUN_00444d80,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00444D80,76,0x00444DCB,FUN_00444d80,th18::SuspendSoundEffects,SoundManager,exact,100.00,__cdecl / RET,void (),false,src/SoundSuspend.cpp,Clears the sound queue head and records playing state before stopping each of the 84 DirectSound buffers.,authored,Complete canonical contribution; two strict scoped cold replays passed.
 0x00444DD0,138,0x00444E59,FUN_00444dd0,th18::GameSettings::Initialize,GameSettings,unclassified,0.00,__thiscall / RET,void (),false,src/GameSettings.cpp,"Clears the 0x88 settings record, copies three input binding arrays and applies defaults.",authored,"141/138-byte natural candidate, 36 masked differences. Native option-word OR after memset and unaligned word/store scheduling remain."
 0x00444F10,415,0x004450AE,FUN_00444f10,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004450B0,259,0x004451B2,FUN_004450b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -1029,9 +1029,9 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x004575F0,157,0x0045768C,FUN_004575f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00457690,75,0x004576DA,FUN_00457690,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004576E0,91,0x0045773A,FUN_004576e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00457740,130,0x004577C1,FUN_00457740,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00457740,130,0x004577C1,FUN_00457740,th18::PauseController::SetState,PauseController,exact,100.00,__thiscall / RET 4,void (int),false,src/PauseState.cpp,"Saves the previous pause state, sets the new state and resets both frame timers, substate and selection.",authored,Complete canonical contribution; two strict scoped cold replays passed.
 0x004577D0,57,0x00457808,FUN_004577d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00457810,88,0x00457867,FUN_00457810,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00457810,88,0x00457867,FUN_00457810,th18::HidePauseGui,Gui,unclassified,0.00,__cdecl / RET,void (),false,src/PauseHideGui.cpp,Disables the two GUI VM hierarchies when the pause overlay is opened.,authored,"86/88-byte isolated candidate, 71 masked differences; real AnmHandles support inlines recursion and gives 137 bytes. Original private register preservation remains unresolved."
 0x00457870,235,0x0045795A,FUN_00457870,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00457960,247,0x00457A56,FUN_00457960,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00457A60,383,0x00457BDE,FUN_00457a60,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
