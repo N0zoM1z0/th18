@@ -508,6 +508,19 @@ owners have canonical entries and pass scoped replay.
 - SoundManager::Initialize at 0x00476410 is the next loader owner.
   Loader window is +0x5728, completion flag +0x572C.
 
+## DirectSound startup checkpoint
+
+- SoundInitThreadProc (0x004763D0, 61 bytes, seven fields) is
+  exact with actual Initialize support; the callback was missing
+  from the initial function inventory. The CreateThread reference
+  and return extent are documented. Both scoped replays passed.
+- SoundManager::Initialize (0x00476410) has a 911/908-byte natural
+  candidate, covering sound table setup, COM device/PCM buffers,
+  timer, volume and WAV loading. Register scheduling, allocation
+  and EH layout remain unresolved.
+- All fifteen affected sound units passed the final scoped replay
+  across twelve build graphs. No global replay was run.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger

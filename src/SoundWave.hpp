@@ -130,6 +130,14 @@ static_assert(offsetof(BgmStream, updating) == 0xA4, "Stream update flag");
 
 struct SoundDevice {
     IDirectSound* device;
+    SoundDevice() : device(0) {}
+    ~SoundDevice()
+    {
+        if (device) {
+            device->Release();
+            device = 0;
+        }
+    }
     HRESULT CreateFileStream(BgmStream** stream, const char* path, DWORD flags, GUID algorithm,
                              DWORD notificationCount, DWORD notificationSize, HANDLE event,
                              BgmFileEntry* metadata); // 0x004895A0
@@ -175,6 +183,7 @@ struct SoundManager {
     int bgmVolume;
     int soundVolume;
 
+    int Initialize(HWND window); // 0x00476410
     int StopLoaders(); // 0x00476320
     int Tick(); // 0x00476D20
     void StopBgmThread(); // 0x00476B40
@@ -219,6 +228,7 @@ extern unsigned char g_SoundEffectsEnabled; // 0x004CD00A
 
 double GetSoundTime(); // 0x00473390, private LTCG return ABI
 
+DWORD __stdcall SoundInitThreadProc(void* unused); // 0x004763D0
 DWORD __stdcall BgmThreadProc(void* unused); // 0x004779A0
 int __stdcall LoadBgmFile(int slot, const char* filename); // 0x00476970
 void BgmLog(const char* format, ...); // 0x0048B010

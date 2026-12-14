@@ -819,3 +819,20 @@ handles are manager+0x5718 and +0x571C, state +0x5724. If the first
 handle is nonnull, state zero becomes one, then the function waits
 on both handles in 100-ms waits, sleeps 1 ms on timeout and closes
 and clears both handles. Two scoped replays passed.
+
+### DirectSound startup
+
+The CreateThread callback operand at 0x004718CD identifies the
+previously missing 61-byte owner at 0x004763D0. SoundInitThreadProc
+is exact with the real Initialize source in its build graph.
+It passes manager+0x5728 (the saved window), waits for nonzero
+loader state, sets manager+0x572C and returns zero.
+
+Initialize at 0x00476410 has a 911/908-byte compiled candidate,
+including the 84-row sound table search, initialization of 12 queue
+IDs to -1, the four-byte device wrapper, DSSCL_PRIORITY, primary PCM
+44100 Hz/stereo/16-bit format, 0x8000-byte secondary looping silence
+buffer, 250-ms timer, default volume 100 and the 84 sound load calls.
+The original CP932 diagnostics are retained. File/device failure
+paths are represented, but the actual allocation and LTCG scheduling
+are not exact. The wrapper destructor releases the COM device.
