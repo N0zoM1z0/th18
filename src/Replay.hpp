@@ -180,9 +180,13 @@ struct GameState {
     };
     unsigned char unknown00C[0x1C - 0xC];
     GameRunState run; // +0x1C
+    unsigned char unknown118[8];
+    double playTimeStart; // +0x120
+    void AccumulatePlayTime(); // 0x00443DC0
     void SetMode(unsigned int mode); // 0x004630B0
 };
 
+static_assert(offsetof(GameState, playTimeStart) == 0x120, "Play time origin");
 static_assert(offsetof(GameState, run) == 0x1C, "Run snapshot offset");
 static_assert(offsetof(GameState, run) + offsetof(GameRunState, spellId) == 0x54, "Game spell id");
 extern GameState g_GameState; // 0x004CCCC0

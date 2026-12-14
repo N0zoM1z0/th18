@@ -39,6 +39,7 @@ struct PauseController {
     unsigned int menuFlags; // +0x3F0
     AnmLoaded* frontAnm; // +0x3F4
 
+    void EnterPause(); // 0x00458680
     void CaptureBackground(); // 0x00458480
 
     void SetState(int state); // 0x00457740

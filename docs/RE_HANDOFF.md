@@ -902,6 +902,32 @@ owners have canonical entries and pass scoped replay.
   transition. Both manager destructors' extra five compiler
   tail bytes remain unresolved; no extent change or full replay.
 
+## Pause and replay-end checkpoint
+
+- PauseController::SetState (0x00457740, 130 bytes) and
+  SuspendSoundEffects (0x00444D80, 76 bytes) match after two
+  scoped cold replays. The latter uses the native signed
+  address loop bound over the actual SoundManager buffers.
+- The previously absent EndReplayPlayback (0x004588F0)
+  definition is now a compiled 309/306-byte candidate.
+  CaptureBackground (0x00458480) is 488/502 bytes with the
+  actual FindVm support. Supervisor+0x1B0 is the capture
+  surface, distinct from the back buffer at +0x1B4.
+  PlayReplayFrame now has its real end-transition callee.
+- EnterPause (0x00458680) is a 598/624-byte candidate; real
+  time/capture/state support gives 1209 bytes. AccumulatePlayTime
+  (0x00443DC0) is 166/147 in isolation, 158 with SoundClock.
+  ScoreData's five character records and centisecond counters
+  are now typed at their confirmed offsets. HidePauseGui is
+  86/88 bytes; the recursive callee's private register
+  preservation and inlining remain open.
+- Selected existing Replay, ANM, GUI, sound, score and card
+  shop owners passed scoped regression. No full replay,
+  runtime equivalence or independent Factory acceptance.
+  Continue the pause update state machine at 0x00458E40
+  (5615 bytes), the ordinary transition call graph, and
+  Replay save/load/initialization convergence.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger

@@ -40,14 +40,18 @@ struct CharacterScores {
     ScoreEntry scores[6][10];
     unsigned char unknown790[0x8F0 - 0x790];
     SpellRecord spells[97];
-    unsigned char unknownTail[0x130F0 - 0x8F0 - sizeof(SpellRecord) * 97];
+    unsigned char unknown5C4C[0x64C8 - 0x8F0 - sizeof(SpellRecord) * 97];
+    int64_t playCentiseconds; // +0x64C8
+    unsigned char unknown64D0[0x130F0 - 0x64D0];
 
     void Initialize(); // 0x00463350
 };
 struct ScoreStatus {
     ScoreSectionHeader header;
     char name[9];
-    unsigned char unknown015[0xD0 - 0x15];
+    unsigned char unknown015[0x48 - 0x15];
+    int64_t playCentiseconds; // +0x48
+    unsigned char unknown050[0xD0 - 0x50];
     unsigned char cardFlags[57]; // +0xD0
     unsigned char unknown109[0x150 - 0x109];
     unsigned char defaultCards[4][16]; // +0x150
@@ -71,9 +75,12 @@ static_assert(sizeof(CharacterScores) == 0x130F0, "Character score section size"
 
 // Shared score-file storage. The status section lies after the character records.
 struct ScoreData {
-    unsigned char unknown000[0x5F4B8];
+    unsigned char unknown000[8];
+    CharacterScores characters[5];
     ScoreStatus status;
 };
+static_assert(offsetof(ScoreData, characters) + offsetof(CharacterScores, playCentiseconds) == 0x64D0, "Character play time");
+static_assert(offsetof(ScoreData, status) + offsetof(ScoreStatus, playCentiseconds) == 0x5F500, "Total play time");
 static_assert(offsetof(ScoreData, status) + offsetof(ScoreStatus, cardFlags) == 0x5F588, "Unlock table");
 extern ScoreData* g_ScoreData; // 0x004CF41C
 

@@ -1896,3 +1896,32 @@ now links the actual end transition, expanding to 782 bytes.
 These are natural compiled candidates, not exact or runtime
 validated. Ten selected existing rendering, GUI, sound and
 replay owners passed scoped regression.
+
+### Ordinary pause and recorded play time
+
+EnterPause (0x00458680, 624 bytes) now has a natural member
+implementation. It accounts for time before changing pause state,
+uses front ANM script 148 or 149 according to GameThread+0xD0,
+interrupts the menu with 3, suspends sound effects and processes
+queued sound commands before capturing the game area. It saves
+display/speed state and hides the dialogue and GUI. If a card
+shop exists, it deletes the panel and both icon trees for each
+offer, clearing the handles before removing the description.
+The isolated candidate is 598 bytes with 393 masked differences;
+the actual time/capture/state support graph produces 1209 bytes.
+This is not exact or runtime validated.
+
+GameState::AccumulatePlayTime (0x00443DC0) uses its time origin
+at +0x120. The original reads the live global character and
+variant, rather than the receiver's run state. The native time
+delta is converted to integer centiseconds, added to the total
+at ScoreData+0x5F500 and to the selected character's value at
++0x64D0 plus the 0x130F0 character stride. The actual score
+layout has five CharacterScores records beginning at +8, as
+confirmed by the initialization loop at 0x004638EB. These
+fields correspond to ScoreStatus+0x48 and CharacterScores+0x64C8.
+The isolated candidate is 166/147 bytes; the actual SoundClock
+support graph gives 158 bytes with 107 masked differences.
+The private double return ABI and stack/register scheduling
+remain unresolved. Ten selected score, shop, replay and pause
+exact owners passed regression after the layout changes.
