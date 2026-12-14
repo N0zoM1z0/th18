@@ -42,12 +42,19 @@ struct AnmManager {
     unsigned char textureStageMode; // +0x3120E0F
     unsigned char unknown3120E10[0x3120E6C - 0x3120E10];
     int pendingSprites; // +0x3120E6C
-    unsigned char unknown3120E70[0x3820E70 - 0x3120E70];
+    SpriteVertex spriteBuffer[0x40000]; // +0x3120E70
     SpriteVertex* spriteVertices; // +0x3820E70
     SpriteVertex* batchVertices;  // +0x3820E74
+    int pendingOtherPrimitives; // +0x3820E78
+    unsigned char otherVertexBuffer[0x140000]; // +0x3820E7C, stride not yet established
+    void* otherVertices; // +0x3960E7C
+    void* otherBatchVertices; // +0x3960E80
 
+    int QueueSprite(const SpriteVertex* vertices); // 0x0047E800
     void FlushSprites(); // 0x0047E730
 };
+
+void ResetSpriteBatches(); // 0x0047E6E0
 
 extern AnmManager* g_AnmManager; // 0x0051F65C
 

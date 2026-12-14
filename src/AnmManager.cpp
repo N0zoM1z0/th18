@@ -3,6 +3,18 @@
 
 namespace th18 {
 
+// 0x0047E6E0
+void ResetSpriteBatches()
+{
+    AnmManager* anm = g_AnmManager;
+    anm->pendingSprites = 0;
+    anm->spriteVertices = anm->spriteBuffer;
+    anm->batchVertices = anm->spriteBuffer;
+    anm->pendingOtherPrimitives = 0;
+    anm->otherVertices = anm->otherVertexBuffer;
+    anm->otherBatchVertices = anm->otherVertexBuffer;
+}
+
 // 0x0047E730
 void AnmManager::FlushSprites()
 {
@@ -22,6 +34,23 @@ void AnmManager::FlushSprites()
         batchVertices = spriteVertices;
         pendingSprites = 0;
     }
+}
+
+// 0x0047E800
+int AnmManager::QueueSprite(const SpriteVertex* vertices)
+{
+    if (spriteVertices + 6 >= spriteBuffer + 0x40000) {
+        return 1;
+    }
+    spriteVertices[0] = vertices[0];
+    spriteVertices[1] = vertices[1];
+    spriteVertices[2] = vertices[2];
+    spriteVertices[3] = vertices[1];
+    spriteVertices[4] = vertices[2];
+    spriteVertices[5] = vertices[3];
+    spriteVertices += 6;
+    pendingSprites++;
+    return 0;
 }
 
 } // namespace th18
