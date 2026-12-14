@@ -24,11 +24,27 @@ struct AnmSurfaceCopy {
     int dstX, dstY, dstWidth, dstHeight; // +0x18
 };
 
+// Transformed, colored sprite vertex consumed by DrawPrimitiveUP.
+struct SpriteVertex {
+    float x, y, z, rhw;
+    D3DCOLOR diffuse;
+    float u, v;
+};
+
 struct AnmManager {
     unsigned char unknown0000000[0x20];
     AnmSurfaceCopy surfaceCopies[4]; // +0x20
-    unsigned char unknown00000C0[0x312072C - 0xC0];
+    unsigned char unknown00000C0[0xCC - 0xC0];
+    int spriteDrawCalls; // +0xCC
+    unsigned char unknown00000D0[0x312072C - 0xD0];
     AnmLoaded* loaded[1]; // +0x312072C, length unknown
+    unsigned char unknown3120730[0x3120E0F - 0x3120730];
+    unsigned char textureStageMode; // +0x3120E0F
+    unsigned char unknown3120E10[0x3120E6C - 0x3120E10];
+    int pendingSprites; // +0x3120E6C
+    unsigned char unknown3120E70[0x3820E70 - 0x3120E70];
+    SpriteVertex* spriteVertices; // +0x3820E70
+    SpriteVertex* batchVertices;  // +0x3820E74
 
     void FlushSprites(); // 0x0047E730
 };
