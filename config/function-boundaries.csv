@@ -12,12 +12,12 @@ address,span_end,state,confidence,evidence_id,notes
 0x004010C0,0x004010F6,reviewed,high,atexit-thunk-inventory-2026-12-14,Linear decode to the first ret or external tail jump; int3 padding to the next 16-byte slot
 0x00401100,0x00401141,reviewed,high,atexit-thunk-inventory-2026-12-14,Linear decode to the first ret or external tail jump; int3 padding to the next 16-byte slot
 0x00401150,0x00401172,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00401180,0x0040122A,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00401230,0x004012DA,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x004012E0,0x004013F5,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00401420,0x00401510,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00401530,0x00401599,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x004015A0,0x00401641,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00401180,0x0040122A,reviewed,high,update-registry-00401180-2026-12-14,171-byte candidate with 12 differing register operand bytes.
+0x00401230,0x004012DA,reviewed,high,update-registry-00401230-2026-12-14,171-byte candidate with 12 differing register operand bytes.
+0x004012E0,0x0040141B,reviewed,high,update-registry-004012E0-2026-12-14,"Complete 278-byte instruction body, 2-byte compiler alignment and nine-entry switch table; 28 link-resolved fields."
+0x00401420,0x0040152B,reviewed,high,update-registry-00401420-2026-12-14,"Complete 241-byte instruction body, 3-byte compiler alignment and six-entry switch table; 25 link-resolved fields."
+0x00401530,0x00401599,reviewed,high,update-registry-00401530-2026-12-14,110-byte candidate; constructor and initialization store scheduling differ.
+0x004015A0,0x00401641,reviewed,high,update-registry-004015A0-2026-12-14,Complete 162-byte owner including sized operator delete linkage.
 0x00401650,0x00401850,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00401860,0x004019E0,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004019F0,0x00401C46,provisional,unknown,ghidra-12.1.3-initial-inventory,
