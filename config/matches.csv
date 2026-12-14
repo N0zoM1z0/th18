@@ -219,3 +219,4 @@ address,name,size,status,match_percent,unit,evidence
 0x00461CF0,th18::CreateReplayInspector,191,exact,100.00,replay-inspector,"Complete 191-byte canonical owner, ten fields including static EH label at 0x004AC3E7. Actual replay lifetime and chunk support with local /Zc:throwingNew; two scoped cold replays passed."
 0x00463220,th18::ReplayStageData::~ReplayStageData,41,exact,100.00,replay-stage-dtor,Complete 41-byte canonical contribution; two scoped cold replays passed. Chained node clearing reproduces native store order.
 0x00462C50,th18::DrawReplayFps,193,exact,100.00,replay-draw-fps,Complete 193-byte canonical contribution and seven fields; two scoped cold replays passed.
+0x004561E0,th18::SaveGameSettings,90,exact,100.00,game-settings-save,Complete 90-byte owner and 13 fields; two scoped strict cold replays passed.

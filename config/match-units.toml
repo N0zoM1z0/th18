@@ -4705,3 +4705,31 @@ linkages = [
   { offset = 0xA2, type = "REL32", symbol = "?DrawTextA@AsciiManager@th18@@QAAXPBUVec3@2@PBDZZ", target = 0x00419CB0 },
   { offset = 0xA7, type = "DIR32", symbol = "?g_AsciiManager@th18@@3PAUAsciiManager@1@A", target = 0x004CF2AC },
 ]
+
+[units.game-settings-save]
+artifact_kind = "linked-pe"
+source = "src/GameSettingsSave.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?SaveGameSettings@th18@@YAHXZ"
+output_dir = "build/match/game-settings-save"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::SaveGameSettings"]
+symbol = "?SaveGameSettings@th18@@YAHXZ"
+target_address = 0x004561E0
+size = 90
+linkages = [
+  { offset = 0x1, type = "DIR32", symbol = "?g_SaveDirectory@th18@@3PADA", target = 0x00568C61 },
+  { offset = 0x6, type = "REL32", symbol = "__chdir", target = 0x00494047 },
+  { offset = 0xE, type = "DIR32", symbol = "?g_GameSettings@th18@@3UGameSettings@1@A", target = 0x004CCFC4 },
+  { offset = 0x13, type = "DIR32", symbol = "??_C@_08GAAOGKNK@th18?4cfg@", target = 0x004B6C88 },
+  { offset = 0x1D, type = "REL32", symbol = "?WriteFileBuffer@th18@@YIHPBDPBXK@Z", target = 0x004022A0 },
+  { offset = 0x26, type = "DIR32", symbol = "??_C@_08GAAOGKNK@th18?4cfg@", target = 0x004B6C88 },
+  { offset = 0x2B, type = "DIR32", symbol = "??_C@_0BO@FODGFDJJ@?$IDt?$ID?$EA?$IDC?$ID?$IL?$IC?$KK?$IP?$JB?$IC?$KL?$IPo?$IC?$LJ?$IC?$NM?$IC?$LJ?$IC?q?5?$CFs?$AN?6@", target = 0x004B6C10 },
+  { offset = 0x30, type = "DIR32", symbol = "?g_LogBuffer@th18@@3ULogBuffer@1@A", target = 0x004CABE8 },
+  { offset = 0x35, type = "REL32", symbol = "?PrintError@LogBuffer@th18@@QAAPBDPBDZZ", target = 0x00402600 },
+  { offset = 0x3A, type = "DIR32", symbol = "?g_GameDirectory@th18@@3PADA", target = 0x00569C61 },
+  { offset = 0x3F, type = "REL32", symbol = "__chdir", target = 0x00494047 },
+  { offset = 0x4B, type = "DIR32", symbol = "?g_GameDirectory@th18@@3PADA", target = 0x00569C61 },
+  { offset = 0x50, type = "REL32", symbol = "__chdir", target = 0x00494047 },
+]

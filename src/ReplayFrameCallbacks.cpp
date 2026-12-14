@@ -1,3 +1,4 @@
+#include "GameSettings.hpp"
 #include "Replay.hpp"
 #include "ReplayTiming.hpp"
 #include "GameThread.hpp"
@@ -7,7 +8,6 @@
 
 namespace th18 {
 
-extern unsigned int g_GameOptionFlags; // 0x004CD014
 void EndReplayPlayback(); // 0x004588F0, pause-menu transition
 
 int __fastcall RecordReplayFrame(void* argument)
@@ -17,7 +17,7 @@ int __fastcall RecordReplayFrame(void* argument)
         g_HardwareInput.gamePrevious = g_HardwareInput.gameCurrent;
         g_HardwareInput.gameCurrent = (unsigned short)g_HardwareInput.current;
         UpdateGameInputRepeats();
-        if ((g_GameOptionFlags & 0x200) && (g_HardwareInput.gameCurrent & 1) &&
+        if ((g_GameSettings.optionFlags & 0x200) && (g_HardwareInput.gameCurrent & 1) &&
             g_HardwareInput.gameTotalHoldFrames[0] >= 10) {
             g_HardwareInput.gameCurrent |= kInputFocus;
         }

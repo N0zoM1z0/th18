@@ -1,3 +1,4 @@
+#include "GameSettings.hpp"
 #include "SoundWave.hpp"
 #include "CriticalSections.hpp"
 #include <stdlib.h>
@@ -12,7 +13,7 @@ int __stdcall LoadBgmFile(int slot, const char* filename)
         return 0;
     }
     strcpy(g_SoundManager.bgmFileNames[slot], filename);
-    if (!(g_SoundOptionFlags & 0x10) || g_SoundManager.soundDevice == 0) {
+    if (!(g_GameSettings.optionFlags & 0x10) || g_SoundManager.soundDevice == 0) {
         return 0;
     }
     if (g_SoundManager.bgmFileData[slot] != 0) {

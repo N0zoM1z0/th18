@@ -222,7 +222,6 @@ static_assert(offsetof(SoundManager, loaderFinished) == 0x572C, "Loader completi
 static_assert(offsetof(SoundManager, loaderState) == 0x5724, "Sound loader state");
 
 extern SoundManager g_SoundManager; // 0x0056AD80
-extern unsigned char g_SoundOptionFlags; // 0x004CD014, bit 0x10 enables BGM cache
 extern unsigned char g_BgmEnabled; // 0x004CD009
 extern unsigned char g_SoundEffectsEnabled; // 0x004CD00A
 

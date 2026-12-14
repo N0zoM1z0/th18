@@ -1,3 +1,4 @@
+#include "GameSettings.hpp"
 #include "SoundWave.hpp"
 #include "CriticalSections.hpp"
 #include <string.h>
@@ -41,7 +42,7 @@ int SoundManager::Tick()
 
         switch (command->type) {
         case kLoadBgm:
-            if (g_SoundOptionFlags & 0x10) {
+            if (g_GameSettings.optionFlags & 0x10) {
                 if (command->progress != 0) {
                     ++command->progress;
                     break;
@@ -54,7 +55,7 @@ int SoundManager::Tick()
             break;
 
         case kPlayBgm:
-            if ((g_SoundOptionFlags & 0x10) && command->parameter >= 0) {
+            if ((g_GameSettings.optionFlags & 0x10) && command->parameter >= 0) {
                 int slot = command->parameter;
                 if (command->progress == 0) {
                     if (!sound.soundDevice || !g_BgmEnabled || !sound.device ||

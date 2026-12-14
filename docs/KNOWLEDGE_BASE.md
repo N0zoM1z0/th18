@@ -1790,3 +1790,23 @@ gmtime callee at 0x0049B739 consumes the full 64-bit value.
 FinishReplayMetadata at 0x00461E40 is a 68/76-byte candidate.
 The prior provisional time32 declaration in SaveReplay has been
 corrected to gmtime64. No global compiler configuration change.
+
+### Shared game configuration
+
+The 0x88-byte GameSettings record at 0x004CCFC4 is written to
+th18.cfg and copied into replay metadata. The three binding
+arrays begin at +4/+0x18/+0x2C, deadzones at +0x40/+0x42,
+and the common option word at +0x50 (0x004CD014). The sound
+cache bit 0x10 and recording focus bit 0x200 are accesses to
+this containing object, not independent overlapping globals.
+Both existing non-exact sound owners compile to their previous
+469 and 2620-byte lengths after the ownership correction.
+
+Initialize (0x00444DD0) is a 141/138-byte natural candidate.
+The native option OR after memset and the order of unaligned
+default stores still differ. SaveGameSettings (0x004561E0)
+matches all 90 bytes and 13 fields, including the original
+CP932 diagnostic checked against 0x004B6C10. The real small
+FileBuffer support graph inlines the write, so the canonical
+isolated LTCG owner is retained. Two strict cold replays and
+the existing file write and FPS draw replays passed.

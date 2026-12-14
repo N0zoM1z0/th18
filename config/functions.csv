@@ -852,7 +852,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x004443C0,656,0x0044464F,FUN_004443c0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00444650,1800,0x00444D57,FUN_00444650,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00444D80,76,0x00444DCB,FUN_00444d80,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00444DD0,138,0x00444E59,FUN_00444dd0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00444DD0,138,0x00444E59,FUN_00444dd0,th18::GameSettings::Initialize,GameSettings,unclassified,0.00,__thiscall / RET,void (),false,src/GameSettings.cpp,"Clears the 0x88 settings record, copies three input binding arrays and applies defaults.",authored,"141/138-byte natural candidate, 36 masked differences. Native option-word OR after memset and unaligned word/store scheduling remain."
 0x00444F10,415,0x004450AE,FUN_00444f10,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004450B0,259,0x004451B2,FUN_004450b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004451C0,1200,0x0044566F,FUN_004451c0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -1008,7 +1008,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00455D80,314,0x00455EB9,FUN_00455d80,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00455EC0,693,0x00456174,FUN_00455ec0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00456180,89,0x004561D8,FUN_00456180,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x004561E0,90,0x00456239,FUN_004561e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x004561E0,90,0x00456239,FUN_004561e0,th18::SaveGameSettings,GameSettings,exact,100.00,__cdecl / RET,int (),false,src/GameSettingsSave.cpp,"Switches to the save directory, writes th18.cfg, reports the original Japanese diagnostic on error, and restores the game directory.",authored,Complete 90-byte canonical contribution and 13 linkage fields; two strict cold replays passed. Actual small FileBuffer graph inlines the write; isolated LTCG owner retained.
 0x00456240,23,0x00456256,FUN_00456240,th18::CameraTangent,Supervisor,unclassified,0.00,private LTCG XMM0 / RET,float (float),false,src/CameraTangent.cpp,Computes the float tangent through the double-precision library operation.,authored,14/23-byte public C++ candidate in the actual camera caller probe. The original private XMM0 argument and return convention and stack alignment remain unresolved.
 0x00456260,6,0x00456265,FUN_00456260,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00456270,37,0x00456294,FUN_00456270,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
