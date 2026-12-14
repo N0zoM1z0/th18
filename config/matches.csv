@@ -172,3 +172,4 @@ address,name,size,status,match_percent,unit,evidence
 0x00484E00,th18::AnmPoolEntry::AnmPoolEntry,159,exact,100.00,anm-pool-ctor,"Complete 159-byte compiler-generated contribution and memset linkage, two scoped cold replays passed. Not a separately authored function."
 0x00488220,th18::TickAnmWorld,43,exact,100.00,anm-tick-world-callback,"Complete 43-byte native callback, two linkages, two scoped replays passed."
 0x00488250,th18::TickAnmOverlay,5,exact,100.00,anm-tick-overlay-callback,"Complete five-byte authored callback and one linkage, two scoped replays passed."
+0x00489320,th18::AllocateAnmVm,420,exact,100.00,anm-allocate-vm,"Complete 420-byte canonical contribution, four fields, real AnmVm lifetime support, local /Zc:throwingNew; two scoped cold replays passed."

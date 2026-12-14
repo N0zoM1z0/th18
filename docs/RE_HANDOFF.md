@@ -785,6 +785,18 @@ owners have canonical entries and pass scoped replay.
   worker/render/laser units passed regression. Continue the
   remaining manager initialization schedules and rendering paths.
 
+## Dynamic allocation checkpoint
+
+- AllocateAnmVm (0x00489320, 420 bytes) is exact with the actual
+  constructor and per-unit /Zc:throwingNew profile. C++ id(0)
+  member initialization fixes the last 21 mismatches. Both VM
+  constructors and the existing LoadPrototype replayed.
+- The 5587-byte manager constructor remains 46 differences away
+  in two UpdateFunction initializations. The current source
+  initializes all 44 registrations. Continue natural compiler
+  scheduling investigation; the native first-loop destructor
+  inlining and generated destructor tail calls remain open.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger

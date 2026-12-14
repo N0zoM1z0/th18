@@ -1400,7 +1400,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00489230,authored_game,AnmManager,authored,high,dialogue-00489230-2026-12-14
 0x004892E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004892F0,authored_game,AnmManager,authored,high,anm-script-entry-0x004892F0-2026-12-14
-0x00489320,authored_game,AnmManager,authored,high,anm-create-00489320-2026-12-14
+0x00489320,authored_game,AnmManager,authored,high,anm-allocator-lifetime-2026-12-14
 0x004894D0,authored_game,AnmManager,authored,high,anm-script-access-0x004894D0-2026-12-14
 0x004894E0,authored_game,AnmManager,authored,high,anm-script-entry-0x004894E0-2026-12-14
 0x00489590,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

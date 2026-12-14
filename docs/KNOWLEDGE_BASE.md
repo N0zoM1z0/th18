@@ -1549,3 +1549,18 @@ Both registered callbacks and the pool constructor passed two
 strict scoped replays. Existing exact lifecycle, update-registry,
 timer, worker, rendering and laser-initialization owners passed
 the selected regression after the layout/lifetime changes.
+
+### Dynamic and pooled VM allocation
+
+AllocateAnmVm (0x00489320) matches all 420 bytes with the real
+AnmVm constructor and the local /Zc:throwingNew profile. Moving
+id(0) into the constructor's member initializer list, before the
+script/elapsed timer members in the declaration order, removes
+the last 21 masked differences in the dynamic allocation branch.
+Both the optimized 37-byte VM constructor and the 159-byte
+implicit pool constructor continue to match. The manager constructor
+remains 5587/5587 bytes with 46 differences; it does not regress
+from this source correction. Four fields and two strict scoped
+replays establish the allocator match; the existing LoadPrototype
+also replayed. The older PreloadFile candidate did not improve
+with the throwing-new option alone.

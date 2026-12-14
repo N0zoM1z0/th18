@@ -1400,7 +1400,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00489230,0x004892D9,reviewed,high,dialogue-00489230-2026-12-14,Complete 170-byte instruction extent and terminal return or tail call.
 0x004892E0,0x004892EC,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004892F0,0x0048931D,reviewed,high,anm-script-entry-0x004892F0-2026-12-14,Complete 46-byte instruction extent through all return paths.
-0x00489320,0x004894C3,reviewed,high,anm-create-00489320-2026-12-14,Complete 420-byte instruction extent and terminal return.
+0x00489320,0x004894C3,reviewed,high,anm-allocator-lifetime-2026-12-14,Complete 420-byte native owner through both return paths.
 0x004894D0,0x004894DF,reviewed,high,anm-script-access-0x004894D0-2026-12-14,Complete 16-byte instruction extent through return.
 0x004894E0,0x0048958A,reviewed,high,anm-script-entry-0x004894E0-2026-12-14,Complete 171-byte instruction extent through all return paths.
 0x00489590,0x00489592,provisional,unknown,ghidra-12.1.3-initial-inventory,
