@@ -3,8 +3,6 @@
 
 namespace th18 {
 
-extern int g_AnmZWriteEnabled; // 0x004CD91C
-
 int AnmManager::DrawTriangleStrip(AnmVm* vm, const SpriteVertex* vertices, int count)
 {
     if (!vm->anchorFlags.visible) {
@@ -58,9 +56,9 @@ int AnmManager::DrawTriangleFan(AnmVm* vm, const SpriteVertex* vertices, int cou
         boundTextureId = textureId;
         g_Supervisor.device->SetTexture(0, loaded[textureId >> 8]->textures[textureId & 0xff].texture);
     }
-    if (g_AnmZWriteEnabled != 0) {
+    if (g_Supervisor.zWriteEnabled != 0) {
         g_AnmManager->FlushSprites();
-        g_AnmZWriteEnabled = 0;
+        g_Supervisor.zWriteEnabled = 0;
         g_Supervisor.device->SetRenderState(D3DRS_ZWRITEENABLE, FALSE);
     }
     if (vertexMode != 1) {

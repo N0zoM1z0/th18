@@ -1146,3 +1146,14 @@ The RGB initialization variants tested earlier did not establish
 exactness; the previous typed BGR source is retained. This round
 prioritized the adjacent rendering pipeline once the 964-byte
 render-state match was established.
+
+### Supervisor fog and depth-write caches
+
+The four state transitions at 0x00454760/0x004547A0/0x004547E0/
+0x00454820 match 55 bytes each. Supervisor+0xB28 is the fog cache
+(D3DRS_FOGENABLE, 0x1C), not alpha blending. +0xB2C is the Z-write
+cache (D3DRS_ZWRITEENABLE, 0x0E); this resolves the previously
+standalone 0x004CD91C reference in DrawTriangleFan. Each transition
+flushes pending sprites, updates the cache and returns the result of
+the COM render-state call; unchanged state returns S_OK. Two strict
+replays passed for all four entries, plus selected rendering regression.
