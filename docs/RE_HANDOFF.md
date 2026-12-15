@@ -1180,6 +1180,20 @@ owners have canonical entries and pass scoped replay.
   PauseMenu. Do not repeat that caller probe without a new
   hypothesis about the unlock ordering.
 
+## ANM UV boundary in the composed graph
+
+- Adding the real UV and script-access sources to the interpreter
+  initially inlined all eight normalizer calls, producing a
+  15012-byte candidate with 12579 masked differences. Preserving
+  the native out-of-line normalizer retains all eight calls and
+  reduces that same graph to 14544/14162 bytes and 11874 masked
+  differences. The 61-byte standalone UV owner and 9-byte
+  real-caller speed setter still pass scoped strict regression.
+- The native interrupt scan also calls GetLoadedFile and GetScript
+  out of line. Those calls still fold into the composed graph;
+  compare those boundaries separately before revisiting the
+  opcode table layout.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger
