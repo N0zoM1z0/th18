@@ -1673,3 +1673,21 @@ owners have canonical entries and pass scoped replay.
   (target 2,428 including switch destinations), and 2,190 to 2,143
   masked differences. Render state, sprite queue and sprite flush
   pass scoped strict regressions; projected fog remains non-exact.
+
+### Projection context snapshots
+
+- CalculateProjectedQuad still calls projection once for the origin
+  and again for the reference point only after accepting the depth.
+  Each call now gets its viewport and matrices from one context
+  pointer; the second call rereads the global like 0x47F1FA. Keep
+  this as a distinct callee of the sprite/fog draw paths.
+- In the same fog caller graph the body stays 1,044/1,174 bytes
+  and 994 masked differences, with 26 versus 29 linked fields.
+  A one-expression matrix constructor dropped the candidate to 981
+  bytes without reducing differences, so keep the identity matrix
+  followed by translation.
+- Two more GetPosition experiments isolated scalar addition staging
+  and expression operand order. Both emitted 97/103 bytes with 95
+  masked differences in the same position caller, so keep the
+  103-byte body with 52 differences. No matching claim for either
+  position composition or projection.

@@ -3,27 +3,28 @@
 
 namespace th18 {
 
-int __stdcall CalculateProjectedQuad(AnmVm* vm)
+__declspec(noinline) int __stdcall CalculateProjectedQuad(AnmVm* vm)
 {
     float angle = vm->GetRotation()->z;
     float cosine = cosf(angle);
     float sine = sinf(angle);
 
-    D3DXVECTOR3 origin(0.0f, 0.0f, 0.0f);
+    const D3DXVECTOR3 origin(0.0f, 0.0f, 0.0f);
     D3DXMATRIX world;
     D3DXMatrixIdentity(&world);
     world._41 = vm->inheritedPosition.x + vm->position.x + vm->positionOffset.x;
     world._42 = vm->inheritedPosition.y + vm->position.y + vm->positionOffset.y;
     world._43 = vm->inheritedPosition.z + vm->position.z + vm->positionOffset.z;
     D3DXVECTOR3 projected, reference;
-    D3DXVec3Project(&projected, &origin, &g_AnmRenderContext->projectionViewport,
-                    &g_AnmRenderContext->projection, &g_AnmRenderContext->view, &world);
+    const AnmRenderContext* camera = g_AnmRenderContext;
+    D3DXVec3Project(&projected, &origin, &camera->projectionViewport,
+                    &camera->projection, &camera->view, &world);
     if (projected.z < 0.0f || projected.z > 1.0f) {
         return -1;
     }
-    D3DXVec3Project(&reference, &g_AnmRenderContext->projectionReference,
-                    &g_AnmRenderContext->projectionViewport,
-                    &g_AnmRenderContext->projection, &g_AnmRenderContext->view, &world);
+    camera = g_AnmRenderContext;
+    D3DXVec3Project(&reference, &camera->projectionReference, &camera->projectionViewport,
+                    &camera->projection, &camera->view, &world);
     float dx = reference.x - projected.x;
     float dy = reference.y - projected.y;
     float dz = reference.z - projected.z;
