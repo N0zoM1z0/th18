@@ -467,11 +467,13 @@ dispatchScript:
             vm.spriteSetFrame = vm.scriptTime.current;
             break;
         }
-        case 402:
+        case 402: {
             vm.scale.x = a.Float(0);
-            vm.scale.y = a.Float(1);
+            float last = a.Float(1);
             vm.anchorFlags.scaleDirty = 1;
+            vm.scale.y = last;
             break;
+        }
         case 403: vm.color.alpha = a.Int(0); break;
         case 404:
             vm.color.red = a.Int(0); vm.color.green = a.Int(1); vm.color.blue = a.Int(2);
@@ -480,10 +482,13 @@ dispatchScript:
         case 406:
             vm.secondaryColor.red = a.Int(0); vm.secondaryColor.green = a.Int(1); vm.secondaryColor.blue = a.Int(2);
             break;
-        case 434:
-            vm.secondaryScale.x = a.Float(0); vm.secondaryScale.y = a.Float(1);
+        case 434: {
+            vm.secondaryScale.x = a.Float(0);
+            float last = a.Float(1);
             vm.anchorFlags.scaleDirty = 1;
+            vm.secondaryScale.y = last;
             break;
+        }
 
         case 302:
             vm.anchorFlags.primitiveMode = a.Raw(0);
@@ -512,12 +517,14 @@ dispatchScript:
             if (vm.anchorFlags.interpolatePositionOffset) vm.positionOffset = a.Triple(0);
             else vm.position = a.Triple(0);
             break;
-        case 401:
+        case 401: {
             vm.rotation.x = a.Float(0);
             vm.rotation.y = a.Float(1);
-            vm.rotation.z = a.Float(2);
+            float last = a.Float(2);
             vm.anchorFlags.rotationDirty = 1;
+            vm.rotation.z = last;
             break;
+        }
         case 407: {
             vm.positionInterpolation.SetDuration(a.Int(0));
             vm.positionInterpolation.SetTangentStart(zero3);
@@ -631,10 +638,13 @@ dispatchScript:
             BeginInterpolation(vm.vScrollInterpolation, a.Int(0), a.Raw(1), vm.uvScrollVelocity.y, goal, 0.0f);
             break;
         }
-        case 429:
-            vm.uvScale.x = a.Float(0); vm.uvScale.y = a.Float(1);
+        case 429: {
+            vm.uvScale.x = a.Float(0);
+            float last = a.Float(1);
             vm.anchorFlags.uvScaleDirty = 1;
+            vm.uvScale.y = last;
             break;
+        }
         case 430: {
             Vec2 goal = a.Pair(2);
             vm.StartUvScaleInterpolation(a.Int(0), (unsigned char)a.Raw(1), vm.uvScale, goal);
@@ -643,13 +653,18 @@ dispatchScript:
         }
         case 431: SetBits(vm.renderFlagsRaw, 0x400, (unsigned int)(unsigned char)a.Raw(0) << 10); break;
         case 433: {
-            int duration = a.Int(0);
+            Vec3Interpolator& interpolation = vm.positionInterpolation;
+            interpolation.SetDuration(a.Int(0));
+            interpolation.SetTangentStart(zero3);
+            interpolation.SetTangentEnd(zero3);
+            interpolation.SetMode(a.Raw(1));
+            interpolation.SetInitial(vm.anchorFlags.interpolatePositionOffset ? vm.positionOffset : vm.position);
             float radius = a.Float(3), angle = a.Float(2);
             Vec2 point;
             point.SetPolar(angle, radius);
             Vec3 goal = {point.x, point.y, 0.0f};
-            const Vec3& initial = vm.anchorFlags.interpolatePositionOffset ? vm.positionOffset : vm.position;
-            BeginVectorInterpolation(vm.positionInterpolation, duration, a.Raw(1), initial, goal, zero3, zero3);
+            interpolation.SetGoal(goal);
+            interpolation.Reset();
             break;
         }
         case 435: {

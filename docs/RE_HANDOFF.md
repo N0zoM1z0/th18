@@ -1479,3 +1479,12 @@ owners have canonical entries and pass scoped replay.
   guard: the native branch skips the write when the existing field is
   null, like the other ANM list insertion methods. That block now
   matches and the candidate has 45 remaining differences.
+
+- Immediate rotation (401) and scale (402/429/434) handlers now set
+  their dirty flag between decoding and storing the final component.
+  The position polar interpolation (433) sets duration, tangents,
+  mode and initial position before decoding the goal, then sets goal
+  and resets, as in the native caller. The unchanged-support
+  interpreter moved from 11,954 to 11,934 bytes with three more
+  masked differences; all 529 selector bytes still match. Scoped
+  Vec3 mode, AnmId deletion and floating remainder regressions pass.
