@@ -1465,3 +1465,10 @@ owners have canonical entries and pass scoped replay.
   its prologue differs, so none of those three has exact credit.
   The full graph is 11,994/14,162 bytes and the 529 selector bytes
   continue to agree. The inverse trigonometry regressions pass.
+
+- Opcode 130 writes the polar components directly through the two
+  resolved destination pointers in the native fastcall boundary.
+  The natural C++ leaf uses sin/cos (86/39 bytes); the native combined
+  x87 operation is not exact and no assembly was introduced. In the
+  same graph, the RunScript candidate moved from 11,994 to 11,958 bytes
+  (11,827 to 11,824 masked differences).

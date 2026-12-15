@@ -341,10 +341,7 @@ dispatchScript:
             float radius = a.Float(3), angle = a.Float(2);
             float& y = a.FloatRef(1);
             float& x = a.FloatRef(0);
-            Vec2 point;
-            point.SetPolar(angle, radius);
-            x = point.x;
-            y = point.y;
+            ScriptPolarComponents(&x, &y, angle, radius);
             break;
         }
         case 131: {

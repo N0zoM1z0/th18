@@ -3,6 +3,12 @@
 
 namespace th18 {
 
+__declspec(noinline) void __fastcall ScriptPolarComponents(float* x, float* y, float angle, float radius)
+{
+    *x = (float)(cos((double)angle) * radius);
+    *y = (float)(sin((double)angle) * radius);
+}
+
 __declspec(noinline) float ScriptRemainder(float dividend, float divisor)
 {
     return (float)fmod((double)dividend, (double)divisor);
