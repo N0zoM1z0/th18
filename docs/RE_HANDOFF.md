@@ -1526,3 +1526,14 @@ owners have canonical entries and pass scoped replay.
   return-by-member gave 620/604 bytes (451 masked differences);
   eliminating the acceleration tangent snapshot gave 596/604 (431).
   Both were reverted in favor of 598/604 (430).
+
+### Two-color quad publication
+
+- SubmitQuad color modes 2 and 3 first publish corners 0 and 3, then
+  write only the final colors to corners 1 and 2. The original does not
+  pre-fill a horizontal gradient and overwrite it for mode 2. Same
+  graph as the snapping probe: 2,256/2,552 bytes, 1,948 masked
+  differences (baseline 1,944); the whole renderer remains a candidate.
+- Seven strict scoped regressions passed: the pause state, pause
+  substate, cursor disable and ANM ID delete owners, plus render-state
+  application, sprite flush and sprite queue.

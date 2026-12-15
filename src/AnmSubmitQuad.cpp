@@ -168,11 +168,14 @@ int AnmManager::SubmitQuad(AnmVm* vm, unsigned int flags)
                 top = MultiplyColor(top, tint);
                 bottom = MultiplyColor(bottom, tint);
             }
-            g_AnmQuad[0].diffuse = g_AnmQuad[1].diffuse = top.packed;
-            g_AnmQuad[2].diffuse = g_AnmQuad[3].diffuse = bottom.packed;
+            g_AnmQuad[0].diffuse = top.packed;
+            g_AnmQuad[3].diffuse = bottom.packed;
             if (colorMode == 2) {
-                g_AnmQuad[1].diffuse = g_AnmQuad[3].diffuse;
-                g_AnmQuad[2].diffuse = g_AnmQuad[0].diffuse;
+                g_AnmQuad[1].diffuse = bottom.packed;
+                g_AnmQuad[2].diffuse = top.packed;
+            } else {
+                g_AnmQuad[1].diffuse = top.packed;
+                g_AnmQuad[2].diffuse = bottom.packed;
             }
             break;
         }
