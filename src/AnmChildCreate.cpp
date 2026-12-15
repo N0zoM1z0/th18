@@ -36,7 +36,7 @@ AnmId AnmLoaded::CreateChild(int script, AnmVm* parent, int mode)
         node->next = head->next;
         head->next->previous = node;
     }
-    if (!head->unknown0C) {
+    if (head->unknown0C) {
         head->unknown0C = node;
     }
     head->next = node;

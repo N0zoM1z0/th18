@@ -1472,3 +1472,10 @@ owners have canonical entries and pass scoped replay.
   x87 operation is not exact and no assembly was introduced. In the
   same graph, the RunScript candidate moved from 11,994 to 11,958 bytes
   (11,827 to 11,824 masked differences).
+
+- Rechecked both child factories in the real interpreter graph:
+  CreateFromVm is still 246/246 bytes with eight differences; CreateChild
+  started at 329/329 and 46. Corrected the child-list auxiliary link
+  guard: the native branch skips the write when the existing field is
+  null, like the other ANM list insertion methods. That block now
+  matches and the candidate has 45 remaining differences.
