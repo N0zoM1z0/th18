@@ -1509,3 +1509,20 @@ owners have canonical entries and pass scoped replay.
   (1,950 masked differences); snapping alone 2,224 (1,956); with
   corner snapshots 2,256 (1,944). ApplyRenderState, FlushSprites and
   QueueSprite pass scoped strict regressions.
+
+### Pause exit and continue publication
+
+- UpdateMenu's three exit-path deletes now call DeleteAnm directly and
+  clear each ID at the caller, as at 0x459530, 0x45A1AE and 0x45A1C3.
+  The continue path clears score, decrements remaining continues, and
+  publishes the capped used count once. The result-menu branch selects
+  the cursor after applying its disable rules, at a common call site.
+  Same composed graph: 6,124/5,720 bytes, 4,521 masked differences
+  (baseline 4,506). This is a structural candidate, not exact.
+- Vec2 Step's negative and advancing paths evaluate the mode, whereas
+  zero duration and completion return initial/goal without writing
+  value. Completion uses current/previous/fraction order in the inline
+  timer set. In the real RunScript graph, explicit frame endpoints and
+  return-by-member gave 620/604 bytes (451 masked differences);
+  eliminating the acceleration tangent snapshot gave 596/604 (431).
+  Both were reverted in favor of 598/604 (430).

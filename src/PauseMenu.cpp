@@ -42,6 +42,12 @@ inline void InterruptSelection(PauseController& pause, int base)
     InterruptAnm(pause.menuAnmId.value, (short)(pause.commandCursor.selected + base));
 }
 
+inline void DeletePauseAnimation(AnmId& id)
+{
+    DeleteAnm(id.value);
+    id.value = 0;
+}
+
 inline void ClearReplaySlots(PauseController& pause)
 {
     for (int i = 0; i < 25; ++i) {
@@ -216,7 +222,7 @@ void PauseController::UpdateMenu()
                 if (!g_GameThread->replayPlayback && paused == 1) {
                     SetSubstate(7);
                 } else {
-                    captureAnmId.Delete();
+                    DeletePauseAnimation(captureAnmId);
                     SetSubstate(18);
                 }
                 return;
@@ -491,10 +497,10 @@ void PauseController::UpdateMenu()
                     g_Player->options.Rebuild(0);
                     g_Gui->UpdateLives(run.lives, run.lifeFragments, run.lifeCapacity);
                     g_Gui->UpdateBombs(run.bombs, run.bombFragments, run.bombCapacity);
-                    ++run.unknown028;
+                    const int usedContinues = run.unknown028 + 1;
                     run.unknown020 = 0;
-                    if (run.unknown028 > 9) run.unknown028 = 9;
                     --g_GameState.continuesRemaining;
+                    run.unknown028 = usedContinues < 10 ? usedContinues : 9;
                     g_GameThread->anmFreezeFlags &= ~0x10u;
                     ResumeSoundEffects();
                     g_SoundManager.QueueCommand(2, -1, savedBgmName);
@@ -513,8 +519,8 @@ void PauseController::UpdateMenu()
             g_NextGameMode = (g_GameExitFlags & 0x800) ? 2 : 4;
             break;
         case 6:
-            captureAnmId.Delete();
-            menuAnmId.Delete();
+            DeletePauseAnimation(captureAnmId);
+            DeletePauseAnimation(menuAnmId);
             g_NextGameMode = g_GameThread->replayPlayback ? 11 : 10;
             break;
         }
@@ -532,12 +538,12 @@ OpenResultMenu:
     if (!(menuFlags & 4) && g_GameState.mode == 0) {
         menuAnmId = frontAnm->CreateOverlayScript(151, 0);
         if (g_GameState.run.unknown028 > 0) commandCursor.Disable(2);
+        int selection = 0;
         if (g_GameState.continuesRemaining < 1) {
             commandCursor.Disable(0);
-            commandCursor.Select(1);
-        } else {
-            commandCursor.Select(0);
+            selection = 1;
         }
+        commandCursor.Select(selection);
     } else {
         menuAnmId = frontAnm->CreateOverlayScript(152, 0);
         commandCursor.Disable(0);
