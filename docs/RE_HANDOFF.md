@@ -1537,3 +1537,14 @@ owners have canonical entries and pass scoped replay.
 - Seven strict scoped regressions passed: the pause state, pause
   substate, cursor disable and ANM ID delete owners, plus render-state
   application, sprite flush and sprite queue.
+
+### Normal pause overlay restoration
+
+- The ordinary unpause path in state 18 now resolves the secondary GUI
+  overlay, enables its own hierarchy flag and calls EnableHierarchy only
+  on its children. Keep the separate ShowGuiOverlay call on continue.
+  After showing a dialogue, reread g_Gui as the original does.
+- The composed graph now contains the observed FindVm and recursive
+  EnableHierarchy calls at the first site and the out-of-line
+  ShowGuiOverlay call at the second. The whole body remains a candidate:
+  6,204/5,720 bytes, 4,633 masked differences (previously 6,124/4,521).

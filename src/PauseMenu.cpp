@@ -463,8 +463,18 @@ void PauseController::UpdateMenu()
             if (!g_GameThread->replayPlayback) g_GameState.playTimeStart = GetSoundTime();
             g_GameThread->anmFreezeFlags &= ~0x10u;
             g_AnmGameSpeed = savedGameSpeed;
-            if (g_Gui->dialogue) g_Gui->dialogue->Show();
-            ShowGuiOverlay();
+            Gui* gui = g_Gui;
+            if (gui->dialogue) {
+                gui->dialogue->Show();
+                gui = g_Gui;
+            }
+            AnmVm* overlay = g_AnmManager->FindVm(gui->secondaryOverlay.value);
+            if (overlay != NULL) {
+                overlay->anchorFlags.hierarchyEnabled = 1;
+                for (AnmVmNode* child = overlay->childList.next; child; child = child->next) {
+                    child->vm->EnableHierarchy();
+                }
+            }
             g_DisplayState = savedDisplayValue;
         } else if (paused == 2 || paused == 3) {
             if (!g_GameThread->replayPlayback) g_GameState.playTimeStart = GetSoundTime();
