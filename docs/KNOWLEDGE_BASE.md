@@ -2003,14 +2003,15 @@ An interrupted second regression batch was repeated separately.
 
 ### UpdateStripVertices (0x0047BEF0)
 
-The target dispatches primitive modes 9, 13, 14, 24, and 25. The previous source
-only implemented mode 9; the source now includes the 2D arc modes (13/14) and
-3D strip modes (24/25). All target loops use `intVariables[0] - 1` iterations,
-not the full `intVariables[0]` count. The 3D strip path derives its radial band
-from `floatVariables[2]` and half-width from `floatVariables[1]`; its UV and
-scale details remain provisional pending tighter target comparison. This is
-source reconstruction progress, not an exactness or replay acceptance claim.
-
+The target dispatches primitive modes 9, 13, 14, 24, and 25. The source now
+uses one 12-byte union scratch area for the transformed center and 2D polar
+coordinates, direct vertex stores, and the out-of-line Vec2::SetPolar helper.
+The 2D modes write 28-byte screen vertices; the 3D modes write 24-byte strip
+vertices. The current caller-context candidate is 2153 bytes versus the
+2098-byte target (1934 masked differences and 36 link fields). The radii
+helper boundary, 16 bytes of additional stack frame, and vertex-loop
+scheduling remain unresolved. This is source reconstruction progress, not an
+exactness claim; no assembly or padding is used.
 ### Vec2::SetPolar (0x0047D890)
 
 The 32-byte target leaf writes radius*cos(angle) and radius*sin(angle) using
