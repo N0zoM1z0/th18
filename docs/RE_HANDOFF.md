@@ -1633,3 +1633,15 @@ owners have canonical entries and pass scoped replay.
 - Slowdown, UV normalization, motion and timer copy pass scoped strict
   regressions; the position batch also passes rotation and inherited
   position. No full replay.
+
+### Parent-aware position transform
+
+- TransformPosition now uses the native separate Sin and Cos routines,
+  reads the parent angle at each call, and retains the TransformPosition
+  → GetPosition recursion. Full- and half-resolution modes share the
+  same three component writes; other modes bypass them. Display origins
+  are the first addends as in the native tail.
+- Same real quad-position graph: 428/463 bytes and 315 masked
+  differences before; naively combining the resolution tests gave
+  437/463 and 331; sharing the scale tail without repeating the range
+  test gives 416/463 and 141. Still not exact.

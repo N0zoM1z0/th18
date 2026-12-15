@@ -1,3 +1,4 @@
+#include "CollisionGeometry.hpp"
 #include "AnmVm.hpp"
 #include <math.h>
 
@@ -149,19 +150,24 @@ Vec3* AnmVm::GetRotation()
 __declspec(noinline) Vec3* AnmVm::TransformPosition(Vec3* result)
 {
     const unsigned mode = renderFlags.resolutionMode;
-    if (mode == 1 || mode == 3 || mode == 2 || mode == 4) {
-        const float factor = (mode == 2 || mode == 4)
-            ? g_ResolutionScale * 0.5f : g_ResolutionScale;
-        result->x *= factor;
-        result->y *= factor;
-        result->z *= factor;
+    float scale;
+    if (mode == 1 || mode == 3) {
+        scale = g_ResolutionScale;
+    } else if (mode == 2 || mode == 4) {
+        scale = g_ResolutionScale * 0.5f;
+    } else {
+        goto applyParent;
     }
+    result->x *= scale;
+    result->y *= scale;
+    result->z *= scale;
 
+applyParent:
     AnmVm* ancestor = transformParent;
     if (ancestor != NULL && !renderFlags.ignoreParentScale) {
         if (renderFlags.rotateWithParent) {
-            const float sine = (float)sin((double)ancestor->rotation.z);
-            const float cosine = (float)cos((double)ancestor->rotation.z);
+            const float sine = Sin(ancestor->rotation.z);
+            const float cosine = Cos(ancestor->rotation.z);
             const float x = result->x;
             const float y = result->y;
             result->y = y * cosine + x * sine;
@@ -172,11 +178,11 @@ __declspec(noinline) Vec3* AnmVm::TransformPosition(Vec3* result)
         ancestor->GetPosition(&parentPosition);
         *result += parentPosition;
     } else if (renderFlags.coordinateMode == 1) {
-        result->x += (float)g_AlternateOriginX;
-        result->y += (float)g_AlternateOriginY;
+        result->x = (float)g_AlternateOriginX + result->x;
+        result->y = (float)g_AlternateOriginY + result->y;
     } else if (renderFlags.coordinateMode != 0) {
-        result->x += (float)g_DisplayOriginX;
-        result->y += (float)g_DisplayOriginY;
+        result->x = (float)g_DisplayOriginX + result->x;
+        result->y = (float)g_DisplayOriginY + result->y;
     }
     return result;
 }
