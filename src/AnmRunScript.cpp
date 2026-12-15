@@ -576,35 +576,55 @@ dispatchScript:
             }
             break;
 
-        case 600:
         case 601:
+            vm.anchorFlags.primitiveMode = 13;
+            goto allocateStrip;
         case 602:
-        case 609:
-        case 610: {
-            const int mode = ins.opcode == 600 ? 9 : ins.opcode == 601 ? 13 :
-                             ins.opcode == 602 ? 14 : ins.opcode == 609 ? 24 : 25;
-            vm.anchorFlags.primitiveMode = mode;
-            vm.AllocateCustomData(a.Int(0) * (mode < 24 ? 56 : 48));
+            vm.anchorFlags.primitiveMode = 14;
+            goto allocateStrip;
+        case 600:
+            vm.anchorFlags.primitiveMode = 9;
+        allocateStrip:
+            vm.AllocateCustomData(a.Int(0) * 56);
             break;
-        }
-        case 603:
+        case 610:
+            vm.anchorFlags.primitiveMode = 25;
+            goto allocateRibbon;
+        case 609:
+            vm.anchorFlags.primitiveMode = 24;
+        allocateRibbon:
+            vm.AllocateCustomData(a.Int(0) * 48);
+            break;
         case 606:
+            vm.anchorFlags.primitiveMode = 20;
+            goto setPrimitiveSize;
         case 607:
+            vm.anchorFlags.primitiveMode = 21;
+            goto setPrimitiveSize;
         case 608:
-        case 612:
+            vm.anchorFlags.primitiveMode = 22;
+            goto setPrimitiveSize;
         case 613:
-        case 614: {
-            int mode = ins.opcode == 603 ? 16 : ins.opcode == 606 ? 20 :
-                       ins.opcode == 607 ? 21 : ins.opcode == 608 ? 22 :
-                       ins.opcode == 612 ? 27 : ins.opcode == 613 ? 26 : 28;
-            vm.anchorFlags.primitiveMode = mode;
+            vm.anchorFlags.primitiveMode = 26;
+            goto setPrimitiveSize;
+        case 612:
+            vm.anchorFlags.primitiveMode = 27;
+            goto setPrimitiveSize;
+        case 614:
+            vm.anchorFlags.primitiveMode = 28;
+            goto setPrimitiveSize;
+        case 603:
+            vm.anchorFlags.primitiveMode = 16;
+        setPrimitiveSize:
             vm.spriteSize.x = a.Float(0);
             vm.spriteSize.y = a.Float(1);
             break;
-        }
-        case 604:
         case 605:
-            vm.anchorFlags.primitiveMode = ins.opcode == 604 ? 17 : 18;
+            vm.anchorFlags.primitiveMode = 18;
+            goto setPrimitiveWidth;
+        case 604:
+            vm.anchorFlags.primitiveMode = 17;
+        setPrimitiveWidth:
             vm.spriteSize.x = a.Float(0);
             vm.intVariables[0] = a.Int(1);
             break;

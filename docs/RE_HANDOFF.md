@@ -1203,3 +1203,24 @@ owners have canonical entries and pass scoped replay.
   global object?
 - Which production flags beyond `/O2 /Oy- /GL /GS /MT /EHsc` were used, and
   why is the log buffers' frame 4 bytes larger than their arrays?
+
+### RunScript dispatch destination audit
+
+- Grouping opcodes by dispatch destination (rather than absolute address or
+  remap-byte value) shows that the low bank already agrees: all 52
+  nondefault destinations and all defaults for -1 through 299 match as
+  partitions. The previous build used three indirect tables rather than
+  two and merged six groups in the high bank.
+- Constant render-mode cases 600–610 and 612–614 now enter separately and
+  share the original width, size or allocation tails. Case 611 already
+  entered separately. Cases 600–602 allocate 56 bytes per element;
+  609–610 allocate 48. The composed probe restores a single upper
+  indirect table, with 78 of the original 83 nondefault high-bank
+  destinations after including explicit comparison paths. Defaults still
+  agree. The three remaining merged source groups are 300/301,
+  500/501/502/503 and 505/506.
+- Distinct render cases with shared tails measured 14,673/14,162 bytes
+  (12,050 masked differences); duplicating their full bodies measured
+  15,217 bytes. The 14,504-byte predecessor was smaller but had an extra
+  dispatch bank and eleven fewer distinct destination groups. These
+  counts describe control flow, not byte or relocation exactness.
