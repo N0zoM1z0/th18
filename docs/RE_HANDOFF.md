@@ -131,7 +131,7 @@ The VM sprite dispatcher is exact in its isolated canonical graph. Linking the a
 | `th18::Vec2::SetPolar` | 0x0047D890 | `src/Vector2Polar.cpp` | 81 vs 32; target uses x87 FSINCOS |
 | `th18::AnmVm::UpdateStripVertices` | 0x0047BEF0 | `src/AnmStripVertices.cpp` | 2153 vs 2098; stack, radii helper and vertex-loop scheduling |
 | `th18::AnmVm::UpdateMotion` | 0x0047BCE0 | `src/AnmVm.cpp` | 492 vs 514; global-load CSE |
-| `th18::AnmVm::RunScript` | 0x00478580 | `src/AnmRunScript.cpp` | 13408 vs 14162; native switch tables and control flow |
+| `th18::AnmVm::RunScript` | 0x00478580 | `src/AnmRunScript.cpp` | 14144 vs 14162; 12000 masked differences, opcode dispatch and body codegen |
 | `th18::CalculateRotatedQuadCorners` | 0x0047ED50 | `src/AnmGeometry.cpp` | x87 sincos and SIMD/stack layout |
 | `th18::GameWindow::ConfigureDisplay` | 0x004734E0 | `src/Display.cpp` | 912 vs 937; branch scheduling and registers |
 
