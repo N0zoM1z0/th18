@@ -1054,7 +1054,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0045A4D0,0x0045A548,reviewed,high,pause-menu-helper-0x0045A4D0-2026-12-14,Complete 121-byte native extent through return.
 0x0045A550,0x0045A592,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0045A5A0,0x0045A5F8,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x0045A600,0x0045A653,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x0045A600,0x0045A653,reviewed,high,player-option-refresh-callsite,Direct option rebuild call and full body through RET 4.
 0x0045A660,0x0045A683,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0045A690,0x0045A795,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0045A7A0,0x0045ABAE,provisional,unknown,ghidra-12.1.3-initial-inventory,

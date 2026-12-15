@@ -239,3 +239,4 @@ address,name,size,status,match_percent,unit,evidence
 0x004456A0,th18::DrawPauseSubmenuA,6,exact,100.00,pause-submenu-a-draw,Two scoped strict cold replays of the complete body; no link-resolved fields.
 0x00413650,th18::PauseSubmenuC::Initialize,434,exact,100.00,pause-submenu-c-init,Two scoped strict cold replays of the complete body and all 10 link-resolved fields.
 0x00445690,th18::TickPauseSubmenuA,5,exact,100.00,pause-help-tick-callback,Two scoped strict cold replays of the five-byte wrapper and the REL32 target using the real non-exact Tick source.
+0x0045A600,th18::Player::RequestOptionRefresh,84,exact,100.00,player-option-refresh,Two scoped strict cold replays of all 84 bytes with no link-resolved fields.

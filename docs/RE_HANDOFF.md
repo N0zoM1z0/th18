@@ -1002,6 +1002,25 @@ owners have canonical entries and pass scoped replay.
   ordering; the initial pointer load and address formation differ.
   The thread launcher and original graph inlining remain open.
 
+## Player option rebuild entry points
+
+- Player::RequestOptionRefresh (0x0045A600) sets option+0xD4 on
+  four main and twelve extra records. Indexed loops reproduce the
+  native four unrolled stores and twelve-record loop. Two scoped
+  strict replays matched 84 bytes; existing ActivateOptionAnimations
+  and ResetOptionAnimations also passed scoped regression.
+- Its caller PlayerOptionController::Rebuild (0x0045D5E0,
+  1838 bytes) is the remaining option edge from UpdateMenu. It
+  derives the count from power / powerPerLevel, unconditionally
+  updates secondary ANM handles based on the threshold at
+  GameRunState+0x60, and recreates main handles only when the cached
+  count at Player+0x476F8 changes. It then clears transient state
+  across the twelve extra records and calls the cards' virtual
+  slot +0x18. Use the typed ANM list insertion and ID resolution
+  owners rather than duplicating raw storage reads. The table
+  pointed to by Player+0x47940 and the character-2 update callback
+  at 0x0045DD10 still need their layouts recovered.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger
