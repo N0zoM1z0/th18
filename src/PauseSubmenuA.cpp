@@ -3,9 +3,7 @@
 
 namespace th18 {
 
-int __fastcall TickPauseSubmenuA(void*); // 0x00445690
 void LoadPauseSubmenuAResources(); // 0x00444E60
-int __stdcall StartMenuLoadingThread(void (*load)(), void* context); // 0x00454860
 
 PauseSubmenuA* OpenPauseSubmenuA()
 {

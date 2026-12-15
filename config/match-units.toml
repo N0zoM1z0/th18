@@ -5024,3 +5024,20 @@ linkages = [
   { offset = 0x155, type = "REL32", symbol = "?Select@MenuCursor@th18@@QAEHH@Z", target = 0x00416BA0 },
   { offset = 0x176, type = "REL32", symbol = "?Select@MenuCursor@th18@@QAEHH@Z", target = 0x00416BA0 },
 ]
+
+[units.pause-help-tick-callback]
+artifact_kind = "linked-pe"
+source = "src/PauseSubmenuHelpTickCallback.cpp"
+support_sources = ["src/PauseSubmenuHelpTick.cpp"]
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?TickPauseSubmenuA@th18@@YIHPAX@Z"
+output_dir = "build/match/pause-help-tick-callback"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::TickPauseSubmenuA"]
+symbol = "?TickPauseSubmenuA@th18@@YIHPAX@Z"
+target_address = 0x00445690
+size = 5
+linkages = [
+  { offset = 0x1, type = "REL32", symbol = "?Tick@PauseSubmenuA@th18@@QAEHXZ", target = 0x004451C0 },
+]

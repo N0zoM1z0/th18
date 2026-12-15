@@ -986,6 +986,22 @@ owners have canonical entries and pass scoped replay.
   Continue the help tick at 0x004451C0, the submenu loading worker
   and the inlining boundaries before revisiting UpdateMenu codegen.
 
+## Help menu state-machine checkpoint
+
+- PauseSubmenuA::Tick at 0x004451C0 now represents list navigation,
+  asynchronous PNG loading, the texture upload, page turns and the
+  close delay. Its 1200-byte body and six-entry dispatch table form a
+  1224-byte comparison extent. The isolated candidate is 960 bytes
+  with 926 masked differences; it is not exact or runtime-validated.
+- The real tick callback at 0x00445690 is exact in two scoped cold
+  replays: a five-byte tail jump with one resolved field. The callback
+  proof does not count the underlying Tick body as exact.
+- The page worker at 0x00444EC0 reads `help_%.2d.png` through the
+  archive reader and publishes the buffer before completing the
+  worker flag. Its 68/67-byte candidate retains the native store
+  ordering; the initial pointer load and address formation differ.
+  The thread launcher and original graph inlining remain open.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger

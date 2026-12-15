@@ -5,10 +5,6 @@ namespace th18 {
 
 AnmLoaded* __stdcall LoadAnmFile(int slot, const char* path); // 0x00486880
 
-// The initial loads are shared with the main-thread wait/poll path.
-extern int g_MenuLoadComplete; // 0x004CD890
-extern int g_MenuLoadRunning; // 0x004CD894
-
 void LoadPauseSubmenuAResources()
 {
     AnmLoaded* anm = LoadAnmFile(19, "help.anm");
