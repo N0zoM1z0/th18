@@ -253,3 +253,4 @@ address,name,size,status,match_percent,unit,evidence
 0x00461530,th18::Vec2::InitializeComponents,12,exact,100.00,anm-vector-components,Two strict cold replays in the real RunScript caller.
 0x0047D4A0,th18::ScriptArcTan,14,exact,100.00,anm-script-atan,Two scoped strict cold replays in RunScript; all 14 bytes and original CRT call.
 0x0047D4B0,th18::ScriptArcCos,14,exact,100.00,anm-script-acos,Two scoped strict cold replays in RunScript; all 14 bytes and original CRT call.
+0x0047D4C0,th18::ScriptRemainder,54,exact,100.00,anm-script-remainder,Two strict scoped cold replays of all 54 bytes and the native CRT call.

@@ -5356,3 +5356,21 @@ size = 14
 linkages = [
   { offset = 0x5, type = "REL32", symbol = "__libm_sse2_acos_precise", target = 0x004A94D0 },
 ]
+
+[units.anm-script-remainder]
+artifact_kind = "linked-pe"
+source = "src/AnmRunScript.cpp"
+support_sources = ["src/Vector2Polar.cpp", "src/AnmGameSpeed.cpp", "src/AnmNormalizeUV.cpp", "src/AnmScriptAccess.cpp", "src/AnmOperands.cpp", "src/FrameTimerFraction.cpp", "src/FrameTimer.cpp", "src/FrameTimerSet.cpp", "src/MotionAngles.cpp", "src/AnmMotionVelocity.cpp", "src/RngAnm.cpp", "src/AnmVm.cpp", "src/AnmInterpolation.cpp", "src/AngleInterpolator.cpp", "src/VectorInterpolation.cpp", "src/FloatInterpolator.cpp", "src/Interpolation.cpp", "src/Easing.cpp", "src/Vector2Components.cpp", "src/Vec3InterpolationSetup.cpp", "src/AnmScriptMath.cpp", "src/Trig.cpp", "src/CameraTangent.cpp"]
+pdb_source = "src/AnmScriptMath.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?RunScript@AnmVm@th18@@QAEHXZ"
+output_dir = "build/match/anm-script-remainder"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::ScriptRemainder"]
+symbol = "?ScriptRemainder@th18@@YAMMM@Z"
+target_address = 0x0047D4C0
+size = 54
+linkages = [
+  { offset = 0x22, type = "REL32", symbol = "__CIfmod", target = 0x004A94B0 },
+]

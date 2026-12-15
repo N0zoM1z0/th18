@@ -3,12 +3,12 @@
 
 namespace th18 {
 
-float Cos(float angle)
+__declspec(noinline) float Cos(float angle)
 {
     return (float)cos((double)angle);
 }
 
-float Sin(float angle)
+__declspec(noinline) float Sin(float angle)
 {
     return (float)sin((double)angle);
 }

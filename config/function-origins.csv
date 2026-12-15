@@ -1307,7 +1307,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0047D470,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0047D4A0,authored_game,AnmVm,authored,high,anm-script-atan
 0x0047D4B0,authored_game,AnmVm,authored,high,anm-script-acos
-0x0047D4C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0047D4C0,authored_game,AnmVm,authored,high,anm-script-remainder
 0x0047D500,authored_game,AnmManager,authored,high,anm-interpolation-start-0x0047D500-2026-12-14
 0x0047D580,authored_game,AnmManager,authored,high,anm-interpolation-start-0x0047D580-2026-12-14
 0x0047D600,authored_game,AnmManager,authored,high,anm-interpolation-start-0x0047D600-2026-12-14

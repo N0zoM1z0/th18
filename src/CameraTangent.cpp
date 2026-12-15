@@ -3,7 +3,7 @@
 
 namespace th18 {
 
-float CameraTangent(float angle)
+__declspec(noinline) float CameraTangent(float angle)
 {
     return (float)tan((double)angle);
 }

@@ -1,5 +1,7 @@
 #include "AnmInstruction.hpp"
 #include "AnmScriptMath.hpp"
+#include "AnmRenderContext.hpp"
+#include "CollisionGeometry.hpp"
 #include "AnmManager.hpp"
 #include "AnmEffects.hpp"
 #include "Gui.hpp"
@@ -264,8 +266,9 @@ dispatchScript:
         case 119: { float lhs = a.Float(1), rhs = a.Float(2); a.FloatRef() = lhs / rhs; break; }
         case 120: { int lhs = a.Int(1), rhs = a.Int(2); a.IntRef() = lhs % rhs; break; }
         case 121: {
-            float lhs = a.Float(1), rhs = a.Float(2);
-            a.FloatRef() = (float)fmod((double)lhs, (double)rhs);
+            float rhs = a.Float(2), lhs = a.Float(1);
+            float& destination = a.FloatRef();
+            destination = ScriptRemainder(lhs, rhs);
             break;
         }
 
@@ -281,7 +284,8 @@ dispatchScript:
         case 110: { int value = a.Int(1); a.IntRef() %= value; break; }
         case 111: {
             float rhs = a.Float(1), lhs = a.Float(0);
-            a.FloatRef() = (float)fmod((double)lhs, (double)rhs);
+            float& destination = a.FloatRef();
+            destination = ScriptRemainder(lhs, rhs);
             break;
         }
 
@@ -297,9 +301,24 @@ dispatchScript:
             destination = g_EffectsRng.NextScaledFloat(scale);
             break;
         }
-        case 124: { float value = a.Float(1); a.FloatRef() = (float)sin((double)value); break; }
-        case 125: { float value = a.Float(1); a.FloatRef() = (float)cos((double)value); break; }
-        case 126: { float value = a.Float(1); a.FloatRef() = (float)tan((double)value); break; }
+        case 124: {
+            float value = a.Float(1);
+            float& destination = a.FloatRef();
+            destination = Sin(value);
+            break;
+        }
+        case 125: {
+            float value = a.Float(1);
+            float& destination = a.FloatRef();
+            destination = Cos(value);
+            break;
+        }
+        case 126: {
+            float value = a.Float(1);
+            float& destination = a.FloatRef();
+            destination = CameraTangent(value);
+            break;
+        }
         case 127: {
             float value = a.Float(1);
             float& destination = a.FloatRef();

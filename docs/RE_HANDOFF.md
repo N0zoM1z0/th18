@@ -1456,3 +1456,12 @@ owners have canonical entries and pass scoped replay.
   member result measured 624/604 with 460. Keep the 598-byte
   candidate. A shared-result rewrite of the integer triple (820
   instead of 804, 779 versus 749 differences) was also discarded.
+
+- Both floating-remainder cases now read the divisor first, resolve
+  storage before the math call, and retain the actual shared 54-byte
+  wrapper. Its one original CRT call passed two scoped strict
+  replays. The three adjacent sin/cos/tan handlers call their native
+  owners; each compiled wrapper is 14/23 bytes in this graph because
+  its prologue differs, so none of those three has exact credit.
+  The full graph is 11,994/14,162 bytes and the 529 selector bytes
+  continue to agree. The inverse trigonometry regressions pass.
