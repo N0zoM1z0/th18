@@ -613,10 +613,15 @@ dispatchScript:
             startTangent.x = a.Float(1); startTangent.y = a.Float(2); startTangent.z = a.Float(3);
             Vec3 endTangent;
             endTangent.x = a.Float(7); endTangent.y = a.Float(8); endTangent.z = a.Float(9);
-            int duration = a.Int(0);
+            Vec3Interpolator& interpolation = vm.positionInterpolation;
+            interpolation.SetDuration(a.Int(0));
+            interpolation.SetTangentStart(startTangent);
+            interpolation.SetTangentEnd(endTangent);
+            interpolation.SetMode(8);
+            interpolation.SetInitial(vm.anchorFlags.interpolatePositionOffset ? vm.positionOffset : vm.position);
             Vec3 goal = a.Triple(4);
-            const Vec3& initial = vm.anchorFlags.interpolatePositionOffset ? vm.positionOffset : vm.position;
-            BeginVectorInterpolation(vm.positionInterpolation, duration, 8, initial, goal, startTangent, endTangent);
+            interpolation.SetGoal(goal);
+            interpolation.Reset();
             break;
         }
         case 421:
@@ -626,8 +631,18 @@ dispatchScript:
         case 422: vm.position = vm.inheritedPosition; vm.inheritedPosition = zero3; break;
         case 423: SetBits(vm.anchorFlagsRaw, 0xE0000, (unsigned int)(unsigned char)a.Raw(0) << 17); break;
         case 424: SetBits(vm.renderFlagsRaw, 0x200, (unsigned int)(unsigned char)a.Raw(0) << 9); break;
-        case 425: vm.uvScrollVelocity.x = a.Float(0); vm.renderFlagsRaw |= 0x04000000; break;
-        case 426: vm.uvScrollVelocity.y = a.Float(0); vm.renderFlagsRaw |= 0x04000000; break;
+        case 425: {
+            float velocity = a.Float(0);
+            vm.renderFlagsRaw |= 0x04000000;
+            vm.uvScrollVelocity.x = velocity;
+            break;
+        }
+        case 426: {
+            float velocity = a.Float(0);
+            vm.renderFlagsRaw |= 0x04000000;
+            vm.uvScrollVelocity.y = velocity;
+            break;
+        }
         case 427: {
             float goal = a.Float(2);
             BeginInterpolation(vm.uScrollInterpolation, a.Int(0), a.Raw(1), vm.uvScrollVelocity.x, goal, 0.0f);

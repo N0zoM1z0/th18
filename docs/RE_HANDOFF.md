@@ -1488,3 +1488,11 @@ owners have canonical entries and pass scoped replay.
   interpreter moved from 11,954 to 11,934 bytes with three more
   masked differences; all 529 selector bytes still match. Scoped
   Vec3 mode, AnmId deletion and floating remainder regressions pass.
+
+- For opcode 420, the two tangents are decoded first and the goal
+  vector is read only after the duration, mode and initial position
+  have been installed. Opcodes 425/426 enable motion after decoding
+  the operand but before storing the UV velocity. In the same
+  composed graph, this improves RunScript from 11,934 to 11,926
+  bytes and from 11,867 to 11,826 masked differences, with all
+  529 selector bytes retained. The full body remains non-exact.
