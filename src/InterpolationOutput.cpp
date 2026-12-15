@@ -28,12 +28,17 @@ void Vec2Interpolator::StepInto(Vec2* result)
 
     Vec2 next;
     if (mode == kConstantVelocity) {
-        initial = Vec2(goal.x + initial.x, goal.y + initial.y);
-        next = initial;
+        next = Vec2(goal.x + initial.x, goal.y + initial.y);
+        initial = next;
     } else if (mode == kConstantAcceleration) {
-        initial = Vec2(tangentEnd.x + initial.x, tangentEnd.y + initial.y);
-        tangentEnd = Vec2(tangentEnd.x + goal.x, tangentEnd.y + goal.y);
-        next = initial;
+        const float tangentX = tangentEnd.x;
+        next.x = tangentX + initial.x;
+        next.y = tangentEnd.y + initial.y;
+        initial.x = next.x;
+        initial.y = next.y;
+        const float tangentY = tangentEnd.y;
+        tangentEnd.x = tangentX + goal.x;
+        tangentEnd.y = tangentY + goal.y;
     } else if (mode == kHermite) {
         float t = timer.fraction / (float)duration;
         float a = (t - 1.0f) * (t - 1.0f) * (t + t + 1.0f);

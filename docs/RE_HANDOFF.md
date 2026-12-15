@@ -1724,3 +1724,17 @@ owners have canonical entries and pass scoped replay.
   and all 529 selector bytes matching. This is not full-function
   exactness. Scoped AnmRgb (26 bytes), UV scale setup (128 bytes), and
   UpdateMotion (514 bytes, 11 address fields) all replayed strictly.
+
+## Separate Vec2 output-step owner
+
+- Target caller 0x42E5A0 calls 0x4396A0 at 0x42E6FF and
+  0x42E734. Both calls pass a scratch Vec2 on the stack and consume the
+  scratch fields directly after the call, not through EAX. This does
+  not establish a replacement for the aggregate-return Step used by ANM.
+- In acceleration, keep the original horizontal tangent across the
+  position update and publish initial.x before initial.y, then update
+  tangent x/y. The isolated Easing-supported probe keeps the 617/604
+  extent. The compiler still hoists the tangent reads; masked
+  differences are 513 versus 508 before. Retain the original source
+  update order, without an exact claim. Scoped InterpolationFactor
+  matched all 1700 bytes with 132 address fields.
