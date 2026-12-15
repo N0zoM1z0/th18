@@ -1381,3 +1381,19 @@ owners have canonical entries and pass scoped replay.
   (versus 14,022 and 11,152 with the inlining), and still matches
   all 529 selector bytes. This verifies call structure, not the
   interpreter's complete body.
+
+### Every-frame interpolation in the actual interpreter graph
+
+- Restore the original dirty-flag publication order on the paired
+  scale and angle channels and retain the native UpdateInterpolators
+  call. The complete real RunScript graph with the actual vector,
+  scalar, angle and integer step owners produces a 524/517-byte
+  candidate (282 masked differences). The native 12-byte scratch
+  frame, absence of a security cookie, and first 176 normalized bytes
+  arise naturally in this graph, with the normal compiler profile.
+- Three Vec2 returns load the known scratch locally instead of
+  reading back through EAX, and the final angle copy uses SSE instead
+  of integer moves. Compiling the aggregate callees as normal support
+  measured 544/517 and brought frame differences back; retain LTCG.
+  An explicit component-by-component rewrite also performed worse in
+  the standalone diagnostic and was discarded.
