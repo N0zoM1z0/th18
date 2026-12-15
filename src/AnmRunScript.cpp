@@ -216,6 +216,19 @@ dispatchScript:
         case 2:
             vm.instructionOffset = -1;
             goto endFrame;
+
+        // Direct and counted branches.
+        case 200:
+            a.Jump(0);
+            continue;
+        case 201:
+            --a.IntRef();
+            if (a.Int(0) > 0) { a.Jump(1); continue; }
+            break;
+        case 6: {
+            vm.scriptTime.AdvanceFraction((float)-a.Int(0));
+            break;
+        }
         case 4:
             vm.anchorFlags.visible = 0;
             // fall through: invisible interrupt wait
@@ -228,32 +241,14 @@ dispatchScript:
             goto updateFrame;
         case 5:
             break; // interrupt label
-        case 6: {
-            vm.scriptTime.AdvanceFraction((float)-a.Int(0));
-            break;
-        }
         case 7:
             vm.scriptTime = vm.interruptReturnTime;
             vm.instructionOffset = vm.interruptReturnOffset;
             continue;
 
-        // Assignment and two-operand arithmetic.
+        // Assignment.
         case 100: { int value = a.Int(1); a.IntRef() = value; break; }
         case 101: { float value = a.Float(1); a.FloatRef() = value; break; }
-        case 102: { int value = a.Int(1); a.IntRef() += value; break; }
-        case 103: { float value = a.Float(1); a.FloatRef() += value; break; }
-        case 104: { int value = a.Int(1); a.IntRef() -= value; break; }
-        case 105: { float value = a.Float(1); a.FloatRef() -= value; break; }
-        case 106: { int value = a.Int(1); a.IntRef() *= value; break; }
-        case 107: { float value = a.Float(1); a.FloatRef() *= value; break; }
-        case 108: { int value = a.Int(1); a.IntRef() /= value; break; }
-        case 109: { float value = a.Float(1); a.FloatRef() /= value; break; }
-        case 110: { int value = a.Int(1); a.IntRef() %= value; break; }
-        case 111: {
-            float rhs = a.Float(1), lhs = a.Float(0);
-            a.FloatRef() = (float)fmod((double)lhs, (double)rhs);
-            break;
-        }
 
         // Three-operand arithmetic, retaining the target's operand read order.
         case 112: { int lhs = a.Int(1), rhs = a.Int(2); a.IntRef() = lhs + rhs; break; }
@@ -270,6 +265,23 @@ dispatchScript:
             a.FloatRef() = (float)fmod((double)lhs, (double)rhs);
             break;
         }
+
+        // In-place arithmetic.
+        case 102: { int value = a.Int(1); a.IntRef() += value; break; }
+        case 103: { float value = a.Float(1); a.FloatRef() += value; break; }
+        case 104: { int value = a.Int(1); a.IntRef() -= value; break; }
+        case 105: { float value = a.Float(1); a.FloatRef() -= value; break; }
+        case 106: { int value = a.Int(1); a.IntRef() *= value; break; }
+        case 107: { float value = a.Float(1); a.FloatRef() *= value; break; }
+        case 108: { int value = a.Int(1); a.IntRef() /= value; break; }
+        case 109: { float value = a.Float(1); a.FloatRef() /= value; break; }
+        case 110: { int value = a.Int(1); a.IntRef() %= value; break; }
+        case 111: {
+            float rhs = a.Float(1), lhs = a.Float(0);
+            a.FloatRef() = (float)fmod((double)lhs, (double)rhs);
+            break;
+        }
+
         case 122: {
             unsigned int limit = (unsigned int)a.Int(1);
             int& destination = a.IntRef();
@@ -309,13 +321,7 @@ dispatchScript:
             break;
         }
 
-        // Absolute branches and conditional branches.
-        case 200:
-            { a.Jump(0); continue; }
-        case 201:
-            --a.IntRef();
-            if (a.Int(0) > 0) { a.Jump(1); continue; }
-            break;
+        // Conditional comparisons.
         case 202: { int lhs = a.Int(0), rhs = a.Int(1); if (lhs == rhs) { a.Jump(2); continue; } break; }
         case 203: { float lhs = a.Float(0), rhs = a.Float(1); if (lhs == rhs) { a.Jump(2); continue; } break; }
         case 204: { int lhs = a.Int(0), rhs = a.Int(1); if (lhs != rhs) { a.Jump(2); continue; } break; }

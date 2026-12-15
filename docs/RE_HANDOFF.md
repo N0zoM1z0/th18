@@ -1286,3 +1286,11 @@ owners have canonical entries and pass scoped replay.
   604/605 and 611 still decode their own mask bit and input slot, but their
   tails converge at the same call in the candidate. No operand decoding
   is missing on those paths.
+
+- A bounded low-bank order change puts the direct/count branches first
+  and the three-operand math before in-place math. The real-operand
+  graph places 200, 201, 6, 7, 100, 101, then 112–121 and 102–111;
+  in the target, 4 and 3 also occur between 6 and 7. The 529 selectors
+  still match. The measured sizes are both 14,106 bytes; the new order
+  is +22 global masked differences (11,017 versus 10,995) but keeps the
+  observed ordering for these two groups. No whole-body match claimed.
