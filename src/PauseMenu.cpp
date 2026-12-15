@@ -379,7 +379,19 @@ void PauseController::UpdateMenu()
             return;
         }
 
-        int key = cursor.selected;
+        const int key = cursor.selected;
+        if (key <= 88) {
+            const char ch = key < 88 ? kNameCharacters[key] : ' ';
+            if (nameLength >= 8) {
+                playerName[nameLength - 1] = ch;
+            } else {
+                playerName[nameLength] = ch;
+                ++nameLength;
+                if (nameLength >= 8) cursor.Select(90);
+            }
+            PlaySound(7, 0);
+            return;
+        }
         if (key == 89) {
             if (nameLength != 0) {
                 playerName[--nameLength] = ' ';
@@ -405,15 +417,6 @@ void PauseController::UpdateMenu()
             strcpy(CurrentCharacterScores().scores[g_GameState.run.difficulty][commandCursor.selected].name, playerName);
             strcpy(g_ScoreData->status.name, playerName);
             goto OpenResultMenu;
-        }
-        if (key <= 88) {
-            char ch = key == 88 ? ' ' : kNameCharacters[key];
-            if (nameLength > 7) {
-                playerName[nameLength - 1] = ch;
-            } else {
-                playerName[nameLength++] = ch;
-                if (nameLength > 7) cursor.Select(90);
-            }
         }
         PlaySound(7, 0);
         return;

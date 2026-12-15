@@ -1702,3 +1702,13 @@ owners have canonical entries and pass scoped replay.
 - The composed UpdateMenu graph remains a candidate at 5964/5720,
   with 4310 masked differences (previously 5948/5720 and 4285).
   Keep the native read/write order without claiming a whole-function match.
+
+## Pause name-key dispatch
+
+- The target handles letters and the space key before testing backspace
+  or submit (0x459949 onward). In the append path it stores the character
+  before publishing the length, selects submit when reaching eight, and
+  at capacity replaces the last character without changing the length.
+- UpdateMenu remains 5964/5720 with 4296 masked differences, down from
+  4310 in the preceding snapshot graph. Scoped strict PauseState,
+  PauseSubstate, submenu A draw, submenu C init and help tick pass.
