@@ -229,10 +229,7 @@ dispatchScript:
         case 5:
             break; // interrupt label
         case 6: {
-            float delta = (float)-a.Int(0);
-            vm.scriptTime.previous = vm.scriptTime.current;
-            vm.scriptTime.fraction += delta;
-            vm.scriptTime.current = (int)vm.scriptTime.fraction;
+            vm.scriptTime.AdvanceFraction((float)-a.Int(0));
             break;
         }
         case 7:

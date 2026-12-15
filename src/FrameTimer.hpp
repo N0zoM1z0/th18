@@ -71,6 +71,7 @@ struct FrameTimer {
     void operator++(int); // 0x00405990
     void operator--(int); // 0x00409750
     void SetFrame(int frame); // 0x00405D10
+    void AdvanceFraction(float delta); // 0x00402A60
     void Tick(); // 0x00402A80
 };
 

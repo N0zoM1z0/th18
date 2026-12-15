@@ -1274,3 +1274,15 @@ owners have canonical entries and pass scoped replay.
   4, 3 and 7, versus 6, 7, 100, 101 and arithmetic in the candidate.
   Compare the integer call by opcode and inspect a bounded ordering
   change before attempting any whole-function reshuffle.
+
+### ANM time-shift opcode
+
+- Opcode 6 calls FrameTimer::AdvanceFraction (0x00402A60), rather than
+  writing the three timer fields directly. Its real caller supplies the
+  negated decoded integer as a float in XMM1. The out-of-line natural
+  implementation passed two scoped strict cold replays, 23/23 bytes and
+  no address fields. ReadFloatOperand still passes its scoped replay.
+- The previous 87 vs 88 ReadIntOperand count is an optimizer merge:
+  604/605 and 611 still decode their own mask bit and input slot, but their
+  tails converge at the same call in the candidate. No operand decoding
+  is missing on those paths.

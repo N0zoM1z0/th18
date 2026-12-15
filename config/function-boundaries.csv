@@ -42,7 +42,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00402940,0x00402980,reviewed,high,r9-00402940-2026-12-14,Complete 65-byte instruction extent and return.
 0x00402990,0x004029D1,reviewed,high,r9-00402990-2026-12-14,Complete 66-byte instruction extent and return.
 0x004029E0,0x00402A58,reviewed,high,r9-004029E0-2026-12-14,Complete 121-byte instruction extent and return.
-0x00402A60,0x00402A76,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00402A60,0x00402A76,reviewed,high,anm-opcode6-fraction,Complete 23-byte contribution without resolved address fields.
 0x00402A80,0x00402AE7,reviewed,high,frame-timer-00402A80-2026-12-14,Complete 104-byte instruction extent and return.
 0x00402AF0,0x00402B18,reviewed,high,anm-manager-callback-lifetime-0x00402AF0-2026-12-14,Complete 41-byte native owner; Native vtable deleting wrapper invokes Wait and conditionally sized delete.
 0x00402B20,0x00402B2A,reviewed,high,anm-manager-callback-lifetime-0x00402B20-2026-12-14,Complete 11-byte native owner; Restores worker vtable then tail-calls Wait.

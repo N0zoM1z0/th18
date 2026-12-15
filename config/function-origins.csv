@@ -42,7 +42,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00402940,authored_game,Menu,authored,high,r9-00402940-2026-12-14
 0x00402990,authored_game,Menu,authored,high,r9-00402990-2026-12-14
 0x004029E0,authored_game,Menu,authored,high,r9-004029E0-2026-12-14
-0x00402A60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00402A60,authored_game,FrameTimer,authored,high,anm-opcode6-fraction
 0x00402A80,authored_game,FrameTimer,authored,high,frame-timer-00402A80-2026-12-14
 0x00402AF0,compiler_generated,WorkerThread,indeterminate,high,anm-manager-callback-lifetime-0x00402AF0-2026-12-14
 0x00402B20,authored_game,WorkerThread,authored,high,anm-manager-callback-lifetime-0x00402B20-2026-12-14
