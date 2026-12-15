@@ -44,13 +44,6 @@ void __stdcall DeleteAnm(unsigned int id)
     }
 }
 
-// 0x00488F50
-void AnmId::Delete()
-{
-    DeleteAnm(value);
-    value = 0;
-}
-
 // 0x00488F70
 void AnmId::SetInheritedPosition(const Vec3* position)
 {

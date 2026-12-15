@@ -5056,3 +5056,19 @@ target_address = 0x0045A600
 size = 84
 linkages = [
 ]
+
+[units.anm-id-delete]
+artifact_kind = "linked-pe"
+source = "src/AnmIdDelete.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?Delete@AnmId@th18@@QAEXXZ"
+output_dir = "build/match/anm-id-delete"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::AnmId::Delete"]
+symbol = "?Delete@AnmId@th18@@QAEXXZ"
+target_address = 0x00488F50
+size = 18
+linkages = [
+  { offset = 0x6, type = "REL32", symbol = "?DeleteAnm@th18@@YGXI@Z", target = 0x00488CF0 },
+]

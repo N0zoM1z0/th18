@@ -1432,7 +1432,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00488EB0,authored_game,AnmManager,authored,high,canonical-anm-id-disable-2026-12-14
 0x00488EF0,authored_game,AnmManager,authored,high,anm-handles-00488EF0-2026-12-14
 0x00488F20,authored_game,AnmManager,authored,high,anm-handles-00488F20-2026-12-14
-0x00488F50,authored_game,AnmManager,authored,high,anm-handles-00488F50-2026-12-14
+0x00488F50,authored_game,AnmManager,authored,high,anm-id-delete-standalone
 0x00488F70,authored_game,AnmManager,authored,high,anm-handles-00488F70-2026-12-14
 0x00488FA0,authored_game,AnmVm,authored,high,canonical-anm-vm-set-sprite-2026-12-14
 0x00488FD0,authored_game,AnmManager,authored,high,anm-texture-handle-0x00488FD0-2026-12-14

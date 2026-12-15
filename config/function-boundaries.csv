@@ -1432,7 +1432,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00488EB0,0x00488EE0,reviewed,high,canonical-anm-id-disable-2026-12-14,Complete 49-byte linked contribution and three resolved fields in actual FindVm and recursive hierarchy source graph.
 0x00488EF0,0x00488F11,reviewed,high,anm-handles-00488EF0-2026-12-14,Complete 34-byte instruction extent and terminal return.
 0x00488F20,0x00488F41,reviewed,high,anm-handles-00488F20-2026-12-14,Complete 34-byte instruction extent and terminal return.
-0x00488F50,0x00488F61,reviewed,high,anm-handles-00488F50-2026-12-14,Complete 18-byte instruction extent and terminal return.
+0x00488F50,0x00488F61,reviewed,high,anm-id-delete-standalone,Complete handle wrapper through RET.
 0x00488F70,0x00488F9F,reviewed,high,anm-handles-00488F70-2026-12-14,Complete 48-byte instruction extent and terminal return.
 0x00488FA0,0x00488FC4,reviewed,high,canonical-anm-vm-set-sprite-2026-12-14,Dense decode 37/37; complete return and canonical contribution reviewed.
 0x00488FD0,0x0048902B,reviewed,high,anm-texture-handle-0x00488FD0-2026-12-14,Complete 92-byte inventory extent through native return.
