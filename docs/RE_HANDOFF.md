@@ -34,6 +34,7 @@ public at https://github.com/N0zoM1z0/th18 and registered in the Factory
 | `float-interp-mode` | `th18::FloatInterpolator::SetMode` | 0x0041F630 | 13 | 0 |
 | `float-interp-tangent-end` | `th18::FloatInterpolator::SetTangentEnd` | 0x00429A60 | 15 | 0 |
 | `float-interp-tangent-start` | `th18::FloatInterpolator::SetTangentStart` | 0x00429A70 | 15 | 0 |
+| `anm-get-time-slowdown` | `th18::AnmVm::GetTimeSlowdown` | 0x00405BB0 | 49 | 0 |
 | `angle-reset` | `th18::AngleInterpolator::Reset` | 0x0047CBC0 | 42 | 0 |
 | `angle-duration` | `th18::AngleInterpolator::SetDuration` | 0x0047CBF0 | 13 | 0 |
 | `angle-tangent-end` | `th18::AngleInterpolator::SetTangentEnd` | 0x0047CC00 | 15 | 0 |
@@ -140,7 +141,6 @@ The VM sprite dispatcher is exact in its isolated canonical graph. Linking the a
 | `th18::Vec3Interpolator::Step` | 0x00406750 | `src/VectorInterpolation.cpp` | 768 vs 823; scheduling and return |
 | `th18::Int3Interpolator::Step` | 0x0047D120 | `src/VectorInterpolation.cpp` | 804 vs 845; integer/vector scheduling |
 | `th18::FloatInterpolator::Step` | 0x0041F640 | `src/FloatInterpolator.cpp` | 489 vs 496; real ANM caller graph |
-| `th18::AnmVm::GetTimeSlowdown` | 0x00405BB0 | `src/AnmQuadDispatch.cpp` | 49 vs 49; one parent-pointer base-register byte |
 | `th18::AnmVm::UpdateInterpolators` | 0x0047C750 | `src/AnmInterpolation.cpp` | 571 vs 517; stack, cookie, copies |
 | `th18::BleedTextColor` | 0x00470010 | `src/TextPixels.cpp` | 834 vs 902; locals and registers |
 | `th18::AllocateTextBuffer` | 0x0046FE80 | `src/TextBuffer.cpp` | 474 vs 396 in real font setup graph; release inlined and unused argument slots removed |

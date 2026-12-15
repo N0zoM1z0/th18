@@ -1019,9 +1019,11 @@ active-script bit. The latter differences are in storing the resulting
 handle and rechecking the critical-section initialization flag.
 The 32-byte effect definition table at 0x004CCBF8 drives 0x0042AF70,
 with a setup callback and six callback/state indices. The candidate
-with actual FindVm support is 298/300 bytes. Quad dispatch and ancestor
-slowdown have compiled candidates, 100/100 and 52/49 bytes, not exact.
-The ancestor slowdown original uses a private XMM0 return convention.
+with actual FindVm support is 298/300 bytes. Quad dispatch remains 100/100.
+Ancestor slowdown (0x00405BB0) now matches all 49 bytes in its actual
+RunScript caller graph. A tail-recursive natural C++ implementation is
+lowered by LTCG into the original parent-chain loop and preserves the
+private XMM0 return convention.
 
 The VM fields +0x498, +0x53C/+0x540, +0x5D0 and +0x5EC are now
 typed for sprite frame, two render parameters, post-tick callback,

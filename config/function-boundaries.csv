@@ -90,7 +90,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00405AA0,0x00405AC9,reviewed,high,anm-script-access-0x00405AA0-2026-12-14,Complete 42-byte instruction extent through return.
 0x00405AD0,0x00405B84,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00405B90,0x00405BAA,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00405BB0,0x00405BE0,reviewed,high,anm-child-effects-0x00405BB0-2026-12-14,Instruction body and native return paths reviewed; complete linked graph still open.
+0x00405BB0,0x00405BE0,reviewed,high,anm-child-effects-0x00405BB0-2026-12-14,Complete 49-byte function extent through RET; canonical linked replay exact in the actual RunScript caller graph.
 0x00405BF0,0x00405CDB,reviewed,high,anm-create-00405BF0-2026-12-14,Complete 236-byte instruction extent and terminal return.
 0x00405CE0,0x00405CE5,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00405CF0,0x00405D0F,provisional,unknown,ghidra-12.1.3-initial-inventory,

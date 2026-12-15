@@ -2995,6 +2995,22 @@ size = 42
 linkages = [
 ]
 
+[units.anm-get-time-slowdown]
+artifact_kind = "linked-pe"
+source = "src/AnmQuadDispatch.cpp"
+support_sources = ["src/AnmRunScript.cpp", "src/FrameTimerSet.cpp"]
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?RunScript@AnmVm@th18@@QAEHXZ"
+output_dir = "build/match/anm-get-time-slowdown"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::AnmVm::GetTimeSlowdown"]
+symbol = "?GetTimeSlowdown@AnmVm@th18@@QAEMXZ"
+target_address = 0x00405BB0
+size = 49
+linkages = [
+]
+
 [units.float-interp-reset]
 artifact_kind = "linked-pe"
 source = "src/FloatInterpolator.cpp"

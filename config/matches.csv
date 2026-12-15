@@ -235,3 +235,4 @@ address,name,size,status,match_percent,unit,evidence
 0x0041F630,th18::FloatInterpolator::SetMode,13,exact,100.00,float-interp-mode,Complete 13-byte canonical linked contribution; scoped strict cold replay passed.
 0x00429A60,th18::FloatInterpolator::SetTangentEnd,15,exact,100.00,float-interp-tangent-end,Complete 15-byte canonical linked contribution; scoped strict cold replay passed.
 0x00429A70,th18::FloatInterpolator::SetTangentStart,15,exact,100.00,float-interp-tangent-start,Complete 15-byte canonical linked contribution; scoped strict cold replay passed.
+0x00405BB0,th18::AnmVm::GetTimeSlowdown,49,exact,100.00,anm-get-time-slowdown,Complete 49-byte caller-context canonical contribution; private XMM0 return and all bytes exact.
