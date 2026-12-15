@@ -1432,3 +1432,14 @@ owners have canonical entries and pass scoped replay.
   also passed its scoped regression. An explicit three-axis scratch
   experiment regressed Vec3Interpolator from 768 to 906 bytes against
   823 and was discarded.
+
+- With the real 3D setup owner linked, each of the seven setters/Reset
+  is now called at the four original interpreter sites rather than
+  hidden behind a shared C++ wrapper or inlined into the interpreter.
+  The full graph preserves all 529 selector bytes. Six of the seven
+  setup contributions match the target bytes in this graph; SetGoal
+  keeps its canonical match but has eight different bytes here.
+  Scoped SetInitial, Reset and the 2D initializer pass. The extra
+  support changes optimizer choices across RunScript (12,110/14,162
+  bytes), so do not compare that size directly to the previous graph
+  or treat it as an exact interpreter.

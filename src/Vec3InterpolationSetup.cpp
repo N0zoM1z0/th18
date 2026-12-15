@@ -2,37 +2,37 @@
 
 namespace th18 {
 
-void Vec3Interpolator::SetDuration(int frames)
+__declspec(noinline) void Vec3Interpolator::SetDuration(int frames)
 {
     duration = frames;
 }
 
-void Vec3Interpolator::SetMode(int interpolationMode)
+__declspec(noinline) void Vec3Interpolator::SetMode(int interpolationMode)
 {
     mode = interpolationMode;
 }
 
-void Vec3Interpolator::SetInitial(const Vec3& position)
+__declspec(noinline) void Vec3Interpolator::SetInitial(const Vec3& position)
 {
     initial = position;
 }
 
-void Vec3Interpolator::SetGoal(const Vec3& position)
+__declspec(noinline) void Vec3Interpolator::SetGoal(const Vec3& position)
 {
     goal = position;
 }
 
-void Vec3Interpolator::SetTangentStart(const Vec3& tangent)
+__declspec(noinline) void Vec3Interpolator::SetTangentStart(const Vec3& tangent)
 {
     tangentStart = tangent;
 }
 
-void Vec3Interpolator::SetTangentEnd(const Vec3& tangent)
+__declspec(noinline) void Vec3Interpolator::SetTangentEnd(const Vec3& tangent)
 {
     tangentEnd = tangent;
 }
 
-void Vec3Interpolator::Reset()
+__declspec(noinline) void Vec3Interpolator::Reset()
 {
     timer.Reset();
 }

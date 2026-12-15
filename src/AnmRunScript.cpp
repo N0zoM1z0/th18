@@ -91,7 +91,7 @@ void BeginInterpolation(FloatInterpolator& interpolation, int duration, int mode
     interpolation.Reset();
 }
 
-void BeginVectorInterpolation(Vec3Interpolator& interpolation, int duration, int mode,
+__forceinline void BeginVectorInterpolation(Vec3Interpolator& interpolation, int duration, int mode,
                               const Vec3& initial, const Vec3& goal,
                               const Vec3& startTangent, const Vec3& endTangent)
 {
