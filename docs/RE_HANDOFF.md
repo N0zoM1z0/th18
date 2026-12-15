@@ -1262,3 +1262,15 @@ owners have canonical entries and pass scoped replay.
   remain non-exact candidates; this only verifies this caller's edges.
 - The three other exact operand readers passed scoped regression.
   RunScript itself remains a candidate despite matching selectors.
+
+- Link the recovered operand source and retain its four native calls out
+  of line. Without that placement LTCG inlined the operand hot paths;
+  with it, the composed RunScript is 14,138/14,162 bytes (10,929 masked
+  differences), with all 529 selector bytes still identical. The direct
+  ReadFloatOperand, ResolveFloatOperand and ResolveIntOperand call
+  counts agree (97, 22 and 13); ReadIntOperand is one short (87 vs. 88).
+  All four canonical operand units passed after the placement change.
+  The first low-bank native entry blocks are laid out as 200, 201, 6,
+  4, 3 and 7, versus 6, 7, 100, 101 and arithmetic in the candidate.
+  Compare the integer call by opcode and inspect a bounded ordering
+  change before attempting any whole-function reshuffle.

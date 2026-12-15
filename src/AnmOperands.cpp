@@ -9,7 +9,8 @@ extern Vec3 g_AnmOperandBase; // 0x004CD478
 extern Vec3 g_AnmOperandOffset; // 0x004CD4B4
 extern Vec3 g_AnmOperandVector; // 0x004CD49C
 
-float AnmVm::ReadFloatOperand(float operand)
+// RunScript calls all four operand resolvers out of line.
+__declspec(noinline) float AnmVm::ReadFloatOperand(float operand)
 {
     switch ((int)operand) {
     case 10000: return (float)intVariables[0];
@@ -70,7 +71,7 @@ float AnmVm::ReadFloatOperand(float operand)
     }
 }
 
-int AnmVm::ReadIntOperand(int operand)
+__declspec(noinline) int AnmVm::ReadIntOperand(int operand)
 {
     switch (operand) {
     case 10000: return intVariables[0];
@@ -94,7 +95,7 @@ int AnmVm::ReadIntOperand(int operand)
     }
 }
 
-float* AnmVm::ResolveFloatOperand(float* operand, unsigned short variableMask, int argument)
+__declspec(noinline) float* AnmVm::ResolveFloatOperand(float* operand, unsigned short variableMask, int argument)
 {
     if (variableMask & (1u << argument)) {
         switch ((int)*operand) {
@@ -118,7 +119,7 @@ float* AnmVm::ResolveFloatOperand(float* operand, unsigned short variableMask, i
     return operand;
 }
 
-int* AnmVm::ResolveIntOperand(int* operand, unsigned short variableMask, int)
+__declspec(noinline) int* AnmVm::ResolveIntOperand(int* operand, unsigned short variableMask, int)
 {
     if (variableMask & 1) {
         switch (*operand) {
