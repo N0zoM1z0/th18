@@ -1224,3 +1224,12 @@ owners have canonical entries and pass scoped replay.
   15,217 bytes. The 14,504-byte predecessor was smaller but had an extra
   dispatch bank and eleven fewer distinct destination groups. These
   counts describe control flow, not byte or relocation exactness.
+
+- The separate 300/301 sprite paths now give both banks the native opcode
+  ranges (-1..213 and 301..614, with 300 on a separate equality branch).
+  Decode/randomize in the original callback branches, then share the
+  fallback-sprite selection and frame stamp. The native regular path
+  indexes the manager's loaded-file array at the call site; it does not
+  call GetLoadedFile here. Partition comparison leaves only the two
+  merged groups in the child-spawn family. The composed candidate is
+  14,854/14,162 bytes; it is not exact.

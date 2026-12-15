@@ -333,21 +333,34 @@ dispatchScript:
         case 213: { float lhs = a.Float(0), rhs = a.Float(1); if (lhs >= rhs) { a.Jump(2); continue; } break; }
 
         // Sprite selection and render-state instructions.
-        case 300:
-        case 301: {
+        case 300: {
             vm.anchorFlags.visible = 1;
-            int sprite = a.Int(0);
-            if (ins.opcode == 301) {
+            int sprite;
+            if (vm.spriteCallback) {
+                sprite = a.Int(0);
+                sprite = g_AnmSpriteSelectors[vm.spriteCallback](&vm, sprite);
+            } else {
+                sprite = a.Int(0);
+            }
+            goto selectSprite;
+        case 301:
+            vm.anchorFlags.visible = 1;
+            if (vm.spriteCallback) {
+                sprite = a.Int(0);
+                unsigned int count = (unsigned int)a.Int(1);
+                unsigned int callback = vm.spriteCallback;
+                sprite += g_EffectsRng.Next32() % count;
+                sprite = g_AnmSpriteSelectors[callback](&vm, sprite);
+            } else {
+                sprite = a.Int(0);
                 unsigned int count = (unsigned int)a.Int(1);
                 sprite += g_EffectsRng.Next32() % count;
             }
-            if (vm.spriteCallback) {
-                sprite = g_AnmSpriteSelectors[vm.spriteCallback](&vm, sprite);
-            }
+        selectSprite:
             if (sprite < 0) {
                 g_AsciiManager->asciiAnm->SetSprite(&vm, 0x120);
             } else {
-                vm.GetLoadedFile()->SetSprite(&vm, sprite);
+                g_AnmManager->loaded[vm.anmSlot]->SetSprite(&vm, sprite);
             }
             vm.spriteSetFrame = vm.scriptTime.current;
             break;
