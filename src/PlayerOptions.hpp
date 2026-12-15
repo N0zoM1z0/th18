@@ -26,7 +26,8 @@ struct PlayerOption {
     float orbitRadius; // +0xAC
     AnmId animation;
     AnmId secondaryAnimation;
-    unsigned char unknown0B8[0x18];
+    unsigned char unknown0B8[0x14];
+    int lastFocus; // +0xCC
     int index; // +0xD0
     int refreshRequested;
     unsigned int flags; // +0xD8
@@ -36,12 +37,14 @@ struct PlayerOption {
     unsigned char unknown0EC[4];
 
     int UpdateOrbit(); // 0x0045DD10
+    int UpdateCardAnchor(); // 0x0045DDE0
 };
 
 struct PlayerOptionController {
     unsigned char unknown000[0xC];
     OptionPosition playerPosition; // Player+0x62C
-    unsigned char unknown014[0x3C];
+    FrameTimer phaseTimer; // Player+0x634
+    unsigned char unknown028[0x28];
     PlayerOption mainOptions[4];
     PlayerOption extraOptions[12];
     void Rebuild(int unused); // 0x0045D5E0
@@ -52,7 +55,9 @@ struct Player {
     AnmLoaded* anm; // +0x0C
     unsigned char unknown010[0x610];
     PlayerOptionController options;
-    unsigned char unknown1570[0x476CC - 0x1570];
+    unsigned char unknown1570[0x476AC - 0x1570];
+    int actionPhase; // +0x476AC
+    unsigned char unknown476B0[0x1C];
     int focused;
     unsigned char unknown476D0[0x28];
     int builtOptionCount; // +0x476F8
@@ -62,11 +67,14 @@ struct Player {
     int optionState;
     unsigned char unknown477EC[0x10];
     int optionCount; // +0x477FC
-    unsigned char unknown47800[0x10C];
+    unsigned char unknown47800[0x80];
+    OptionPosition cardOptionAnchor; // +0x47880
+    unsigned char unknown47888[0x84];
     float optionOrbitRotation; // +0x4790C
     unsigned char unknown47910[0x30];
     const PlayerOptionOffsets* optionOffsets; // +0x47940
 
+    void EnterBombPhase(); // 0x0045D590
     void RequestOptionRefresh(int unused); // 0x0045A600
     void ActivateOptionAnimations(); // 0x00416CD0
     void ResetOptionAnimations(); // 0x00416D50
@@ -81,9 +89,12 @@ static_assert(offsetof(PlayerOption, targetPosition) == 0x54, "Option target");
 static_assert(offsetof(PlayerOption, orbitAngle) == 0xA8, "Option orbit");
 static_assert(offsetof(PlayerOption, updateCallback) == 0xE8, "Option callback");
 static_assert(offsetof(PlayerOptionOffsets, focused) == 0x90, "Focused option table");
+static_assert(offsetof(PlayerOptionController, phaseTimer) == 0x14, "Player action timer");
+static_assert(offsetof(Player, actionPhase) == 0x476AC, "Player action phase");
 static_assert(offsetof(Player, focused) == 0x476CC, "Focus state");
 static_assert(offsetof(Player, builtOptionCount) == 0x476F8, "Cached option count");
 static_assert(offsetof(Player, optionCount) == 0x477FC, "Current option count");
+static_assert(offsetof(Player, cardOptionAnchor) == 0x47880, "Card option anchor");
 static_assert(offsetof(Player, optionOffsets) == 0x47940, "Option offset table");
 
 extern Player* g_Player; // 0x004CF410

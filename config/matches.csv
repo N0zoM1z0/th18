@@ -241,3 +241,4 @@ address,name,size,status,match_percent,unit,evidence
 0x00445690,th18::TickPauseSubmenuA,5,exact,100.00,pause-help-tick-callback,Two scoped strict cold replays of the five-byte wrapper and the REL32 target using the real non-exact Tick source.
 0x0045A600,th18::Player::RequestOptionRefresh,84,exact,100.00,player-option-refresh,Two scoped strict cold replays of all 84 bytes with no link-resolved fields.
 0x00488F50,th18::AnmId::Delete,18,exact,100.00,anm-id-delete,Two strict cold replays of the complete isolated wrapper and the DeleteAnm call field.
+0x0045D590,th18::Player::EnterBombPhase,70,exact,100.00,player-bomb-phase,Two scoped strict cold replays of the complete 70-byte body; no link-resolved fields.

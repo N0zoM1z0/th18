@@ -5072,3 +5072,18 @@ size = 18
 linkages = [
   { offset = 0x6, type = "REL32", symbol = "?DeleteAnm@th18@@YGXI@Z", target = 0x00488CF0 },
 ]
+
+[units.player-bomb-phase]
+artifact_kind = "linked-pe"
+source = "src/PlayerBombPhase.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?EnterBombPhase@Player@th18@@QAEXXZ"
+output_dir = "build/match/player-bomb-phase"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::Player::EnterBombPhase"]
+symbol = "?EnterBombPhase@Player@th18@@QAEXXZ"
+target_address = 0x0045D590
+size = 70
+linkages = [
+]

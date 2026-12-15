@@ -1071,9 +1071,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0045CEA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0045D090,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0045D3A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0045D590,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0045D590,authored_game,Player,authored,high,player-bomb-phase-callers
 0x0045D5E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0045DD10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0045DDE0,authored_game,Player,authored,high,player-option-card-anchor-registration
 0x0045DE40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0045DFA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0045E160,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

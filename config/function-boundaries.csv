@@ -1071,9 +1071,10 @@ address,span_end,state,confidence,evidence_id,notes
 0x0045CEA0,0x0045D08E,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0045D090,0x0045D398,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0045D3A0,0x0045D584,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x0045D590,0x0045D5D5,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x0045D590,0x0045D5D5,reviewed,high,player-bomb-phase-callers,Direct calls from 0x0040A53F and 0x0045C2D7; complete body through RET.
 0x0045D5E0,0x0045DD0D,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0045DD10,0x0045DDD6,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x0045DDE0,0x0045DE3A,reviewed,high,player-option-card-anchor-registration,Explicit callback registration at 0x0040B3A3 and complete extent through RET.
 0x0045DE40,0x0045DF98,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0045DFA0,0x0045E157,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0045E160,0x0045E292,provisional,unknown,ghidra-12.1.3-initial-inventory,

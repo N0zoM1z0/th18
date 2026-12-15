@@ -1042,6 +1042,22 @@ owners have canonical entries and pass scoped replay.
   RequestOptionRefresh passed their scoped cold regression after
   the Player and PlayerOption layouts were extended.
 
+## Adjacent player and ANM boundaries
+
+- Player::EnterBombPhase is exact at 0x0045D590 (70 bytes).
+  The native timer writes current, fraction, then previous;
+  FrameTimer::Set uses a different order. Both the regular bomb
+  path and the card-triggered path call this entry.
+- The card option callback at 0x0045DDE0 is installed at
+  0x0040B3A3 in the ability card's setup. It updates relative
+  offsets while unfocused and reuses them while focused. The
+  current candidate is 98/91 bytes; the native stores and reloads
+  of the offset pair are not yet reproduced.
+- AnmId::Delete is exact at its separate 18-byte boundary, with
+  one REL32 field to DeleteAnm. This does not prove the inlined
+  deletion path in PlayerOptionController::Rebuild. Five existing
+  ANM handle units passed their scoped regression.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger
