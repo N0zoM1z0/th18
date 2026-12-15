@@ -23,14 +23,16 @@ __forceinline AnmVm::Color ApplyTint(AnmVm::Color color, AnmVm::Color tint)
     return color;
 }
 
-__forceinline AnmVm::Color BlendFog(AnmVm::Color color, const AnmRenderContext& camera, float factor, bool gradient)
+// D3DCOLOR stores blue, green, red, then alpha in memory on x86.
+__forceinline void WriteFogColor(D3DCOLOR& diffuse, AnmVm::Color color,
+                                 const AnmRenderContext& camera, float factor, bool gradient)
 {
-    color.blue -= (int)((float)((int)color.blue - (int)camera.fogBlue) * factor);
-    color.green -= (int)((float)((int)color.green - (int)camera.fogGreen) * factor);
-    color.red -= (int)((float)((int)color.red - (int)camera.fogRed) * factor);
-    color.alpha = (unsigned char)(color.alpha *
+    unsigned char* bgra = reinterpret_cast<unsigned char*>(&diffuse);
+    bgra[0] = color.blue - (int)((float)((int)color.blue - (int)camera.fogBlue) * factor);
+    bgra[1] = color.green - (int)((float)((int)color.green - (int)camera.fogGreen) * factor);
+    bgra[2] = color.red - (int)((float)((int)color.red - (int)camera.fogRed) * factor);
+    bgra[3] = (unsigned char)(color.alpha *
         (gradient ? 1.0f - factor : 1.0f - factor * factor * factor));
-    return color;
 }
 
 } // namespace
@@ -60,19 +62,19 @@ int AnmManager::DrawProjectedFogQuad(AnmVm* vm)
         if (start < distance) {
             float factor = (start - distance) / range;
             if (factor >= 1.0f) return -1;
-            color = BlendFog(color, *camera, factor, false);
+            WriteFogColor(g_AnmQuad[0].diffuse, color, *camera, factor, false);
+        } else {
+            g_AnmQuad[0].diffuse = color.packed;
         }
-        g_AnmQuad[0].diffuse = color.packed;
         if (vm->renderFlagsRaw & 0x40000000) {
             if (distance <= vm->unknown540) return -1;
             if (distance < vm->unknown53C) {
-                color.alpha = (unsigned char)((1.0f - (vm->unknown53C - distance) /
-                    (vm->unknown53C - vm->unknown540)) * color.alpha);
-                g_AnmQuad[0].diffuse = color.packed;
+                unsigned char& alpha = reinterpret_cast<unsigned char*>(&g_AnmQuad[0].diffuse)[3];
+                alpha = (unsigned char)((1.0f - (vm->unknown53C - distance) /
+                    (vm->unknown53C - vm->unknown540)) * alpha);
             }
         }
-        g_AnmQuad[1].diffuse = g_AnmQuad[2].diffuse = g_AnmQuad[3].diffuse = color.packed;
-        break;
+        goto copySolidColor;
     }
     case 2:
     case 3: {
@@ -86,17 +88,18 @@ int AnmManager::DrawProjectedFogQuad(AnmVm* vm)
         if (start < distance) {
             float factor = (start - distance) / range;
             if (factor >= 1.0f) return -1;
-            first = BlendFog(first, *camera, factor, true);
-            second = BlendFog(second, *camera, factor, true);
-        }
-        g_AnmQuad[0].diffuse = first.packed;
-        g_AnmQuad[3].diffuse = second.packed;
-        if ((vm->anchorFlagsRaw & 0xe0000) == 0x40000) {
-            g_AnmQuad[1].diffuse = second.packed;
-            g_AnmQuad[2].diffuse = first.packed;
+            WriteFogColor(g_AnmQuad[0].diffuse, first, *camera, factor, true);
+            WriteFogColor(g_AnmQuad[3].diffuse, second, *camera, factor, true);
         } else {
-            g_AnmQuad[1].diffuse = first.packed;
-            g_AnmQuad[2].diffuse = second.packed;
+            g_AnmQuad[0].diffuse = first.packed;
+            g_AnmQuad[3].diffuse = second.packed;
+        }
+        if ((vm->anchorFlagsRaw & 0xe0000) == 0x40000) {
+            g_AnmQuad[2].diffuse = g_AnmQuad[0].diffuse;
+            g_AnmQuad[1].diffuse = g_AnmQuad[3].diffuse;
+        } else {
+            g_AnmQuad[1].diffuse = g_AnmQuad[0].diffuse;
+            g_AnmQuad[2].diffuse = g_AnmQuad[3].diffuse;
         }
         return SubmitQuad(vm, 2);
     }
@@ -110,12 +113,21 @@ int AnmManager::DrawProjectedFogQuad(AnmVm* vm)
         if (distance > start) {
             float factor = (start - distance) / range;
             if (factor >= 1.0f) return -1;
-            color = BlendFog(color, *camera, factor, false);
+            WriteFogColor(g_AnmQuad[0].diffuse, color, *camera, factor, false);
+        } else {
+            g_AnmQuad[0].diffuse = color.packed;
         }
-        g_AnmQuad[0].diffuse = g_AnmQuad[1].diffuse = g_AnmQuad[2].diffuse = g_AnmQuad[3].diffuse = color.packed;
-        break;
+        goto copySolidColor;
     }
+    default:
+        return SubmitQuad(vm, 2);
     }
+
+copySolidColor:
+    const D3DCOLOR color = g_AnmQuad[0].diffuse;
+    g_AnmQuad[3].diffuse = color;
+    g_AnmQuad[2].diffuse = color;
+    g_AnmQuad[1].diffuse = color;
     return SubmitQuad(vm, 2);
 }
 

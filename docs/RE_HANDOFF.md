@@ -1660,3 +1660,16 @@ owners have canonical entries and pass scoped replay.
   dispatch owner) did not resolve the ABI/layout question: 92/100
   bytes and 67 differences. Do not replace the existing 100/100,
   19-difference RunScript-graph result with that other graph.
+
+### Projected fog vertex colors
+
+- Fogged colors now publish BGRA channels at the output vertex.
+  In solid modes, the distance fade changes only alpha and the other
+  vertices receive the first vertex's final packed color. The gradient
+  modes write their two endpoint colors first, then copy to the two
+  interior corners in the native order. Unfogged endpoint colors
+  are still written as complete D3DCOLOR values.
+- Same projected-geometry and submit support: 2,248 to 2,268 bytes
+  (target 2,428 including switch destinations), and 2,190 to 2,143
+  masked differences. Render state, sprite queue and sprite flush
+  pass scoped strict regressions; projected fog remains non-exact.
