@@ -499,8 +499,18 @@ dispatchScript:
         case 305: SetBits(vm.anchorFlagsRaw, 0x2000, (unsigned int)a.Raw(0) << 13); break;
         case 306: SetBits(vm.anchorFlagsRaw, 0x8000, (unsigned int)a.Raw(0) << 15); break;
         case 307: vm.renderFlags.activeScript = (unsigned char)a.Raw(0); break;
-        case 308: vm.scale.x *= -1.0f; vm.anchorFlagsRaw ^= 0x800; vm.anchorFlags.scaleDirty = 1; break;
-        case 309: vm.scale.y *= -1.0f; vm.anchorFlagsRaw ^= 0x1000; vm.anchorFlags.scaleDirty = 1; break;
+        case 308: {
+            const float flipped = vm.scale.x * -1.0f;
+            vm.anchorFlagsRaw = (vm.anchorFlagsRaw ^ 0x800u) | 8u;
+            vm.scale.x = flipped;
+            break;
+        }
+        case 309: {
+            const float flipped = vm.scale.y * -1.0f;
+            vm.anchorFlagsRaw = (vm.anchorFlagsRaw ^ 0x1000u) | 8u;
+            vm.scale.y = flipped;
+            break;
+        }
         case 310: vm.anchorFlags.visible = a.Raw(0); break;
         case 311: SetBits(vm.renderFlagsRaw, 0x2000, (unsigned int)a.Raw(0) << 13); break;
         case 312:
@@ -546,8 +556,9 @@ dispatchScript:
             break;
         }
         case 409: {
-            unsigned char goal = a.Int(2);
-            vm.StartAlphaInterpolation(a.Int(0), (unsigned char)a.Raw(1), vm.color.alpha, goal);
+            const unsigned char goal = a.Int(2);
+            const int duration = a.Int(0);
+            vm.StartAlphaInterpolation(duration, (unsigned char)a.Raw(1), vm.color.alpha, goal);
             break;
         }
         case 410: {
@@ -583,8 +594,9 @@ dispatchScript:
             break;
         }
         case 414: {
-            int goal = (unsigned char)a.Int(2);
-            vm.StartSecondaryAlphaInterpolation(a.Int(0), (unsigned char)a.Raw(1), vm.secondaryColor.alpha, (unsigned char)goal);
+            const unsigned char goal = a.Int(2);
+            const int duration = a.Int(0);
+            vm.StartSecondaryAlphaInterpolation(duration, (unsigned char)a.Raw(1), vm.secondaryColor.alpha, goal);
             break;
         }
         case 415: {
@@ -600,9 +612,11 @@ dispatchScript:
             vm.SetScaleVelocity(x, y);
             break;
         }
-        case 417:
-            vm.StartAlphaInterpolation(a.Int(1), 0, vm.color.alpha, (unsigned char)a.Raw(0));
+        case 417: {
+            const int duration = a.Int(1);
+            vm.StartAlphaInterpolation(duration, 0, vm.color.alpha, (unsigned char)a.Raw(0));
             break;
+        }
         case 418: {
             UpdateQuadUvs(vm);
             break;

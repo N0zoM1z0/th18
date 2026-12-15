@@ -1583,3 +1583,14 @@ owners have canonical entries and pass scoped replay.
   scoped cold replays with the corrected argument type. The composed
   Rebuild owner is 1,786/1,838 with 1,510 masked differences. The
   containing UpdateMenu comparison is unchanged (5,948/5,720; 4,285).
+
+### ANM flip and alpha operand order
+
+- Opcodes 308 and 309 compute the negated component, publish the
+  corresponding flip and scale-dirty bits together, and then store
+  that component. For 409/414 and 417 the duration has been decoded
+  before taking the current alpha to start interpolation.
+- Same interpreter graph as the Hermite and UV order probe:
+  11,926 to 11,910 bytes (target 14,162); 11,826 to 11,821 masked
+  differences. Both selector banks still match all 529 bytes.
+  The interpreter remains non-exact. Three affected scoped units pass.
