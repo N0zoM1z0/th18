@@ -57,13 +57,13 @@ struct FloatInterpolator {
     int duration;
     int mode;
 
-    void Reset(); // 0x0041F5D0
-    void SetDuration(int frames); // 0x0041F600
-    void SetGoal(const float& value); // 0x0041F610
-    void SetInitial(const float& value); // 0x0041F620
-    void SetMode(int interpolationMode); // 0x0041F630
-    void SetTangentEnd(const float& tangent); // 0x00429A60
-    void SetTangentStart(const float& tangent); // 0x00429A70
+    __declspec(noinline) void Reset(); // 0x0041F5D0
+    __declspec(noinline) void SetDuration(int frames); // 0x0041F600
+    __declspec(noinline) void SetGoal(const float& value); // 0x0041F610
+    __declspec(noinline) void SetInitial(const float& value); // 0x0041F620
+    __declspec(noinline) void SetMode(int interpolationMode); // 0x0041F630
+    __declspec(noinline) void SetTangentEnd(const float& tangent); // 0x00429A60
+    __declspec(noinline) void SetTangentStart(const float& tangent); // 0x00429A70
     float Step(); // 0x0041F640
 };
 

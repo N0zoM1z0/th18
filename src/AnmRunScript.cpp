@@ -77,17 +77,16 @@ void SetBits(unsigned int& flags, unsigned int mask, unsigned int value)
     flags = (flags & ~mask) | (value & mask);
 }
 
-template<class T, class V>
-void BeginInterpolation(T& interpolation, int duration, int mode,
-                        const V& initial, const V& goal, const V& zero)
+void BeginInterpolation(FloatInterpolator& interpolation, int duration, int mode,
+                        float initial, float goal, float zero)
 {
-    interpolation.duration = duration;
-    interpolation.tangentStart = zero;
-    interpolation.tangentEnd = zero;
-    interpolation.mode = mode;
-    interpolation.initial = initial;
-    interpolation.goal = goal;
-    interpolation.timer.Reset();
+    interpolation.SetDuration(duration);
+    interpolation.SetTangentStart(zero);
+    interpolation.SetTangentEnd(zero);
+    interpolation.SetMode(mode);
+    interpolation.SetInitial(initial);
+    interpolation.SetGoal(goal);
+    interpolation.Reset();
 }
 
 void BeginVectorInterpolation(Vec3Interpolator& interpolation, int duration, int mode,

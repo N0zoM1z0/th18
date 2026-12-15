@@ -1080,11 +1080,14 @@ direct aggregate return-value assignments for scale and angle.
 With FloatInterpolator and Easing support the candidate improves
 from 571 bytes (490 masked differences) to 556 (445 differences),
 versus the original 517 bytes. The result locals and GS layout
-remain unresolved. The RunScript probe with FrameTimerSet support
-and the new RGB callers produces 13344 bytes; the two native switch
-tables are still not reproduced (explicit low/high switch experiments
-produced three compiler tables and no useful improvement). Five
-related exact ANM entries plus the new RGB constructor replayed.
+remain unresolved. RunScript's scalar UV interpolation setup now
+routes through the seven exact FloatInterpolator methods in the native
+call order; the declarations remain out-of-line so the caller graph keeps
+the original setter calls. The minimal caller-graph candidate is 13408 bytes
+with 11952 masked differences, compared with the previous 13344-byte /
+12061-difference candidate. The two native switch tables and the remaining
+large control-flow differences are still open. Five related exact ANM
+entries plus the new RGB constructor replayed.
 
 CreateFromVm return/lock variants and CreateChild zero-vector
 initialization variants were tested but did not beat their existing
