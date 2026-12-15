@@ -1077,6 +1077,24 @@ owners have canonical entries and pass scoped replay.
   boundaries without whole-suite replays, then return to RunScript
   once this caller graph has yielded its remaining useful evidence.
 
+## Genuine callers of AddPower
+
+- The real pause-menu caller plus only GameContinueResources still
+  inlines the continue resource calls; the standalone AddPower
+  contribution stays 140/144 bytes, with 122 masked differences.
+- Two more direct callers now have natural source. MSVC RTTI ties
+  0x0040A0B0 to AbilityCardDangoInf slot 0 and 0x0040D390 to
+  AbilityCardPowerMaxInf slot 4. They grant 50 and 100 power
+  respectively, then use the actual option Rebuild edge. Isolated
+  candidates are 110/103 and 107/100 bytes; the target sound pan
+  is passed through XMM2. Linking SoundQueue makes the Dango entry
+  smaller by moving the action below a helper, not by matching it.
+- Compiling with the actual Dango caller and GameContinueResources
+  preserves the same 140/144-byte AddPower contribution, so that
+  genuine caller does not solve its frame. The player layout's
+  Vec3 at +0x620 is now typed; four scoped player owners still pass.
+  None of the card or AddPower candidates earns exact credit.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger

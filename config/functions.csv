@@ -181,7 +181,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0040A020,39,0x0040A046,FUN_0040a020,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040A050,76,0x0040A09B,FUN_0040a050,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040A0A0,5,0x0040A0A4,FUN_0040a0a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0040A0B0,103,0x0040A116,FUN_0040a0b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0040A0B0,103,0x0040A116,FUN_0040a0b0,th18::AbilityCardDangoInf::Slot00,AbilityCards,unclassified,0.00,__thiscall / RET,int (),false,src/AbilityCardGrantPower.cpp,Consumes the pending activation and grants 50 power; on a level change it rebuilds player options and emits the popup and sound.,authored,110/103-byte candidate; private sound ABI and caller scheduling remain non-exact.
 0x0040A120,76,0x0040A16B,FUN_0040a120,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040A170,5,0x0040A174,FUN_0040a170,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040A180,43,0x0040A1AA,FUN_0040a180,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -312,7 +312,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0040D320,76,0x0040D36B,FUN_0040d320,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040D370,5,0x0040D374,FUN_0040d370,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040D380,15,0x0040D38E,FUN_0040d380,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0040D390,100,0x0040D3F3,FUN_0040d390,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0040D390,100,0x0040D3F3,FUN_0040d390,th18::AbilityCardPowerMaxInf::Slot04,AbilityCards,unclassified,0.00,__thiscall / RET,int (),false,src/AbilityCardGrantPower.cpp,Consumes the pending activation and grants 100 power; on a level change it rebuilds player options and emits the popup and sound.,authored,107/100-byte candidate; private sound ABI and caller scheduling remain non-exact.
 0x0040D400,13,0x0040D40C,FUN_0040d400,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040D410,61,0x0040D44C,FUN_0040d410,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040D450,76,0x0040D49B,FUN_0040d450,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

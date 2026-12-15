@@ -41,7 +41,7 @@ struct PlayerOption {
 };
 
 struct PlayerOptionController {
-    unsigned char unknown000[0xC];
+    Vec3 worldPosition; // Player+0x620
     OptionPosition playerPosition; // Player+0x62C
     FrameTimer phaseTimer; // Player+0x634
     unsigned char unknown028[0x28];
@@ -89,6 +89,7 @@ static_assert(offsetof(PlayerOption, targetPosition) == 0x54, "Option target");
 static_assert(offsetof(PlayerOption, orbitAngle) == 0xA8, "Option orbit");
 static_assert(offsetof(PlayerOption, updateCallback) == 0xE8, "Option callback");
 static_assert(offsetof(PlayerOptionOffsets, focused) == 0x90, "Focused option table");
+static_assert(offsetof(PlayerOptionController, worldPosition) == 0, "Player world position");
 static_assert(offsetof(PlayerOptionController, phaseTimer) == 0x14, "Player action timer");
 static_assert(offsetof(Player, actionPhase) == 0x476AC, "Player action phase");
 static_assert(offsetof(Player, focused) == 0x476CC, "Focus state");
