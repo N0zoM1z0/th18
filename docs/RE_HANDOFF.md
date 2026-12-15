@@ -1443,3 +1443,16 @@ owners have canonical entries and pass scoped replay.
   support changes optimizer choices across RunScript (12,110/14,162
   bytes), so do not compare that size directly to the previous graph
   or treat it as an exact interpreter.
+
+### Real script inverse trigonometry calls
+
+- Opcodes 127/128 now resolve the destination before calling their
+  separate acos/atan wrappers. LTCG generates the original XMM0
+  float-to-double/double-to-float sequence and the correct precise
+  CRT call. Each 14-byte wrapper and its address field passed two
+  scoped strict cold replays using the actual RunScript entry.
+- In the 2D timer experiments, sharing completed endpoints measured
+  618/604 bytes with 449 masked differences; separately copying the
+  member result measured 624/604 with 460. Keep the 598-byte
+  candidate. A shared-result rewrite of the integer triple (820
+  instead of 804, 779 versus 749 differences) was also discarded.

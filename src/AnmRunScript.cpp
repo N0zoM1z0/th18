@@ -1,4 +1,5 @@
 #include "AnmInstruction.hpp"
+#include "AnmScriptMath.hpp"
 #include "AnmManager.hpp"
 #include "AnmEffects.hpp"
 #include "Gui.hpp"
@@ -299,8 +300,18 @@ dispatchScript:
         case 124: { float value = a.Float(1); a.FloatRef() = (float)sin((double)value); break; }
         case 125: { float value = a.Float(1); a.FloatRef() = (float)cos((double)value); break; }
         case 126: { float value = a.Float(1); a.FloatRef() = (float)tan((double)value); break; }
-        case 127: { float value = a.Float(1); a.FloatRef() = (float)acos((double)value); break; }
-        case 128: { float value = a.Float(1); a.FloatRef() = (float)atan((double)value); break; }
+        case 127: {
+            float value = a.Float(1);
+            float& destination = a.FloatRef();
+            destination = ScriptArcCos(value);
+            break;
+        }
+        case 128: {
+            float value = a.Float(1);
+            float& destination = a.FloatRef();
+            destination = ScriptArcTan(value);
+            break;
+        }
         case 129: {
             float value = a.Float(0);
             float& destination = a.FloatRef();
