@@ -299,7 +299,12 @@ dispatchScript:
         case 126: { float value = a.Float(1); a.FloatRef() = (float)tan((double)value); break; }
         case 127: { float value = a.Float(1); a.FloatRef() = (float)acos((double)value); break; }
         case 128: { float value = a.Float(1); a.FloatRef() = (float)atan((double)value); break; }
-        case 129: { float value = a.Float(0); a.FloatRef() = AddNormalizedAngle(value, 0.0f); break; }
+        case 129: {
+            float value = a.Float(0);
+            float& destination = a.FloatRef();
+            destination = AddNormalizedAngle(value, 0.0f);
+            break;
+        }
         case 130: {
             float radius = a.Float(3), angle = a.Float(2);
             float& y = a.FloatRef(1);

@@ -1307,3 +1307,11 @@ owners have canonical entries and pass scoped replay.
   graph: both expression orders and a local step emitted a separate
   load/add instead of the native memory-operand add. Keep its original
   natural implementation while retaining its distinct call.
+
+- Opcode 129 now evaluates the float operand and resolves its storage
+  before calling AddNormalizedAngle, in the native order. The real
+  RunScript graph keeps the call and LTCG emits XMM0/XMM1 arguments and
+  an XMM0 result, even though this site passes zero as the second input.
+  The 82-byte leaf and its three original angle constants passed two
+  strict scoped cold replays. Existing angle owners (add, set,
+  normalize) passed their scoped regression.

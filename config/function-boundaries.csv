@@ -37,7 +37,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004027D0,0x00402807,reviewed,high,anm-float-0x004027D0-2026-12-14,Complete 56-byte instruction extent.
 0x00402810,0x0040284F,reviewed,high,anm-float-0x00402810-2026-12-14,Complete 64-byte instruction extent.
 0x00402850,0x0040288F,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00402890,0x004028E1,reviewed,high,r9-00402890-2026-12-14,Complete 82-byte instruction extent and return.
+0x00402890,0x004028E1,reviewed,high,r9-00402890-2026-12-14,Complete 82-byte instruction extent and return; all three resolved constants replay exactly.
 0x004028F0,0x00402936,reviewed,high,r9-004028F0-2026-12-14,Complete 71-byte instruction extent and return.
 0x00402940,0x00402980,reviewed,high,r9-00402940-2026-12-14,Complete 65-byte instruction extent and return.
 0x00402990,0x004029D1,reviewed,high,r9-00402990-2026-12-14,Complete 66-byte instruction extent and return.
@@ -507,7 +507,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0041B330,0x0041B3AE,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0041B3B0,0x0041B420,reviewed,high,anm-camera-callback-0x0041B3B0-2026-12-14,Complete 113-byte extent through native RET; Native caller references include 0x00487BC5.
 0x0041B430,0x0041B6EF,reviewed,high,canonical-anm-vm-reset-2026-12-14,Complete 704-byte instruction extent and terminal return.
-0x0041B6F0,0x0041B741,reviewed,high,r9-0041B6F0-2026-12-14,Complete 82-byte instruction extent and return.
+0x0041B6F0,0x0041B741,reviewed,high,r9-0041B6F0-2026-12-14,Complete 82-byte instruction extent and return; all three resolved constants replay exactly.
 0x0041B750,0x0041B754,reviewed,high,anm-manager-callback-lifetime-0x0041B750-2026-12-14,Complete 5-byte native owner; Actual scratch-array destructor entry tail-calls ReleaseCustomData.
 0x0041B760,0x0041B784,reviewed,high,anm-vm-lifetime-2026-12-14,"37-byte complete constructor through RET, array-constructor operand at 0x004839CB."
 0x0041B790,0x0041B797,provisional,unknown,ghidra-12.1.3-initial-inventory,

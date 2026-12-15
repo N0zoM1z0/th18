@@ -3,7 +3,7 @@
 namespace th18 {
 
 // 0x00402890
-float AddNormalizedAngle(float a, float b)
+__declspec(noinline) float AddNormalizedAngle(float a, float b)
 {
     return Angle::Normalize(a + b);
 }
