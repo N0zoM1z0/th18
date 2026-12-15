@@ -1058,6 +1058,25 @@ owners have canonical entries and pass scoped replay.
   deletion path in PlayerOptionController::Rebuild. Five existing
   ANM handle units passed their scoped regression.
 
+## Continue-path linked comparison
+
+- With the three submenu sources and the new player option graph
+  linked, PauseController::UpdateMenu in
+  `build/probe/dots-pause-menu-player-options` is 6260/5720 bytes
+  with 4675 masked differences. It still calls the actual Rebuild
+  candidate out of line. The older 5812-byte graph lacks that
+  support, so size alone is not progress.
+- In the candidate continue branch LTCG folds SetBombs, SetPower and
+  AddPower into UpdateMenu; the original calls all three at
+  0x0045A2FA, 0x0045A310 and 0x0045A31E. SeekSeconds also still
+  uses a stack double instead of the native XMM1 call.
+- The standalone AddPower variants that named the power result and
+  changed the return structure only improved 122 to 121 masked
+  differences and kept the wrong early-return frame. The original
+  maintained source was retained. Next compare the continue-call
+  boundaries without whole-suite replays, then return to RunScript
+  once this caller graph has yielded its remaining useful evidence.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger
