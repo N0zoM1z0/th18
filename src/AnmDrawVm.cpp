@@ -36,6 +36,7 @@ int AnmManager::DrawVm(AnmVm* vm)
     if (vm->renderFlagsRaw & 0x180) return -1;
 
     g_Supervisor.DisableZWrite();
+    unsigned int preparedQuadFlags = 0;
     switch (vm->anchorFlags.primitiveMode) {
     case 0:
         if (!HasColor(vm)) return -1;
@@ -50,13 +51,10 @@ int AnmManager::DrawVm(AnmVm* vm)
         if (!HasColor(vm)) return -1;
         if (CalculateProjectedQuad(vm) != 0) return -1;
         return SubmitQuad(vm, 0);
-    case 5: {
+    case 5:
         if (!HasColor(vm)) return -1;
         PrepareWorldMatrix(vm);
-        int result = SubmitQuad(vm, 0);
-        ResetQuadRhw();
-        return result;
-    }
+        goto submitPreparedQuad;
     case 6:
         if (!HasColor(vm)) return -1;
         return DrawProjectedFogQuad(vm);
@@ -75,20 +73,19 @@ int AnmManager::DrawVm(AnmVm* vm)
             AnmVm::Color color = base;
             if (distance > g_AnmRenderContext->fogStart) {
                 float factor = (g_AnmRenderContext->fogStart - distance) / range;
-                if (factor < 1.0f) {
+                if (factor >= 1.0f) {
+                    color = g_AnmRenderContext->fogColor;
+                    color.alpha = base.alpha;
+                } else {
                     color.blue -= (int)((base.blue - g_AnmRenderContext->fogBlue) * factor);
                     color.green -= (int)((base.green - g_AnmRenderContext->fogGreen) * factor);
                     color.red -= (int)((base.red - g_AnmRenderContext->fogRed) * factor);
-                } else {
-                    color = g_AnmRenderContext->fogColor;
-                    color.alpha = base.alpha;
                 }
             }
             g_AnmQuad[i].diffuse = color.packed;
         }
-        int result = SubmitQuad(vm, 2);
-        ResetQuadRhw();
-        return result;
+        preparedQuadFlags = 2;
+        goto submitPreparedQuad;
     }
     case 8:
         if (!HasColor(vm)) return -1;
@@ -213,6 +210,11 @@ int AnmManager::DrawVm(AnmVm* vm)
     default:
         return 0;
     }
+
+submitPreparedQuad:
+    int result = SubmitQuad(vm, preparedQuadFlags);
+    ResetQuadRhw();
+    return result;
 }
 
 } // namespace th18

@@ -1645,3 +1645,18 @@ owners have canonical entries and pass scoped replay.
   differences before; naively combining the resolution tests gave
   437/463 and 331; sharing the scale tail without repeating the range
   test gives 416/463 and 141. Still not exact.
+
+### Shared world-quad submit and cleanup
+
+- DrawVm modes 5 and 7 now share the source tail that submits the
+  prepared quad and then resets RHW, as at 0x481381. Mode 7 passes
+  flag 2 to preserve the per-vertex fog colors. The full-fog comparison
+  is on the ordered >= 1 branch, with interpolation on its other edge.
+- Same composed renderer graph: 2,968 to 2,964 bytes (target 2,824
+  including tables), 2,389 to 2,400 masked differences. The compiler
+  still duplicates the prepared submit call, so this is a source-path
+  restoration, not a claim that the generated branch layout is exact.
+- Additional two-caller GetQuadCorners probe (DrawVm and the quad
+  dispatch owner) did not resolve the ABI/layout question: 92/100
+  bytes and 67 differences. Do not replace the existing 100/100,
+  19-difference RunScript-graph result with that other graph.
