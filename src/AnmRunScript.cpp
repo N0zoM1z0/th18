@@ -114,44 +114,12 @@ __forceinline void UpdateQuadUvs(AnmVm& vm)
     NormalizeTexturePoint(&vm.spriteUvs[3], &corners[3]);
 }
 
-bool ResumeInterrupt(AnmVm& vm, AnmInstruction* stream)
-{
-    AnmInstruction* fallback = NULL;
-    AnmInstruction* marker = stream;
-    while (marker->opcode != -1) {
-        if (marker->opcode == 5) {
-            int label = marker->arguments[0].integer;
-            if (label == vm.interrupt) {
-                break;
-            }
-            if (label == -1) {
-                fallback = marker;
-            }
-        }
-        marker = marker->Next();
-    }
-    vm.anchorFlagsRaw &= ~0x4000u;
-    vm.interrupt = 0;
-    if (marker->opcode != 5) {
-        marker = fallback;
-    }
-    if (!marker) {
-        return false;
-    }
-    vm.interruptReturnTime = vm.scriptTime;
-    vm.interruptReturnOffset = vm.instructionOffset;
-    vm.scriptTime.SetFrame(marker->time);
-    vm.anchorFlags.visible = 1;
-    vm.instructionOffset = (int)(reinterpret_cast<char*>(marker->Next()) -
-                                 reinterpret_cast<char*>(stream));
-    return true;
-}
-
 } // namespace
 
 int AnmVm::RunScript()
 {
     AnmVm& vm = *this;
+    AnmInstruction* current;
     const Vec3 zero3 = {0.0f, 0.0f, 0.0f};
     const float savedSpeed = g_AnmGameSpeed;
     if (vm.renderFlagsRaw & 0x800) {
@@ -176,23 +144,65 @@ int AnmVm::RunScript()
     }
     vm.elapsedTime.Tick();
 
-    if (vm.interrupt != 0) {
+    if (vm.interrupt == 0) {
+        if ((vm.renderFlagsRaw & 0x30000) == 0x10000 &&
+            g_GameThread && (g_GameThread->anmFreezeFlags & 2)) {
+            goto endFrame;
+        }
+        goto dispatchScript;
+    }
+    {
         AnmInstruction* stream = g_AnmManager->loaded[vm.anmSlot]->scripts[vm.scriptIndex];
-        AnmInstruction* current = reinterpret_cast<AnmInstruction*>(
+        current = reinterpret_cast<AnmInstruction*>(
             reinterpret_cast<char*>(stream) + vm.instructionOffset);
-        if (!ResumeInterrupt(vm, vm.GetLoadedFile()->GetScript(vm.scriptIndex)) && current->opcode == 3) {
+    }
+
+findInterrupt: {
+        // Both the entry interrupt and the interrupt-wait opcode use
+        // the same native label scanner, with -1 as the fallback label.
+        AnmInstruction* marker = vm.GetLoadedFile()->GetScript(vm.scriptIndex);
+        AnmInstruction* fallback = NULL;
+        int restartOffset = 0;
+        int fallbackOffset = 0;
+        while (marker->opcode != -1) {
+            if (marker->opcode == 5) {
+                int label = marker->arguments[0].integer;
+                if (label == vm.interrupt) {
+                    break;
+                }
+                if (label == -1) {
+                    fallback = marker;
+                    fallbackOffset = restartOffset;
+                }
+            }
+            restartOffset += marker->length;
+            marker = marker->Next();
+        }
+        vm.anchorFlagsRaw &= ~0x4000u;
+        vm.interrupt = 0;
+        if (marker->opcode != 5) {
+            marker = fallback;
+            restartOffset = fallbackOffset;
+        }
+        if (marker) {
+            vm.interruptReturnTime = vm.scriptTime;
+            vm.interruptReturnOffset = vm.instructionOffset;
+            restartOffset += marker->length;
+            vm.scriptTime.SetFrame(marker->time);
+            vm.anchorFlags.visible = 1;
+            vm.instructionOffset = restartOffset;
+        } else if (current->opcode == 3) {
             vm.scriptTime--;
             goto updateFrame;
         }
-    } else if ((vm.renderFlagsRaw & 0x30000) == 0x10000 &&
-               g_GameThread && (g_GameThread->anmFreezeFlags & 2)) {
-        goto endFrame;
     }
 
+dispatchScript:
     for (;;) {
         AnmInstruction* stream = g_AnmManager->loaded[vm.anmSlot]->scripts[vm.scriptIndex];
-        AnmInstruction& ins = *reinterpret_cast<AnmInstruction*>(
+        current = reinterpret_cast<AnmInstruction*>(
             reinterpret_cast<char*>(stream) + vm.instructionOffset);
+        AnmInstruction& ins = *current;
         if (ins.time > vm.scriptTime.current) {
             break;
         }
@@ -211,14 +221,7 @@ int AnmVm::RunScript()
             // fall through: invisible interrupt wait
         case 3:
             if (vm.interrupt != 0) {
-                if (ResumeInterrupt(vm, vm.GetLoadedFile()->GetScript(vm.scriptIndex))) {
-                    continue;
-                }
-                if (ins.opcode == 3) {
-                    vm.scriptTime--;
-                    goto updateFrame;
-                }
-                continue;
+                goto findInterrupt;
             }
             vm.anchorFlagsRaw |= 0x4000;
             vm.scriptTime--;

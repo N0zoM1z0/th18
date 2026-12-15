@@ -1159,6 +1159,27 @@ owners have canonical entries and pass scoped replay.
   nine bytes with one DIR32 field in two scoped cold replays.
   This verifies the setter only, not RunScript or the ECL caller.
 
+## Shared native ANM interrupt scan
+
+- Frame-entry interrupts and the interrupt-wait opcode now converge
+  on one label scanner inside RunScript, as at the original
+  0x00478806. The scanner tracks the current byte offset and the
+  fallback -1 label's offset while walking the same stream. It
+  resumes after the winning marker or follows the existing wait
+  path if no marker is available.
+- With Vector2Polar and the actual speed setter linked, the former
+  helper graph was 13560/14162 bytes and 11867 masked differences.
+  The early shared block is 13600/14162 and 11880; the alternate
+  late block was 14568/14162 and 11939. Retained the early
+  shared block for the native control-flow shape, not as a byte
+  match or a reduction in differences.
+- Scoped regressions still pass the speed setter, UV normalization
+  and both script accessors. No full replay or runtime validation.
+- The genuine SoundManager::Tick entry gives the same 241-byte
+  SeekSeconds candidate and nine unlock-epilogue differences as
+  PauseMenu. Do not repeat that caller probe without a new
+  hypothesis about the unlock ordering.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger
