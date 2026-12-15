@@ -50,7 +50,7 @@ void AnmVm::DisableHierarchy()
 }
 
 // 0x00488D50
-void AnmManager::DeleteVm(AnmVm* vm)
+__declspec(noinline) void AnmManager::DeleteVm(AnmVm* vm)
 {
     if (vm != NULL && !vm->renderFlags.preventDeletion) {
         vm->renderFlags.unknown8Flag = 0;

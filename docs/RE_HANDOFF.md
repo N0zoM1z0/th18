@@ -1548,3 +1548,17 @@ owners have canonical entries and pass scoped replay.
   EnableHierarchy calls at the first site and the out-of-line
   ShowGuiOverlay call at the second. The whole body remains a candidate:
   6,204/5,720 bytes, 4,633 masked differences (previously 6,124/4,521).
+
+### Native ANM deletion call boundary
+
+- Preserve the original direct DeleteVm child calls in DeleteAnm.
+  The DeleteVm body was previously expanded one level in the composed
+  candidate even though the target calls it at 0x488D37. The out-of-line
+  version keeps recursion in its own owner and restores the child loop.
+- Deletion entry probe: 141/90 to 87/90 bytes; 117 to 70 masked
+  differences. The native frame slot and scheduling of the first
+  child load still differ. In the same composed UpdateMenu graph,
+  6,204/5,720 drops to 5,948/5,720, and 4,633 masked differences drop
+  to 4,285. Neither owner is exact.
+- Scoped DeleteVm, AnmId::Delete, AnmId::EnableHierarchy,
+  AnmId::Resolve and PauseSubmenuC::Initialize all pass.

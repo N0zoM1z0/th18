@@ -35,12 +35,18 @@ void __stdcall DeleteAnm(unsigned int id)
 {
     AnmManager* manager = g_AnmManager;
     AnmVm* vm = manager->FindVm(id);
-    if (vm != NULL && !vm->renderFlags.preventDeletion) {
-        vm->renderFlags.unknown8Flag = 0;
-        vm->renderFlags.pendingDeletion = 1;
-        for (AnmVmNode* node = vm->childList.next; node != NULL; node = node->next) {
-            manager->DeleteVm(node->vm);
-        }
+    if (vm == NULL) {
+        return;
+    }
+    if (vm->renderFlags.preventDeletion) {
+        return;
+    }
+    vm->renderFlags.unknown8Flag = 0;
+    vm->renderFlags.pendingDeletion = 1;
+    AnmVmNode* child = vm->childList.next;
+    while (child != NULL) {
+        manager->DeleteVm(child->vm);
+        child = child->next;
     }
 }
 
