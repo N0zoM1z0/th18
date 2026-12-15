@@ -128,6 +128,7 @@ The VM sprite dispatcher is exact in its isolated canonical graph. Linking the a
 | `th18::AnmVm::TransformPosition` | 0x004063D0 | `src/AnmVm.cpp` | 427 vs 463; stack frame, branch layout and trig call lowering |
 | `th18::AnmVm::GetPosition` | 0x004065A0 | `src/AnmVm.cpp` | 503 vs 103; TransformPosition inlined |
 | `th18::AnmVm::SetRenderMode` | 0x004066B0 | `src/AnmVm.cpp` | Range-check lowering and bitfield addressing |
+| `th18::Vec2::SetPolar` | 0x0047D890 | `src/Vector2Polar.cpp` | 81 vs 32; target uses x87 FSINCOS |
 | `th18::AnmVm::UpdateMotion` | 0x0047BCE0 | `src/AnmVm.cpp` | 492 vs 514; global-load CSE |
 | `th18::AnmVm::RunScript` | 0x00478580 | `src/AnmRunScript.cpp` | 13408 vs 14162; native switch tables and control flow |
 | `th18::CalculateRotatedQuadCorners` | 0x0047ED50 | `src/AnmGeometry.cpp` | x87 sincos and SIMD/stack layout |

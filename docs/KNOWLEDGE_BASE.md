@@ -2010,3 +2010,11 @@ not the full `intVariables[0]` count. The 3D strip path derives its radial band
 from `floatVariables[2]` and half-width from `floatVariables[1]`; its UV and
 scale details remain provisional pending tighter target comparison. This is
 source reconstruction progress, not an exactness or replay acceptance claim.
+
+### Vec2::SetPolar (0x0047D890)
+
+The 32-byte target leaf writes radius*cos(angle) and radius*sin(angle) using
+x87 FSINCOS. Its callers include UpdateStripVertices and RunScript. The
+source declaration is kept out-of-line so those caller graphs retain the
+native call boundary; the current separate sinf/cosf implementation is an
+81-byte candidate and remains non-exact. No assembly or byte patch is used.
