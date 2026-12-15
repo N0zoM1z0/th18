@@ -99,7 +99,10 @@ void PlayerOptionController::Rebuild(int)
             option.focusedOffset = ToOptionPosition(offsets.focused[formationIndex]);
             const OptionPosition& offset = player->focused ? option.focusedOffset : option.normalOffset;
             const OptionPosition& position = player->options.playerPosition;
-            option.targetPosition = {position.x + offset.x, position.y + offset.y};
+            const int targetX = position.x + offset.x;
+            const int targetY = position.y + offset.y;
+            option.targetPosition.y = targetY;
+            option.targetPosition.x = targetX;
             option.currentPosition = option.targetPosition;
 
             option.animation = CreateOptionVm(player->anm, g_MainOptionScripts[run.character], false);
@@ -123,7 +126,7 @@ void PlayerOptionController::Rebuild(int)
             InterruptAnm(option.animation.value, 1);
         }
         owner.builtOptionCount = count;
-        g_Player->RequestOptionRefresh(0);
+        g_Player->RequestOptionRefresh(this);
     }
     for (PlayerOption& option : extraOptions) {
         option.flags &= ~2u;

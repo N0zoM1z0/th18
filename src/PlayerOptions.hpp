@@ -75,7 +75,7 @@ struct Player {
     const PlayerOptionOffsets* optionOffsets; // +0x47940
 
     void EnterBombPhase(); // 0x0045D590
-    void RequestOptionRefresh(int unused); // 0x0045A600
+    void RequestOptionRefresh(PlayerOptionController* source); // 0x0045A600
     void ActivateOptionAnimations(); // 0x00416CD0
     void ResetOptionAnimations(); // 0x00416D50
 };

@@ -1574,3 +1574,12 @@ owners have canonical entries and pass scoped replay.
   1,431/1,838 bytes and 1,546 differences before; 1,847/1,838 and
   1,505 after. Both paths issue LoadPrototype and RunScript and both
   use direct child DeleteVm calls. Full body not exact.
+
+- Rebuild now writes the target Y then X before publishing the current
+  position. At 0x45DC2C the native call passes the source controller on
+  the stack and uses the current player as the receiver. Keep this
+  as a distinct RequestOptionRefresh call, not an expansion of its
+  16 writes. The refresh owner still matches 84 bytes in two strict
+  scoped cold replays with the corrected argument type. The composed
+  Rebuild owner is 1,786/1,838 with 1,510 masked differences. The
+  containing UpdateMenu comparison is unchanged (5,948/5,720; 4,285).

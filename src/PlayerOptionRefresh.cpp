@@ -2,7 +2,7 @@
 
 namespace th18 {
 
-void Player::RequestOptionRefresh(int)
+__declspec(noinline) void Player::RequestOptionRefresh(PlayerOptionController*)
 {
     for (int i = 0; i < 4; ++i) {
         options.mainOptions[i].refreshRequested = 1;
