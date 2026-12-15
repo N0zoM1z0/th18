@@ -639,11 +639,11 @@ updateFrame:
     vm.scriptTime++;
 
 endFrame:
-    g_AnmGameSpeed = savedSpeed;
+    SetAnmGameSpeed(g_AnmGameSpeed, savedSpeed);
     return 0;
 
 removeVm:
-    g_AnmGameSpeed = savedSpeed;
+    SetAnmGameSpeed(g_AnmGameSpeed, savedSpeed);
     return 1;
 }
 

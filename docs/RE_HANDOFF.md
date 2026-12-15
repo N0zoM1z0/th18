@@ -1150,6 +1150,15 @@ owners have canonical entries and pass scoped replay.
   full interpreter is not exact. These sizes are not comparable to
   earlier probes using different supporting sources.
 
+## ANM game-speed setter
+
+- The RunScript's two exits now call the native speed setter.
+  The real caller supplies the game-speed state, and LTCG lowers
+  the float to XMM1 and specializes the reference to the absolute
+  game-speed global. SetAnmGameSpeed at 0x0043A200 is exact:
+  nine bytes with one DIR32 field in two scoped cold replays.
+  This verifies the setter only, not RunScript or the ECL caller.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger

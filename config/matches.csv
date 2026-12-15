@@ -242,3 +242,4 @@ address,name,size,status,match_percent,unit,evidence
 0x0045A600,th18::Player::RequestOptionRefresh,84,exact,100.00,player-option-refresh,Two scoped strict cold replays of all 84 bytes with no link-resolved fields.
 0x00488F50,th18::AnmId::Delete,18,exact,100.00,anm-id-delete,Two strict cold replays of the complete isolated wrapper and the DeleteAnm call field.
 0x0045D590,th18::Player::EnterBombPhase,70,exact,100.00,player-bomb-phase,Two scoped strict cold replays of the complete 70-byte body; no link-resolved fields.
+0x0043A200,th18::SetAnmGameSpeed,9,exact,100.00,anm-game-speed,Two strict scoped cold replays of the complete real-caller specialization and one global DIR32 field.

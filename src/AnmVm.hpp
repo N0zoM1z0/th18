@@ -237,6 +237,7 @@ static_assert(offsetof(AnmVm, inheritedPosition) == 0x5F0, "ANM position offset"
 extern float g_QuadAnchorX[3][4]; // 0x004CDB00
 extern float g_QuadAnchorY[3][4]; // 0x004CDB30
 extern float g_AnmGameSpeed; // 0x004CCBF0
+void SetAnmGameSpeed(float& state, float value); // 0x0043A200
 extern float g_ResolutionScale; // 0x0056ACA0
 
 void __fastcall NormalizeTexturePoint(Vec2* destination, const Vec3* pixel); // 0x00478540
