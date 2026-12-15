@@ -521,7 +521,10 @@ dispatchScript:
             break;
         }
         case 411: {
-            Angle goal(a.Float(2)), initial(vm.rotation.z), zero(0.0f);
+            Angle goal, initial, zero;
+            goal.InitializeNormalized(a.Float(2));
+            initial.InitializeNormalized(vm.rotation.z);
+            zero.InitializeNormalized(0.0f);
             AngleInterpolator& i = vm.angleInterpolation;
             i.SetDuration(a.Int(0)); i.SetTangentStart(zero); i.SetTangentEnd(zero);
             i.SetMode(a.Raw(1)); i.SetInitial(initial); i.SetGoal(goal); i.Reset();

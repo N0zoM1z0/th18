@@ -1363,3 +1363,11 @@ owners have canonical entries and pass scoped replay.
   storing the component. This produces the original memory-operand add
   and register sequence; reversing the operands alone did not. The
   GetRotation regression passed in its canonical graph.
+
+- Opcode 411 uses the normalized-angle initializer at 0x00404C20
+  for its goal, current Z angle and zero tangent. Recover this as an
+  explicit initialization operation so other callers of the existing
+  raw Angle constructor do not silently change semantics. The
+  initializer matches all 77 bytes and three constant operands
+  in two scoped strict cold replays of the real interpreter.
+  AddNormalizedAngle and UpdateMotion passed scoped regression.

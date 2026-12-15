@@ -5283,3 +5283,23 @@ linkages = [
   { offset = 0x18E, type = "DIR32", symbol = "?g_AnmGameSpeed@th18@@3MA", target = 0x004CCBF0 },
   { offset = 0x1CA, type = "DIR32", symbol = "?g_AnmGameSpeed@th18@@3MA", target = 0x004CCBF0 },
 ]
+
+[units.anm-angle-initialize]
+artifact_kind = "linked-pe"
+source = "src/AnmRunScript.cpp"
+support_sources = ["src/Vector2Polar.cpp", "src/AnmGameSpeed.cpp", "src/AnmNormalizeUV.cpp", "src/AnmScriptAccess.cpp", "src/AnmOperands.cpp", "src/FrameTimerFraction.cpp", "src/FrameTimer.cpp", "src/FrameTimerSet.cpp", "src/MotionAngles.cpp", "src/AnmMotionVelocity.cpp", "src/RngAnm.cpp", "src/AnmVm.cpp"]
+pdb_source = "src/MotionAngles.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?RunScript@AnmVm@th18@@QAEHXZ"
+output_dir = "build/match/anm-angle-initialize"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::Angle::InitializeNormalized"]
+symbol = "?InitializeNormalized@Angle@th18@@QAEAAU12@M@Z"
+target_address = 0x00404C20
+size = 77
+linkages = [
+  { offset = 0x4, type = "DIR32", symbol = "__real@40490fdb", target = 0x004B922C },
+  { offset = 0x11, type = "DIR32", symbol = "__real@40c90fdb", target = 0x004B9260 },
+  { offset = 0x2C, type = "DIR32", symbol = "__real@c0490fdb", target = 0x004B9430 },
+]

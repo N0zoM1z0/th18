@@ -14,6 +14,13 @@ float NormalizeAngle(float radians)
     return Angle::Normalize(radians);
 }
 
+// 0x00404C20
+__declspec(noinline) Angle& Angle::InitializeNormalized(float radians)
+{
+    value = Normalize(radians);
+    return *this;
+}
+
 // 0x00404D10
 Angle& Angle::operator+=(float delta)
 {
