@@ -460,12 +460,17 @@ void PauseController::UpdateMenu()
     case 18:
         if (stateTime.current < 12) return;
         if (paused == 1) {
-            if (!g_GameThread->replayPlayback) g_GameState.playTimeStart = GetSoundTime();
-            g_GameThread->anmFreezeFlags &= ~0x10u;
-            g_AnmGameSpeed = savedGameSpeed;
+            GameThread* gameThread = g_GameThread;
+            if (!gameThread->replayPlayback) {
+                const double soundTime = GetSoundTime();
+                gameThread = g_GameThread;
+                g_GameState.playTimeStart = soundTime;
+            }
+            gameThread->anmFreezeFlags &= ~0x10u;
             Gui* gui = g_Gui;
-            if (gui->dialogue) {
-                gui->dialogue->Show();
+            g_AnmGameSpeed = savedGameSpeed;
+            if (GuiDialogue* dialogue = gui->dialogue) {
+                dialogue->Show();
                 gui = g_Gui;
             }
             AnmVm* overlay = g_AnmManager->FindVm(gui->secondaryOverlay.value);
@@ -487,9 +492,9 @@ void PauseController::UpdateMenu()
             if (paused == 1) {
                 ResumeSoundEffects();
                 g_SoundManager.QueueCommand(7, 0, "UnPause");
-                if (g_CardShop) {
-                    g_CardShop->state = 0;
-                    g_CardShop->stateTime.Reset();
+                if (CardShop* shop = g_CardShop) {
+                    shop->state = 0;
+                    shop->stateTime.Reset();
                 }
             } else if (paused == 2) {
                 if (stageCleared) {
@@ -516,8 +521,9 @@ void PauseController::UpdateMenu()
                     g_SoundManager.QueueCommand(2, -1, savedBgmName);
                     while (g_SoundManager.Tick() != 0) {}
                     g_SoundManager.stream->SeekSeconds(savedBgmTime);
+                    Gui* gui = g_Gui;
                     g_AnmGameSpeed = savedGameSpeed;
-                    if (g_Gui->dialogue) g_Gui->dialogue->Show();
+                    if (GuiDialogue* dialogue = gui->dialogue) dialogue->Show();
                     ShowGuiOverlay();
                     g_DisplayState = savedDisplayValue;
                 }

@@ -1691,3 +1691,14 @@ owners have canonical entries and pass scoped replay.
   masked differences in the same position caller, so keep the
   103-byte body with 52 differences. No matching claim for either
   position composition or projection.
+
+## Resume snapshots in the pause menu
+
+- The 0x45A0AE path reuses the game thread checked for replay playback
+  unless the sound-clock call ran, in which case it reloads that pointer.
+  Both resume paths read the GUI owner before publishing restored ANM
+  speed. The ordinary unpause path reloads the GUI after showing dialogue
+  before walking its overlay, and uses a single card-shop snapshot.
+- The composed UpdateMenu graph remains a candidate at 5964/5720,
+  with 4310 masked differences (previously 5948/5720 and 4285).
+  Keep the native read/write order without claiming a whole-function match.
