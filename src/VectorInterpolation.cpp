@@ -73,25 +73,29 @@ Vec2 Vec2Interpolator::Step()
         return mode == kConstantVelocity || mode == kConstantAcceleration ? initial : goal;
     }
 
+    Vec2 next;
     if (mode == kConstantVelocity) {
-        initial = Add(goal, initial);
-        value = initial;
+        next = Add(goal, initial);
+        initial = next;
     } else if (mode == kConstantAcceleration) {
-        initial = Add(tangentEnd, initial);
-        tangentEnd = Add(tangentEnd, goal);
-        value = initial;
+        const Vec2 tangent = tangentEnd;
+        next = Add(tangent, initial);
+        initial = next;
+        tangentEnd = Add(tangent, goal);
     } else if (mode == kHermite) {
         const float t = timer.fraction / (float)duration;
-        const float a = (t - 1.0f) * (t - 1.0f) * (t + t + 1.0f);
-        const float b = t * t * (3.0f - (t + t));
-        const float c = (1.0f - t) * (1.0f - t) * t;
-        const float d = (t - 1.0f) * t * t;
-        value.x = HermiteComponent(initial.x, goal.x, tangentStart.x, tangentEnd.x, a,b,c,d);
-        value.y = HermiteComponent(initial.y, goal.y, tangentStart.y, tangentEnd.y, a,b,c,d);
+        const float back = t - 1.0f, ahead = 1.0f - t, twice = t + t;
+        const float a = (back * back) * (twice + 1.0f);
+        const float b = (t * t) * (3.0f - twice);
+        const float c = (ahead * ahead) * t;
+        const float d = (back * t) * t;
+        next.x = HermiteComponent(initial.x, goal.x, tangentStart.x, tangentEnd.x, a, b, c, d);
+        next.y = HermiteComponent(initial.y, goal.y, tangentStart.y, tangentEnd.y, a, b, c, d);
     } else {
-        value = InterpolateVector(initial, goal, InterpolationFactor(mode, timer.fraction, (float)duration));
+        next = InterpolateVector(initial, goal, InterpolationFactor(mode, timer.fraction, (float)duration));
     }
-    return value;
+    value = next;
+    return next;
 }
 
 // 0x00406750

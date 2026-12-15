@@ -1415,3 +1415,11 @@ owners have canonical entries and pass scoped replay.
   replayed cleanly. The composed RunScript is 13,806/14,162 bytes
   with all 529 selector bytes still matching. Neither step nor the
   complete interpreter is exact.
+
+- Vec2Interpolator::Step now evaluates the two components into one
+  result and publishes it once. Its acceleration branch keeps the
+  original tangent for both components before updating the tangent.
+  In the same complete RunScript graph, it moved from 645/604 bytes
+  (467 masked differences) to 598/604 bytes (430 differences).
+  UpdateInterpolators remains 524/517 in that graph; this refinement
+  does not by itself restore the caller's EAX result-copy layout.
