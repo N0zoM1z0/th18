@@ -1607,3 +1607,15 @@ owners have canonical entries and pass scoped replay.
   and 11,821 to 11,834 masked differences. Both selector tables still
   match all 529 bytes. Neither body is exact; scoped motion and
   angle initialization still pass strictly.
+
+### Ordinary quad position and transform boundaries
+
+- CalculateQuadCorners retains the call to GetPosition, which publishes
+  all three position components before its direct TransformPosition
+  call. The first/third corner Y additions put the position operand first,
+  matching the native arithmetic order used at 0x47EC8F and 0x47ECDE.
+- GetPosition in the GetQuadCorners → CalculateQuadCorners graph is
+  103/103 bytes and 52 masked differences, versus 503 bytes and 489
+  differences with the inlined transform. A staged aggregate copy gave
+  124 bytes and 113 differences and was not kept. The larger corner
+  owner still measures 1,028/1,120 bytes in that graph.

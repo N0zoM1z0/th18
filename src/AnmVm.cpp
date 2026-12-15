@@ -146,7 +146,7 @@ Vec3* AnmVm::GetRotation()
 }
 
 // 0x004063D0
-Vec3* AnmVm::TransformPosition(Vec3* result)
+__declspec(noinline) Vec3* AnmVm::TransformPosition(Vec3* result)
 {
     const unsigned mode = renderFlags.resolutionMode;
     if (mode == 1 || mode == 3 || mode == 2 || mode == 4) {
@@ -182,14 +182,14 @@ Vec3* AnmVm::TransformPosition(Vec3* result)
 }
 
 // 0x004065A0
-Vec3* AnmVm::GetPosition(Vec3* result)
+__declspec(noinline) Vec3* AnmVm::GetPosition(Vec3* result)
 {
-    Vec3 sum = {
-        position.x + inheritedPosition.x + positionOffset.x,
-        position.y + inheritedPosition.y + positionOffset.y,
-        position.z + inheritedPosition.z + positionOffset.z,
-    };
-    *result = sum;
+    const float x = position.x + inheritedPosition.x + positionOffset.x;
+    const float y = position.y + inheritedPosition.y + positionOffset.y;
+    const float z = position.z + inheritedPosition.z + positionOffset.z;
+    result->x = x;
+    result->y = y;
+    result->z = z;
     TransformPosition(result);
     return result;
 }
@@ -267,9 +267,13 @@ void __stdcall CalculateQuadCorners(AnmVm* vm, Vec3* topLeft, Vec3* topRight,
 
     Vec3 position;
     vm->GetPosition(&position);
-    *topLeft += position;
+    topLeft->x += position.x;
+    topLeft->y = position.y + topLeft->y;
+    topLeft->z += position.z;
     *topRight += position;
-    *bottomLeft += position;
+    bottomLeft->x += position.x;
+    bottomLeft->y = position.y + bottomLeft->y;
+    bottomLeft->z += position.z;
     *bottomRight += position;
 
     const float z = vm->inheritedPosition.z + vm->position.z + vm->positionOffset.z;
