@@ -1619,3 +1619,17 @@ owners have canonical entries and pass scoped replay.
   differences with the inlined transform. A staged aggregate copy gave
   124 bytes and 113 differences and was not kept. The larger corner
   owner still measures 1,028/1,120 bytes in that graph.
+
+### Interpreter quad calls and post-tick ordering
+
+- In the real RunScript graph with AnmQuadDispatch, both the immediate
+  and per-frame UV paths reach the separate GetQuadCorners owner.
+  The inherited position Y addition uses the delta as its first
+  operand, and the post-tick path calls the single callback it looked up.
+- The same expanded graph moves RunScript from 12,004 to 11,766 bytes
+  and 11,760 to 11,791 masked differences. All 529 selector bytes still
+  match. GetQuadCorners is 100/100 bytes including its four-entry
+  table, with 19 masked differences. Neither owner is exact.
+- Slowdown, UV normalization, motion and timer copy pass scoped strict
+  regressions; the position batch also passes rotation and inherited
+  position. No full replay.

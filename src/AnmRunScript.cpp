@@ -778,16 +778,20 @@ updateFrame:
         vm.UpdateMotion();
     }
     if (vm.anchorFlagsRaw & 0x8000) {
-        vm.inheritedPosition += g_AnmInheritedPositionDelta;
+        vm.inheritedPosition.x += g_AnmInheritedPositionDelta.x;
+        vm.inheritedPosition.y = g_AnmInheritedPositionDelta.y + vm.inheritedPosition.y;
+        vm.inheritedPosition.z += g_AnmInheritedPositionDelta.z;
     }
     if (vm.renderFlagsRaw & 0x8000) {
         UpdateQuadUvs(vm);
     }
     vm.UpdateInterpolators();
     vm.UpdateStripVertices();
-    if (g_AnmPostTickCallbacks[vm.postTickCallback] &&
-        g_AnmPostTickCallbacks[vm.postTickCallback](&vm)) {
-        goto removeVm;
+    {
+        AnmTickCallback callback = g_AnmPostTickCallbacks[vm.postTickCallback];
+        if (callback && callback(&vm)) {
+            goto removeVm;
+        }
     }
     vm.scriptTime++;
 

@@ -2,7 +2,7 @@
 
 namespace th18 {
 
-void AnmVm::GetQuadCorners(Vec3* corners)
+__declspec(noinline) void AnmVm::GetQuadCorners(Vec3* corners)
 {
     switch (anchorFlags.primitiveMode) {
     case 1:
