@@ -1095,6 +1095,24 @@ owners have canonical entries and pass scoped replay.
   Vec3 at +0x620 is now typed; four scoped player owners still pass.
   None of the card or AddPower candidates earns exact credit.
 
+## Preserve the continue-call boundaries
+
+- In a focused UpdateMenu graph using GameContinueResources as the
+  only support source, ordinary LTCG inlines all three resource
+  routines. Marking AddPower out of line restores one call. Keeping
+  SetBombs and SetPower out of line as well restores their native
+  order before AddPower, with ECX holding the run object and the
+  integer arguments on the stack.
+- The focused bodies are 5312 bytes before, 5236 with just
+  AddPower retained and 5184 with all three boundaries retained.
+  The last body is not exact (4110 masked differences against
+  5720); do not compare these focused sizes with the much larger
+  graph that also links submenus and Rebuild.
+- The standalone exact SetBombs and SetPower units both still pass.
+  Next run the composed pause graph with these boundaries, then
+  examine the original XMM1 SeekSeconds edge rather than changing
+  the global compile profile.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger

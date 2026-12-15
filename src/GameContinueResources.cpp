@@ -4,7 +4,9 @@
 
 namespace th18 {
 
-void GameRunState::SetPower(int amount)
+// Keep the native continue-call boundaries under LTCG. The pause menu
+// calls each of these owners out of line in the original executable.
+__declspec(noinline) void GameRunState::SetPower(int amount)
 {
     power = amount;
     if (amount > unknown060) {
@@ -14,7 +16,7 @@ void GameRunState::SetPower(int amount)
     }
 }
 
-void GameRunState::SetBombs(int count)
+__declspec(noinline) void GameRunState::SetBombs(int count)
 {
     bombs = count;
     if (count < 0) {
@@ -28,7 +30,7 @@ void GameRunState::SetBombs(int count)
     }
 }
 
-int GameRunState::AddPower(int amount)
+__declspec(noinline) int GameRunState::AddPower(int amount)
 {
     if (power >= unknown060) return 0;
     power += amount;
