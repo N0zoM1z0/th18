@@ -2,37 +2,37 @@
 
 namespace th18 {
 
-void AngleInterpolator::Reset()
+__declspec(noinline) void AngleInterpolator::Reset()
 {
     timer.Reset();
 }
 
-void AngleInterpolator::SetDuration(int frames)
+__declspec(noinline) void AngleInterpolator::SetDuration(int frames)
 {
     duration = frames;
 }
 
-void AngleInterpolator::SetTangentEnd(const Angle& angle)
+__declspec(noinline) void AngleInterpolator::SetTangentEnd(const Angle& angle)
 {
     tangentEnd = angle;
 }
 
-void AngleInterpolator::SetTangentStart(const Angle& angle)
+__declspec(noinline) void AngleInterpolator::SetTangentStart(const Angle& angle)
 {
     tangentStart = angle;
 }
 
-void AngleInterpolator::SetGoal(const Angle& angle)
+__declspec(noinline) void AngleInterpolator::SetGoal(const Angle& angle)
 {
     goal = angle;
 }
 
-void AngleInterpolator::SetInitial(const Angle& angle)
+__declspec(noinline) void AngleInterpolator::SetInitial(const Angle& angle)
 {
     initial = angle;
 }
 
-void AngleInterpolator::SetMode(int interpolationMode)
+__declspec(noinline) void AngleInterpolator::SetMode(int interpolationMode)
 {
     mode = interpolationMode;
 }

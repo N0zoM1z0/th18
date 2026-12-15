@@ -1371,3 +1371,13 @@ owners have canonical entries and pass scoped replay.
   initializer matches all 77 bytes and three constant operands
   in two scoped strict cold replays of the real interpreter.
   AddNormalizedAngle and UpdateMotion passed scoped regression.
+
+- With the real angle interpolator owner linked, LTCG previously
+  inlined all seven setup calls in opcode 411. Keeping the native
+  out-of-line boundaries restores one call to each setter and Reset,
+  and each callee still matches its original bytes in this graph.
+  Canonical Reset and SetGoal also passed scoped replay. The composed
+  interpreter is 13,966/14,162 bytes with 11,200 masked differences
+  (versus 14,022 and 11,152 with the inlining), and still matches
+  all 529 selector bytes. This verifies call structure, not the
+  interpreter's complete body.
