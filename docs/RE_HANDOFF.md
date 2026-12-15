@@ -1315,3 +1315,13 @@ owners have canonical entries and pass scoped replay.
   The 82-byte leaf and its three original angle constants passed two
   strict scoped cold replays. Existing angle owners (add, set,
   normalize) passed their scoped regression.
+
+### Upper-bank entry layout
+
+- Put the speed control and child-creation families before regular sprite
+  and color handlers, matching the start of the upper native bank more
+  closely. In the same real operand, timer and angle graph, this measures
+  13,918/14,162 bytes and 11,218 masked differences (from 13,914 and
+  11,253). Both remap tables still match all 529 selector bytes.
+  Individual child and primitive entries are still interleaved
+  differently by the compiler.

@@ -346,6 +346,65 @@ dispatchScript:
             a.Jump(2);
             continue;
 
+        case 432: SetBits(vm.renderFlagsRaw, 0x800, (unsigned int)a.Int(0) << 11); break;
+
+        case 500: {
+            int script = a.Int(0);
+            g_AnmManager->loaded[vm.anmSlot]->CreateChild(script, &vm, 0);
+            break;
+        }
+        case 502: {
+            int script = a.Int(0);
+            g_AnmManager->loaded[vm.anmSlot]->CreateChild(script, &vm, 2);
+            break;
+        }
+        case 501: {
+            int script = a.Int(0);
+            g_AnmManager->loaded[vm.anmSlot]->CreateChild(script, &vm, 4);
+            break;
+        }
+        case 503: {
+            int script = a.Int(0);
+            g_AnmManager->loaded[vm.anmSlot]->CreateChild(script, &vm, 6);
+            break;
+        }
+        case 504: {
+            int script = a.Int(0);
+            g_AnmManager->loaded[vm.anmSlot]->CreateFromVm(script, &vm, 0);
+            break;
+        }
+        case 505: {
+            AnmVm* child;
+            {
+                int script = a.Int(0);
+                AnmId id = g_AnmManager->loaded[vm.anmSlot]->CreateChild(script, &vm, 0);
+                child = g_AnmManager->FindVm(id.value);
+            }
+            goto setChildPosition;
+        case 506: {
+            int script = a.Int(0);
+            AnmId id = g_AnmManager->loaded[vm.anmSlot]->CreateFromVm(script, &vm, 0);
+            child = g_AnmManager->FindVm(id.value);
+        }
+        setChildPosition:
+            child->positionOffset.x = a.Float(1);
+            child->positionOffset.y = a.Float(2);
+            break;
+        }
+        case 507: vm.renderFlags.ignoreParentScale = a.Int(0); break;
+        case 508: g_AnmEffectManager->ApplyEffect(a.Int(0), &vm, &vm); break;
+        case 509:
+            if (vm.parent) {
+                memcpy(vm.intVariables, vm.parent->intVariables, 0x40);
+            }
+            break;
+
+        case 601:
+            vm.anchorFlags.primitiveMode = 13;
+            goto allocateStrip;
+        case 602:
+            vm.anchorFlags.primitiveMode = 14;
+            goto allocateStrip;
         // Sprite selection and render-state instructions.
         case 300: {
             vm.anchorFlags.visible = 1;
@@ -379,6 +438,24 @@ dispatchScript:
             vm.spriteSetFrame = vm.scriptTime.current;
             break;
         }
+        case 402:
+            vm.scale.x = a.Float(0);
+            vm.scale.y = a.Float(1);
+            vm.anchorFlags.scaleDirty = 1;
+            break;
+        case 403: vm.color.alpha = a.Int(0); break;
+        case 404:
+            vm.color.red = a.Int(0); vm.color.green = a.Int(1); vm.color.blue = a.Int(2);
+            break;
+        case 405: vm.secondaryColor.alpha = a.Int(0); break;
+        case 406:
+            vm.secondaryColor.red = a.Int(0); vm.secondaryColor.green = a.Int(1); vm.secondaryColor.blue = a.Int(2);
+            break;
+        case 434:
+            vm.secondaryScale.x = a.Float(0); vm.secondaryScale.y = a.Float(1);
+            vm.anchorFlags.scaleDirty = 1;
+            break;
+
         case 302:
             vm.anchorFlags.primitiveMode = a.Raw(0);
             if (vm.anchorFlags.primitiveMode == 10) vm.InitializeRing();
@@ -411,19 +488,6 @@ dispatchScript:
             vm.rotation.y = a.Float(1);
             vm.rotation.z = a.Float(2);
             vm.anchorFlags.rotationDirty = 1;
-            break;
-        case 402:
-            vm.scale.x = a.Float(0);
-            vm.scale.y = a.Float(1);
-            vm.anchorFlags.scaleDirty = 1;
-            break;
-        case 403: vm.color.alpha = a.Int(0); break;
-        case 404:
-            vm.color.red = a.Int(0); vm.color.green = a.Int(1); vm.color.blue = a.Int(2);
-            break;
-        case 405: vm.secondaryColor.alpha = a.Int(0); break;
-        case 406:
-            vm.secondaryColor.red = a.Int(0); vm.secondaryColor.green = a.Int(1); vm.secondaryColor.blue = a.Int(2);
             break;
         case 407: {
             vm.positionInterpolation.SetDuration(a.Int(0));
@@ -541,7 +605,6 @@ dispatchScript:
             break;
         }
         case 431: SetBits(vm.renderFlagsRaw, 0x400, (unsigned int)(unsigned char)a.Raw(0) << 10); break;
-        case 432: SetBits(vm.renderFlagsRaw, 0x800, (unsigned int)a.Int(0) << 11); break;
         case 433: {
             int duration = a.Int(0);
             float radius = a.Float(3), angle = a.Float(2);
@@ -552,10 +615,6 @@ dispatchScript:
             BeginVectorInterpolation(vm.positionInterpolation, duration, a.Raw(1), initial, goal, zero3, zero3);
             break;
         }
-        case 434:
-            vm.secondaryScale.x = a.Float(0); vm.secondaryScale.y = a.Float(1);
-            vm.anchorFlags.scaleDirty = 1;
-            break;
         case 435: {
             Vec2 goal = a.Pair(2);
             vm.StartSecondaryScaleInterpolation(a.Int(0), (unsigned char)a.Raw(1), vm.scale, goal);
@@ -572,63 +631,6 @@ dispatchScript:
             vm.unknown540 = ins.arguments[2].real;
             break;
 
-        case 500: {
-            int script = a.Int(0);
-            g_AnmManager->loaded[vm.anmSlot]->CreateChild(script, &vm, 0);
-            break;
-        }
-        case 502: {
-            int script = a.Int(0);
-            g_AnmManager->loaded[vm.anmSlot]->CreateChild(script, &vm, 2);
-            break;
-        }
-        case 501: {
-            int script = a.Int(0);
-            g_AnmManager->loaded[vm.anmSlot]->CreateChild(script, &vm, 4);
-            break;
-        }
-        case 503: {
-            int script = a.Int(0);
-            g_AnmManager->loaded[vm.anmSlot]->CreateChild(script, &vm, 6);
-            break;
-        }
-        case 504: {
-            int script = a.Int(0);
-            g_AnmManager->loaded[vm.anmSlot]->CreateFromVm(script, &vm, 0);
-            break;
-        }
-        case 505: {
-            AnmVm* child;
-            {
-                int script = a.Int(0);
-                AnmId id = g_AnmManager->loaded[vm.anmSlot]->CreateChild(script, &vm, 0);
-                child = g_AnmManager->FindVm(id.value);
-            }
-            goto setChildPosition;
-        case 506: {
-            int script = a.Int(0);
-            AnmId id = g_AnmManager->loaded[vm.anmSlot]->CreateFromVm(script, &vm, 0);
-            child = g_AnmManager->FindVm(id.value);
-        }
-        setChildPosition:
-            child->positionOffset.x = a.Float(1);
-            child->positionOffset.y = a.Float(2);
-            break;
-        }
-        case 507: vm.renderFlags.ignoreParentScale = a.Int(0); break;
-        case 508: g_AnmEffectManager->ApplyEffect(a.Int(0), &vm, &vm); break;
-        case 509:
-            if (vm.parent) {
-                memcpy(vm.intVariables, vm.parent->intVariables, 0x40);
-            }
-            break;
-
-        case 601:
-            vm.anchorFlags.primitiveMode = 13;
-            goto allocateStrip;
-        case 602:
-            vm.anchorFlags.primitiveMode = 14;
-            goto allocateStrip;
         case 600:
             vm.anchorFlags.primitiveMode = 9;
         allocateStrip:
