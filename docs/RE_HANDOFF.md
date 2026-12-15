@@ -1125,11 +1125,14 @@ owners have canonical entries and pass scoped replay.
   preserves a real caller edge that loads seconds into XMM1 and the
   stream into ECX. Without the boundary the caller inlines the seek
   even though the private contribution is emitted.
-- XMM1 argument passing and plain RET are confirmed for this focused
-  graph. The register pops still move ahead of the critical-section
-  leave test, rather than following the native unlock path. This is
-  not an exact unit. Next check the composed pause graph and the
-  actual unlock epilogue without adding inert locals or stack padding.
+- The composed pause graph with SeekSeconds linked also calls it
+  directly with XMM1/ECX. UpdateMenu is 6124/5720 bytes with 4506
+  masked differences; the three resource calls and Rebuild still
+  survive. For the 241-byte seek owner, the register pops still move
+  ahead of the critical-section leave test instead of following the
+  native unlock path. This is not an exact unit. A genuine sound
+  caller is the next useful context for the epilogue; do not add
+  inert locals or stack padding.
 
 ## Open questions
 
