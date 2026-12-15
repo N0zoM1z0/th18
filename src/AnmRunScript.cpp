@@ -558,25 +558,45 @@ dispatchScript:
             vm.unknown540 = ins.arguments[2].real;
             break;
 
-        case 500:
-        case 501:
-        case 502:
-        case 503: {
+        case 500: {
             int script = a.Int(0);
-            int mode = ins.opcode == 501 ? 4 : ins.opcode == 502 ? 2 : ins.opcode == 503 ? 6 : 0;
-            vm.GetLoadedFile()->CreateChild(script, &vm, mode);
+            g_AnmManager->loaded[vm.anmSlot]->CreateChild(script, &vm, 0);
             break;
         }
-        case 504:
-            vm.GetLoadedFile()->CreateFromVm(a.Int(0), &vm, 0);
+        case 502: {
+            int script = a.Int(0);
+            g_AnmManager->loaded[vm.anmSlot]->CreateChild(script, &vm, 2);
             break;
-        case 505:
+        }
+        case 501: {
+            int script = a.Int(0);
+            g_AnmManager->loaded[vm.anmSlot]->CreateChild(script, &vm, 4);
+            break;
+        }
+        case 503: {
+            int script = a.Int(0);
+            g_AnmManager->loaded[vm.anmSlot]->CreateChild(script, &vm, 6);
+            break;
+        }
+        case 504: {
+            int script = a.Int(0);
+            g_AnmManager->loaded[vm.anmSlot]->CreateFromVm(script, &vm, 0);
+            break;
+        }
+        case 505: {
+            AnmVm* child;
+            {
+                int script = a.Int(0);
+                AnmId id = g_AnmManager->loaded[vm.anmSlot]->CreateChild(script, &vm, 0);
+                child = g_AnmManager->FindVm(id.value);
+            }
+            goto setChildPosition;
         case 506: {
             int script = a.Int(0);
-            AnmId id = ins.opcode == 505
-                ? vm.GetLoadedFile()->CreateChild(script, &vm, 0)
-                : vm.GetLoadedFile()->CreateFromVm(script, &vm, 0);
-            AnmVm* child = g_AnmManager->FindVm(id.value);
+            AnmId id = g_AnmManager->loaded[vm.anmSlot]->CreateFromVm(script, &vm, 0);
+            child = g_AnmManager->FindVm(id.value);
+        }
+        setChildPosition:
             child->positionOffset.x = a.Float(1);
             child->positionOffset.y = a.Float(2);
             break;

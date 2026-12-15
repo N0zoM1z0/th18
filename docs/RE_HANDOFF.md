@@ -1233,3 +1233,16 @@ owners have canonical entries and pass scoped replay.
   call GetLoadedFile here. Partition comparison leaves only the two
   merged groups in the child-spawn family. The composed candidate is
   14,854/14,162 bytes; it is not exact.
+
+- Cases 500–504 now decode their own script ID and pass their native
+  constant to the original factory, indexing the loaded-file array
+  directly. 505/506 use their own factory and handle lookup before the
+  shared position writes. The original also dereferences that result
+  without a null check; no new policy was added.
+- The resulting probe has identical opcode-to-destination partitions in
+  both banks: 52 low-bank and 83 upper-path nondefault destinations
+  (including 300), with identical default coverage. This proves dispatch
+  reachability only, not source-order placement or case-body equality.
+  The composed candidate is 14,954/14,162 bytes with 12,351 masked
+  differences. Scoped SetSprite, Next32 and GetLoadedFile regressions
+  still pass.
