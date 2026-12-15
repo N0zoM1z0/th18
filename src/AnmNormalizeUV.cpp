@@ -2,7 +2,7 @@
 
 namespace th18 {
 
-void __fastcall NormalizeTexturePoint(Vec2* destination, const Vec2* pixel)
+void __fastcall NormalizeTexturePoint(Vec2* destination, const Vec3* pixel)
 {
     destination->x = pixel->x / 640.0f;
     destination->y = pixel->y / 480.0f;

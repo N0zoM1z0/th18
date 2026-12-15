@@ -239,7 +239,7 @@ extern float g_QuadAnchorY[3][4]; // 0x004CDB30
 extern float g_AnmGameSpeed; // 0x004CCBF0
 extern float g_ResolutionScale; // 0x0056ACA0
 
-void __fastcall NormalizeTexturePoint(Vec2* destination, const Vec2* pixel); // 0x00478540
+void __fastcall NormalizeTexturePoint(Vec2* destination, const Vec3* pixel); // 0x00478540
 
 void __stdcall CalculateQuadCorners(AnmVm* vm, Vec3* topLeft, Vec3* topRight,
                                     Vec3* bottomLeft, Vec3* bottomRight); // 0x0047E8F0

@@ -102,6 +102,18 @@ void BeginVectorInterpolation(Vec3Interpolator& interpolation, int duration, int
     interpolation.Reset();
 }
 
+// Both the immediate UV opcode and the per-frame path normalize
+// the four native Vec3 corners individually.
+__forceinline void UpdateQuadUvs(AnmVm& vm)
+{
+    Vec3 corners[4];
+    vm.GetQuadCorners(corners);
+    NormalizeTexturePoint(&vm.spriteUvs[0], &corners[0]);
+    NormalizeTexturePoint(&vm.spriteUvs[1], &corners[1]);
+    NormalizeTexturePoint(&vm.spriteUvs[2], &corners[2]);
+    NormalizeTexturePoint(&vm.spriteUvs[3], &corners[3]);
+}
+
 bool ResumeInterrupt(AnmVm& vm, AnmInstruction* stream)
 {
     AnmInstruction* fallback = NULL;
@@ -454,12 +466,7 @@ int AnmVm::RunScript()
             vm.StartAlphaInterpolation(a.Int(1), 0, vm.color.alpha, (unsigned char)a.Raw(0));
             break;
         case 418: {
-            Vec3 corners[4];
-            vm.GetQuadCorners(corners);
-            for (int i = 0; i < 4; ++i) {
-                Vec2 pixel(corners[i].x, corners[i].y);
-                NormalizeTexturePoint(&vm.spriteUvs[i], &pixel);
-            }
+            UpdateQuadUvs(vm);
             break;
         }
         case 419: SetBits(vm.renderFlagsRaw, 0x8000, (unsigned int)a.Int(0) << 15); break;
@@ -621,12 +628,7 @@ updateFrame:
         vm.inheritedPosition += g_AnmInheritedPositionDelta;
     }
     if (vm.renderFlagsRaw & 0x8000) {
-        Vec3 corners[4];
-        vm.GetQuadCorners(corners);
-        for (int i = 0; i < 4; ++i) {
-            Vec2 pixel(corners[i].x, corners[i].y);
-            NormalizeTexturePoint(&vm.spriteUvs[i], &pixel);
-        }
+        UpdateQuadUvs(vm);
     }
     vm.UpdateInterpolators();
     vm.UpdateStripVertices();

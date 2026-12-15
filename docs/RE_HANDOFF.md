@@ -1134,6 +1134,22 @@ owners have canonical entries and pass scoped replay.
   caller is the next useful context for the epilogue; do not add
   inert locals or stack padding.
 
+## ANM interpreter UV paths
+
+- Both native UV paths (opcode 418 and the per-frame update) pass
+  pointers to the original Vec3 corners directly. The normalizer
+  uses x and y; it does not receive a separate Vec2 temporary.
+  The C++ helper signature now reflects both native callers, and
+  its exact unit still matches all 61 bytes and both fields in two
+  scoped cold replays.
+- The interpreter now emits four normalizer calls in each path,
+  as in the native dispatch. In the same focused Vector2Polar
+  graph, the direct-pointer loop produced 13504 bytes and 11854
+  masked differences; expanding the two native call sequences
+  produced 13536/14162 bytes and 11834 masked differences. The
+  full interpreter is not exact. These sizes are not comparable to
+  earlier probes using different supporting sources.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger
