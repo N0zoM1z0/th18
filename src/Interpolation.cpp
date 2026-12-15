@@ -16,24 +16,43 @@ int IntInterpolator::Step()
         return mode == kConstantVelocity || mode == kConstantAcceleration ? initial : goal;
     }
 
+    const int start = initial;
     if (mode == kConstantVelocity) {
-        initial += goal;
-        value = initial;
-    } else if (mode == kConstantAcceleration) {
-        initial += tangentEnd;
-        tangentEnd += goal;
-        value = initial;
-    } else if (mode == kHermite) {
-        const float t = timer.fraction / (float)duration;
-        value = (int)(t * t * (3.0f - 2.0f * t) * (float)goal
-                    + (t - 1.0f) * (t - 1.0f) * (2.0f * t + 1.0f) * (float)initial
-                    + (1.0f - t) * (1.0f - t) * t * (float)tangentStart
-                    + (t - 1.0f) * t * t * (float)tangentEnd);
-    } else {
-        const float factor = InterpolationFactor(mode, timer.fraction, (float)duration);
-        value = (int)(factor * (float)(goal - initial) + (float)initial);
+        const int next = start + goal;
+        initial = next;
+        value = next;
+        return next;
     }
-    return value;
+    if (mode == kConstantAcceleration) {
+        const int tangent = tangentEnd;
+        tangentEnd = tangent + goal;
+        const int next = start + tangent;
+        initial = next;
+        value = next;
+        return next;
+    }
+
+    const int finish = goal;
+    if (mode == kHermite) {
+        const float t = timer.fraction / (float)duration;
+        const float twice = t + t;
+        const float back = t - 1.0f;
+        const float ahead = 1.0f - t;
+        const float goalWeight = (t * t) * (3.0f - twice);
+        const float startWeight = (back * back) * (twice + 1.0f);
+        const float startTangentWeight = (ahead * ahead) * t;
+        const float endTangentWeight = (back * t) * t;
+        const int next = (int)(goalWeight * (float)finish + startWeight * (float)start
+                            + startTangentWeight * (float)tangentStart
+                            + endTangentWeight * (float)tangentEnd);
+        value = next;
+        return next;
+    }
+
+    const float factor = InterpolationFactor(mode, timer.fraction, (float)duration);
+    const int next = (int)(factor * (float)(finish - start) + (float)start);
+    value = next;
+    return next;
 }
 
 } // namespace th18

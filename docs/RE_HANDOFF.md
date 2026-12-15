@@ -1406,3 +1406,12 @@ owners have canonical entries and pass scoped replay.
   The full interpreter graph measures 472/496 bytes (389 masked
   differences). An expanded inline timer with an explicit unity
   temporary measured 468/496 with 393 differences and was discarded.
+
+- IntInterpolator now captures its prior value and goal, writes the
+  accelerated tangent before updating the initial value, and keeps the
+  original goal-first order of the Hermite sum before truncation.
+  The real graph measures 466/478 bytes and 332 masked differences.
+  Scoped InterpolationFactor, FloatInterpolator::Reset and UpdateMotion
+  replayed cleanly. The composed RunScript is 13,806/14,162 bytes
+  with all 529 selector bytes still matching. Neither step nor the
+  complete interpreter is exact.
