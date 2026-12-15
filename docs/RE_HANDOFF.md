@@ -1109,9 +1109,12 @@ owners have canonical entries and pass scoped replay.
   5720); do not compare these focused sizes with the much larger
   graph that also links submenus and Rebuild.
 - The standalone exact SetBombs and SetPower units both still pass.
-  Next run the composed pause graph with these boundaries, then
-  examine the original XMM1 SeekSeconds edge rather than changing
-  the global compile profile.
+  Repeating the same composed pause graph used for the 6260-byte
+  baseline gives 6132/5720 bytes and 4515 masked differences (down
+  from 4675). All three direct resource calls and the direct Rebuild
+  call survive in that graph. The non-exact probe's draft target
+  bindings are not evidence of exactness. Next examine the original
+  XMM1 SeekSeconds edge rather than changing the global profile.
 
 ## Open questions
 
