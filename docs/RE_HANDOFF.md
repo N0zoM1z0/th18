@@ -1712,3 +1712,15 @@ owners have canonical entries and pass scoped replay.
 - UpdateMenu remains 5964/5720 with 4296 masked differences, down from
   4310 in the preceding snapshot graph. Scoped strict PauseState,
   PauseSubstate, submenu A draw, submenu C init and help tick pass.
+
+## Native RGB interpolation edges in RunScript
+
+- Opcodes 408 and 413 construct the starting BGR color, resolve
+  blue/green/red, construct the goal, and then decode duration before
+  passing the raw mode byte. With the two real color owners linked,
+  the interpreter retains four direct AnmRgb calls and one direct call
+  to each of the primary and secondary interpolation owners.
+- The expanded graph measures 11766/14162 with 11820 masked differences
+  and all 529 selector bytes matching. This is not full-function
+  exactness. Scoped AnmRgb (26 bytes), UV scale setup (128 bytes), and
+  UpdateMotion (514 bytes, 11 address fields) all replayed strictly.

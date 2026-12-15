@@ -552,7 +552,8 @@ dispatchScript:
             unsigned char green = (unsigned char)a.Int(3);
             unsigned char red = (unsigned char)a.Int(2);
             AnmRgb goal(red, green, blue);
-            vm.StartColorInterpolation(a.Int(0), (unsigned char)a.Raw(1), start, goal);
+            const int duration = a.Int(0);
+            vm.StartColorInterpolation(duration, (unsigned char)a.Raw(1), start, goal);
             break;
         }
         case 409: {
@@ -590,7 +591,8 @@ dispatchScript:
             unsigned char green = (unsigned char)a.Int(3);
             unsigned char red = (unsigned char)a.Int(2);
             AnmRgb goal(red, green, blue);
-            vm.StartSecondaryColorInterpolation(a.Int(0), (unsigned char)a.Raw(1), start, goal);
+            const int duration = a.Int(0);
+            vm.StartSecondaryColorInterpolation(duration, (unsigned char)a.Raw(1), start, goal);
             break;
         }
         case 414: {

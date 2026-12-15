@@ -2,7 +2,8 @@
 
 namespace th18 {
 
-AnmRgb::AnmRgb(unsigned char r, unsigned char g, unsigned char b)
+// Native RunScript calls the packed three-byte constructor for both endpoints.
+__declspec(noinline) AnmRgb::AnmRgb(unsigned char r, unsigned char g, unsigned char b)
 {
     blue = b;
     green = g;

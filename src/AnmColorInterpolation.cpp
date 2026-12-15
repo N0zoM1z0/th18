@@ -2,7 +2,7 @@
 
 namespace th18 {
 
-void AnmVm::StartColorInterpolation(int duration, int mode, const AnmRgb& start, const AnmRgb& end)
+__declspec(noinline) void AnmVm::StartColorInterpolation(int duration, int mode, const AnmRgb& start, const AnmRgb& end)
 {
     Int3 zero = {0, 0, 0};
     colorInterpolation.duration = duration;
@@ -16,7 +16,7 @@ void AnmVm::StartColorInterpolation(int duration, int mode, const AnmRgb& start,
     colorInterpolation.timer.Reset();
 }
 
-void AnmVm::StartSecondaryColorInterpolation(int duration, int mode, const AnmRgb& start, const AnmRgb& end)
+__declspec(noinline) void AnmVm::StartSecondaryColorInterpolation(int duration, int mode, const AnmRgb& start, const AnmRgb& end)
 {
     Int3 zero = {0, 0, 0};
     secondaryColorInterpolation.duration = duration;
