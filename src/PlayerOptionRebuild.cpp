@@ -12,7 +12,7 @@ extern int g_OptionFormationStarts[4][8]; // 0x004CDB60
 
 namespace {
 
-AnmId CreateOptionVm(AnmLoaded* anm, int script, bool secondary)
+__forceinline AnmId CreateOptionVm(AnmLoaded* anm, int script, bool secondary)
 {
     EnterLock(kAnmAllocationLock);
     ++anm->numCreated;
@@ -21,9 +21,13 @@ AnmId CreateOptionVm(AnmLoaded* anm, int script, bool secondary)
     vm->renderFlags.activeScript = 1;
     if (!secondary) {
         vm->renderFlags.coordinateMode = 1;
+    }
+    vm->inheritedPosition.x = 0.0f;
+    vm->inheritedPosition.y = 0.0f;
+    if (!secondary) {
         vm->renderMode = 14;
     }
-    vm->inheritedPosition = {0.0f, 0.0f, 0.0f};
+    vm->inheritedPosition.z = 0.0f;
     vm->rotation.z = 0.0f;
     vm->RunScript();
     AnmId id;
@@ -36,6 +40,20 @@ AnmId CreateOptionVm(AnmLoaded* anm, int script, bool secondary)
     }
     LeaveLock(kAnmAllocationLock);
     return id;
+}
+
+__forceinline void DeleteOptionVm(AnmId& id)
+{
+    AnmManager* manager = g_AnmManager;
+    AnmVm* vm = manager->FindVm(id.value);
+    if (vm && !vm->renderFlags.preventDeletion) {
+        vm->renderFlags.unknown8Flag = 0;
+        vm->renderFlags.pendingDeletion = 1;
+        for (AnmVmNode* child = vm->childList.next; child; child = child->next) {
+            manager->DeleteVm(child->vm);
+        }
+    }
+    id.value = 0;
 }
 
 inline OptionPosition ToOptionPosition(const Vec2& offset)
@@ -62,31 +80,33 @@ void PlayerOptionController::Rebuild(int)
     } else {
         for (int i = 0; i < count; ++i) {
             PlayerOption& option = mainOptions[i];
-            option.secondaryAnimation.Delete();
+            DeleteOptionVm(option.secondaryAnimation);
             option.secondaryAnimation = CreateOptionVm(g_Player->anm, g_SecondaryOptionScripts[run.character], true);
             option.secondaryAnimation.Resolve()->inheritedPosition.y = -999.0f;
         }
     }
 
-    if (g_Player->builtOptionCount != count) {
+    Player* player = g_Player;
+    if (player->builtOptionCount != count) {
         int i = 0;
         for (; i < count; ++i) {
             PlayerOption& option = mainOptions[i];
-            option.animation.Delete();
+            DeleteOptionVm(option.animation);
             option.index = i;
             const int formationIndex = formation[count - 1] + i;
-            const PlayerOptionOffsets& offsets = *g_Player->optionOffsets;
+            const PlayerOptionOffsets& offsets = *player->optionOffsets;
             option.normalOffset = ToOptionPosition(offsets.normal[formationIndex]);
             option.focusedOffset = ToOptionPosition(offsets.focused[formationIndex]);
-            const OptionPosition& offset = g_Player->focused ? option.focusedOffset : option.normalOffset;
-            const OptionPosition& position = g_Player->options.playerPosition;
+            const OptionPosition& offset = player->focused ? option.focusedOffset : option.normalOffset;
+            const OptionPosition& position = player->options.playerPosition;
             option.targetPosition = {position.x + offset.x, position.y + offset.y};
             option.currentPosition = option.targetPosition;
 
-            option.animation = CreateOptionVm(g_Player->anm, g_MainOptionScripts[run.character], false);
+            option.animation = CreateOptionVm(player->anm, g_MainOptionScripts[run.character], false);
             option.animation.Resolve()->inheritedPosition.y = -999.0f;
             option.flags &= ~2u;
             option.state = 2;
+            player = g_Player;
             option.transitionFrame = 0;
 
             if (run.character == 2) {

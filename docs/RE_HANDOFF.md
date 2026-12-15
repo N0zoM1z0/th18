@@ -1562,3 +1562,15 @@ owners have canonical entries and pass scoped replay.
   to 4,285. Neither owner is exact.
 - Scoped DeleteVm, AnmId::Delete, AnmId::EnableHierarchy,
   AnmId::Resolve and PauseSubmenuC::Initialize all pass.
+
+### Player option VM rebuild
+
+- The main and secondary option loops now retain independent creation
+  paths and mark old animation roots for deletion before calling
+  DeleteVm on their children. In the main loop use the player snapshot
+  from before construction for formation/ANM input, then reload the
+  global player after publishing the new option state.
+- Same Rebuild owner graph with handle and refresh support:
+  1,431/1,838 bytes and 1,546 differences before; 1,847/1,838 and
+  1,505 after. Both paths issue LoadPrototype and RunScript and both
+  use direct child DeleteVm calls. Full body not exact.
