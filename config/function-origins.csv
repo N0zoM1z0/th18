@@ -853,6 +853,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00444650,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00444D80,authored_game,SoundManager,authored,high,pause-entry-0x00444D80-2026-12-14
 0x00444DD0,authored_game,GameSettings,authored,high,game-settings-0x00444DD0-2026-12-14
+0x00444E60,authored_game,Pause,authored,high,pause-help-worker-callback
 0x00444F10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004450B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004451C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
