@@ -18,11 +18,13 @@ void AnmVm::GetQuadCorners(Vec3* corners)
 
 float AnmVm::GetTimeSlowdown()
 {
-    AnmVm* vm = this;
-    while (vm->transformParent && !vm->renderFlags.ignoreParentScale) {
-        vm = vm->transformParent;
+    AnmVm* current = this;
+    AnmVm* parent = current->transformParent;
+    while (parent && !current->renderFlags.ignoreParentScale) {
+        current = parent;
+        parent = current->transformParent;
     }
-    return vm->timeSlowdown;
+    return current->timeSlowdown;
 }
 
 } // namespace th18
