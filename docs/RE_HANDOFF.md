@@ -1342,3 +1342,17 @@ owners have canonical entries and pass scoped replay.
   as-yet unnamed 0x00430D30 owner; do not substitute an artificial
   extra caller. The real composed RunScript candidate measures
   13,838/14,162 bytes (11,232 masked differences).
+
+- The real motion owner now retains the UpdateMotion call from RunScript.
+  Use the freshly computed UV value for both the first store and the
+  wrap tests, as in the original. The real graph naturally reloads
+  game speed without a volatile view. UpdateMotion measures 522/514
+  bytes, 170 masked differences, with its first 294 bytes matching
+  after normalization. The two scale paths explain the extra eight
+  bytes (separate load/add instead of a memory-operand add); reversing
+  the scale expression did not alter placement. The volatile variant
+  measured 574/514 and was discarded.
+- This composed RunScript measures 13,958/14,162 bytes with 11,185
+  masked differences. The separate real GetQuadCorners probe did not
+  close its 65 masked differences, which include the native frame slot.
+  Scoped rotation, UV normalization and float operand replays passed.

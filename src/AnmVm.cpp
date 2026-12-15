@@ -70,7 +70,7 @@ static inline float NormalizeRotation(float angle)
 }
 
 // 0x0047BCE0
-void AnmVm::UpdateMotion()
+__declspec(noinline) void AnmVm::UpdateMotion()
 {
     if (angularVelocity.x != 0.0f) {
         const float angle = NormalizeRotation(angularVelocity.x * g_AnmGameSpeed + rotation.x);
@@ -98,19 +98,21 @@ void AnmVm::UpdateMotion()
         scale.x += step;
     }
     if (uvScrollVelocity.x != 0.0f) {
-        uvScroll.x += uvScrollVelocity.x * g_AnmGameSpeed;
-        if (uvScroll.x >= 2.0f) {
-            uvScroll.x -= 2.0f;
-        } else if (uvScroll.x < 0.0f) {
-            uvScroll.x += 2.0f;
+        const float next = uvScrollVelocity.x * g_AnmGameSpeed + uvScroll.x;
+        uvScroll.x = next;
+        if (next >= 2.0f) {
+            uvScroll.x = next - 2.0f;
+        } else if (next < 0.0f) {
+            uvScroll.x = next + 2.0f;
         }
     }
     if (uvScrollVelocity.y != 0.0f) {
-        uvScroll.y += uvScrollVelocity.y * g_AnmGameSpeed;
-        if (uvScroll.y >= 2.0f) {
-            uvScroll.y -= 2.0f;
-        } else if (uvScroll.y < 0.0f) {
-            uvScroll.y += 2.0f;
+        const float next = uvScrollVelocity.y * g_AnmGameSpeed + uvScroll.y;
+        uvScroll.y = next;
+        if (next >= 2.0f) {
+            uvScroll.y = next - 2.0f;
+        } else if (next < 0.0f) {
+            uvScroll.y = next + 2.0f;
         }
     }
 }
