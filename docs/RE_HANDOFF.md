@@ -1241,8 +1241,24 @@ owners have canonical entries and pass scoped replay.
   without a null check; no new policy was added.
 - The resulting probe has identical opcode-to-destination partitions in
   both banks: 52 low-bank and 83 upper-path nondefault destinations
-  (including 300), with identical default coverage. This proves dispatch
-  reachability only, not source-order placement or case-body equality.
+  (including 300), with identical default coverage. All 215 low-bank and 314 upper-bank
+  selector bytes also match individually. This proves dispatch reachability only, not source-order placement or case-body equality.
   The composed candidate is 14,954/14,162 bytes with 12,351 masked
   differences. Scoped SetSprite, Next32 and GetLoadedFile regressions
   still pass.
+
+### Exact float operands in the real interpreter graph
+
+- The older isolated stack/x87 measurement above is historical.
+  ReadFloatOperand (0x00477EA0) now passes two scoped strict replays of
+  all 824 bytes and 62 fields using the actual RunScript entry and
+  AnmOperands support contribution. Its private XMM1 input / XMM0
+  result is a normal LTCG specialization.
+- Take the VM's scale snapshot before requesting each random sample,
+  matching the native read order for both generators. The coordinate
+  expressions retain their original global bindings. The native
+  table, both RNG float call targets, the 32-bit conversion constant
+  and the GetRotation call all resolve. The RNG float function bodies
+  remain non-exact candidates; this only verifies this caller's edges.
+- The three other exact operand readers passed scoped regression.
+  RunScript itself remains a candidate despite matching selectors.

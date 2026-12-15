@@ -896,12 +896,10 @@ value resolver returns the input literal for unrecognized codes.
 Rng::NextBounded (0x004615A0, 31 bytes) matches using the nonzero-limit
 branch followed by a zero return; no random value is consumed for zero.
 
-ReadFloatOperand is a 720/824-byte compiled candidate with all 36 cases.
-The original receives its float in XMM1 and returns in XMM0, unlike the
-public stack/x87 ABI used by the isolated compile. Three engine vector
-owners and two RNG float helpers remain provisional or undeclared in
-the linked graph. The helper declarations are present, not exact
-implementations. All four new canonical units passed two cold replays;
+ReadFloatOperand (0x00477EA0) now matches the complete 824-byte body
+and 62 fields using the real RunScript LTCG caller (XMM1 in, XMM0 out).
+Snapshot the VM scale before drawing from the selected RNG. The two
+RNG float callee bodies themselves are still candidates. All four new canonical units passed two cold replays;
 all table bytes and local destinations were checked. No artificial
 alignment, manual jump tables or assembly were added.
 

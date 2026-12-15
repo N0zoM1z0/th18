@@ -25,9 +25,18 @@ float AnmVm::ReadFloatOperand(float operand)
     case 10035: return floatVariables[6];
     case 10008: return (float)additionalIntVariables[0];
     case 10009: return (float)additionalIntVariables[1];
-    case 10011: return randomScaleOne * g_EffectsRng.NextUnitFloat();
-    case 10012: return randomScaleOne * g_EffectsRng.NextSignedFloat();
-    case 10010: return randomScalePi * g_EffectsRng.NextSignedFloat();
+    case 10011: {
+        float scale = randomScaleOne;
+        return scale * g_EffectsRng.NextUnitFloat();
+    }
+    case 10012: {
+        float scale = randomScaleOne;
+        return scale * g_EffectsRng.NextSignedFloat();
+    }
+    case 10010: {
+        float scale = randomScalePi;
+        return scale * g_EffectsRng.NextSignedFloat();
+    }
     case 10013: return position.x;
     case 10014: return position.y;
     case 10015: return position.z;
@@ -45,9 +54,18 @@ float AnmVm::ReadFloatOperand(float operand)
     case 10028: return randomScalePi;
     case 10029: return (float)textureCycles;
     case 10022: return (float)g_EffectsRng.Next32();
-    case 10031: return randomScaleOne * g_ReplayRng.NextUnitFloat();
-    case 10032: return randomScaleOne * g_ReplayRng.NextSignedFloat();
-    case 10030: return randomScalePi * g_ReplayRng.NextSignedFloat();
+    case 10031: {
+        float scale = randomScaleOne;
+        return scale * g_ReplayRng.NextUnitFloat();
+    }
+    case 10032: {
+        float scale = randomScaleOne;
+        return scale * g_ReplayRng.NextSignedFloat();
+    }
+    case 10030: {
+        float scale = randomScalePi;
+        return scale * g_ReplayRng.NextSignedFloat();
+    }
     default: return operand;
     }
 }
