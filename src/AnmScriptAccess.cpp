@@ -3,12 +3,13 @@
 
 namespace th18 {
 
-AnmLoaded* AnmVm::GetLoadedFile()
+// The native interrupt scan calls both script accessors out of line.
+__declspec(noinline) AnmLoaded* AnmVm::GetLoadedFile()
 {
     return g_AnmManager->loaded[anmSlot];
 }
 
-AnmInstruction* AnmLoaded::GetScript(int script)
+__declspec(noinline) AnmInstruction* AnmLoaded::GetScript(int script)
 {
     return scripts[script];
 }

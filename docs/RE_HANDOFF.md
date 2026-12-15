@@ -1189,10 +1189,13 @@ owners have canonical entries and pass scoped replay.
   reduces that same graph to 14544/14162 bytes and 11874 masked
   differences. The 61-byte standalone UV owner and 9-byte
   real-caller speed setter still pass scoped strict regression.
-- The native interrupt scan also calls GetLoadedFile and GetScript
-  out of line. Those calls still fold into the composed graph;
-  compare those boundaries separately before revisiting the
-  opcode table layout.
+- The native interrupt scan calls GetLoadedFile and GetScript
+  out of line. Retaining those boundaries in the same composed
+  graph restores the two calls in the shared scanner and brings
+  RunScript to 14504/14162 bytes with 11873 masked differences.
+  Both script-accessor units and the speed setter still pass.
+  The interpreter is non-exact; its two dispatch tables and
+  operand operation code generation are still open.
 
 ## Open questions
 
