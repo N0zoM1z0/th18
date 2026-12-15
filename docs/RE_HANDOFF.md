@@ -1594,3 +1594,16 @@ owners have canonical entries and pass scoped replay.
   11,926 to 11,910 bytes (target 14,162); 11,826 to 11,821 masked
   differences. Both selector banks still match all 529 bytes.
   The interpreter remains non-exact. Three affected scoped units pass.
+
+### Render mode as a real opcode call
+
+- Opcode 304 now keeps SetRenderMode out of line as at 0x47B682.
+  Coordinate mode is published first. Resolution mode is assigned
+  only for 20..32 and 37..45 and otherwise retains its prior value.
+  The actual RunScript graph gives the helper 117/125 bytes
+  (119 masked differences); a branch-local flag load gave 119/125
+  with 120 differences and was not kept.
+- Splitting the call moves the interpreter from 11,910 to 11,790 bytes
+  and 11,821 to 11,834 masked differences. Both selector tables still
+  match all 529 bytes. Neither body is exact; scoped motion and
+  angle initialization still pass strictly.
