@@ -37,31 +37,65 @@ inline float Max(float a, float b) { return a > b ? a : b; }
 // rather than truncation or half-away-from-zero rounding.
 inline float SnapPixel(float value)
 {
-    return (float)nearbyint((double)value) - 0.5f;
+    return (float)(nearbyint((double)value) - 0.5);
 }
 
 } // namespace
 
 int AnmManager::SubmitQuad(AnmVm* vm, unsigned int flags)
 {
-    for (int i = 0; i < 4; ++i) {
-        g_AnmQuad[i].x += drawOffset.x;
-        g_AnmQuad[i].y += drawOffset.y;
-    }
-    for (int i = 0; i < 4; ++i) {
-        g_AnmQuad[i].x += viewportOffset.x;
-        g_AnmQuad[i].y += viewportOffset.y;
-    }
+    float x0 = g_AnmQuad[0].x, y0 = g_AnmQuad[0].y;
+    float x1 = g_AnmQuad[1].x, y1 = g_AnmQuad[1].y;
+    float x2 = g_AnmQuad[2].x, y2 = g_AnmQuad[2].y;
+    float x3 = g_AnmQuad[3].x, y3 = g_AnmQuad[3].y;
+
+    x0 += drawOffset.x;
+    g_AnmQuad[0].x = x0;
+    y0 += drawOffset.y;
+    g_AnmQuad[0].y = y0;
+    x1 += drawOffset.x;
+    g_AnmQuad[1].x = x1;
+    y1 += drawOffset.y;
+    g_AnmQuad[1].y = y1;
+    x2 += drawOffset.x;
+    g_AnmQuad[2].x = x2;
+    y2 += drawOffset.y;
+    g_AnmQuad[2].y = y2;
+    x3 += drawOffset.x;
+    g_AnmQuad[3].x = x3;
+    y3 += drawOffset.y;
+    g_AnmQuad[3].y = y3;
+
+    x0 += viewportOffset.x;
+    g_AnmQuad[0].x = x0;
+    y0 += viewportOffset.y;
+    g_AnmQuad[0].y = y0;
+    x1 += viewportOffset.x;
+    g_AnmQuad[1].x = x1;
+    y1 += viewportOffset.y;
+    g_AnmQuad[1].y = y1;
+    x2 += viewportOffset.x;
+    g_AnmQuad[2].x = x2;
+    y2 += viewportOffset.y;
+    g_AnmQuad[2].y = y2;
+    x3 += viewportOffset.x;
+    g_AnmQuad[3].x = x3;
+    y3 += viewportOffset.y;
+    g_AnmQuad[3].y = y3;
 
     if (flags & 1) {
         float left = SnapPixel(g_AnmQuad[0].x);
         float right = SnapPixel(g_AnmQuad[1].x);
         float top = SnapPixel(g_AnmQuad[0].y);
         float bottom = SnapPixel(g_AnmQuad[2].y);
-        g_AnmQuad[2].y = g_AnmQuad[3].y = bottom;
-        g_AnmQuad[0].y = g_AnmQuad[1].y = top;
-        g_AnmQuad[1].x = g_AnmQuad[3].x = right;
-        g_AnmQuad[0].x = g_AnmQuad[2].x = left;
+        g_AnmQuad[2].y = bottom;
+        g_AnmQuad[3].y = bottom;
+        g_AnmQuad[0].y = top;
+        g_AnmQuad[1].y = top;
+        g_AnmQuad[1].x = right;
+        g_AnmQuad[3].x = right;
+        g_AnmQuad[0].x = left;
+        g_AnmQuad[2].x = left;
     }
     for (int i = 0; i < 4; ++i) {
         vm->drawnCorners[i].x = g_AnmQuad[i].x;

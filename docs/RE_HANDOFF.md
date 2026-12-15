@@ -1496,3 +1496,16 @@ owners have canonical entries and pass scoped replay.
   composed graph, this improves RunScript from 11,934 to 11,926
   bytes and from 11,867 to 11,826 masked differences, with all
   529 selector bytes retained. The full body remains non-exact.
+
+### Quad snapping in the real renderer graph
+
+- SubmitQuad now takes the incoming corner coordinates before the
+  first offset pass, retaining both intermediate stores and the
+  separate camera offset. Snap subtraction precedes float narrowing
+  and publishes the paired coordinates in native order, while keeping
+  a standard C++ rounding operation. The existing compiler emits an
+  external nearbyint call, not the original inline x87 sequence.
+- Same real render-state/batch graph: baseline 2,256/2,552 bytes
+  (1,950 masked differences); snapping alone 2,224 (1,956); with
+  corner snapshots 2,256 (1,944). ApplyRenderState, FlushSprites and
+  QueueSprite pass scoped strict regressions.
