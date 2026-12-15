@@ -1356,3 +1356,10 @@ owners have canonical entries and pass scoped replay.
   masked differences. The separate real GetQuadCorners probe did not
   close its 65 masked differences, which include the native frame slot.
   Scoped rotation, UV normalization and float operand replays passed.
+
+- UpdateMotion now matches all 514 bytes and 11 address fields in the
+  real RunScript graph, twice under scoped cold replay. Compute each
+  final scale as one expression before publishing the dirty flag and
+  storing the component. This produces the original memory-operand add
+  and register sequence; reversing the operands alone did not. The
+  GetRotation regression passed in its canonical graph.

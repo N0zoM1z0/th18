@@ -88,14 +88,14 @@ __declspec(noinline) void AnmVm::UpdateMotion()
         rotation.z = angle;
     }
     if (scaleVelocity.y != 0.0f) {
-        const float step = scaleVelocity.y * g_AnmGameSpeed;
+        const float next = scaleVelocity.y * g_AnmGameSpeed + scale.y;
         anchorFlags.scaleDirty = 1;
-        scale.y += step;
+        scale.y = next;
     }
     if (scaleVelocity.x != 0.0f) {
-        const float step = scaleVelocity.x * g_AnmGameSpeed;
+        const float next = scaleVelocity.x * g_AnmGameSpeed + scale.x;
         anchorFlags.scaleDirty = 1;
-        scale.x += step;
+        scale.x = next;
     }
     if (uvScrollVelocity.x != 0.0f) {
         const float next = uvScrollVelocity.x * g_AnmGameSpeed + uvScroll.x;

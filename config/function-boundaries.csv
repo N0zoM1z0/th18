@@ -1290,7 +1290,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00478480,0x00478531,reviewed,high,anm-operands-0x00478480-2026-12-14,"Complete 178-byte contribution: 114-byte instructions, two compiler alignment bytes, 32-byte jump table and 30-byte selector table; ten resolved fields, two strict scoped cold replays passed."
 0x00478540,0x0047857C,reviewed,high,anm-float-0x00478540-2026-12-14,Complete 61-byte instruction extent.
 0x00478580,0x0047B89D,provisional,high,anm-runscript-core-2026-12-14,13086-byte instruction body ends at 0x0047B89D. Two dispatch tables and byte selectors follow; complete linked extent not yet established.
-0x0047BCE0,0x0047BEE1,reviewed,high,render-display-0047BCE0-2026-12-14,Dense decode 514/514; complete return and next aligned owner reviewed.
+0x0047BCE0,0x0047BEE1,reviewed,high,anm-update-motion,Full 514-byte body with 11 address fields.
 0x0047BEF0,0x0047C721,reviewed,high,anm-strip-0x0047BEF0-2026-12-14,Instruction extent and all native return paths reviewed. Complete linked extent 2133 bytes including four jump targets and 17 selector bytes.
 0x0047C750,0x0047C954,reviewed,high,interpolation-layout-2026-12-14,Reviewed complete target instruction extent and return; linked contribution size checked against probe.
 0x0047C960,0x0047CBBB,reviewed,high,interpolation-layout-2026-12-14,Reviewed complete target instruction extent and return; linked contribution size checked against probe.
