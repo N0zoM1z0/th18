@@ -1999,3 +1999,14 @@ The header now uses actual AnmId members for the pause handles.
 The existing eleven selected pause, cursor, replay, card shop,
 ANM and resource setter owners all passed scoped regression.
 An interrupted second regression batch was repeated separately.
+
+
+### UpdateStripVertices (0x0047BEF0)
+
+The target dispatches primitive modes 9, 13, 14, 24, and 25. The previous source
+only implemented mode 9; the source now includes the 2D arc modes (13/14) and
+3D strip modes (24/25). All target loops use `intVariables[0] - 1` iterations,
+not the full `intVariables[0]` count. The 3D strip path derives its radial band
+from `floatVariables[2]` and half-width from `floatVariables[1]`; its UV and
+scale details remain provisional pending tighter target comparison. This is
+source reconstruction progress, not an exactness or replay acceptance claim.
