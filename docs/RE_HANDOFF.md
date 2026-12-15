@@ -1021,6 +1021,27 @@ owners have canonical entries and pass scoped replay.
   pointed to by Player+0x47940 and the character-2 update callback
   at 0x0045DD10 still need their layouts recovered.
 
+## Player option rebuild candidate
+
+- PlayerOptionController::Rebuild now implements both ANM tracks,
+  formation changes, extra-record resets and ability-card callbacks
+  in C++. It is 1196/1838 bytes in isolation and 1447/1838 with
+  the real ANM handle helpers and option refresh linked (1548
+  masked differences). Specializing the two ANM factory branches
+  preserved the size and did not improve the comparison. Current
+  blockers are the native inlined VM handle/lookup paths, the stack
+  frame and register allocation. No runtime validation or exact
+  credit for Rebuild.
+- The option table at Player+0x47940 has normal/focused ten-entry
+  Vec2 slices starting at +0x40/+0x90, indexed by a character row
+  and the triangular formation start for the current option count.
+  The character-2 orbit update matches 199-byte extent but differs
+  at eight byte offsets. The separate natural polar helper still
+  differs from the native x87 code generation.
+- ActivateOptionAnimations, ResetOptionAnimations and
+  RequestOptionRefresh passed their scoped cold regression after
+  the Player and PlayerOption layouts were extended.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger
