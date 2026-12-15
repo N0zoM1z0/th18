@@ -90,7 +90,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00405AA0,42,0x00405AC9,FUN_00405aa0,th18::Vec3Interpolator::Reset,Interpolation,exact,100.00,__thiscall / RET,void (),false,src/Vec3InterpolationSetup.cpp,Resets the interpolation timer.,authored,Complete 42-byte canonical owner; two scoped cold replays passed.
 0x00405AD0,181,0x00405B84,FUN_00405ad0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00405B90,27,0x00405BAA,FUN_00405b90,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00405BB0,49,0x00405BE0,FUN_00405bb0,th18::AnmVm::GetTimeSlowdown,AnmManager,unclassified,0.00,private LTCG / RET (XMM0 result),float (),false,src/AnmQuadDispatch.cpp,"Walks the transform-parent chain unless parent influence is disabled, then reads the slowdown fraction.",authored,52/49-byte public ABI candidate; the original returns in XMM0.
+0x00405BB0,49,0x00405BE0,FUN_00405bb0,th18::AnmVm::GetTimeSlowdown,AnmManager,unclassified,0.00,private LTCG / RET (XMM0 result),float (),false,src/AnmQuadDispatch.cpp,"Walks the transform-parent chain unless parent influence is disabled, then reads the slowdown fraction.",authored,49/49-byte caller-context candidate; one remaining parent-pointer base-register encoding difference. Not exact.
 0x00405BF0,236,0x00405CDB,FUN_00405bf0,th18::AnmLoaded::CreateScript,AnmManager,unclassified,0.00,__thiscall / RET 16 (hidden result),"AnmId (int, int, AnmVm**)",false,src/AnmScriptCreate.cpp,"Allocates a VM under lock, initializes script and layer, runs its first instructions, inserts it into the world list.",authored,225-byte isolated candidate; frame and vector initialization differ; script interpreter still unresolved.
 0x00405CE0,6,0x00405CE5,FUN_00405ce0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00405CF0,32,0x00405D0F,FUN_00405cf0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -526,11 +526,11 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0041E350,1027,0x0041E752,FUN_0041e350,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041E760,2106,0x0041EF99,FUN_0041e760,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041EFA0,1580,0x0041F5CB,FUN_0041efa0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0041F5D0,42,0x0041F5F9,FUN_0041f5d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0041F600,13,0x0041F60C,FUN_0041f600,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0041F610,15,0x0041F61E,FUN_0041f610,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0041F620,14,0x0041F62D,FUN_0041f620,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0041F630,13,0x0041F63C,FUN_0041f630,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0041F5D0,42,0x0041F5F9,FUN_0041f5d0,th18::FloatInterpolator::Reset,Interpolation,exact,100.00,__thiscall / RET,void (),false,src/FloatInterpolator.cpp,"Resets the embedded FrameTimer, including lazy speed-index initialization.",authored,Complete 42-byte canonical contribution; scoped strict cold replay passed.
+0x0041F600,13,0x0041F60C,FUN_0041f600,th18::FloatInterpolator::SetDuration,Interpolation,exact,100.00,__thiscall / RET 4,void (int),false,src/FloatInterpolator.cpp,Sets the scalar interpolation duration.,authored,Complete 13-byte canonical contribution; scoped strict cold replay passed.
+0x0041F610,15,0x0041F61E,FUN_0041f610,th18::FloatInterpolator::SetGoal,Interpolation,exact,100.00,__thiscall / RET 4,void (const float&),false,src/FloatInterpolator.cpp,Copies the scalar interpolation goal.,authored,Complete 15-byte canonical contribution; scoped strict cold replay passed.
+0x0041F620,14,0x0041F62D,FUN_0041f620,th18::FloatInterpolator::SetInitial,Interpolation,exact,100.00,__thiscall / RET 4,void (const float&),false,src/FloatInterpolator.cpp,Copies the scalar interpolation initial value.,authored,Complete 14-byte canonical contribution; scoped strict cold replay passed.
+0x0041F630,13,0x0041F63C,FUN_0041f630,th18::FloatInterpolator::SetMode,Interpolation,exact,100.00,__thiscall / RET 4,void (int),false,src/FloatInterpolator.cpp,Sets the scalar interpolation mode.,authored,Complete 13-byte canonical contribution; scoped strict cold replay passed.
 0x0041F640,496,0x0041F82F,FUN_0041f640,th18::FloatInterpolator::Step,Interpolation,unclassified,0.00,LTCG private / XMM0 result,float (),false,src/FloatInterpolator.cpp,"Advances scalar interpolation including velocity, acceleration and Hermite.",authored,489-byte candidate in actual ANM caller graph; scheduling and frame details remain.
 0x0041F830,137,0x0041F8B8,FUN_0041f830,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041F8C0,88,0x0041F917,FUN_0041f8c0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -623,8 +623,8 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00429370,310,0x004294A5,FUN_00429370,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004294B0,752,0x0042979F,FUN_004294b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004297A0,625,0x00429A10,FUN_004297a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00429A60,15,0x00429A6E,FUN_00429a60,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00429A70,15,0x00429A7E,FUN_00429a70,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00429A60,15,0x00429A6E,FUN_00429a60,th18::FloatInterpolator::SetTangentEnd,Interpolation,exact,100.00,__thiscall / RET 4,void (const float&),false,src/FloatInterpolator.cpp,Copies the scalar interpolation ending tangent.,authored,Complete 15-byte canonical contribution; scoped strict cold replay passed.
+0x00429A70,15,0x00429A7E,FUN_00429a70,th18::FloatInterpolator::SetTangentStart,Interpolation,exact,100.00,__thiscall / RET 4,void (const float&),false,src/FloatInterpolator.cpp,Copies the scalar interpolation starting tangent.,authored,Complete 15-byte canonical contribution; scoped strict cold replay passed.
 0x00429A80,32,0x00429A9F,FUN_00429a80,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00429AA0,39,0x00429AC6,FUN_00429aa0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00429AD0,186,0x00429B89,FUN_00429ad0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

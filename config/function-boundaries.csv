@@ -526,11 +526,11 @@ address,span_end,state,confidence,evidence_id,notes
 0x0041E350,0x0041E752,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0041E760,0x0041EF99,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0041EFA0,0x0041F5CB,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x0041F5D0,0x0041F5F9,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x0041F600,0x0041F60C,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x0041F610,0x0041F61E,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x0041F620,0x0041F62D,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x0041F630,0x0041F63C,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x0041F5D0,0x0041F5F9,reviewed,high,float-interpolator-0x0041f5d0-2026-12-15,Complete 42-byte owner through RET; canonical linked replay exact.
+0x0041F600,0x0041F60C,reviewed,high,float-interpolator-0x0041f600-2026-12-15,Complete 13-byte owner through RET; canonical linked replay exact.
+0x0041F610,0x0041F61E,reviewed,high,float-interpolator-0x0041f610-2026-12-15,Complete 15-byte owner through RET; canonical linked replay exact.
+0x0041F620,0x0041F62D,reviewed,high,float-interpolator-0x0041f620-2026-12-15,Complete 14-byte owner through RET; canonical linked replay exact.
+0x0041F630,0x0041F63C,reviewed,high,float-interpolator-0x0041f630-2026-12-15,Complete 13-byte owner through RET; canonical linked replay exact.
 0x0041F640,0x0041F82F,reviewed,high,interpolation-layout-2026-12-14,Reviewed complete target instruction extent and return; linked contribution size checked against probe.
 0x0041F830,0x0041F8B8,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0041F8C0,0x0041F917,provisional,unknown,ghidra-12.1.3-initial-inventory,
@@ -623,8 +623,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x00429370,0x004294A5,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004294B0,0x0042979F,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004297A0,0x00429A10,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00429A60,0x00429A6E,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00429A70,0x00429A7E,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00429A60,0x00429A6E,reviewed,high,float-interpolator-0x00429a60-2026-12-15,Complete 15-byte owner through RET; canonical linked replay exact.
+0x00429A70,0x00429A7E,reviewed,high,float-interpolator-0x00429a70-2026-12-15,Complete 15-byte owner through RET; canonical linked replay exact.
 0x00429A80,0x00429A9F,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00429AA0,0x00429AC6,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00429AD0,0x00429B89,provisional,unknown,ghidra-12.1.3-initial-inventory,

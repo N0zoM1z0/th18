@@ -1067,6 +1067,12 @@ the C++ call sites now preserve this order and use the real
 constructor and typed setup methods. Both setup methods remain
 non-exact.
 
+The seven FloatInterpolator setup methods are now restored as natural C++
+owners and pass canonical exact replay: Reset (0x0041F5D0), SetDuration
+(0x0041F600), SetGoal (0x0041F610), SetInitial (0x0041F620), SetMode
+(0x0041F630), SetTangentEnd (0x00429A60), and SetTangentStart
+(0x00429A70). All seven have zero differing bytes and no link-resolved fields.
+
 UpdateInterpolators now uses the native position branch order and
 direct aggregate return-value assignments for scale and angle.
 With FloatInterpolator and Easing support the candidate improves

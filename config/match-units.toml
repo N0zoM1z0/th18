@@ -2995,6 +2995,111 @@ size = 42
 linkages = [
 ]
 
+[units.float-interp-reset]
+artifact_kind = "linked-pe"
+source = "src/FloatInterpolator.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?Reset@FloatInterpolator@th18@@QAEXXZ"
+output_dir = "build/match/float-interp-reset"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::FloatInterpolator::Reset"]
+symbol = "?Reset@FloatInterpolator@th18@@QAEXXZ"
+target_address = 0x0041F5D0
+size = 42
+linkages = [
+]
+
+[units.float-interp-duration]
+artifact_kind = "linked-pe"
+source = "src/FloatInterpolator.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?SetDuration@FloatInterpolator@th18@@QAEXH@Z"
+output_dir = "build/match/float-interp-duration"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::FloatInterpolator::SetDuration"]
+symbol = "?SetDuration@FloatInterpolator@th18@@QAEXH@Z"
+target_address = 0x0041F600
+size = 13
+linkages = [
+]
+
+[units.float-interp-goal]
+artifact_kind = "linked-pe"
+source = "src/FloatInterpolator.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?SetGoal@FloatInterpolator@th18@@QAEXABM@Z"
+output_dir = "build/match/float-interp-goal"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::FloatInterpolator::SetGoal"]
+symbol = "?SetGoal@FloatInterpolator@th18@@QAEXABM@Z"
+target_address = 0x0041F610
+size = 15
+linkages = [
+]
+
+[units.float-interp-initial]
+artifact_kind = "linked-pe"
+source = "src/FloatInterpolator.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?SetInitial@FloatInterpolator@th18@@QAEXABM@Z"
+output_dir = "build/match/float-interp-initial"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::FloatInterpolator::SetInitial"]
+symbol = "?SetInitial@FloatInterpolator@th18@@QAEXABM@Z"
+target_address = 0x0041F620
+size = 14
+linkages = [
+]
+
+[units.float-interp-mode]
+artifact_kind = "linked-pe"
+source = "src/FloatInterpolator.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?SetMode@FloatInterpolator@th18@@QAEXH@Z"
+output_dir = "build/match/float-interp-mode"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::FloatInterpolator::SetMode"]
+symbol = "?SetMode@FloatInterpolator@th18@@QAEXH@Z"
+target_address = 0x0041F630
+size = 13
+linkages = [
+]
+
+[units.float-interp-tangent-end]
+artifact_kind = "linked-pe"
+source = "src/FloatInterpolator.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?SetTangentEnd@FloatInterpolator@th18@@QAEXABM@Z"
+output_dir = "build/match/float-interp-tangent-end"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::FloatInterpolator::SetTangentEnd"]
+symbol = "?SetTangentEnd@FloatInterpolator@th18@@QAEXABM@Z"
+target_address = 0x00429A60
+size = 15
+linkages = [
+]
+
+[units.float-interp-tangent-start]
+artifact_kind = "linked-pe"
+source = "src/FloatInterpolator.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?SetTangentStart@FloatInterpolator@th18@@QAEXABM@Z"
+output_dir = "build/match/float-interp-tangent-start"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::FloatInterpolator::SetTangentStart"]
+symbol = "?SetTangentStart@FloatInterpolator@th18@@QAEXABM@Z"
+target_address = 0x00429A70
+size = 15
+linkages = [
+]
+
 [units.anm-allocate-custom-data]
 artifact_kind = "linked-pe"
 source = "src/AnmCustomData.cpp"

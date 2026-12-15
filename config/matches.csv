@@ -228,3 +228,10 @@ address,name,size,status,match_percent,unit,evidence
 0x0045A4D0,th18::MenuCursor::Disable,121,exact,100.00,menu-disable,Complete canonical contribution; two strict scoped cold replays passed.
 0x00412FA0,th18::GameRunState::SetPower,36,exact,100.00,game-set-power,Complete 36-byte canonical contribution; two strict scoped cold replays passed.
 0x00457520,th18::GameRunState::SetBombs,80,exact,100.00,game-set-bombs,Complete 80-byte canonical contribution and five linkages; two strict scoped cold replays passed.
+0x0041F5D0,th18::FloatInterpolator::Reset,42,exact,100.00,float-interp-reset,Complete 42-byte canonical linked contribution; scoped strict cold replay passed.
+0x0041F600,th18::FloatInterpolator::SetDuration,13,exact,100.00,float-interp-duration,Complete 13-byte canonical linked contribution; scoped strict cold replay passed.
+0x0041F610,th18::FloatInterpolator::SetGoal,15,exact,100.00,float-interp-goal,Complete 15-byte canonical linked contribution; scoped strict cold replay passed.
+0x0041F620,th18::FloatInterpolator::SetInitial,14,exact,100.00,float-interp-initial,Complete 14-byte canonical linked contribution; scoped strict cold replay passed.
+0x0041F630,th18::FloatInterpolator::SetMode,13,exact,100.00,float-interp-mode,Complete 13-byte canonical linked contribution; scoped strict cold replay passed.
+0x00429A60,th18::FloatInterpolator::SetTangentEnd,15,exact,100.00,float-interp-tangent-end,Complete 15-byte canonical linked contribution; scoped strict cold replay passed.
+0x00429A70,th18::FloatInterpolator::SetTangentStart,15,exact,100.00,float-interp-tangent-start,Complete 15-byte canonical linked contribution; scoped strict cold replay passed.
