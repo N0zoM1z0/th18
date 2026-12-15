@@ -1116,6 +1116,21 @@ owners have canonical entries and pass scoped replay.
   bindings are not evidence of exactness. Next examine the original
   XMM1 SeekSeconds edge rather than changing the global profile.
 
+## Private BGM seek call from PauseMenu
+
+- With UpdateMenu as the genuine entry and SoundBgmSeekSeconds as
+  its only support, LTCG compiles a 241/241-byte private SeekSeconds
+  contribution, with 13 resolved-field candidates and nine masked
+  differences at the unlock epilogue. Keeping the seek out of line
+  preserves a real caller edge that loads seconds into XMM1 and the
+  stream into ECX. Without the boundary the caller inlines the seek
+  even though the private contribution is emitted.
+- XMM1 argument passing and plain RET are confirmed for this focused
+  graph. The register pops still move ahead of the critical-section
+  leave test, rather than following the native unlock path. This is
+  not an exact unit. Next check the composed pause graph and the
+  actual unlock epilogue without adding inert locals or stack padding.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger

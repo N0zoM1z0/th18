@@ -3,7 +3,8 @@
 
 namespace th18 {
 
-void BgmStream::SeekSeconds(double seconds)
+// The native pause caller keeps this call out of line; LTCG passes seconds in XMM1.
+__declspec(noinline) void BgmStream::SeekSeconds(double seconds)
 {
     EnterLock(12);
     buffers[0]->Stop();
