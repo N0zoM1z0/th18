@@ -1423,3 +1423,12 @@ owners have canonical entries and pass scoped replay.
   (467 masked differences) to 598/604 bytes (430 differences).
   UpdateInterpolators remains 524/517 in that graph; this refinement
   does not by itself restore the caller's EAX result-copy layout.
+
+- The paired scale interpolation opcodes now call the original
+  two-float initializer at 0x00461530 after reading y then x.
+  Vec2::InitializeComponents keeps the existing raw inline constructor
+  unchanged for other uses. The leaf matches all 12 bytes, with no
+  address fields, twice in the real interpreter graph. UpdateMotion
+  also passed its scoped regression. An explicit three-axis scratch
+  experiment regressed Vec3Interpolator from 768 to 906 bytes against
+  823 and was discarded.

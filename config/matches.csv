@@ -250,3 +250,4 @@ address,name,size,status,match_percent,unit,evidence
 0x0047D8D0,th18::AnmVm::SetAngularVelocity,26,exact,100.00,anm-angular-velocity,Two strict scoped cold replays under the actual RunScript entry; no address fields.
 0x0047BCE0,th18::AnmVm::UpdateMotion,514,exact,100.00,anm-update-motion,Two strict scoped replays in the real RunScript graph with all 11 address fields.
 0x00404C20,th18::Angle::InitializeNormalized,77,exact,100.00,anm-angle-initialize,Twice strict replay in the original ANM interpolation caller; three original constant fields.
+0x00461530,th18::Vec2::InitializeComponents,12,exact,100.00,anm-vector-components,Two strict cold replays in the real RunScript caller.

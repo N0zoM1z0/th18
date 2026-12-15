@@ -5303,3 +5303,20 @@ linkages = [
   { offset = 0x11, type = "DIR32", symbol = "__real@40c90fdb", target = 0x004B9260 },
   { offset = 0x2C, type = "DIR32", symbol = "__real@c0490fdb", target = 0x004B9430 },
 ]
+
+[units.anm-vector-components]
+artifact_kind = "linked-pe"
+source = "src/AnmRunScript.cpp"
+support_sources = ["src/Vector2Polar.cpp", "src/AnmGameSpeed.cpp", "src/AnmNormalizeUV.cpp", "src/AnmScriptAccess.cpp", "src/AnmOperands.cpp", "src/FrameTimerFraction.cpp", "src/FrameTimer.cpp", "src/FrameTimerSet.cpp", "src/MotionAngles.cpp", "src/AnmMotionVelocity.cpp", "src/RngAnm.cpp", "src/AnmVm.cpp", "src/AnmInterpolation.cpp", "src/AngleInterpolator.cpp", "src/VectorInterpolation.cpp", "src/FloatInterpolator.cpp", "src/Interpolation.cpp", "src/Easing.cpp", "src/Vector2Components.cpp"]
+pdb_source = "src/Vector2Components.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?RunScript@AnmVm@th18@@QAEHXZ"
+output_dir = "build/match/anm-vector-components"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::Vec2::InitializeComponents"]
+symbol = "?InitializeComponents@Vec2@th18@@QAEAAU12@MM@Z"
+target_address = 0x00461530
+size = 12
+linkages = [
+]

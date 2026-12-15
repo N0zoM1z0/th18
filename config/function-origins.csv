@@ -1098,7 +1098,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00461330,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004613B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004614B0,authored_game,AnmManager,authored,high,anm-interpolation-start-0x004614B0-2026-12-14
-0x00461530,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00461530,authored_game,Vector,authored,high,anm-vector-components
 0x00461540,authored_game,Interpolation,authored,high,interpolation-layout-2026-12-14
 0x004615A0,authored_game,Rng,authored,high,anm-operands-0x004615A0-2026-12-14
 0x004615C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

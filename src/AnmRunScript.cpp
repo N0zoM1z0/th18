@@ -53,7 +53,9 @@ struct Operands {
     {
         float y = Float(first + 1);
         float x = Float(first);
-        return Vec2(x, y);
+        Vec2 pair;
+        pair.InitializeComponents(x, y);
+        return pair;
     }
 
     Vec3 Triple(int first) const

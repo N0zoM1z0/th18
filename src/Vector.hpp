@@ -7,6 +7,7 @@ struct Vec2 {
 
     Vec2() {}
     Vec2(float x, float y) : x(x), y(y) {}
+    Vec2& InitializeComponents(float x, float y); // 0x00461530
     __declspec(noinline) void SetPolar(float angle, float radius); // 0x0047D890
 };
 
