@@ -964,6 +964,28 @@ owners have canonical entries and pass scoped replay.
   scoped regression. One interrupted run was repeated.
   No global replay, runtime or independent Factory acceptance.
 
+## Pause subsidiary menu checkpoint
+
+- The first submenu is the help menu: the worker loads `help.anm`
+  into slot 19 and activates the two callbacks after loading. Its
+  draw callback at 0x004456A0 is exact (6 bytes); its factory, resource
+  loader and deleting entry are compiled non-exact candidates.
+- The second and third submenu factories are now natural C++.
+  The third submenu initializer at 0x00413650 is exact in its
+  isolated graph (434 bytes and all 10 fields, two cold replays).
+  Reversing the equivalent mode-2 condition yields the native
+  conditional-move orientation. Its factory and cleanup are not exact.
+- PauseController::UpdateMenu now rechecks the timer after opening
+  the third submenu and only returns to the command list after frame
+  20. With actual submenu sources linked it is 5812/5720 bytes,
+  with 3881 masked differences, down from 6068/5720 in the earlier
+  composed experiment. The earlier 5636-byte build left these calls
+  unresolved and is not a like-for-like improvement claim.
+- Scoped strict replays also passed PauseState, PauseSubstate and
+  the help draw callback. No full replay or runtime validation.
+  Continue the help tick at 0x004451C0, the submenu loading worker
+  and the inlining boundaries before revisiting UpdateMenu codegen.
+
 ## Open questions
 
 - Is the critical-section table at 0x00521660 standalone or part of a larger

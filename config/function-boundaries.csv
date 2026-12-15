@@ -450,7 +450,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00413510,0x00413570,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00413580,0x004135CE,reviewed,high,r9-00413580-2026-12-14,Complete 79-byte instruction extent and return.
 0x004135D0,0x00413644,reviewed,high,r9-004135D0-2026-12-14,Complete 117-byte instruction extent and return.
-0x00413650,0x00413801,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00413650,0x00413801,reviewed,high,pause-submenu-c-init-callsite,Direct factory call and complete body through RET 8.
 0x00413810,0x00413943,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00413950,0x00413ADE,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00413AF0,0x00415AA8,provisional,unknown,ghidra-12.1.3-initial-inventory,

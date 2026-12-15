@@ -4999,3 +4999,28 @@ target_address = 0x004456A0
 size = 6
 linkages = [
 ]
+
+[units.pause-submenu-c-init]
+artifact_kind = "linked-pe"
+source = "src/PauseSubmenuCInit.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?Initialize@PauseSubmenuC@th18@@QAEHPBUVec3@2@H@Z"
+output_dir = "build/match/pause-submenu-c-init"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::PauseSubmenuC::Initialize"]
+symbol = "?Initialize@PauseSubmenuC@th18@@QAEHPBUVec3@2@H@Z"
+target_address = 0x00413650
+size = 434
+linkages = [
+  { offset = 0x6, type = "DIR32", symbol = "?TickPauseSubmenuC@th18@@YIHPAX@Z", target = 0x00416090 },
+  { offset = 0xD, type = "REL32", symbol = "?CreateUpdateFunction@th18@@YGPAUUpdateFunction@1@P6IHPAX@Z@Z", target = 0x00401530 },
+  { offset = 0x1E, type = "REL32", symbol = "?RegisterTick@th18@@YGHPAUUpdateFunction@1@H@Z", target = 0x00401180 },
+  { offset = 0x23, type = "DIR32", symbol = "?DrawPauseSubmenuC@th18@@YIHPAX@Z", target = 0x004160A0 },
+  { offset = 0x2B, type = "REL32", symbol = "?CreateUpdateFunction@th18@@YGPAUUpdateFunction@1@P6IHPAX@Z@Z", target = 0x00401530 },
+  { offset = 0x3C, type = "REL32", symbol = "?RegisterDraw@th18@@YGHPAUUpdateFunction@1@H@Z", target = 0x00401230 },
+  { offset = 0x130, type = "REL32", symbol = "?Select@MenuCursor@th18@@QAEHH@Z", target = 0x00416BA0 },
+  { offset = 0x135, type = "DIR32", symbol = "?g_AbilityCardManager@th18@@3PAUAbilityCardManager@1@A", target = 0x004CF298 },
+  { offset = 0x155, type = "REL32", symbol = "?Select@MenuCursor@th18@@QAEHH@Z", target = 0x00416BA0 },
+  { offset = 0x176, type = "REL32", symbol = "?Select@MenuCursor@th18@@QAEHH@Z", target = 0x00416BA0 },
+]

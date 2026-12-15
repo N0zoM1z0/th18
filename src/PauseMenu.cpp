@@ -79,9 +79,8 @@ const char kNameCharacters[] =
 
 } // namespace
 
-// Native pause menu state dispatch, 0x00458E40. The external submenu
-// factories and player option rebuild are declared at their actual
-// observed call boundaries; they still need separate reconstruction.
+// Native pause menu state dispatch, 0x00458E40. The subsidiary menus
+// remain separate owners with their own update registrations.
 void PauseController::UpdateMenu()
 {
     switch (substate) {
@@ -445,7 +444,8 @@ void PauseController::UpdateMenu()
             menuAnmId.DisableHierarchy();
             Vec3 position = {448.0f, 100.0f, 0.0f};
             OpenPauseSubmenuC(&position, 0);
-        } else if (stateTime.current >= 20 && !g_PauseSubmenuC) {
+        }
+        if (stateTime.current > 20 && !g_PauseSubmenuC) {
             SetSubstate(6);
             menuAnmId.EnableHierarchy();
         }
