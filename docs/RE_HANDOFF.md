@@ -1397,3 +1397,12 @@ owners have canonical entries and pass scoped replay.
   measured 544/517 and brought frame differences back; retain LTCG.
   An explicit component-by-component rewrite also performed worse in
   the standalone diagnostic and was discarded.
+
+- The real float step now computes the Hermite weights before
+  multiplying by the corresponding values, matching the original
+  single-precision association. The acceleration path captures its old
+  tangent and publishes the new tangent before initial and value.
+  Velocity, acceleration, Hermite and easing return their own result.
+  The full interpreter graph measures 472/496 bytes (389 masked
+  differences). An expanded inline timer with an explicit unity
+  temporary measured 468/496 with 393 differences and was discarded.
