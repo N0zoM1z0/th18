@@ -291,7 +291,7 @@ dispatchScript:
         case 123: {
             float scale = a.Float(1);
             float& destination = a.FloatRef();
-            destination = g_EffectsRng.NextUnitFloat() * scale;
+            destination = g_EffectsRng.NextScaledFloat(scale);
             break;
         }
         case 124: { float value = a.Float(1); a.FloatRef() = (float)sin((double)value); break; }
@@ -318,7 +318,7 @@ dispatchScript:
         case 131: {
             float low = a.Float(2), high = a.Float(3);
             float radius = g_EffectsRng.NextSignedFloat() * (high - low) + low;
-            float angle = g_EffectsRng.NextSignedFloat() * 3.1415927f;
+            float angle = g_EffectsRng.NextSignedAngle();
             Vec2 point;
             point.SetPolar(angle, radius);
             a.FloatRef(0) = point.x;

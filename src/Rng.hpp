@@ -12,6 +12,8 @@ struct Rng {
     unsigned int NextBounded(unsigned int limit); // 0x004615A0
     float NextUnitFloat(); // 0x004027D0
     float NextSignedFloat(); // 0x00402810
+    float NextSignedAngle(); // 0x00405B90
+    float NextScaledFloat(float scale); // 0x00406AB0
 };
 
 extern Rng g_ReplayRng; // 0x004CF288

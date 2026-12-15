@@ -1332,3 +1332,13 @@ owners have canonical entries and pass scoped replay.
   21, each with no address fields; both passed two strict scoped
   cold replays in the same real RunScript graph. Its two selector
   tables still match; the body is 13,898/14,162 bytes and not exact.
+
+- Opcodes 123 and 131 call separate natural RNG scaling wrappers.
+  The single-caller graph specializes both wrapper receivers to the
+  global effects generator and reloads ECX inside the wrappers (five
+  extra bytes apiece), instead of preserving the native incoming
+  receiver. They are 34/29 and 32/27-byte candidates, not exact.
+  The signed-angle wrapper also has several native callers in the
+  as-yet unnamed 0x00430D30 owner; do not substitute an artificial
+  extra caller. The real composed RunScript candidate measures
+  13,838/14,162 bytes (11,232 masked differences).
