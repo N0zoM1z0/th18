@@ -856,6 +856,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00444F10,0x004450AE,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004450B0,0x004451B2,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004451C0,0x0044566F,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x004456A0,0x004456A5,reviewed,high,pause-submenu-a-draw-registration,Direct callback reference and complete body through RET.
 0x004456B0,0x004457FC,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00445800,0x00445816,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00445820,0x00445913,provisional,unknown,ghidra-12.1.3-initial-inventory,

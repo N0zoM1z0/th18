@@ -4984,3 +4984,18 @@ linkages = [
   { offset = 0x43, type = "DIR32", symbol = "?g_GameState@th18@@3UGameState@1@A", target = 0x004CCCC0, addend = 0x98 },
   { offset = 0x48, type = "REL32", symbol = "?UpdateBombs@Gui@th18@@QAEXHHI@Z", target = 0x004420E0 },
 ]
+
+[units.pause-submenu-a-draw]
+artifact_kind = "linked-pe"
+source = "src/PauseSubmenuDraw.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?DrawPauseSubmenuA@th18@@YIHPAX@Z"
+output_dir = "build/match/pause-submenu-a-draw"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::DrawPauseSubmenuA"]
+symbol = "?DrawPauseSubmenuA@th18@@YIHPAX@Z"
+target_address = 0x004456A0
+size = 6
+linkages = [
+]
