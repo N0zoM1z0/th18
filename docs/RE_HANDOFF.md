@@ -1325,3 +1325,10 @@ owners have canonical entries and pass scoped replay.
   11,253). Both remap tables still match all 529 selector bytes.
   Individual child and primitive entries are still interleaved
   differently by the compiler.
+
+- Opcodes 415 and 416 decode z/y/x or y/x, then call the original
+  scalar motion setters instead of assigning aggregates in the
+  interpreter. SetAngularVelocity is 26 bytes and SetScaleVelocity is
+  21, each with no address fields; both passed two strict scoped
+  cold replays in the same real RunScript graph. Its two selector
+  tables still match; the body is 13,898/14,162 bytes and not exact.

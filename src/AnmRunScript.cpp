@@ -548,14 +548,19 @@ dispatchScript:
             vm.StartSecondaryAlphaInterpolation(a.Int(0), (unsigned char)a.Raw(1), vm.secondaryColor.alpha, (unsigned char)goal);
             break;
         }
-        case 415:
-            vm.angularVelocity = a.Triple(0);
-            vm.renderFlagsRaw |= 0x04000000;
+        case 415: {
+            float z = a.Float(2);
+            float y = a.Float(1);
+            float x = a.Float(0);
+            vm.SetAngularVelocity(x, y, z);
             break;
-        case 416:
-            vm.scaleVelocity = a.Pair(0);
-            vm.renderFlagsRaw |= 0x04000000;
+        }
+        case 416: {
+            float y = a.Float(1);
+            float x = a.Float(0);
+            vm.SetScaleVelocity(x, y);
             break;
+        }
         case 417:
             vm.StartAlphaInterpolation(a.Int(1), 0, vm.color.alpha, (unsigned char)a.Raw(0));
             break;

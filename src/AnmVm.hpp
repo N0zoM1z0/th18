@@ -202,6 +202,8 @@ struct AnmVm {
     void StartAlphaInterpolation(int duration, int mode, unsigned char start, unsigned char end); // 0x00406630
     void UpdateInterpolators(); // 0x0047C750
     void UpdateMotion(); // 0x0047BCE0
+    void SetScaleVelocity(float x, float y); // 0x0047D8B0
+    void SetAngularVelocity(float x, float y, float z); // 0x0047D8D0
     Vec3* GetRotation(); // 0x004097D0
 
     Vec3* GetPosition(Vec3* result); // 0x004065A0
