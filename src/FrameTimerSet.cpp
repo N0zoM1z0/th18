@@ -3,7 +3,7 @@
 namespace th18 {
 
 // 0x00405D10
-void FrameTimer::SetFrame(int frame)
+__declspec(noinline) void FrameTimer::SetFrame(int frame)
 {
     if (!(flags & 1)) {
         speedIndex = 0;
@@ -15,7 +15,7 @@ void FrameTimer::SetFrame(int frame)
 }
 
 // 0x00418C40
-void FrameTimer::operator=(FrameTimer other)
+__declspec(noinline) void FrameTimer::operator=(FrameTimer other)
 {
     if (!(flags & 1)) {
         speedIndex = 0;

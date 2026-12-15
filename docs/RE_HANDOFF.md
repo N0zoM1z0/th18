@@ -1294,3 +1294,16 @@ owners have canonical entries and pass scoped replay.
   still match. The measured sizes are both 14,106 bytes; the new order
   is +22 global masked differences (11,017 versus 10,995) but keeps the
   observed ordering for these two groups. No whole-body match claimed.
+
+- Link both real timer owners and keep their native calls out of line.
+  All 12 comparison cases now share the single taken-branch SetFrame
+  tail, preserving their own comparisons, including unordered floating
+  cases. Composed direct counts agree: one Tick, one post-increment,
+  one post-decrement, four SetFrame, two timer copies and one
+  AdvanceFraction. The candidate is 13,926/14,162 bytes (11,194 masked
+  differences) with unchanged 529 matching selector bytes. Timer Tick,
+  SetFrame, copy and AdvanceFraction passed scoped regression.
+- The post-increment leaf still measures 108/104 bytes in this real
+  graph: both expression orders and a local step emitted a separate
+  load/add instead of the native memory-operand add. Keep its original
+  natural implementation while retaining its distinct call.

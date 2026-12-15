@@ -322,18 +322,24 @@ dispatchScript:
         }
 
         // Conditional comparisons.
-        case 202: { int lhs = a.Int(0), rhs = a.Int(1); if (lhs == rhs) { a.Jump(2); continue; } break; }
-        case 203: { float lhs = a.Float(0), rhs = a.Float(1); if (lhs == rhs) { a.Jump(2); continue; } break; }
-        case 204: { int lhs = a.Int(0), rhs = a.Int(1); if (lhs != rhs) { a.Jump(2); continue; } break; }
-        case 205: { float lhs = a.Float(0), rhs = a.Float(1); if (lhs != rhs) { a.Jump(2); continue; } break; }
-        case 206: { int lhs = a.Int(0), rhs = a.Int(1); if (lhs < rhs) { a.Jump(2); continue; } break; }
-        case 207: { float lhs = a.Float(0), rhs = a.Float(1); if (lhs < rhs) { a.Jump(2); continue; } break; }
-        case 208: { int lhs = a.Int(0), rhs = a.Int(1); if (lhs <= rhs) { a.Jump(2); continue; } break; }
-        case 209: { float lhs = a.Float(0), rhs = a.Float(1); if (lhs <= rhs) { a.Jump(2); continue; } break; }
-        case 210: { int lhs = a.Int(0), rhs = a.Int(1); if (lhs > rhs) { a.Jump(2); continue; } break; }
-        case 211: { float lhs = a.Float(0), rhs = a.Float(1); if (lhs > rhs) { a.Jump(2); continue; } break; }
-        case 212: { int lhs = a.Int(0), rhs = a.Int(1); if (lhs >= rhs) { a.Jump(2); continue; } break; }
-        case 213: { float lhs = a.Float(0), rhs = a.Float(1); if (lhs >= rhs) { a.Jump(2); continue; } break; }
+        case 202: { int lhs = a.Int(0), rhs = a.Int(1); if (lhs == rhs) goto branchOnComparison; break; }
+        case 203: { float lhs = a.Float(0), rhs = a.Float(1); if (lhs == rhs) goto branchOnComparison; break; }
+        case 204: { int lhs = a.Int(0), rhs = a.Int(1); if (lhs != rhs) goto branchOnComparison; break; }
+        case 205: { float lhs = a.Float(0), rhs = a.Float(1); if (lhs != rhs) goto branchOnComparison; break; }
+        case 206: { int lhs = a.Int(0), rhs = a.Int(1); if (lhs < rhs) goto branchOnComparison; break; }
+        case 207: { float lhs = a.Float(0), rhs = a.Float(1); if (lhs < rhs) goto branchOnComparison; break; }
+        case 208: { int lhs = a.Int(0), rhs = a.Int(1); if (lhs <= rhs) goto branchOnComparison; break; }
+        case 209: { float lhs = a.Float(0), rhs = a.Float(1); if (lhs <= rhs) goto branchOnComparison; break; }
+        case 210: { int lhs = a.Int(0), rhs = a.Int(1); if (lhs > rhs) goto branchOnComparison; break; }
+        case 211: { float lhs = a.Float(0), rhs = a.Float(1); if (lhs > rhs) goto branchOnComparison; break; }
+        case 212: { int lhs = a.Int(0), rhs = a.Int(1); if (lhs >= rhs) goto branchOnComparison; break; }
+        case 213: {
+            float lhs = a.Float(0), rhs = a.Float(1);
+            if (!(lhs >= rhs)) break;
+        }
+        branchOnComparison:
+            a.Jump(2);
+            continue;
 
         // Sprite selection and render-state instructions.
         case 300: {

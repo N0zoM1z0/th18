@@ -3,7 +3,7 @@
 namespace th18 {
 
 // 0x00402A80
-void FrameTimer::Tick()
+__declspec(noinline) void FrameTimer::Tick()
 {
     float* speed = Speed();
     int frame = current;
@@ -23,7 +23,7 @@ void FrameTimer::Tick()
 }
 
 // 0x00405990
-void FrameTimer::operator++(int)
+__declspec(noinline) void FrameTimer::operator++(int)
 {
     float* speed = Speed();
     int frame = current;
@@ -44,7 +44,7 @@ void FrameTimer::operator++(int)
 }
 
 // 0x00409750
-void FrameTimer::operator--(int)
+__declspec(noinline) void FrameTimer::operator--(int)
 {
     float* speed = Speed();
     previous = current;
