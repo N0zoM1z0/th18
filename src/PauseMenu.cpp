@@ -178,7 +178,8 @@ void PauseController::UpdateMenu()
             InterruptSelection(*this, 7);
             PlaySound(10, 0);
         }
-        if (ConfirmPressed()) {
+        unsigned int actions = g_HardwareInput.rising;
+        if (actions & (kInputShot | kInputEnter)) {
             PlaySound(7, 0);
             int nextSubstate;
             switch (commandCursor.selected) {
@@ -224,27 +225,31 @@ void PauseController::UpdateMenu()
             SetSubstate(nextSubstate);
         ResetCommandTime:
             stateTime.SetFrame(0);
+            actions = g_HardwareInput.rising;
         }
         if (!replayEnded) {
-            if ((g_HardwareInput.rising & kInputReset) && !commandCursor.IsDisabled(6)) {
-            ExitSelected:
-                PlaySound(7, 0);
-                InterruptMenuChild(menuAnmId, 0x7d, 6);
-                commandCursor.Select(6);
-                if (!g_GameThread->replayPlayback && paused == 1) {
-                    SetSubstate(7);
-                } else {
-                    DeletePauseAnimation(captureAnmId);
-                    SetSubstate(18);
-                }
-                return;
+            if (actions & kInputReset) {
+                if (!commandCursor.IsDisabled(6)) goto ExitSelected;
+                actions = g_HardwareInput.rising;
             }
-            if (g_HardwareInput.rising & kInputMenu) goto ResumeSelected;
+            if (actions & kInputMenu) goto ResumeSelected;
         }
-        if (g_HardwareInput.rising & 0x10000) {
+        if (actions & 0x10000) {
             PlaySound(7, 0);
             InterruptMenuChild(menuAnmId, 0x78, 6);
             commandCursor.Select(1);
+            SetSubstate(18);
+        }
+        return;
+
+    ExitSelected:
+        PlaySound(7, 0);
+        InterruptMenuChild(menuAnmId, 0x7d, 6);
+        commandCursor.Select(6);
+        if (!g_GameThread->replayPlayback && paused == 1) {
+            SetSubstate(7);
+        } else {
+            DeletePauseAnimation(captureAnmId);
             SetSubstate(18);
         }
         return;

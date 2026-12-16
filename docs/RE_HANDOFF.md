@@ -2103,3 +2103,14 @@ owners have canonical entries and pass scoped replay.
   852 masked differences (866/981 and 867 before). DrawColoredLine
   is 658/639 and 547 (619/639 and 537 before). The shadow wrapper
   still matches; these underlying primitive bodies do not.
+
+## Pause command input snapshots
+
+- State 6 shares one rising-edge read between confirmation and the
+  shortcuts when no command was confirmed. After state-time reset, or
+  after the reset shortcut is rejected by IsDisabled, it reloads the
+  input mask. Replay-ended mode only tests the final shortcut.
+- In the existing replay-lifetime graph, the native read order gives
+  UpdateMenu 6044/5720 bytes and 4420 masked differences (6012/5720,
+  4385 before). A separate shared-resume-label trial increased the
+  difference further and was discarded. No whole match.
