@@ -34,7 +34,12 @@ __forceinline void FinishVertex(AnmColorVertex& vertex, const Vec2& offset, D3DC
 
 __forceinline void DrawUntextured(AnmManager* manager, D3DPRIMITIVETYPE type, int primitives, int vertices)
 {
-    g_Supervisor.DisableZWrite();
+    if (g_Supervisor.zWriteEnabled != 0) {
+        g_AnmManager->FlushSprites();
+        IDirect3DDevice9* device = g_Supervisor.device;
+        g_Supervisor.zWriteEnabled = 0;
+        device->SetRenderState(D3DRS_ZWRITEENABLE, FALSE);
+    }
     if (g_AnmManager->textureStageMode != 0) {
         g_Supervisor.device->SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG2);
         g_Supervisor.device->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG2);

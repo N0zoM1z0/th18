@@ -2095,3 +2095,11 @@ owners have canonical entries and pass scoped replay.
   194 bytes and four fields, including both DrawColoredQuad calls,
   verified in two independent strict scoped cold builds. This
   does not accept DrawColoredQuad or any larger drawing body.
+
+- All four colored primitive owners inline the native depth-write
+  transition: conditionally flush the global batch, snapshot the
+  device, clear the cache and disable the device state. The composed
+  DrawVm comparison is unchanged. DrawColoredQuad is 905/981 and
+  852 masked differences (866/981 and 867 before). DrawColoredLine
+  is 658/639 and 547 (619/639 and 537 before). The shadow wrapper
+  still matches; these underlying primitive bodies do not.
