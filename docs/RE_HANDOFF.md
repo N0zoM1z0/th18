@@ -2193,3 +2193,10 @@ owners have canonical entries and pass scoped replay.
   variable operands reload the flags after the integer reader.
   RunScript is 11802/14162 with 11773 masked differences (11794/14162
   and 11771 before). Both selector banks still match.
+
+- Correct the assignments of opcodes 315–317 from the original
+  high-bank selector-to-destination mapping: 315 writes render bit
+  27 from the low operand bit, 316 enables hierarchy, and 317 disables
+  it. The former source assigned these three effects to the wrong
+  opcodes even with all 529 selector bytes matching. The updated
+  interpreter is still a candidate (11802/14162, 11774 differences).

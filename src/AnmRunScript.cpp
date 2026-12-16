@@ -565,9 +565,9 @@ dispatchScript:
         }
         case 313: vm.renderFlags.resolutionMode = a.Int(0); break;
         case 314: vm.renderFlags.rotateWithParent = a.Int(0); break;
-        case 315: vm.anchorFlags.hierarchyEnabled = 1; break;
-        case 316: vm.anchorFlags.hierarchyEnabled = 0; break;
-        case 317: SetBits(vm.renderFlagsRaw, 0x08000000, (unsigned int)(unsigned char)a.Raw(0) << 27); break;
+        case 315: SetBits(vm.renderFlagsRaw, 0x08000000, (unsigned int)(unsigned char)a.Raw(0) << 27); break;
+        case 316: vm.anchorFlags.hierarchyEnabled = 1; break;
+        case 317: vm.anchorFlags.hierarchyEnabled = 0; break;
 
         case 400:
             if (vm.anchorFlags.interpolatePositionOffset) vm.positionOffset = a.Triple(0);
