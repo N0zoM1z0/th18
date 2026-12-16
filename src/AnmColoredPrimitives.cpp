@@ -98,14 +98,28 @@ int AnmManager::DrawColoredOutline(float x, float y, float width, float height, 
     AnchorEdges(height, anchorY, height, top, bottom);
     RotateVertex(vertices[0], x, y, left, top, cosine, sine);
     RotateVertex(vertices[1], x, y, right, top, cosine, sine);
-    RotateVertex(vertices[2], x, y, right, bottom, cosine, sine);
     RotateVertex(vertices[3], x, y, left, bottom, cosine, sine);
+    RotateVertex(vertices[2], x, y, right, bottom, cosine, sine);
     vertices[4].position = vertices[0].position;
-    FinishVertex(vertices[0], viewportOffset, first);
-    FinishVertex(vertices[1], viewportOffset, second);
-    FinishVertex(vertices[2], viewportOffset, second);
-    FinishVertex(vertices[3], viewportOffset, first);
-    FinishVertex(vertices[4], viewportOffset, first);
+
+    for (int i = 4; i >= 0; --i) vertices[i].z = 0.0f;
+    vertices[0].position.x += viewportOffset.x;
+    vertices[0].position.y += viewportOffset.y;
+    vertices[1].position.x += viewportOffset.x;
+    vertices[1].position.y = viewportOffset.y + vertices[1].position.y;
+    vertices[2].position.x += viewportOffset.x;
+    vertices[2].position.y += viewportOffset.y;
+    vertices[3].position.x += viewportOffset.x;
+    vertices[3].position.y += viewportOffset.y;
+    vertices[4].position.x += viewportOffset.x;
+    const float closingY = viewportOffset.y + vertices[4].position.y;
+    vertices[4].color = first;
+    vertices[3].color = first;
+    vertices[0].color = first;
+    vertices[4].position.y = closingY;
+    for (int i = 4; i >= 0; --i) vertices[i].rhw = 1.0f;
+    vertices[2].color = second;
+    vertices[1].color = second;
     DrawUntextured(this, D3DPT_LINESTRIP, 4, 5);
     return 0;
 }
@@ -161,9 +175,10 @@ int AnmManager::DrawColoredLine(float x, float y, float width, float angle, D3DC
     vertices[0].color = first;
     // The original writes three additional RHW members of the shared
     // scratch buffer, even though the line draw consumes only two vertices.
-    vertices[4].rhw = vertices[3].rhw = vertices[2].rhw = 1.0f;
+    for (int i = 4; i >= 2; --i) vertices[i].rhw = 1.0f;
     vertices[1].position.y = screenY;
-    vertices[1].rhw = vertices[0].rhw = 1.0f;
+    vertices[1].rhw = 1.0f;
+    vertices[0].rhw = 1.0f;
     vertices[1].color = second;
     DrawUntextured(this, D3DPT_LINESTRIP, 1, 2);
     return 0;

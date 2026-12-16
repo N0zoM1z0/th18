@@ -2179,3 +2179,9 @@ owners have canonical entries and pass scoped replay.
   the native order. The real DrawVm graph is unchanged; its line
   contribution is 662/639 and 509 masked differences (658/639 and
   547 before). This is not a whole-function match or a runtime test.
+- DrawColoredOutline emits corners in 0/1/3/2 order, copies the first
+  unshifted position into the closing vertex, then applies depth,
+  viewport offsets, colors and RHW stores as separate groups. Its
+  contribution improves from 963/1046 and 905 masked differences to
+  944/1046 and 893. Explicit descending line RHW stores keep the
+  line comparison unchanged. DrawVm remains 2793/2824 and 2219.
