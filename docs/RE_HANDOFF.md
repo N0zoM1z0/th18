@@ -2136,3 +2136,15 @@ owners have canonical entries and pass scoped replay.
   is 11798/14162 bytes and 11785 masked differences (11762/14162,
   11814 before). The wrapper inlines with two actual FindVm edges
   and all 529 selector bytes continue to match.
+
+- For randomized sprite opcode 301, use the first operand mask for
+  both operands if the first is immediate; otherwise reload the mask
+  after resolving it. Preserve the independent callback and non-callback
+  paths, the unsigned random remainder, and the callback selector read
+  before RNG. In the same graph the RunScript candidate changes from
+  11798/14162 and 11785 differences to 11794/14162 and 11771; both
+  selector banks still match and there are still two FindVm calls.
+- A FindVm variant using explicit VM/entry snapshots, including a
+  shared dynamic success return, compiled to 130/149 with 132 masked
+  differences versus 132/149 and 130 in the real caller graph. It was
+  not retained; no exact claim for FindVm.

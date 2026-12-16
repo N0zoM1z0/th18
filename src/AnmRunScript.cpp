@@ -472,14 +472,26 @@ dispatchScript:
         case 301:
             vm.anchorFlags.visible = 1;
             if (vm.spriteCallback) {
-                sprite = a.Int(0);
-                unsigned int count = (unsigned int)a.Int(1);
-                unsigned int callback = vm.spriteCallback;
+                unsigned int mask = ins.variableMask;
+                sprite = a.Raw(0);
+                if (mask & 1) {
+                    sprite = vm.ReadIntOperand(sprite);
+                    mask = ins.variableMask;
+                }
+                unsigned int count = (unsigned int)a.Raw(1);
+                if (mask & 2) count = (unsigned int)vm.ReadIntOperand(count);
+                const unsigned int callback = vm.spriteCallback;
                 sprite += g_EffectsRng.Next32() % count;
                 sprite = g_AnmSpriteSelectors[callback](&vm, sprite);
             } else {
-                sprite = a.Int(0);
-                unsigned int count = (unsigned int)a.Int(1);
+                unsigned int mask = ins.variableMask;
+                sprite = a.Raw(0);
+                if (mask & 1) {
+                    sprite = vm.ReadIntOperand(sprite);
+                    mask = ins.variableMask;
+                }
+                unsigned int count = (unsigned int)a.Raw(1);
+                if (mask & 2) count = (unsigned int)vm.ReadIntOperand(count);
                 sprite += g_EffectsRng.Next32() % count;
             }
         selectSprite:
