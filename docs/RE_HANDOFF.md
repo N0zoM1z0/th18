@@ -1916,3 +1916,13 @@ owners have canonical entries and pass scoped replay.
 - Same composed probe measures 2236/2552 with 1938 masked differences,
   versus 2256 and 1948 before. Scoped flush, queue, render state,
   and UV normalization all pass.
+
+## Direct quad queue call
+
+- Native SubmitQuad applies render state and then calls QueueSprite
+  at 0x47E6B5; the previous LTCG graph expanded its six-vertex loop
+  into SubmitQuad. Keeping the real call gives a 1992/2552-byte
+  candidate with 2019 masked differences. The byte metric includes
+  the removed inlined contribution and still does not establish exactness.
+- The scoped batch owners remain exact: QueueSprite 229 bytes,
+  no address fields; FlushSprites 205 bytes, eight fields.

@@ -37,7 +37,8 @@ void AnmManager::FlushSprites()
 }
 
 // 0x0047E800
-int AnmManager::QueueSprite(const SpriteVertex* vertices)
+// SubmitQuad calls the batch expansion after applying the render state.
+__declspec(noinline) int AnmManager::QueueSprite(const SpriteVertex* vertices)
 {
     if (spriteVertices + 6 >= spriteBuffer + 0x40000) {
         return 1;
