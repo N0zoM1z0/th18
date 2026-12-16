@@ -2200,3 +2200,12 @@ owners have canonical entries and pass scoped replay.
   it. The former source assigned these three effects to the wrong
   opcodes even with all 529 selector bytes matching. The updated
   interpreter is still a candidate (11802/14162, 11774 differences).
+
+## Assignment operands and interrupt-wait timer
+
+- Opcodes 100/101 reuse the first argument-mask read for the
+  destination if the assigned value is immediate. They reload it
+  only after a call to the variable reader. Both native assignment
+  blocks use this split. In the current RunScript graph this gives
+  11798/14162 and 11821 masked differences (11802/14162 and 11774
+  before); both selector banks still match.

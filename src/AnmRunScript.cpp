@@ -261,8 +261,26 @@ dispatchScript:
             continue;
 
         // Assignment.
-        case 100: { int value = a.Int(1); a.IntRef() = value; break; }
-        case 101: { float value = a.Float(1); a.FloatRef() = value; break; }
+        case 100: {
+            unsigned short mask = ins.variableMask;
+            int value = a.Raw(1);
+            if (mask & 2) {
+                value = vm.ReadIntOperand(value);
+                mask = ins.variableMask;
+            }
+            *vm.ResolveIntOperand(&ins.arguments[0].integer, mask, 0) = value;
+            break;
+        }
+        case 101: {
+            unsigned short mask = ins.variableMask;
+            float value = ins.arguments[1].real;
+            if (mask & 2) {
+                value = vm.ReadFloatOperand(value);
+                mask = ins.variableMask;
+            }
+            *vm.ResolveFloatOperand(&ins.arguments[0].real, mask, 0) = value;
+            break;
+        }
 
         // Three-operand arithmetic, retaining the target's operand read order.
         case 112: { int lhs = a.Int(1), rhs = a.Int(2); a.IntRef() = lhs + rhs; break; }
