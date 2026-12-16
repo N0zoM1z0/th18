@@ -2071,3 +2071,10 @@ owners have canonical entries and pass scoped replay.
   before ApplyRenderState while rectangles apply render state first.
   The same composed DrawVm graph is now 2844/2824 bytes and 2219
   masked differences, down from 2872 and 2240.
+
+- Restore the native call to AnmColorVertex::SetPolar at one fan,
+  one outline, and two band sites; without the boundary LTCG
+  inlined it at all four. With unchanged DrawVm comparison, the fan
+  improves from 658/604 and 542 masked differences to 624/604 and
+  499. The real leaf is still 83/32 because the original uses x87
+  FSINCOS, not two separate trigonometry calls.
