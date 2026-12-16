@@ -5374,3 +5374,25 @@ size = 54
 linkages = [
   { offset = 0x22, type = "REL32", symbol = "__CIfmod", target = 0x004A94B0 },
 ]
+
+
+[units.anm-draw-shadowed-quad]
+artifact_kind = "linked-pe"
+source = "src/AnmDrawVm.cpp"
+support_sources = ["src/AnmShadowedQuad.cpp", "src/AnmColoredPrimitives.cpp"]
+pdb_source = "src/AnmShadowedQuad.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?DrawVm@AnmManager@th18@@QAEHPAUAnmVm@2@@Z"
+output_dir = "build/match/anm-draw-shadowed-quad"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::AnmManager::DrawShadowedQuad"]
+symbol = "?DrawShadowedQuad@AnmManager@th18@@QAEHMMMMMKKHH@Z"
+target_address = 0x00482B40
+size = 194
+linkages = [
+  { offset = 0x39, type = "DIR32", symbol = "__real@3f800000", target = 0x004B9178 },
+  { offset = 0x73, type = "DIR32", symbol = "__real@3f800000", target = 0x004B9178 },
+  { offset = 0x7D, type = "REL32", symbol = "?DrawColoredQuad@AnmManager@th18@@QAEHMMMMMKKHH@Z", target = 0x00481D90 },
+  { offset = 0xB4, type = "REL32", symbol = "?DrawColoredQuad@AnmManager@th18@@QAEHMMMMMKKHH@Z", target = 0x00481D90 },
+]

@@ -2091,3 +2091,7 @@ owners have canonical entries and pass scoped replay.
   improves from 2892/2824 and 2290 masked differences to 2793/2824
   and 2219. DrawVm is still a candidate. The separate shadow
   contribution compares at 194/194 with zero masked differences.
+- DrawShadowedQuad is exact in the actual DrawVm caller graph:
+  194 bytes and four fields, including both DrawColoredQuad calls,
+  verified in two independent strict scoped cold builds. This
+  does not accept DrawColoredQuad or any larger drawing body.
