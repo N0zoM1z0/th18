@@ -127,16 +127,19 @@ int AnmManager::DrawVm(AnmVm* vm)
             vm->inheritedPosition.z + vm->position.z + vm->positionOffset.z,
         };
         vm->TransformPosition(&center);
-        if (vm->parent && !vm->renderFlags.ignoreParentScale) {
-            width = vm->parent->scale.x * width;
-            height = vm->parent->scale.y * height;
-            angle = vm->parent->rotation.z + angle;
+        const AnmVm* parent = vm->parent;
+        if (parent && !vm->renderFlags.ignoreParentScale) {
+            width = parent->scale.x * width;
+            height = parent->scale.y * height;
+            angle = parent->rotation.z + angle;
         }
         ApplyRenderState(vm);
-        if (vm->renderFlags.resolutionMode == 1) {
-            width = g_ResolutionScale * width;
-            height = g_ResolutionScale * height;
-        } else if (vm->renderFlags.resolutionMode == 2) {
+        const unsigned int resolutionMode = vm->renderFlags.resolutionMode;
+        if (resolutionMode == 1) {
+            const float factor = g_ResolutionScale;
+            width = factor * width;
+            height = factor * height;
+        } else if (resolutionMode == 2) {
             float factor = g_ResolutionScale * 0.5f;
             width = factor * width;
             height = factor * height;
@@ -184,16 +187,16 @@ int AnmManager::DrawVm(AnmVm* vm)
             vm->inheritedPosition.z + vm->position.z + vm->positionOffset.z,
         };
         vm->TransformPosition(&center);
-        if (vm->parent && !vm->renderFlags.ignoreParentScale) {
-            angle = vm->parent->rotation.z + angle;
-            radius *= vm->parent->scale.x;
-            width *= vm->parent->scale.y;
+        const AnmVm* parent = vm->parent;
+        if (parent && !vm->renderFlags.ignoreParentScale) {
+            angle = parent->rotation.z + angle;
+            radius *= parent->scale.x;
+            width *= parent->scale.y;
         }
-        if (vm->renderFlags.resolutionMode == 1) {
-            radius = g_ResolutionScale * radius;
-            width = g_ResolutionScale * width;
-        } else if (vm->renderFlags.resolutionMode == 2) {
-            float factor = g_ResolutionScale * 0.5f;
+        const unsigned int resolutionMode = vm->renderFlags.resolutionMode;
+        if (resolutionMode == 1 || resolutionMode == 2) {
+            const float scale = g_ResolutionScale;
+            const float factor = resolutionMode == 1 ? scale : scale * 0.5f;
             radius = factor * radius;
             width = factor * width;
         }

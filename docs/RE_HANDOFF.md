@@ -2064,3 +2064,10 @@ owners have canonical entries and pass scoped replay.
   with 542 masked differences (580/604 and 517 before the missing
   state transitions). DrawVm directly calls all three circle owners
   and stays 2872/2824 bytes with 2240 differences in this graph.
+
+- The two untextured DrawVm branches each snapshot the parent after
+  TransformPosition. Rectangle dimensions and circle dimensions use
+  one resolution mode/scale read; circles share the dimension update
+  before ApplyRenderState while rectangles apply render state first.
+  The same composed DrawVm graph is now 2844/2824 bytes and 2219
+  masked differences, down from 2872 and 2240.
