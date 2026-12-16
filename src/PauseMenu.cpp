@@ -468,43 +468,56 @@ void PauseController::UpdateMenu()
         return;
     }
 
-    case 14:
+    case 14: {
+        PauseSubmenuA* submenu;
         if (stateTime.current == 20) {
             menuAnmId.DisableHierarchy();
             OpenPauseSubmenuA();
-            g_PauseSubmenuA->slideOffset = 32.0f;
+            submenu = g_PauseSubmenuA;
+            submenu->slideOffset = 32.0f;
+        } else {
+            submenu = g_PauseSubmenuA;
         }
-        if (g_PauseSubmenuA && g_PauseSubmenuA->finished) {
-            g_PauseSubmenuA->Destroy(0);
+        if (submenu && submenu->finished) {
+            submenu->Destroy(0);
             SetSubstate(6);
             menuAnmId.EnableHierarchy();
         }
         return;
+    }
 
-    case 16:
-        if (stateTime.current == 20) {
+    case 16: {
+        int frame = stateTime.current;
+        PauseSubmenuB* submenu;
+        if (frame == 20) {
             menuAnmId.DisableHierarchy();
             Vec3 position = {60.0f, 100.0f, 0.0f};
             OpenPauseSubmenuB(&position);
-            g_PauseSubmenuB->fromPause = 1;
+            submenu = g_PauseSubmenuB;
+            submenu->fromPause = 1;
+            frame = stateTime.current;
+        } else {
+            submenu = g_PauseSubmenuB;
         }
-        if (stateTime.current >= 21 && !g_PauseSubmenuB) {
-            SetSubstate(6);
-            menuAnmId.EnableHierarchy();
-        }
+        if (frame > 20 && !submenu) goto ReturnFromSubmenu;
         return;
+    }
 
-    case 17:
-        if (stateTime.current == 20) {
+    case 17: {
+        int frame;
+        frame = stateTime.current;
+        if (frame == 20) {
             menuAnmId.DisableHierarchy();
             Vec3 position = {448.0f, 100.0f, 0.0f};
             OpenPauseSubmenuC(&position, 0);
+            frame = stateTime.current;
         }
-        if (stateTime.current > 20 && !g_PauseSubmenuC) {
-            SetSubstate(6);
-            menuAnmId.EnableHierarchy();
-        }
+        if (frame <= 20 || g_PauseSubmenuC) return;
+    ReturnFromSubmenu:
+        SetSubstate(6);
+        menuAnmId.EnableHierarchy();
         return;
+    }
 
     case 18:
         if (stateTime.current < 12) return;

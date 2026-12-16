@@ -2231,3 +2231,12 @@ owners have canonical entries and pass scoped replay.
   The same graph yields 2084/2032 with 1641 masked differences.
   A separate stage-sizing snapshot trial (2138/2032 and 1733
   differences) was discarded.
+
+## Pause submenu return and sound resume
+
+- State 14 retains the same submenu object for setup and finished
+  checking. State 16 uses the newly opened submenu snapshot and
+  reloads the clock after opening it; state 17 likewise reloads the
+  clock only on its opening path. Restore the observed shared return
+  from states 16/17. The real UpdateMenu graph is 6092/5720 and
+  4473 masked differences (6060/5720 and 4436 before), not exact.
