@@ -1818,3 +1818,15 @@ owners have canonical entries and pass scoped replay.
   sized-deallocation pair. Keep ordinary C++ delete.
 - Scoped ReplayInspector (191 bytes and ten address fields),
   ReplayFreeChunks, PauseSubstate, and both disabled-list owners passed.
+
+## Player option rebuild retains the ANM manager snapshot
+
+- Both option loops reuse the ANM manager for old-VM lookup and
+  child deletion. After the new VM runs and is inserted, the routine
+  reloads the manager before publishing and resolving the new ID.
+  The low-power interruption loop obtains the next manager only after
+  interrupting all old secondary animations. Main VM creation writes
+  the active and coordinate-mode flags together.
+- The same Rebuild graph measures 1738/1838 with 1504 masked
+  differences (previously 1786/1838 and 1510). This is a source
+  reconstruction of the ownership transitions, not an exact unit.
