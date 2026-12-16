@@ -2026,3 +2026,11 @@ owners have canonical entries and pass scoped replay.
 - SeekSeconds itself is 241/241 with nine masked differences at the
   unlock tail in this second genuine caller, just as in PauseController.
   Neither owner is exact, and no stack-layout scaffolding was added.
+
+- In pause state 18, bound the used-continue count after clearing
+  score and before decrementing the remaining count. After draining
+  queued sound commands, read the saved BGM time and then take the
+  current stream for SeekSeconds. On command 6, capture the game
+  thread after deleting the menu animation but before clearing its
+  handle; read replayPlayback from that snapshot. The same composed
+  graph remains 6012/5720 bytes and 4385 masked differences.

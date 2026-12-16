@@ -540,15 +540,18 @@ void PauseController::UpdateMenu()
                     g_Player->options.Rebuild(0);
                     g_Gui->UpdateLives(run.lives, run.lifeFragments, run.lifeCapacity);
                     g_Gui->UpdateBombs(run.bombs, run.bombFragments, run.bombCapacity);
-                    const int usedContinues = run.unknown028 + 1;
+                    int usedContinues = run.unknown028 + 1;
                     run.unknown020 = 0;
+                    if (usedContinues >= 10) usedContinues = 9;
                     --g_GameState.continuesRemaining;
-                    run.unknown028 = usedContinues < 10 ? usedContinues : 9;
+                    run.unknown028 = usedContinues;
                     g_GameThread->anmFreezeFlags &= ~0x10u;
                     ResumeSoundEffects();
                     g_SoundManager.QueueCommand(2, -1, savedBgmName);
                     while (g_SoundManager.Tick() != 0) {}
-                    g_SoundManager.stream->SeekSeconds(savedBgmTime);
+                    const double resumeTime = savedBgmTime;
+                    BgmStream* stream = g_SoundManager.stream;
+                    stream->SeekSeconds(resumeTime);
                     Gui* gui = g_Gui;
                     g_AnmGameSpeed = savedGameSpeed;
                     if (GuiDialogue* dialogue = gui->dialogue) dialogue->Show();
@@ -562,11 +565,14 @@ void PauseController::UpdateMenu()
             InterruptAnm(menuAnmId.value, 1);
             g_NextGameMode = (g_GameExitFlags & 0x800) ? 2 : 4;
             break;
-        case 6:
+        case 6: {
             DeletePauseAnimation(captureAnmId);
-            DeletePauseAnimation(menuAnmId);
-            g_NextGameMode = g_GameThread->replayPlayback ? 11 : 10;
+            DeleteAnm(menuAnmId.value);
+            const GameThread* gameThread = g_GameThread;
+            menuAnmId.value = 0;
+            g_NextGameMode = gameThread->replayPlayback ? 11 : 10;
             break;
+        }
         }
         SetState(0);
         return;
