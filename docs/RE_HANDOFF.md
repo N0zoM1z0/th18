@@ -2209,3 +2209,10 @@ owners have canonical entries and pass scoped replay.
   blocks use this split. In the current RunScript graph this gives
   11798/14162 and 11821 masked differences (11802/14162 and 11774
   before); both selector banks still match.
+- FrameTimer's postfix decrement reads the speed once, branches to
+  the scaled path for speeds outside the strict near-one interval,
+  and shares the unscaled path with a null speed pointer. Both paths
+  publish the fraction and truncate that result into the frame.
+  The retained C++ matches the observed source-level flow; the
+  actual interrupt-wait caller graph still yields 111/119 bytes
+  with 51 masked differences, unchanged from the control.

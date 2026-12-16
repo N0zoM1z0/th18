@@ -46,20 +46,20 @@ __declspec(noinline) void FrameTimer::operator++(int)
 // 0x00409750
 __declspec(noinline) void FrameTimer::operator--(int)
 {
-    float* speed = Speed();
+    const float* speed = Speed();
     previous = current;
-    if (speed != 0) {
-        if (*speed > 0.99f && *speed < 1.01f) {
-            fraction -= 1.0f;
-            current = (int)fraction;
-        } else {
-            fraction -= *speed * 1.0f;
-            current = (int)fraction;
+    if (speed != nullptr) {
+        const float gameSpeed = *speed;
+        if (!(gameSpeed > 0.99f) || !(gameSpeed < 1.01f)) {
+            const float next = fraction - gameSpeed * 1.0f;
+            fraction = next;
+            current = (int)next;
+            return;
         }
-    } else {
-        fraction -= 1.0f;
-        current = (int)fraction;
     }
+    const float next = fraction - 1.0f;
+    fraction = next;
+    current = (int)next;
 }
 
 } // namespace th18
