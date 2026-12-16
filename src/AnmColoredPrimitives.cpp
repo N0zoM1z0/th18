@@ -143,13 +143,28 @@ int AnmManager::DrawColoredLine(float x, float y, float width, float angle, D3DC
     float cosine = cosf(angle), sine = sinf(angle);
     float left, right;
     AnchorEdges(width, anchorX, angle, left, right);
-    RotateVertex(vertices[0], x, y, left, 0.0f, cosine, sine);
-    RotateVertex(vertices[1], x, y, right, 0.0f, cosine, sine);
-    FinishVertex(vertices[0], viewportOffset, first);
-    FinishVertex(vertices[1], viewportOffset, second);
+    const float firstX = left * cosine - 0.0f * sine + x;
+    vertices[0].position.x = firstX;
+    const float firstY = left * sine + 0.0f * cosine + y;
+    vertices[0].position.y = firstY;
+    const float secondX = right * cosine - 0.0f * sine + x;
+    vertices[1].position.x = secondX;
+    vertices[1].z = 0.0f;
+    vertices[0].z = 0.0f;
+    const float secondY = right * sine + 0.0f * cosine + y;
+    vertices[1].position.y = secondY;
+
+    vertices[0].position.x = viewportOffset.x + firstX;
+    vertices[0].position.y = firstY + viewportOffset.y;
+    vertices[1].position.x = viewportOffset.x + secondX;
+    const float screenY = viewportOffset.y + secondY;
+    vertices[0].color = first;
     // The original writes three additional RHW members of the shared
     // scratch buffer, even though the line draw consumes only two vertices.
     vertices[4].rhw = vertices[3].rhw = vertices[2].rhw = 1.0f;
+    vertices[1].position.y = screenY;
+    vertices[1].rhw = vertices[0].rhw = 1.0f;
+    vertices[1].color = second;
     DrawUntextured(this, D3DPT_LINESTRIP, 1, 2);
     return 0;
 }

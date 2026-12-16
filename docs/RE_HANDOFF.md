@@ -2170,3 +2170,12 @@ owners have canonical entries and pass scoped replay.
   The real Pause caller graph changes from 2026/1838 and 1726 masked
   differences to 2042/1838 and 1713; the smaller Rebuild graph changes
   from 1739/1838 and 1502 to 1787/1838 and 1495. Neither is exact.
+
+## Colored primitive vertex publication
+
+- DrawColoredLine now computes the two endpoint positions before
+  applying viewport offsets, clears both depth members before the
+  second Y store, and publishes the colors and all five RHW values in
+  the native order. The real DrawVm graph is unchanged; its line
+  contribution is 662/639 and 509 masked differences (658/639 and
+  547 before). This is not a whole-function match or a runtime test.
