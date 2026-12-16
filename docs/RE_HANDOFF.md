@@ -2013,3 +2013,16 @@ owners have canonical entries and pass scoped replay.
   compares/stores one score snapshot. The same composed UpdateMenu graph
   is 6012/5720 with 4385 masked differences (5980 and 4337 before),
   so these are source-order corrections, not a closer whole-body match.
+
+## BGM seek on replay fast-forward release
+
+- ReplayFastForward at 0x461DB0 takes the frame counter before setting
+  fast-forward and computes the music frame before looking up the
+  stream on release; the clear follows the seek. In the real replay
+  caller graph the release block uses the native direct XMM1/ECX
+  SeekSeconds call and remains 120/139 bytes with 109 masked
+  differences. Moving the held-input branch first kept the size but
+  increased the difference count to 111, so release remains first.
+- SeekSeconds itself is 241/241 with nine masked differences at the
+  unlock tail in this second genuine caller, just as in PauseController.
+  Neither owner is exact, and no stack-layout scaffolding was added.
