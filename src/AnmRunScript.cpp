@@ -82,13 +82,15 @@ void SetBits(unsigned int& flags, unsigned int mask, unsigned int value)
     flags = (flags & ~mask) | (value & mask);
 }
 
-void BeginInterpolation(FloatInterpolator& interpolation, int duration, int mode,
-                        float initial, float goal, float zero)
+__forceinline void BeginScrollInterpolation(const Operands& args, FloatInterpolator& interpolation,
+                                            const float& initial)
 {
-    interpolation.SetDuration(duration);
+    const float goal = args.Float(2);
+    const float zero = 0.0f;
+    interpolation.SetDuration(args.Int(0));
     interpolation.SetTangentStart(zero);
     interpolation.SetTangentEnd(zero);
-    interpolation.SetMode(mode);
+    interpolation.SetMode(args.Raw(1));
     interpolation.SetInitial(initial);
     interpolation.SetGoal(goal);
     interpolation.Reset();
@@ -679,16 +681,12 @@ dispatchScript:
             vm.uvScrollVelocity.y = velocity;
             break;
         }
-        case 427: {
-            float goal = a.Float(2);
-            BeginInterpolation(vm.uScrollInterpolation, a.Int(0), a.Raw(1), vm.uvScrollVelocity.x, goal, 0.0f);
+        case 427:
+            BeginScrollInterpolation(a, vm.uScrollInterpolation, vm.uvScrollVelocity.x);
             break;
-        }
-        case 428: {
-            float goal = a.Float(2);
-            BeginInterpolation(vm.vScrollInterpolation, a.Int(0), a.Raw(1), vm.uvScrollVelocity.y, goal, 0.0f);
+        case 428:
+            BeginScrollInterpolation(a, vm.vScrollInterpolation, vm.uvScrollVelocity.y);
             break;
-        }
         case 429: {
             vm.uvScale.x = a.Float(0);
             float last = a.Float(1);

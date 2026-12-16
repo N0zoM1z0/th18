@@ -1977,3 +1977,21 @@ owners have canonical entries and pass scoped replay.
   graph the result is 598/604 bytes with 429 masked differences, one
   fewer than the baseline. LTCG still schedules some independent stores
   differently; do not conflate this owner with StepInto.
+
+- Vec2 Step stays at 598/604 and 429 masked differences with the
+  full RunScript graph too. UpdateInterpolators stays at 524/517
+  and 282 masked differences. A separate trial of splitting
+  rotation's XY and Z writes around the dirty flag increased the
+  direct-entry diagnostic from 547 to 565 or 557 bytes; LTCG still
+  moved the flag before the XY stores. Neither variant was kept.
+
+## RunScript UV scroll initialization
+
+- Opcodes 427/428 now keep the current U/V velocity in place and
+  pass its address to SetInitial, rather than taking a copy before
+  the setters. Each opcode resolves goal then duration and reads
+  the raw mode at SetMode. In the real RunScript graph, both sequences
+  retain the seven native calls and the original channel field addresses.
+- The same composed graph moves from 11738/14162 and 11824 masked
+  differences to 11762/14162 and 11812. All 529 selector bytes still
+  match; the whole interpreter remains a candidate.
