@@ -2162,3 +2162,11 @@ owners have canonical entries and pass scoped replay.
   graph is 1739/1838 with 1502 masked differences; the actual Pause
   caller graph is 2026/1838 with 1726 (2010/1838 and 1695 before).
   Rebuild remains a candidate in both graphs.
+
+- Recompute the formation-table index and read the player's offset
+  table at each normal/focused offset read, and again separately for
+  orbit angle and radius after the new animation runs. The retail
+  main loop and character-2 branch each have two distinct reads.
+  The real Pause caller graph changes from 2026/1838 and 1726 masked
+  differences to 2042/1838 and 1713; the smaller Rebuild graph changes
+  from 1739/1838 and 1502 to 1787/1838 and 1495. Neither is exact.

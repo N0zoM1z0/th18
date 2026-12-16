@@ -110,10 +110,10 @@ void PlayerOptionController::Rebuild(int)
             PlayerOption& option = mainOptions[i];
             DeleteOptionVm(manager, option.animation);
             option.index = i;
-            const int formationIndex = formation[count - 1] + i;
-            const PlayerOptionOffsets& offsets = *player->optionOffsets;
-            option.normalOffset = ToOptionPosition(offsets.normal[formationIndex]);
-            option.focusedOffset = ToOptionPosition(offsets.focused[formationIndex]);
+            const int normalIndex = formation[count - 1] + i;
+            option.normalOffset = ToOptionPosition(player->optionOffsets->normal[normalIndex]);
+            const int focusedIndex = formation[count - 1] + i;
+            option.focusedOffset = ToOptionPosition(player->optionOffsets->focused[focusedIndex]);
             const OptionPosition& offset = player->focused ? option.focusedOffset : option.normalOffset;
             const OptionPosition& position = player->options.playerPosition;
             const int targetX = position.x + offset.x;
@@ -134,8 +134,10 @@ void PlayerOptionController::Rebuild(int)
             option.transitionFrame = 0;
 
             if (run.character == 2) {
-                option.orbitAngle = NormalizeOptionAngle(player->optionOffsets->normal[formationIndex].x);
-                option.orbitRadius = player->optionOffsets->normal[formationIndex].y;
+                const int angleIndex = formation[count - 1] + i;
+                option.orbitAngle = NormalizeOptionAngle(player->optionOffsets->normal[angleIndex].x);
+                const int radiusIndex = formation[count - 1] + i;
+                option.orbitRadius = player->optionOffsets->normal[radiusIndex].y;
                 option.updateCallback = &PlayerOption::UpdateOrbit;
             }
         }
