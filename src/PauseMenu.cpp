@@ -519,9 +519,10 @@ void PauseController::UpdateMenu()
         return;
     }
 
-    case 18:
+    case 18: {
         if (stateTime.current < 12) return;
-        if (paused == 1) {
+        const int resumeState = paused;
+        if (resumeState == 1) {
             GameThread* gameThread = g_GameThread;
             if (!gameThread->replayPlayback) {
                 const double soundTime = GetSoundTime();
@@ -543,7 +544,7 @@ void PauseController::UpdateMenu()
                 }
             }
             g_DisplayState = savedDisplayValue;
-        } else if (paused == 2 || paused == 3) {
+        } else if (resumeState == 2 || resumeState == 3) {
             if (!g_GameThread->replayPlayback) g_GameState.playTimeStart = GetSoundTime();
             InterruptAnm(captureAnmId.value, 1);
             InterruptAnm(menuAnmId.value, 1);
@@ -560,7 +561,7 @@ void PauseController::UpdateMenu()
                 }
             } else if (paused == 2) {
                 if (stageCleared) {
-                    g_NextGameMode = 10;
+                    goto FinishNormalRun;
                 } else if (g_GameState.run.stage == 7) {
                     g_NextGameMode = 14;
                 } else {
@@ -572,8 +573,16 @@ void PauseController::UpdateMenu()
                     run.SetPower(0);
                     run.AddPower(run.powerPerLevel * 4);
                     g_Player->options.Rebuild(0);
-                    g_Gui->UpdateLives(run.lives, run.lifeFragments, run.lifeCapacity);
-                    g_Gui->UpdateBombs(run.bombs, run.bombFragments, run.bombCapacity);
+                    const int lifeCapacity = run.lifeCapacity;
+                    Gui* lifeGui = g_Gui;
+                    const int lifeFragments = run.lifeFragments;
+                    const int lives = run.lives;
+                    lifeGui->UpdateLives(lives, lifeFragments, lifeCapacity);
+                    const int bombCapacity = run.bombCapacity;
+                    Gui* bombGui = g_Gui;
+                    const int bombFragments = run.bombFragments;
+                    const int bombs = run.bombs;
+                    bombGui->UpdateBombs(bombs, bombFragments, bombCapacity);
                     int usedContinues = run.unknown028 + 1;
                     run.unknown020 = 0;
                     if (usedContinues >= 10) usedContinues = 9;
@@ -604,12 +613,19 @@ void PauseController::UpdateMenu()
             DeleteAnm(menuAnmId.value);
             const GameThread* gameThread = g_GameThread;
             menuAnmId.value = 0;
-            g_NextGameMode = gameThread->replayPlayback ? 11 : 10;
+            if (!gameThread->replayPlayback) goto FinishNormalRun;
+            g_NextGameMode = 11;
             break;
         }
         }
+        goto FinishPause;
+
+    FinishNormalRun:
+        g_NextGameMode = 10;
+    FinishPause:
         SetState(0);
         return;
+    }
 
     default:
         return;

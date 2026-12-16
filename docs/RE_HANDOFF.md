@@ -2240,3 +2240,11 @@ owners have canonical entries and pass scoped replay.
   clock only on its opening path. Restore the observed shared return
   from states 16/17. The real UpdateMenu graph is 6092/5720 and
   4473 masked differences (6060/5720 and 4436 before), not exact.
+- The initial state-18 branch uses one pause-state snapshot. On
+  continue, the capacity, GUI receiver, fragments and count are
+  read in native order for each HUD update, rereading the receiver
+  after UpdateLives. The normal-run exit from selection 6 shares
+  the mode-10 transition with a cleared stage; playback exit sets
+  mode 11. The full UpdateMenu remains 6092/5720 and 4478 masked
+  differences. A separate ResumeSoundEffects traversal trial
+  stayed 47/47 and worsened from 14 to 15 differences; discarded.
