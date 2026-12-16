@@ -1796,7 +1796,12 @@ passed, and the existing input and replay entries replayed.
 The replay header timestamp at dataHeader+0x10 is int64_t:
 0x0049B46A writes both dwords and is _time64; the corresponding
 gmtime callee at 0x0049B739 consumes the full 64-bit value.
-FinishReplayMetadata at 0x00461E40 is a 68/76-byte candidate.
+FinishReplayMetadata at 0x00461E40 has a 68-byte standalone candidate
+for a 78-byte native extent (the final RET 4 ends at 0x00461E8D).
+A probe rooted in PauseController::UpdateMenu specializes the
+constant argument, producing a 39-byte body with no normal-stage
+branch. The second observed native caller at 0x0046A80C also passes 1;
+neither call alone establishes an exact generic linked body.
 The prior provisional time32 declaration in SaveReplay has been
 corrected to gmtime64. No global compiler configuration change.
 

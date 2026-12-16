@@ -1106,7 +1106,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00461AD0,0x00461CDE,reviewed,high,replay-lifetime-save-0x00461AD0-2026-12-14,"Complete 527-byte native owner through return; Releases the header, recorded chunks, stage snapshots and registered callbacks; destroys eight playback records."
 0x00461CF0,0x00461DAE,reviewed,high,replay-lifetime-save-0x00461CF0-2026-12-14,"Complete 191-byte native owner through return; Allocates the 0x31C replay manager, constructs eight playback records, selects mode 2, loads playback or destroys and returns null."
 0x00461DB0,0x00461E3A,reviewed,high,replay-initialize-0x00461DB0-2026-12-14,Complete 139-byte native owner through RET or tail call.
-0x00461E40,0x00461E8B,reviewed,high,replay-frame-0x00461E40-2026-12-14,Complete 76-byte native extent through RET.
+0x00461E40,0x00461E8D,reviewed,high,replay-frame-0x00461E40-2026-12-14,Complete 78-byte extent including RET 4 immediate.
 0x00461E90,0x0046267F,reviewed,high,replay-lifetime-save-0x00461E90-2026-12-14,"Complete 2032-byte native owner through return; Serializes recorded stage snapshots, frame and FPS streams, compresses and encodes the payload, writes the file and two USER metadata blocks."
 0x00462680,0x00462932,reviewed,high,replay-stream-0x00462680-2026-12-14,Complete 691-byte native extent and return paths reviewed.
 0x00462940,0x00462A41,reviewed,high,replay-frame-0x00462940-2026-12-14,Complete 258-byte native extent through RET.
