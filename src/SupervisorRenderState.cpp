@@ -23,7 +23,8 @@ HRESULT Supervisor::DisableFog()
     return S_OK;
 }
 
-HRESULT Supervisor::EnableZWrite()
+// World strip rendering makes these depth transitions through direct calls.
+__declspec(noinline) HRESULT Supervisor::EnableZWrite()
 {
     if (zWriteEnabled != 1) {
         g_AnmManager->FlushSprites();
@@ -33,7 +34,7 @@ HRESULT Supervisor::EnableZWrite()
     return S_OK;
 }
 
-HRESULT Supervisor::DisableZWrite()
+__declspec(noinline) HRESULT Supervisor::DisableZWrite()
 {
     if (zWriteEnabled != 0) {
         g_AnmManager->FlushSprites();

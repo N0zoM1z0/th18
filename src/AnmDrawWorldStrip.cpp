@@ -5,19 +5,21 @@ namespace th18 {
 
 extern int g_AlternateOriginX; // 0x0056ACBC
 
-int AnmManager::DrawWorldStrip(AnmVm* vm, const void* vertices, int count)
+__declspec(noinline) int AnmManager::DrawWorldStrip(AnmVm* vm, const void* vertices, int count)
 {
-    if (!vm->anchorFlags.visible) {
+    unsigned int flags = vm->anchorFlagsRaw;
+    if (!(flags & 1)) {
         return -1;
     }
-    if (!vm->anchorFlags.hierarchyEnabled) {
+    if (!(flags & 2)) {
         return -1;
     }
     if (pendingSprites != 0) {
         FlushSprites();
+        flags = vm->anchorFlagsRaw;
     }
 
-    if (!(vm->anchorFlagsRaw & 0x2000)) {
+    if (!(flags & 0x2000)) {
         g_Supervisor.EnableZWrite();
     } else {
         g_Supervisor.DisableZWrite();
@@ -48,17 +50,21 @@ int AnmManager::DrawWorldStrip(AnmVm* vm, const void* vertices, int count)
     D3DXMATRIX world = vm->worldMatrix;
     world._41 = vm->inheritedPosition.x + vm->position.x + vm->positionOffset.x;
     if (vm->renderFlags.coordinateMode && !vm->parent) {
-        world._41 += (float)g_AlternateOriginX;
+        world._41 = (float)g_AlternateOriginX + world._41;
     }
-    world._42 = vm->inheritedPosition.y + vm->position.y + vm->positionOffset.y;
+    const float baseY = vm->inheritedPosition.y + vm->position.y;
+    IDirect3DDevice9* device = g_Supervisor.device;
+    world._42 = baseY + vm->positionOffset.y;
     world._43 = vm->inheritedPosition.z + vm->position.z + vm->positionOffset.z;
-    g_Supervisor.device->SetTransform(D3DTS_WORLD, &world);
+    device->SetTransform(D3DTS_WORLD, &world);
 
     ApplyRenderState(vm);
     AnmLoadedSprite* sprite = &g_AnmManager->loaded[vm->spriteAnmSlot]->sprites[vm->spriteId];
-    if (boundTextureId != sprite->textureId) {
-        boundTextureId = sprite->textureId;
-        g_Supervisor.device->SetTexture(0, loaded[boundTextureId >> 8]->textures[boundTextureId & 0xff].texture);
+    const int textureId = sprite->textureId;
+    if (boundTextureId != textureId) {
+        boundTextureId = textureId;
+        IDirect3DDevice9* textureDevice = g_Supervisor.device;
+        textureDevice->SetTexture(0, loaded[textureId >> 8]->textures[textureId & 0xff].texture);
     }
     if (boundSprite != sprite || vm->uvScroll.x != 0.0f ||
         vm->uvScale.x != 1.0f || vm->uvScale.y != 1.0f) {
@@ -66,8 +72,8 @@ int AnmManager::DrawWorldStrip(AnmVm* vm, const void* vertices, int count)
         D3DXMATRIX texture = vm->textureMatrix;
         texture._31 = vm->spriteUvs[0].x + vm->uvScroll.x;
         texture._32 = vm->spriteUvs[0].y + vm->uvScroll.y;
-        texture._11 *= vm->uvScale.x;
-        texture._22 *= vm->uvScale.y;
+        texture._11 = vm->uvScale.x * texture._11;
+        texture._22 = vm->uvScale.y * texture._22;
         g_Supervisor.device->SetTransform(D3DTS_TEXTURE0, &texture);
     }
     if (vertexMode != 5) {

@@ -1843,3 +1843,15 @@ owners have canonical entries and pass scoped replay.
   was discarded. Rewriting the fixed/dynamic handle lookup loops with
   explicit node snapshots generated the same 132/149 candidate and
   was also discarded. Five scoped exact option/handle units passed.
+
+## World-strip depth and device snapshots
+
+- DrawWorldStrip reuses the visibility flags until a flush, then
+  reloads them for choosing the depth-write transition. The two real
+  Supervisor depth calls stay out of line. Snapshot the Direct3D device
+  at the native world/texture points, and retain the original alternate
+  origin and UV multiply operand order.
+- With Supervisor, render state and batch owners all linked, the same
+  probe moves from 1367/1302 bytes and 1098 masked differences to
+  1303/1302 and 593; both named depth edges resolve to the original
+  targets. The isolated 1302/1302 result is a different graph.
