@@ -1777,3 +1777,19 @@ owners have canonical entries and pass scoped replay.
 - Same composed RunScript graph: 11742/14162 with 11807 masked
   differences versus 11738 and 11824 before; 529/529 selectors match.
   GetLoadedFile, GetScript and FrameTimer assignment replay strictly.
+
+## Strip wrap and untransformed vertex publication
+
+- The strip loops at 0x47C4CD and 0x47C6DE enter the positive/negative
+  wraps only on strict ordered comparisons. An unordered angle is not
+  wrapped, and the corrective wraps share the same attempt counter.
+- Modes 24 and 25 write each vertex's color and UV before copying its
+  polar position; compute the second vertex's height once, including
+  the native negative zero where half-width is zero. The typed pair
+  uses the existing 24-byte strip vertex, not a new layout.
+- Isolated UpdateStripVertices with the real polar owner: 2121/2098,
+  1731 masked differences (before: 2057/2098, 1715; wrap alone: 1739).
+  Keep source that represents the native compare and publication
+  order; no exactness claim. Adjacent UpdateMotion, Tick, and SetFrame
+  pass strict scoped replay. Postfix timer alternatives produced the
+  same 108/104 and 111/119 bytes as before and were discarded.

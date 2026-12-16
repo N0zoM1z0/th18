@@ -35,18 +35,14 @@ static_assert(sizeof(StripVertex) == 24, "3D strip vertex stride");
 inline float WrapAngle(float angle)
 {
     int attempts = 0;
-    do {
-        if (angle <= 3.1415927f) {
-            break;
-        }
+    while (angle > 3.1415927f) {
         angle -= 6.2831855f;
-    } while (attempts++ < 33);
-    do {
-        if (angle >= -3.1415927f) {
-            break;
-        }
+        if (attempts++ > 32) break;
+    }
+    while (angle < -3.1415927f) {
         angle += 6.2831855f;
-    } while (attempts++ < 33);
+        if (attempts++ > 32) break;
+    }
     return angle;
 }
 
@@ -179,7 +175,6 @@ __declspec(safebuffers) void AnmVm::UpdateStripVertices()
         angle = NormalizeAngle(angle);
         angleStep = floatVariables[0] / (float)(count - 1);
         vStep = (float)intVariables[1] / (float)(count - 1);
-        vertex = (float*)customData;
         halfWidth = floatVariables[1] * 0.5f;
         inner = floatVariables[2];
         outer = inner;
@@ -190,26 +185,30 @@ __declspec(safebuffers) void AnmVm::UpdateStripVertices()
         }
         tint = (anchorFlagsRaw & 0xe0000) ? secondaryColor : color;
         v = 0.0f;
-        for (int i = 0; i < count; ++i) {
-            new (&scratch.polar) Vec2();
-            scratch.polar.SetPolar(angle, inner);
-            vertex[0] = scratch.polar.x;
-            vertex[1] = halfWidth;
-            vertex[2] = scratch.polar.y;
-            *reinterpret_cast<Color*>(vertex + 3) = tint;
-            vertex[4] = spriteUvs[0].x + uvScroll.x;
-            vertex[5] = v + uvScroll.y;
+        {
+            StripVertex* pair = static_cast<StripVertex*>(customData);
+            const float otherHeight = -halfWidth;
+            for (int i = 0; i < count; ++i) {
+                new (&scratch.polar) Vec2();
+                scratch.polar.SetPolar(angle, inner);
+                pair[0].color = tint;
+                pair[0].u = spriteUvs[0].x + uvScroll.x;
+                pair[0].v = v + uvScroll.y;
+                pair[0].position.x = scratch.polar.x;
+                pair[0].position.y = halfWidth;
+                pair[0].position.z = scratch.polar.y;
 
-            scratch.polar.SetPolar(angle, outer);
-            vertex[6] = scratch.polar.x;
-            vertex[7] = -halfWidth;
-            vertex[8] = scratch.polar.y;
-            *reinterpret_cast<Color*>(vertex + 9) = tint;
-            vertex[10] = spriteUvs[1].x + uvScroll.x;
-            vertex[11] = v + uvScroll.y;
-            v += vStep;
-            angle = WrapAngle(angle + angleStep);
-            vertex += 12;
+                scratch.polar.SetPolar(angle, outer);
+                pair[1].color = tint;
+                pair[1].u = spriteUvs[1].x + uvScroll.x;
+                pair[1].v = v + uvScroll.y;
+                pair[1].position.x = scratch.polar.x;
+                pair[1].position.y = otherHeight;
+                pair[1].position.z = scratch.polar.y;
+                v += vStep;
+                angle = WrapAngle(angle + angleStep);
+                pair += 2;
+            }
         }
         return;
     }
