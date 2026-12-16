@@ -329,11 +329,12 @@ void PauseController::UpdateMenu()
         }
         return;
 
-    case 11:
+    case 11: {
         if (stateTime.current < 10) return;
         MoveVertical(commandCursor);
         if (commandCursor.previous != commandCursor.selected) PlaySound(10, 0);
-        if (ConfirmPressed()) {
+        const unsigned int actions = g_HardwareInput.rising;
+        if (actions & (kInputShot | kInputEnter)) {
             menuFlags = (menuFlags & ~1u) | 2;
             SetSubstate(12);
             nameCursor.Select(0);
@@ -348,12 +349,13 @@ void PauseController::UpdateMenu()
             }
             LoadPlayerName(*this);
             PlaySound(7, 0);
-        } else if (CancelPressed()) {
+        } else if (actions & (kInputBomb | kInputMenu)) {
             menuFlags &= ~3u;
             commandCursor.Pop();
+            const short interrupt = static_cast<short>(commandCursor.selected + 7);
             commandCursor.count = 7;
             commandCursor.wrap = 1;
-            InterruptSelection(*this, 7);
+            InterruptAnm(menuAnmId.value, interrupt);
             ClearReplaySlots(*this);
             if (paused != 1) {
                 SetSubstate(6);
@@ -369,6 +371,7 @@ void PauseController::UpdateMenu()
             PlaySound(9, 0);
         }
         return;
+    }
 
     case 12:
     case 15: {
@@ -419,9 +422,11 @@ void PauseController::UpdateMenu()
                 PlaySound(17, 0);
                 char filename[64];
                 FormatText(filename, "th18_%.2d.rpy", commandCursor.selected + 1);
-                delete replaySlots[commandCursor.selected];
+                ReplayManager* oldReplay = replaySlots[commandCursor.selected];
+                delete oldReplay;
                 SaveReplay(filename, playerName, 0, 1);
-                replaySlots[commandCursor.selected] = CreateReplayInspector(filename);
+                ReplayManager* savedReplay = CreateReplayInspector(filename);
+                replaySlots[commandCursor.selected] = savedReplay;
                 SetSubstate(11);
                 strcpy(g_ScoreData->status.name, playerName);
                 PlaySound(7, 0);

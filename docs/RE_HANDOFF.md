@@ -1950,3 +1950,13 @@ owners have canonical entries and pass scoped replay.
   the short RunScript graph measures 316/300 bytes with 279 masked
   differences before and after. This does not certify the failure path
   or mark ApplyEffect exact.
+
+## Pause replay cursor and slot publication
+
+- State 11 tests confirm and cancel from the same post-navigation
+  input snapshot (native 0x459D1C and 0x459E4E). After popping the
+  cursor, the interrupt uses that selection before list bounds are
+  restored. State 12 saves before opening the replacement inspector
+  and reads the slot index after the inspector returns (0x459ABC–0x459AC6).
+- The same replay-lifetime graph remains 5980/5720 with 4337 masked
+  differences. This is source recovery without whole-menu exactness.
