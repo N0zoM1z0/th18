@@ -1750,3 +1750,20 @@ owners have canonical entries and pass scoped replay.
   measures 11738/14162 with 11824 masked differences and 529/529 selector
   bytes. Four scoped strict runs confirm the three 128-byte scale
   owners and the 133-byte secondary alpha owner remain exact.
+
+## Primitive allocation and ring vertex setup
+
+- Preserve the original direct InitializeRing and AllocateCustomData
+  boundaries. The expanded real RunScript graph contains one ring call
+  and two allocation call sites (the compiler merges the ribbon operand
+  arms; the target has three allocation sites). RunScript stays at
+  11738/14162, 11824 masked differences, and 529/529 selector bytes.
+- Inside ring setup (0x483447 and onward), clear vertex Z before writing
+  UVs, publish radial speed before radius, and apply origin translation
+  in Y/Z/X order with the original addend ordering. The real interpreter
+  graph emits a 673/620-byte ring candidate. This does not match the
+  original x87 math or establish whole-function acceptance.
+- AllocateCustomData (35 bytes, one field) and NormalizeTexturePoint
+  (61 bytes, two fields) both passed twice in scoped strict replay.
+  Three RGB-copy variants were also tried, but the previously checked
+  235/222 and 264/251 candidates still have the fewest differences.
