@@ -1942,3 +1942,11 @@ owners have canonical entries and pass scoped replay.
 - The composed RunScript is 11738/14162 with 11824 masked differences,
   versus 11742/14162 and 11807 at the start; selector banks match all
   529 bytes. The body remains a candidate.
+
+- At the actual opcode 508 edge, ApplyEffect keeps the definition's
+  signed script ID and setup callback as snapshots. A zero result from
+  CreateScript skips the manager lookup, and the existing callback and
+  publication path is left intact. With the real FindVm body linked,
+  the short RunScript graph measures 316/300 bytes with 279 masked
+  differences before and after. This does not certify the failure path
+  or mark ApplyEffect exact.
