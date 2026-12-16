@@ -132,14 +132,19 @@ void PauseController::UpdateMenu()
     case 4:
     case 5: {
         if (stateTime.current < 10) return;
-        unsigned int score = g_GameState.run.unknown020;
-        g_Gui->displayedScore = score;
-        if (g_GameState.highScore < score) g_GameState.highScore = score;
-        if (g_GameState.mode != 2) {
-            if (g_GameState.mode == 0) {
-                if (g_GameState.run.stage == 7 && stageCleared) g_GameState.run.stage = 9;
-                int rank = CurrentCharacterScores().InsertCurrentScore();
-                if (g_GameState.run.stage == 9 && stageCleared) g_GameState.run.stage = 7;
+        Gui* gui = g_Gui;
+        const unsigned int score = g_GameState.run.unknown020;
+        gui->displayedScore = score;
+        const unsigned int previousHigh = g_GameState.highScore;
+        g_GameState.highScore = previousHigh < score ? score : previousHigh;
+        const unsigned int mode = g_GameState.mode;
+        if (mode != 2) {
+            if (mode == 0) {
+                const int stage = g_GameState.run.stage;
+                if (stage == 7) g_GameState.run.stage = stageCleared ? 9 : stage;
+                const int rank = CurrentCharacterScores().InsertCurrentScore();
+                const int recordedStage = g_GameState.run.stage;
+                if (recordedStage == 9) g_GameState.run.stage = stageCleared ? 7 : recordedStage;
                 if (rank >= 0) {
                     commandCursor.count = 25;
                     commandCursor.wrap = 1;
@@ -154,10 +159,11 @@ void PauseController::UpdateMenu()
                     return;
                 }
             } else {
-                CharacterScores::StageScore& record =
-                    CurrentCharacterScores().stageScores[g_GameState.run.difficulty * 9 + g_GameState.run.stage];
-                if (record.score < g_GameState.run.unknown020)
-                    record.score = g_GameState.run.unknown020;
+                const int character = g_GameState.run.character + g_GameState.run.unknown01C;
+                const unsigned int stageScore = g_GameState.run.unknown020;
+                const int stage = g_GameState.run.difficulty * 9 + g_GameState.run.stage;
+                CharacterScores::StageScore& record = g_ScoreData->characters[character].stageScores[stage];
+                if (record.score < stageScore) record.score = stageScore;
             }
         }
         scoreRegistered = 1;

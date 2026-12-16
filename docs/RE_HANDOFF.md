@@ -2005,3 +2005,11 @@ owners have canonical entries and pass scoped replay.
   the timing snapshot after _time64. The actual pause caller measures
   237/235 bytes with 176 masked differences (214/235 and 190 before).
   An alternate sentinel loop measured 266/235 and 223 and was dropped.
+
+- In pause substates 2–5, take the GUI then run-score snapshot, publish
+  the unsigned maximum unconditionally, and select the result path from
+  one mode read. The Extra-stage ranking paths write the stage on entry
+  and exit when it is 7 or 9 respectively, and the stage-record branch
+  compares/stores one score snapshot. The same composed UpdateMenu graph
+  is 6012/5720 with 4385 masked differences (5980 and 4337 before),
+  so these are source-order corrections, not a closer whole-body match.
