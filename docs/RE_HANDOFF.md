@@ -1871,3 +1871,14 @@ owners have canonical entries and pass scoped replay.
   graphs from the isolated owners and are not whole-function matches.
 - Five scoped exact units passed: queue, flush, render state, and
   both Supervisor depth-write transitions.
+
+## World quad depth and device order
+
+- DrawWorldQuad uses the entry visibility snapshot for depth-write
+  selection unless a batch flush ran, in which case it reloads the flags.
+  It snapshots the device before publishing world Z and reloads the
+  texture device and cached ID after flushing the old batch. Keep the
+  direct DrawVm boundary, observed in modes 8 and 15.
+- In the same supported world-quad graph the extent is 2216/2284
+  including switch data, with 1942 masked differences (2220/2284 and
+  1937 before). No whole-function match is claimed.

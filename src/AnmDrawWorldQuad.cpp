@@ -33,16 +33,20 @@ inline void RotateZ(D3DXMATRIX& world, D3DXMATRIX& rotation, float angle)
 }
 }
 
-int AnmManager::DrawWorldQuad(AnmVm* vm)
+__declspec(noinline) int AnmManager::DrawWorldQuad(AnmVm* vm)
 {
-    if (!vm->anchorFlags.visible) return -1;
-    if (!vm->anchorFlags.hierarchyEnabled) return -1;
+    unsigned int flags = vm->anchorFlagsRaw;
+    if (!(flags & 1)) return -1;
+    if (!(flags & 2)) return -1;
     if (!vm->color.alpha) return -1;
-    if (pendingSprites) FlushSprites();
-    if (!(vm->anchorFlagsRaw & 0x2000)) {
-        g_Supervisor.EnableZWrite();
-    } else {
+    if (pendingSprites) {
+        FlushSprites();
+        flags = vm->anchorFlagsRaw;
+    }
+    if (flags & 0x2000) {
         g_Supervisor.DisableZWrite();
+    } else {
+        g_Supervisor.EnableZWrite();
     }
 
     if (!(vm->anchorFlagsRaw & 0x10000)) {
@@ -116,14 +120,18 @@ int AnmManager::DrawWorldQuad(AnmVm* vm)
         textureFactor = color.packed;
         g_Supervisor.device->SetRenderState(D3DRS_TEXTUREFACTOR, color.packed);
     }
-    world._43 = vm->inheritedPosition.z + vm->position.z + vm->positionOffset.z;
-    g_Supervisor.device->SetTransform(D3DTS_WORLD, &world);
+    const float baseZ = vm->inheritedPosition.z + vm->position.z;
+    IDirect3DDevice9* worldDevice = g_Supervisor.device;
+    world._43 = baseZ + vm->positionOffset.z;
+    worldDevice->SetTransform(D3DTS_WORLD, &world);
 
     AnmLoadedSprite* sprite = &g_AnmManager->loaded[vm->spriteAnmSlot]->sprites[vm->spriteId];
     if (boundTextureId != sprite->textureId) {
         boundTextureId = sprite->textureId;
         FlushSprites();
-        g_Supervisor.device->SetTexture(0, loaded[boundTextureId >> 8]->textures[boundTextureId & 0xff].texture);
+        IDirect3DDevice9* textureDevice = g_Supervisor.device;
+        const int textureId = boundTextureId;
+        textureDevice->SetTexture(0, loaded[textureId >> 8]->textures[textureId & 0xff].texture);
     }
     if (boundSprite != sprite || vm->uvScroll.x != 0.0f ||
         vm->uvScale.x != 1.0f || vm->uvScale.y != 1.0f) {
@@ -131,8 +139,8 @@ int AnmManager::DrawWorldQuad(AnmVm* vm)
         D3DXMATRIX texture = vm->textureMatrix;
         texture._31 = vm->spriteUvs[0].x + vm->uvScroll.x;
         texture._32 = vm->spriteUvs[0].y + vm->uvScroll.y;
-        texture._11 *= vm->uvScale.x;
-        texture._22 *= vm->uvScale.y;
+        texture._11 = vm->uvScale.x * texture._11;
+        texture._22 = vm->uvScale.y * texture._22;
         g_Supervisor.device->SetTransform(D3DTS_TEXTURE0, &texture);
     }
     if (vertexMode != 2) {
