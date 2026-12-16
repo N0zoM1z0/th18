@@ -2034,3 +2034,13 @@ owners have canonical entries and pass scoped replay.
   thread after deleting the menu animation but before clearing its
   handle; read replayPlayback from that snapshot. The same composed
   graph remains 6012/5720 bytes and 4385 masked differences.
+
+## ANM parent snapshots before the first tick
+
+- CreateChild takes the transform-parent link once after loading the
+  prototype, choosing that link or the parent itself. The same real
+  RunScript graph stays at 329/329 bytes and 45 masked differences.
+  CreateFromVm stays at 246/246 and eight. Trying to expand the
+  render-layer and parent-flag publication sequence instead yielded
+  337/329 and 221 differences for CreateChild, and 245/246 and 134
+  for CreateFromVm; those forms were not kept.

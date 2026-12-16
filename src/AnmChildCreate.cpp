@@ -15,7 +15,8 @@ AnmId AnmLoaded::CreateChild(int script, AnmVm* parent, int mode)
     LoadPrototype(vm, script);
     vm->renderFlagsRaw = (vm->renderFlagsRaw & ~0x08000000u) | (parent->renderFlagsRaw & 0x08000000u);
     vm->parent = parent;
-    vm->transformParent = parent->transformParent ? parent->transformParent : parent;
+    AnmVm* transformParent = parent->transformParent;
+    vm->transformParent = transformParent ? transformParent : parent;
     vm->RunScript();
     vm->createMode = mode;
 
