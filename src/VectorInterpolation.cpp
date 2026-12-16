@@ -78,10 +78,12 @@ Vec2 Vec2Interpolator::Step()
         next = Add(goal, initial);
         initial = next;
     } else if (mode == kConstantAcceleration) {
-        const Vec2 tangent = tangentEnd;
-        next = Add(tangent, initial);
+        const float tangentX = tangentEnd.x;
+        next.x = tangentX + initial.x;
+        next.y = tangentEnd.y + initial.y;
         initial = next;
-        tangentEnd = Add(tangent, goal);
+        tangentEnd.x = tangentX + goal.x;
+        tangentEnd.y += goal.y;
     } else if (mode == kHermite) {
         const float t = timer.fraction / (float)duration;
         const float back = t - 1.0f, ahead = 1.0f - t, twice = t + t;

@@ -1968,3 +1968,12 @@ owners have canonical entries and pass scoped replay.
   frame/codec support, the extent remains 2134/2032 bytes and the
   masked difference count goes from 1728 to 1725. This is not a
   byte-exact owner or evidence that the game saved a playable replay.
+
+## Vector interpolation operand and publication order
+
+- The ANM Vec2 aggregate-return acceleration path holds the horizontal
+  tangent, computes and publishes initial X/Y, then takes the vertical
+  tangent for its second use. In the actual UpdateInterpolators call
+  graph the result is 598/604 bytes with 429 masked differences, one
+  fewer than the baseline. LTCG still schedules some independent stores
+  differently; do not conflate this owner with StepInto.
