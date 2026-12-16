@@ -2248,3 +2248,10 @@ owners have canonical entries and pass scoped replay.
   mode 11. The full UpdateMenu remains 6092/5720 and 4478 masked
   differences. A separate ResumeSoundEffects traversal trial
   stayed 47/47 and worsened from 14 to 15 differences; discarded.
+
+## Paired anchor and position operands
+
+- Opcode 421 independently reads the low and high halfwords of its
+  packed anchor argument, publishing the horizontal field before the
+  vertical read. With the existing real graph, RunScript remains a
+  candidate at 11802/14162 (11774 masked differences, down from 11821).

@@ -705,10 +705,17 @@ dispatchScript:
             interpolation.Reset();
             break;
         }
-        case 421:
-            vm.anchorFlags.anchorX = (unsigned short)a.Raw(0);
-            vm.anchorFlags.anchorY = (unsigned int)a.Raw(0) >> 16;
+        case 421: {
+            unsigned short anchor;
+            const unsigned char* words = reinterpret_cast<const unsigned char*>(&ins.arguments[0]);
+            memcpy(&anchor, words, sizeof(anchor));
+            vm.anchorFlagsRaw ^= (vm.anchorFlagsRaw ^ ((unsigned int)anchor << 22)) & 0x00C00000u;
+            memcpy(&anchor, words + sizeof(anchor), sizeof(anchor));
+            unsigned int flags = vm.anchorFlagsRaw;
+            flags ^= (flags ^ ((unsigned int)anchor << 24)) & 0x03000000u;
+            vm.anchorFlagsRaw = flags;
             break;
+        }
         case 422: vm.position = vm.inheritedPosition; vm.inheritedPosition = zero3; break;
         case 423: SetBits(vm.anchorFlagsRaw, 0xE0000, (unsigned int)(unsigned char)a.Raw(0) << 17); break;
         case 424: SetBits(vm.renderFlagsRaw, 0x200, (unsigned int)(unsigned char)a.Raw(0) << 9); break;
