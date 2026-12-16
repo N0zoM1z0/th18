@@ -1855,3 +1855,19 @@ owners have canonical entries and pass scoped replay.
   probe moves from 1367/1302 bytes and 1098 masked differences to
   1303/1302 and 593; both named depth edges resolve to the original
   targets. The isolated 1302/1302 result is a different graph.
+
+## Primitive renderer calls from DrawVm
+
+- DrawVm calls the screen strip, triangle fan, and world strip owners
+  once each at native 0x48164A, 0x481674, and 0x48169E. All three
+  remain direct calls with the actual owners in the linked graph.
+- Triangle fan takes its Direct3D device snapshot before texture
+  lookup, and reloads it after the depth-write flush but before
+  clearing the cached depth-write flag. The isolated result is 306/313
+  bytes with 239 masked differences, versus 305/313 and 237 before.
+- With the primitive owners added to the DrawVm graph, DrawVm is
+  2932/2824 (2342 masked differences), fan is 306/313 (250), and the
+  world strip specializes to 1259/1302 (1127). These are different
+  graphs from the isolated owners and are not whole-function matches.
+- Five scoped exact units passed: queue, flush, render state, and
+  both Supervisor depth-write transitions.

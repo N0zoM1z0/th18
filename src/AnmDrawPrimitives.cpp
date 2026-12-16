@@ -3,7 +3,7 @@
 
 namespace th18 {
 
-int AnmManager::DrawTriangleStrip(AnmVm* vm, const SpriteVertex* vertices, int count)
+__declspec(noinline) int AnmManager::DrawTriangleStrip(AnmVm* vm, const SpriteVertex* vertices, int count)
 {
     if (!vm->anchorFlags.visible) {
         return -1;
@@ -40,7 +40,7 @@ int AnmManager::DrawTriangleStrip(AnmVm* vm, const SpriteVertex* vertices, int c
     return 0;
 }
 
-int AnmManager::DrawTriangleFan(AnmVm* vm, const SpriteVertex* vertices, int count)
+__declspec(noinline) int AnmManager::DrawTriangleFan(AnmVm* vm, const SpriteVertex* vertices, int count)
 {
     if (pendingSprites != 0) {
         FlushSprites();
@@ -54,12 +54,15 @@ int AnmManager::DrawTriangleFan(AnmVm* vm, const SpriteVertex* vertices, int cou
     int textureId = g_AnmManager->loaded[vm->spriteAnmSlot]->sprites[vm->spriteId].textureId;
     if (boundTextureId != textureId) {
         boundTextureId = textureId;
-        g_Supervisor.device->SetTexture(0, loaded[textureId >> 8]->textures[textureId & 0xff].texture);
+        IDirect3DDevice9* device = g_Supervisor.device;
+        const AnmLoaded* textureFile = loaded[textureId >> 8];
+        device->SetTexture(0, textureFile->textures[textureId & 0xff].texture);
     }
     if (g_Supervisor.zWriteEnabled != 0) {
         g_AnmManager->FlushSprites();
+        IDirect3DDevice9* device = g_Supervisor.device;
         g_Supervisor.zWriteEnabled = 0;
-        g_Supervisor.device->SetRenderState(D3DRS_ZWRITEENABLE, FALSE);
+        device->SetRenderState(D3DRS_ZWRITEENABLE, FALSE);
     }
     if (vertexMode != 1) {
         g_Supervisor.device->SetTextureStageState(0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE);
