@@ -2148,3 +2148,17 @@ owners have canonical entries and pass scoped replay.
   shared dynamic success return, compiled to 130/149 with 132 masked
   differences versus 132/149 and 130 in the real caller graph. It was
   not retained; no exact claim for FindVm.
+
+## Option animation retirement and refresh receiver
+
+- Rebuild derives pending-deletion flags from the same packed value
+  used for the protection test and captures the inserted ID before
+  releasing the allocation lock. The two changes alone leave the
+  linked Rebuild comparison unchanged.
+- The remaining-main-option loop captures each animation before
+  zeroing the state fields. The refresh uses the last active player
+  snapshot, reloading only if the routine interrupted unused
+  animations, before writing its owner count. The small Rebuild
+  graph is 1739/1838 with 1502 masked differences; the actual Pause
+  caller graph is 2026/1838 with 1726 (2010/1838 and 1695 before).
+  Rebuild remains a candidate in both graphs.

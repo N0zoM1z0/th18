@@ -40,18 +40,21 @@ __forceinline AnmId CreateOptionVm(AnmLoaded* anm, int script, bool secondary)
         vm->createMode = 0;
         id = InsertWorldVm(vm);
     }
+    const unsigned int value = id.value;
     LeaveLock(kAnmAllocationLock);
-    return id;
+    return AnmId(value);
 }
 
 __forceinline void DeleteOptionVm(AnmManager* manager, AnmId& id)
 {
     AnmVm* vm = manager->FindVm(id.value);
-    if (vm && !vm->renderFlags.preventDeletion) {
-        vm->renderFlags.unknown8Flag = 0;
-        vm->renderFlags.pendingDeletion = 1;
-        for (AnmVmNode* child = vm->childList.next; child; child = child->next) {
-            manager->DeleteVm(child->vm);
+    if (vm) {
+        const unsigned int flags = vm->renderFlagsRaw;
+        if (!(flags & 0x10000000u)) {
+            vm->renderFlagsRaw = (flags & ~0x100u) | 0x80u;
+            for (AnmVmNode* child = vm->childList.next; child; child = child->next) {
+                manager->DeleteVm(child->vm);
+            }
         }
     }
     id.value = 0;
@@ -119,7 +122,9 @@ void PlayerOptionController::Rebuild(int)
             option.targetPosition.x = targetX;
             option.currentPosition = option.targetPosition;
 
-            const AnmId animation = CreateOptionVm(player->anm, g_MainOptionScripts[run.character], false);
+            AnmLoaded* anm = player->anm;
+            const int script = g_MainOptionScripts[run.character];
+            const AnmId animation = CreateOptionVm(anm, script, false);
             manager = g_AnmManager;
             option.animation = animation;
             ResolveOptionVm(manager, option.animation)->inheritedPosition.y = -999.0f;
@@ -134,14 +139,18 @@ void PlayerOptionController::Rebuild(int)
                 option.updateCallback = &PlayerOption::UpdateOrbit;
             }
         }
-        for (; i < 4; ++i) {
-            PlayerOption& option = mainOptions[i];
-            option.state = 0;
-            option.transitionFrame = 0;
-            InterruptAnm(option.animation.value, 1);
+        if (i < 4) {
+            for (; i < 4; ++i) {
+                PlayerOption& option = mainOptions[i];
+                const unsigned int animation = option.animation.value;
+                option.state = 0;
+                option.transitionFrame = 0;
+                InterruptAnm(animation, 1);
+            }
+            player = g_Player;
         }
         owner.builtOptionCount = count;
-        g_Player->RequestOptionRefresh(this);
+        player->RequestOptionRefresh(this);
     }
     for (PlayerOption& option : extraOptions) {
         option.flags &= ~2u;
