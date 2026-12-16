@@ -1898,3 +1898,12 @@ owners have canonical entries and pass scoped replay.
   differences. These are candidate results, not exact credit.
 - GetRotation, inherited position, render state, and both Supervisor
   depth transitions passed scoped strict cold replay.
+
+## Quad viewport snapshot and clipping
+
+- SubmitQuad's viewport Y offset is the leading addend. During UV
+  publication it captures the render context and the X coordinates used
+  by the left/right tests. The top/bottom tests share one viewport-Y
+  snapshot and the same three cached Y coordinates.
+- Natural source snapshotting produces the same 2256/2552-byte and
+  1948-difference result with actual batch/render-state support.
