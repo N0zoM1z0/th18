@@ -70,6 +70,24 @@ struct Operands {
         return value;
     }
 
+    Vec3 Position() const
+    {
+        unsigned short mask = ins.variableMask;
+        float z = ins.arguments[2].real;
+        if (mask & 4) {
+            z = vm.ReadFloatOperand(z);
+            mask = ins.variableMask;
+        }
+        float y = ins.arguments[1].real;
+        if (mask & 2) {
+            y = vm.ReadFloatOperand(y);
+            mask = ins.variableMask;
+        }
+        float x = ins.arguments[0].real;
+        if (mask & 1) x = vm.ReadFloatOperand(x);
+        return {x, y, z};
+    }
+
     void Jump(int first) const
     {
         vm.scriptTime.SetFrame(Raw(first + 1));
@@ -588,8 +606,8 @@ dispatchScript:
         case 317: vm.anchorFlags.hierarchyEnabled = 0; break;
 
         case 400:
-            if (vm.anchorFlags.interpolatePositionOffset) vm.positionOffset = a.Triple(0);
-            else vm.position = a.Triple(0);
+            if (vm.anchorFlags.interpolatePositionOffset) vm.positionOffset = a.Position();
+            else vm.position = a.Position();
             break;
         case 401: {
             vm.rotation.x = a.Float(0);
@@ -716,7 +734,12 @@ dispatchScript:
             vm.anchorFlagsRaw = flags;
             break;
         }
-        case 422: vm.position = vm.inheritedPosition; vm.inheritedPosition = zero3; break;
+        case 422:
+            vm.position = vm.inheritedPosition;
+            vm.inheritedPosition.x = 0.0f;
+            vm.inheritedPosition.y = 0.0f;
+            vm.inheritedPosition.z = 0.0f;
+            break;
         case 423: SetBits(vm.anchorFlagsRaw, 0xE0000, (unsigned int)(unsigned char)a.Raw(0) << 17); break;
         case 424: SetBits(vm.renderFlagsRaw, 0x200, (unsigned int)(unsigned char)a.Raw(0) << 9); break;
         case 425: {

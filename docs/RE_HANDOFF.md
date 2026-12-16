@@ -2255,3 +2255,11 @@ owners have canonical entries and pass scoped replay.
   packed anchor argument, publishing the horizontal field before the
   vertical read. With the existing real graph, RunScript remains a
   candidate at 11802/14162 (11774 masked differences, down from 11821).
+- Opcode 400 reads Z/Y/X, retaining the mask for immediate operands
+  and reloading it after variable Z or Y. Both target vectors still
+  publish only after operand decoding. Opcode 422 copies inherited
+  position before clearing its three components. The same graph now
+  produces 13302/14162 and 11289 masked differences; this changes
+  layout across the interpreter (622 linked fields versus 518), not
+  just within opcode 400. Both selector banks remain identical and
+  the graph still has 97 direct float-operand reads.
