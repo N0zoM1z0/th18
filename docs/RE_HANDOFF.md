@@ -2044,3 +2044,11 @@ owners have canonical entries and pass scoped replay.
   render-layer and parent-flag publication sequence instead yielded
   337/329 and 221 differences for CreateChild, and 245/246 and 134
   for CreateFromVm; those forms were not kept.
+
+- RunScript separately snapshots the transform parent on the initial
+  slowdown test and on the positive-slowdown path. It compares the
+  computed speed after publishing it, preserving the raw clamp.
+  The composed graph stays at 11762/14162 and all 529 selector bytes;
+  masked differences move from 11812 to 11814. The existing compiler
+  already shares four child-mode dispatches in one call and retains
+  the separate positioned-child call. Whole-function exactness remains open.

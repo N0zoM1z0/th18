@@ -132,13 +132,16 @@ int AnmVm::RunScript()
     if (vm.renderFlagsRaw & 0x800) {
         g_AnmGameSpeed = 1.0f;
     }
-    float slowdown = vm.transformParent && !vm.renderFlags.ignoreParentScale
-        ? vm.transformParent->GetTimeSlowdown() : vm.timeSlowdown;
+    AnmVm* transformParent = vm.transformParent;
+    float slowdown = transformParent && !vm.renderFlags.ignoreParentScale
+        ? transformParent->GetTimeSlowdown() : vm.timeSlowdown;
     if (slowdown > 0.0f) {
-        slowdown = vm.transformParent && !vm.renderFlags.ignoreParentScale
-            ? vm.transformParent->GetTimeSlowdown() : vm.timeSlowdown;
-        g_AnmGameSpeed = savedSpeed - slowdown * savedSpeed;
-        if (g_AnmGameSpeed < 0.0f) {
+        transformParent = vm.transformParent;
+        slowdown = transformParent && !vm.renderFlags.ignoreParentScale
+            ? transformParent->GetTimeSlowdown() : vm.timeSlowdown;
+        const float adjustedSpeed = savedSpeed - slowdown * savedSpeed;
+        g_AnmGameSpeed = adjustedSpeed;
+        if (adjustedSpeed < 0.0f) {
             g_AnmGameSpeed = 0.0f;
         }
     }
