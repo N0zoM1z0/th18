@@ -173,11 +173,12 @@ void PauseController::UpdateMenu()
         }
         if (ConfirmPressed()) {
             PlaySound(7, 0);
+            int nextSubstate;
             switch (commandCursor.selected) {
             case 0:
                 InterruptAnm(captureAnmId.value, 1);
                 InterruptAnm(menuAnmId.value, 1);
-                SetSubstate(18);
+                nextSubstate = 18;
                 break;
             case 1:
                 InterruptMenuChild(menuAnmId, 0x78, 6);
@@ -185,32 +186,36 @@ void PauseController::UpdateMenu()
                 InterruptMenuChild(menuAnmId, 0x86, 6);
                 InterruptMenuChild(menuAnmId, 0x8a, 6);
                 InterruptMenuChild(menuAnmId, 0x8c, 6);
-                SetSubstate(!g_GameThread->replayPlayback && paused == 1 ? 7 : 18);
+                nextSubstate = !g_GameThread->replayPlayback && paused == 1 ? 7 : 18;
                 break;
             case 2:
                 InterruptMenuChild(menuAnmId, 0x79, 6);
                 InterruptMenuChild(menuAnmId, 0x80, 6);
                 InterruptMenuChild(menuAnmId, 0x8d, 6);
-                SetSubstate(paused == 1 ? 9 : 10);
+                nextSubstate = paused == 1 ? 9 : 10;
                 break;
             case 3:
                 InterruptMenuChild(menuAnmId, 0x7a, 6);
                 InterruptMenuChild(menuAnmId, 0x81, 6);
-                SetSubstate(17);
+                nextSubstate = 17;
                 break;
             case 4:
                 InterruptMenuChild(menuAnmId, 0x7b, 6);
                 InterruptMenuChild(menuAnmId, 0x82, 6);
-                SetSubstate(14);
+                nextSubstate = 14;
                 break;
             case 5:
                 InterruptMenuChild(menuAnmId, 0x7c, 6);
                 InterruptMenuChild(menuAnmId, 0x83, 6);
-                SetSubstate(16);
+                nextSubstate = 16;
                 break;
             case 6:
                 goto ExitSelected;
+            default:
+                goto ResetCommandTime;
             }
+            SetSubstate(nextSubstate);
+        ResetCommandTime:
             stateTime.SetFrame(0);
         }
         if (!replayEnded) {
@@ -256,14 +261,17 @@ void PauseController::UpdateMenu()
             PlaySound(10, 0);
         }
         if (ConfirmPressed()) {
-            if (commandCursor.selected == 0) {
+            switch (commandCursor.selected) {
+            case 0:
                 InterruptMenuChild(menuAnmId, 0x92, 6);
                 SetSubstate(substate == 9 ? 10 : 8);
                 PlaySound(7, 0);
-            } else if (commandCursor.selected == 1) {
+                break;
+            case 1:
                 InterruptMenuChild(menuAnmId, 0x93, 6);
                 SetSubstate(8);
                 PlaySound(9, 0);
+                break;
             }
         }
         if (CancelPressed()) {

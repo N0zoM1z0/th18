@@ -1793,3 +1793,13 @@ owners have canonical entries and pass scoped replay.
   order; no exactness claim. Adjacent UpdateMotion, Tick, and SetFrame
   pass strict scoped replay. Postfix timer alternatives produced the
   same 108/104 and 111/119 bytes as before and were discarded.
+
+## Main pause confirmation dispatch
+
+- The seven-entry command table at 0x45A47C sends commands 0–5 through
+  a single SetSubstate call (0x459489). Unknown selections still reset
+  the timer at 0x459490; selection 6 uses the independent exit path at
+  0x4594C8. The confirmation pane still tests cancel after confirm.
+- The composed pause graph is 5980/5720 with 4343 masked differences
+  versus 5964 and 4296 before; source dispatch now represents the
+  native common transition, but the whole menu does not match.
