@@ -2225,3 +2225,9 @@ owners have canonical entries and pass scoped replay.
   support, the save owner changes from 2134/2032 and 1725 masked
   differences to 2091/2032 and 1649. This is not an exact or playable
   replay claim.
+- Each stage-description branch returns its formatted length to
+  one shared cursor advance. Both USER records align the pointer
+  after including the NUL, then derive the stored block length.
+  The same graph yields 2084/2032 with 1641 masked differences.
+  A separate stage-sizing snapshot trial (2138/2032 and 1733
+  differences) was discarded.

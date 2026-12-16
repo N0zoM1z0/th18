@@ -53,8 +53,10 @@ __forceinline void WriteStreamBytes(const void* data, DWORD size)
 __forceinline void WriteUserBlock(ReplayUserBlock* block, char* end)
 {
     ++end; // Include the terminating NUL.
-    int size = (int)(end - reinterpret_cast<char*>(block));
-    if (size % 4) size += 4 - size % 4;
+    char* start = reinterpret_cast<char*>(block);
+    const int remainder = (int)(end - start) % 4;
+    if (remainder != 0) end += 4 - remainder;
+    const int size = (int)(end - start);
     block->size = size;
     WriteStreamBytes(block, size);
 }
@@ -162,15 +164,17 @@ int __stdcall SaveReplay(const char* path, const char* playerName, int, int fini
     text += FormatText(text, "Chara %s\r\n",
         g_ReplayCharacterNames[replay->dataHeader->character + replay->dataHeader->characterVariant]);
     text += FormatText(text, "Rank %s\r\n", g_ReplayDifficultyNames[replay->dataHeader->difficulty]);
+    int stageLength;
     if (replay->dataHeader->completionStage >= 8) {
-        if (firstStage == 7) text += FormatText(text, "Extra Stage Clear\r\n");
-        else text += FormatText(text, "Stage All Clear\r\n");
+        if (firstStage == 7) stageLength = FormatText(text, "Extra Stage Clear\r\n");
+        else stageLength = FormatText(text, "Stage All Clear\r\n");
     } else if (firstStage == lastStage) {
-        if (firstStage == 7) text += FormatText(text, "Extra Stage\r\n");
-        else text += FormatText(text, "Stage %d\r\n", firstStage);
+        if (firstStage == 7) stageLength = FormatText(text, "Extra Stage\r\n");
+        else stageLength = FormatText(text, "Stage %d\r\n", firstStage);
     } else {
-        text += FormatText(text, "Stage %d \x81\x60 %d\r\n", firstStage, lastStage);
+        stageLength = FormatText(text, "Stage %d \x81\x60 %d\r\n", firstStage, lastStage);
     }
+    text += stageLength;
     text += FormatText(text, "Score %d\r\n", replay->dataHeader->score);
     text += FormatText(text, "Slow Rate %2.2f\r\n", replay->dataHeader->slowdown);
     WriteUserBlock(block, text);
