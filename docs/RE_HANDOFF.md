@@ -2216,3 +2216,12 @@ owners have canonical entries and pass scoped replay.
   The retained C++ matches the observed source-level flow; the
   actual interrupt-wait caller graph still yields 111/119 bytes
   with 51 masked differences, unchanged from the control.
+
+## Replay text formatting and stage size pass
+
+- SaveReplay uses the game's variadic FormatText wrapper for the
+  path and both USER blocks, matching the original edge at
+  0x0041B310. In the same Pause caller graph with actual formatter
+  support, the save owner changes from 2134/2032 and 1725 masked
+  differences to 2091/2032 and 1649. This is not an exact or playable
+  replay claim.

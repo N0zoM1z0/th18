@@ -5,6 +5,7 @@
 #include "FileStream.hpp"
 #include "GameWindow.hpp"
 #include "Lzss.hpp"
+#include "TextFormat.hpp"
 
 #include <direct.h>
 #include <stdio.h>
@@ -79,7 +80,7 @@ int __stdcall SaveReplay(const char* path, const char* playerName, int, int fini
     }
 
     char fullPath[260];
-    sprintf(fullPath, "replay/%s", path);
+    FormatText(fullPath, "replay/%s", path);
     int size = sizeof(ReplayDataHeader);
     int stageCount = 0;
     for (int i = 0; i < 8; ++i) {
@@ -151,34 +152,34 @@ int __stdcall SaveReplay(const char* path, const char* playerName, int, int fini
     memset(block, 0, 0xffff);
     block->magic = 0x52455355; // USER
     char* text = block->text;
-    text += sprintf(text, "%s \x83\x8a\x83\x76\x83\x8c\x83\x43\x83\x74\x83\x40\x83\x43\x83\x8b\x8f\xee\x95\xf1\r\n",
+    text += FormatText(text, "%s \x83\x8a\x83\x76\x83\x8c\x83\x43\x83\x74\x83\x40\x83\x43\x83\x8b\x8f\xee\x95\xf1\r\n",
                     "\x93\x8c\x95\xfb\x93\xf8\x97\xb4\x93\xb4");
-    text += sprintf(text, "Version %s\r\n", "1.00a");
-    text += sprintf(text, "Name %s\r\n", replay->dataHeader->name);
+    text += FormatText(text, "Version %s\r\n", "1.00a");
+    text += FormatText(text, "Name %s\r\n", replay->dataHeader->name);
     const tm* date = _gmtime64(&replay->dataHeader->timestamp);
-    text += sprintf(text, "Date %.2d/%.2d/%.2d %.2d:%.2d\r\n",
+    text += FormatText(text, "Date %.2d/%.2d/%.2d %.2d:%.2d\r\n",
         date->tm_year % 100, date->tm_mon + 1, date->tm_mday, date->tm_hour, date->tm_min);
-    text += sprintf(text, "Chara %s\r\n",
+    text += FormatText(text, "Chara %s\r\n",
         g_ReplayCharacterNames[replay->dataHeader->character + replay->dataHeader->characterVariant]);
-    text += sprintf(text, "Rank %s\r\n", g_ReplayDifficultyNames[replay->dataHeader->difficulty]);
+    text += FormatText(text, "Rank %s\r\n", g_ReplayDifficultyNames[replay->dataHeader->difficulty]);
     if (replay->dataHeader->completionStage >= 8) {
-        if (firstStage == 7) text += sprintf(text, "Extra Stage Clear\r\n");
-        else text += sprintf(text, "Stage All Clear\r\n");
+        if (firstStage == 7) text += FormatText(text, "Extra Stage Clear\r\n");
+        else text += FormatText(text, "Stage All Clear\r\n");
     } else if (firstStage == lastStage) {
-        if (firstStage == 7) text += sprintf(text, "Extra Stage\r\n");
-        else text += sprintf(text, "Stage %d\r\n", firstStage);
+        if (firstStage == 7) text += FormatText(text, "Extra Stage\r\n");
+        else text += FormatText(text, "Stage %d\r\n", firstStage);
     } else {
-        text += sprintf(text, "Stage %d \x81\x60 %d\r\n", firstStage, lastStage);
+        text += FormatText(text, "Stage %d \x81\x60 %d\r\n", firstStage, lastStage);
     }
-    text += sprintf(text, "Score %d\r\n", replay->dataHeader->score);
-    text += sprintf(text, "Slow Rate %2.2f\r\n", replay->dataHeader->slowdown);
+    text += FormatText(text, "Score %d\r\n", replay->dataHeader->score);
+    text += FormatText(text, "Slow Rate %2.2f\r\n", replay->dataHeader->slowdown);
     WriteUserBlock(block, text);
 
     memset(block, 0, 0xffff);
     block->magic = 0x52455355;
     block->type = 1;
     text = block->text;
-    text += sprintf(text, "\x83\x52\x83\x81\x83\x93\x83\x67\x82\xf0\x8f\x91\x82\xaf\x82\xdc\x82\xb7");
+    text += FormatText(text, "\x83\x52\x83\x81\x83\x93\x83\x67\x82\xf0\x8f\x91\x82\xaf\x82\xdc\x82\xb7");
     WriteUserBlock(block, text);
     free(block);
     if (g_FileStreamHandle != INVALID_HANDLE_VALUE) {
