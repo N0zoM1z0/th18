@@ -2271,3 +2271,10 @@ owners have canonical entries and pass scoped replay.
   computes the next angle before publishing Y/Z/X. In the same
   RunScript graph, the ring owner is 670/620 and 412 masked
   differences (673/620 and 446 before). No whole match.
+- Opcode 302 publishes the primitive field and checks the resulting
+  packed word for ring mode. SetRenderMode preserves the coordinate
+  publication and shares the resolution-mode tail for the two native
+  ranges. In the same graph, SetRenderMode is 121/125 and 117
+  masked differences (117/125 and 119 before), while RunScript
+  remains 13302/14162 and improves from 11289 to 11278. Both
+  selector banks still match.

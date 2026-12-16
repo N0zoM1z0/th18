@@ -563,8 +563,8 @@ dispatchScript:
         }
 
         case 302:
-            vm.anchorFlags.primitiveMode = a.Raw(0);
-            if (vm.anchorFlags.primitiveMode == 10) vm.InitializeRing();
+            SetBits(vm.anchorFlagsRaw, 0x7C000000u, (unsigned int)a.Raw(0) << 26);
+            if ((vm.anchorFlagsRaw & 0x7C000000u) == 0x28000000u) vm.InitializeRing();
             break;
         case 303: vm.anchorFlags.blendMode = a.Raw(0); break;
         case 304: vm.SetRenderMode((unsigned char)a.Raw(0)); break;

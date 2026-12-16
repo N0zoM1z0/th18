@@ -38,25 +38,23 @@ void AnmVm::StartAlphaInterpolation(int duration, int mode, unsigned char start,
 __declspec(noinline) void AnmVm::SetRenderMode(int mode)
 {
     renderMode = mode;
-    unsigned int flags = renderFlagsRaw;
+    unsigned int flags;
     if (mode >= 3 && mode <= 19) {
-        flags = (flags & ~0x00200000u) | 0x00100000u;
+        flags = (renderFlagsRaw & ~0x00200000u) | 0x00100000u;
         renderFlagsRaw = flags;
     } else {
+        flags = renderFlagsRaw;
         if (static_cast<unsigned>(mode) - 20 <= 3) {
             flags = (flags & ~0x00100000u) | 0x00200000u;
         } else {
             flags &= ~0x00300000u;
         }
         renderFlagsRaw = flags;
-        if (mode >= 20 && mode <= 32) {
-            renderFlagsRaw = (flags & ~0x01800000u) | 0x00400000u;
-            return;
-        }
+        if (mode >= 20 && mode <= 32) goto SetResolutionMode;
     }
-    if (static_cast<unsigned>(mode) - 37 <= 8) {
-        renderFlagsRaw = (flags & ~0x01800000u) | 0x00400000u;
-    }
+    if (static_cast<unsigned>(mode) - 37 > 8) return;
+SetResolutionMode:
+    renderFlagsRaw = (flags & ~0x01800000u) | 0x00400000u;
 }
 
 // 0x00406730
