@@ -2278,3 +2278,11 @@ owners have canonical entries and pass scoped replay.
   masked differences (117/125 and 119 before), while RunScript
   remains 13302/14162 and improves from 11289 to 11278. Both
   selector banks still match.
+
+## Triangle vertex and circle dispatch publication
+
+- DrawColoredTriangle clears all three depth values before the final
+  unshifted Y store, applies viewport offsets, then publishes colors
+  and RHW in native order. In the real DrawVm graph the triangle
+  candidate is 881/814 with 785 masked differences (868/814 and
+  756 before). The root is unchanged; neither body is exact.

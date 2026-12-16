@@ -138,12 +138,28 @@ int AnmManager::DrawColoredTriangle(float x, float y, float width, float height,
     if (anchorY == 0) middle = 0.0f;
     else if (anchorY == 1) middle = height * 0.5f;
     else if (anchorY == 2) middle = top * 0.5f;
-    RotateVertex(vertices[0], x, y, left, top, cosine, sine);
+    vertices[0].position.x = left * cosine - top * sine + x;
+    vertices[0].position.y = top * cosine + left * sine + y;
     RotateVertex(vertices[1], x, y, right, middle, cosine, sine);
-    RotateVertex(vertices[2], x, y, left, bottom, cosine, sine);
-    FinishVertex(vertices[0], viewportOffset, first);
-    FinishVertex(vertices[1], viewportOffset, second);
-    FinishVertex(vertices[2], viewportOffset, first);
+    vertices[2].position.x = left * cosine - bottom * sine + x;
+    vertices[2].z = 0.0f;
+    vertices[1].z = 0.0f;
+    vertices[0].z = 0.0f;
+    vertices[2].position.y = left * sine + bottom * cosine + y;
+
+    vertices[0].position.x += viewportOffset.x;
+    vertices[0].position.y += viewportOffset.y;
+    vertices[1].position.x += viewportOffset.x;
+    vertices[1].position.y = viewportOffset.y + vertices[1].position.y;
+    vertices[2].position.x += viewportOffset.x;
+    const float lastY = viewportOffset.y + vertices[2].position.y;
+    vertices[2].color = first;
+    vertices[0].color = first;
+    vertices[2].rhw = 1.0f;
+    vertices[1].rhw = 1.0f;
+    vertices[2].position.y = lastY;
+    vertices[0].rhw = 1.0f;
+    vertices[1].color = second;
     DrawUntextured(this, D3DPT_TRIANGLESTRIP, 1, 3);
     return 0;
 }
