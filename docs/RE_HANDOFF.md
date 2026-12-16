@@ -1882,3 +1882,19 @@ owners have canonical entries and pass scoped replay.
 - In the same supported world-quad graph the extent is 2216/2284
   including switch data, with 1942 masked differences (2220/2284 and
   1937 before). No whole-function match is claimed.
+
+## Prepared world translation and real draw calls
+
+- PrepareWorldMatrix clears scale dirtiness using its entry flags after
+  copying/scaling the base matrix. It retains the native order of
+  translation addends: own position before the base matrix translation,
+  render-origin Y before its own Y offset, and parent deltas as the
+  leading addend for each axis. Z replaces the base Z.
+- Isolated with GetRotation linked: 706/679 bytes and 609 masked
+  differences, versus 707/679 and 607 before. With the genuine DrawVm
+  graph and world owners linked, PrepareWorldMatrix is 676/679 with 608
+  differences, and DrawVm retains two direct calls to PrepareWorldMatrix
+  and two to DrawWorldQuad. DrawVm remains 2932/2824 with 2342
+  differences. These are candidate results, not exact credit.
+- GetRotation, inherited position, render state, and both Supervisor
+  depth transitions passed scoped strict cold replay.
