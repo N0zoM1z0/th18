@@ -1960,3 +1960,11 @@ owners have canonical entries and pass scoped replay.
   and reads the slot index after the inspector returns (0x459ABC–0x459AC6).
 - The same replay-lifetime graph remains 5980/5720 with 4337 masked
   differences. This is source recovery without whole-menu exactness.
+
+- SaveReplay snapshots the stage record once, then takes the first
+  chunk after copying the record. It reuses that same head for both the
+  frame and FPS walks, as at native 0x462138 and 0x4621B3. Keep separate
+  streams and post-copy size updates. With UpdateMenu as caller and
+  frame/codec support, the extent remains 2134/2032 bytes and the
+  masked difference count goes from 1728 to 1725. This is not a
+  byte-exact owner or evidence that the game saved a playable replay.

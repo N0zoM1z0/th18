@@ -113,15 +113,17 @@ int __stdcall SaveReplay(const char* path, const char* playerName, int, int fini
     memcpy(data, replay->dataHeader, sizeof(ReplayDataHeader));
     int offset = sizeof(ReplayDataHeader);
     for (int i = 0; i < 8; ++i) {
-        if (replay->snapshots[i] == NULL) continue;
-        memcpy(data + offset, replay->snapshots[i], sizeof(ReplaySnapshot));
+        const ReplaySnapshot* stage = replay->snapshots[i];
+        if (stage == NULL) continue;
+        memcpy(data + offset, stage, sizeof(ReplaySnapshot));
         offset += sizeof(ReplaySnapshot);
-        for (ReplayChunkNode* node = replay->chunksByStage[i].next; node; node = node->next) {
+        const ReplayChunkNode* firstChunk = replay->chunksByStage[i].next;
+        for (const ReplayChunkNode* node = firstChunk; node; node = node->next) {
             ReplayChunk* chunk = node->entry;
             memcpy(data + offset, chunk->frames, FrameCount(chunk) * sizeof(ReplayFrame));
             offset += FrameCount(chunk) * sizeof(ReplayFrame);
         }
-        for (ReplayChunkNode* node = replay->chunksByStage[i].next; node; node = node->next) {
+        for (const ReplayChunkNode* node = firstChunk; node; node = node->next) {
             ReplayChunk* chunk = node->entry;
             memcpy(data + offset, chunk->fpsSamples, FpsBytes(chunk));
             offset += FpsBytes(chunk);
