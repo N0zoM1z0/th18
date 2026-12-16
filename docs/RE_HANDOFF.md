@@ -1926,3 +1926,19 @@ owners have canonical entries and pass scoped replay.
   the removed inlined contribution and still does not establish exactness.
 - The scoped batch owners remain exact: QueueSprite 229 bytes,
   no address fields; FlushSprites 205 bytes, eight fields.
+
+## Random polar and inherited script state
+
+- Opcode 131 reads lower then upper bounds, draws the signed radius
+  factor before computing the span, draws the angle separately, then
+  resolves and writes X before Y. Native calls a no-op constructor at
+  0x404D00; LTCG discards the trial out-of-line empty Vec2 constructor,
+  so that experiment was not retained or credited. The candidate still
+  uses x87 for the multiply/add where native uses scalar SSE.
+- Opcode 508 evaluates an indirect effect operand before loading the
+  effect manager. Opcode 509 reads the parent once and copies exactly
+  the 0x40-byte VM span ending before positionOffset. The linked code
+  retains the same four 16-byte transfers as native.
+- The composed RunScript is 11738/14162 with 11824 masked differences,
+  versus 11742/14162 and 11807 at the start; selector banks match all
+  529 bytes. The body remains a candidate.

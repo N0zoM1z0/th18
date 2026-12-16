@@ -427,12 +427,25 @@ dispatchScript:
             break;
         }
         case 507: vm.renderFlags.ignoreParentScale = a.Int(0); break;
-        case 508: g_AnmEffectManager->ApplyEffect(a.Int(0), &vm, &vm); break;
-        case 509:
-            if (vm.parent) {
-                memcpy(vm.intVariables, vm.parent->intVariables, 0x40);
+        case 508: {
+            const int effect = a.Int(0);
+            g_AnmEffectManager->ApplyEffect(effect, &vm, &vm);
+            break;
+        }
+        case 509: {
+            const AnmVm* parent = vm.parent;
+            if (parent) {
+                // The native copy includes the script variables and their
+                // adjacent controls, ending just before the position offset.
+                const size_t first = offsetof(AnmVm, intVariables);
+                const size_t end = offsetof(AnmVm, positionOffset);
+                static_assert(end - first == 0x40, "ANM inherited script state");
+                memcpy(reinterpret_cast<unsigned char*>(&vm) + first,
+                       reinterpret_cast<const unsigned char*>(parent) + first,
+                       end - first);
             }
             break;
+        }
 
         case 601:
             vm.anchorFlags.primitiveMode = 13;
