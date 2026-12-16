@@ -349,10 +349,12 @@ dispatchScript:
             break;
         }
         case 131: {
-            float low = a.Float(2), high = a.Float(3);
-            float radius = g_EffectsRng.NextSignedFloat() * (high - low) + low;
-            float angle = g_EffectsRng.NextSignedAngle();
             Vec2 point;
+            const float low = a.Float(2);
+            const float high = a.Float(3);
+            const float random = g_EffectsRng.NextSignedFloat();
+            const float radius = random * (high - low) + low;
+            const float angle = g_EffectsRng.NextSignedAngle();
             point.SetPolar(angle, radius);
             a.FloatRef(0) = point.x;
             a.FloatRef(1) = point.y;
