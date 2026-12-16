@@ -1907,3 +1907,12 @@ owners have canonical entries and pass scoped replay.
   snapshot and the same three cached Y coordinates.
 - Natural source snapshotting produces the same 2256/2552-byte and
   1948-difference result with actual batch/render-state support.
+
+## SubmitQuad color publication tail
+
+- Modes 0, 1, and 4 share the uniform-color stores in order 0/1/3/2,
+  and mode 2 joins that path for the final corner. The texture device
+  and cached ID are both read after the flush, not before it.
+- Same composed probe measures 2236/2552 with 1938 masked differences,
+  versus 2256 and 1948 before. Scoped flush, queue, render state,
+  and UV normalization all pass.

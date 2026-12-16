@@ -21,7 +21,7 @@ inline AnmVm::Color MultiplyColor(AnmVm::Color color, AnmVm::Color multiplier)
     return color;
 }
 
-inline AnmVm::Color CombineColors(AnmVm::Color first, AnmVm::Color second)
+inline AnmVm::Color CombineColors(AnmVm::Color first, const AnmVm::Color& second)
 {
     first.red = (unsigned int)first.red * second.red / 255;
     first.green = (unsigned int)first.green * second.green / 255;
@@ -142,7 +142,9 @@ int AnmManager::SubmitQuad(AnmVm* vm, unsigned int flags)
     if (boundTextureId != textureId) {
         boundTextureId = textureId;
         FlushSprites();
-        g_Supervisor.device->SetTexture(0, loaded[boundTextureId >> 8]->textures[boundTextureId & 0xff].texture);
+        const int currentTexture = boundTextureId;
+        IDirect3DDevice9* device = g_Supervisor.device;
+        device->SetTexture(0, loaded[currentTexture >> 8]->textures[currentTexture & 0xff].texture);
     }
     if (vertexMode != 1) {
         FlushSprites();
@@ -151,6 +153,7 @@ int AnmManager::SubmitQuad(AnmVm* vm, unsigned int flags)
 
     if (!(flags & 2)) {
         unsigned int colorMode = (vm->anchorFlagsRaw >> 17) & 7;
+        D3DCOLOR diffuse;
         switch (colorMode) {
         case 0:
         case 1: {
@@ -162,11 +165,8 @@ int AnmManager::SubmitQuad(AnmVm* vm, unsigned int flags)
             if (tintEnabled) {
                 color = MultiplyColor(color, tint);
             }
-            g_AnmQuad[0].diffuse = color.packed;
-            g_AnmQuad[3].diffuse = color.packed;
-            g_AnmQuad[1].diffuse = g_AnmQuad[3].diffuse;
-            g_AnmQuad[2].diffuse = g_AnmQuad[0].diffuse;
-            break;
+            diffuse = color.packed;
+            goto PaintUniformQuad;
         }
         case 2:
         case 3: {
@@ -180,7 +180,8 @@ int AnmManager::SubmitQuad(AnmVm* vm, unsigned int flags)
             g_AnmQuad[3].diffuse = bottom.packed;
             if (colorMode == 2) {
                 g_AnmQuad[1].diffuse = bottom.packed;
-                g_AnmQuad[2].diffuse = top.packed;
+                diffuse = top.packed;
+                goto PaintLastCorner;
             } else {
                 g_AnmQuad[1].diffuse = top.packed;
                 g_AnmQuad[2].diffuse = bottom.packed;
@@ -196,11 +197,15 @@ int AnmManager::SubmitQuad(AnmVm* vm, unsigned int flags)
             if (tintEnabled) {
                 color = MultiplyColor(color, tint);
             }
-            g_AnmQuad[0].diffuse = g_AnmQuad[3].diffuse = color.packed;
-            g_AnmQuad[1].diffuse = g_AnmQuad[3].diffuse;
-            g_AnmQuad[2].diffuse = g_AnmQuad[0].diffuse;
-            break;
+            diffuse = color.packed;
         }
+        PaintUniformQuad:
+            g_AnmQuad[0].diffuse = diffuse;
+            g_AnmQuad[1].diffuse = diffuse;
+            g_AnmQuad[3].diffuse = diffuse;
+        PaintLastCorner:
+            g_AnmQuad[2].diffuse = diffuse;
+            break;
         }
     }
 
