@@ -50,9 +50,10 @@ inline void DeletePauseAnimation(AnmId& id)
 
 inline void ClearReplaySlots(PauseController& pause)
 {
-    for (int i = 0; i < 25; ++i) {
-        delete pause.replaySlots[i];
-        pause.replaySlots[i] = NULL;
+    for (ReplayManager*& slot : pause.replaySlots) {
+        ReplayManager* replay = slot;
+        delete replay;
+        slot = NULL;
     }
 }
 
@@ -316,10 +317,15 @@ void PauseController::UpdateMenu()
         commandCursor.count = 25;
         commandCursor.wrap = 1;
         commandCursor.Select(0);
-        for (int i = 0; i < 25; ++i) {
+        {
             char filename[64];
-            FormatText(filename, "th18_%.2d.rpy", i + 1);
-            replaySlots[i] = CreateReplayInspector(filename);
+            int slotNumber = 1;
+            for (ReplayManager*& slot : replaySlots) {
+                FormatText(filename, "th18_%.2d.rpy", slotNumber);
+                ReplayManager* replay = CreateReplayInspector(filename);
+                ++slotNumber;
+                slot = replay;
+            }
         }
         return;
 

@@ -56,7 +56,8 @@ ReplayManager::~ReplayManager() noexcept
     if (this == g_ReplayManager) g_ReplayManager = NULL;
 }
 
-ReplayManager* __fastcall CreateReplayInspector(const char* path)
+// The pause menu calls this factory both while listing slots and after saving.
+__declspec(noinline) ReplayManager* __fastcall CreateReplayInspector(const char* path)
 {
     ReplayManager* replay = new ReplayManager;
     replay->mode = 2;

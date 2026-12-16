@@ -1803,3 +1803,18 @@ owners have canonical entries and pass scoped replay.
 - The composed pause graph is 5980/5720 with 4343 masked differences
   versus 5964 and 4296 before; source dispatch now represents the
   native common transition, but the whole menu does not match.
+
+## Replay slot lifetime in the pause menu
+
+- The replay-list build uses one filename buffer and walks the actual
+  25 slots in order (native 0x459856–0x459886). Increment the filename
+  number after the factory call, then write the returned pointer into
+  its slot. Cancel deletes and clears each slot in the same walk order.
+- The graph with real ReplayLifetime and ReplayChunks linked retains
+  two direct inspector calls. UpdateMenu is 5980/5720 with 4337
+  masked differences; comparison to the preceding graph is not
+  controlled because the support list changed. Some delete sites still
+  use a compiler deleting wrapper instead of the native destructor and
+  sized-deallocation pair. Keep ordinary C++ delete.
+- Scoped ReplayInspector (191 bytes and ten address fields),
+  ReplayFreeChunks, PauseSubstate, and both disabled-list owners passed.
