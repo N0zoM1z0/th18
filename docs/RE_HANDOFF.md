@@ -2124,3 +2124,15 @@ owners have canonical entries and pass scoped replay.
   snapshots and a local selected value produced 123/121 bytes with
   111 differences. The smaller-difference member-based source is
   retained; no cursor exactness is claimed for Move.
+
+## Positioned child handle resolution in ANM scripts
+
+- Opcodes 505/506 resolve the temporary returned handle through the
+  existing AnmId::Resolve operation before entering their shared XY
+  write tail. The retail sites inline this wrapper: each calls FindVm
+  directly and clears the temporary handle on a failed lookup. There
+  is no new null guard on the subsequent position writes.
+- With actual Resolve and FindVm support in both controls, RunScript
+  is 11798/14162 bytes and 11785 masked differences (11762/14162,
+  11814 before). The wrapper inlines with two actual FindVm edges
+  and all 529 selector bytes continue to match.

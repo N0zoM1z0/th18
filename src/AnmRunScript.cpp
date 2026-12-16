@@ -418,13 +418,13 @@ dispatchScript:
             {
                 int script = a.Int(0);
                 AnmId id = g_AnmManager->loaded[vm.anmSlot]->CreateChild(script, &vm, 0);
-                child = g_AnmManager->FindVm(id.value);
+                child = id.Resolve();
             }
             goto setChildPosition;
         case 506: {
             int script = a.Int(0);
             AnmId id = g_AnmManager->loaded[vm.anmSlot]->CreateFromVm(script, &vm, 0);
-            child = g_AnmManager->FindVm(id.value);
+            child = id.Resolve();
         }
         setChildPosition:
             child->positionOffset.x = a.Float(1);
