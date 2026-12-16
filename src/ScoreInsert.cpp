@@ -8,23 +8,33 @@ namespace th18 {
 
 int CharacterScores::InsertCurrentScore()
 {
-    ScoreEntry* entry = scores[g_GameState.run.difficulty];
-    for (unsigned int rank = 0; rank < 10; ++rank, ++entry) {
-        if (entry->score <= g_GameState.run.unknown020) {
-            for (int i = 9; i > (int)rank; --i) {
-                scores[g_GameState.run.difficulty][i] = scores[g_GameState.run.difficulty][i - 1];
-            }
-            entry->score = g_GameState.run.unknown020;
-            entry->continues = (signed char)g_GameState.run.unknown028;
-            entry->stage = (signed char)g_GameState.run.stage;
-            _time64(&entry->date);
-            strcpy(entry->name, "        ");
-            entry->slowdown = 100.0f -
-                (float)(g_ReplayTimingStatistics->elapsedFrames / g_ReplayTimingStatistics->expectedFrames) * 100.0f;
-            return rank;
-        }
+    int difficulty = g_GameState.run.difficulty;
+    ScoreEntry* entry = scores[difficulty];
+    unsigned int score = g_GameState.run.unknown020;
+    int rank = 0;
+    for (; rank < 10; ++rank, ++entry) {
+        if (entry->score <= score) break;
     }
-    return -1;
+    if (rank == 10) return -1;
+
+    if (rank < 9) {
+        for (int i = 9; i > rank; --i) {
+            ScoreEntry* row = scores[difficulty];
+            row[i] = row[i - 1];
+            if (i - 1 > rank) difficulty = g_GameState.run.difficulty;
+        }
+        score = g_GameState.run.unknown020;
+    }
+
+    entry->score = score;
+    entry->continues = (signed char)g_GameState.run.unknown028;
+    entry->stage = (signed char)g_GameState.run.stage;
+    _time64(&entry->date);
+    const ReplayTimingStatistics* timing = g_ReplayTimingStatistics;
+    memcpy(entry->name, "        ", sizeof(entry->name));
+    entry->slowdown = 100.0f -
+        (float)(timing->elapsedFrames / timing->expectedFrames) * 100.0f;
+    return rank;
 }
 
 } // namespace th18

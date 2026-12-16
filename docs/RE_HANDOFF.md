@@ -1995,3 +1995,13 @@ owners have canonical entries and pass scoped replay.
 - The same composed graph moves from 11738/14162 and 11824 masked
   differences to 11762/14162 and 11812. All 529 selector bytes still
   match; the whole interpreter remains a candidate.
+
+## Pause results and ranked score insertion
+
+- InsertCurrentScore scans one difficulty row against an initial score
+  snapshot. Shifting starts with that difficulty, reloads it only for
+  another shift, and reloads the score only if a shift occurred. Keep
+  the original entry pointer, the eight-space name and terminator, and
+  the timing snapshot after _time64. The actual pause caller measures
+  237/235 bytes with 176 masked differences (214/235 and 190 before).
+  An alternate sentinel loop measured 266/235 and 223 and was dropped.
