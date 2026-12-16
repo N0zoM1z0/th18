@@ -129,9 +129,8 @@ void PlayerOptionController::Rebuild(int)
             option.transitionFrame = 0;
 
             if (run.character == 2) {
-                const Vec2& orbit = g_Player->optionOffsets->normal[formationIndex];
-                option.orbitAngle = NormalizeOptionAngle(orbit.x);
-                option.orbitRadius = orbit.y;
+                option.orbitAngle = NormalizeOptionAngle(player->optionOffsets->normal[formationIndex].x);
+                option.orbitRadius = player->optionOffsets->normal[formationIndex].y;
                 option.updateCallback = &PlayerOption::UpdateOrbit;
             }
         }

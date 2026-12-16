@@ -1830,3 +1830,16 @@ owners have canonical entries and pass scoped replay.
 - The same Rebuild graph measures 1738/1838 with 1504 masked
   differences (previously 1786/1838 and 1510). This is a source
   reconstruction of the ownership transitions, not an exact unit.
+
+## Character-2 formation inputs after VM creation
+
+- Character 2 initializes orbit from the player snapshot taken after
+  the new animation was run. Read the offset table for angle, normalize
+  and publish the angle, then read the offset table again for radius, as
+  at 0x45DB3A and 0x45DB92. This avoids a source reload of g_Player and
+  a combined retained offset reference.
+- Rebuild is 1738/1838 with 1506 masked differences. A separate scalar
+  rewrite of the normal/focus offsets measured 1529 differences and
+  was discarded. Rewriting the fixed/dynamic handle lookup loops with
+  explicit node snapshots generated the same 132/149 candidate and
+  was also discarded. Five scoped exact option/handle units passed.
