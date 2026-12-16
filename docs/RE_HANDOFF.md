@@ -2185,3 +2185,11 @@ owners have canonical entries and pass scoped replay.
   contribution improves from 963/1046 and 905 masked differences to
   944/1046 and 893. Explicit descending line RHW stores keep the
   line comparison unchanged. DrawVm remains 2793/2824 and 2219.
+
+## Packed render flag updates in ANM scripts
+
+- Opcode 312 publishes its first field before decoding the second
+  operand. Immediate second operands retain that packed snapshot;
+  variable operands reload the flags after the integer reader.
+  RunScript is 11802/14162 with 11773 masked differences (11794/14162
+  and 11771 before). Both selector banks still match.

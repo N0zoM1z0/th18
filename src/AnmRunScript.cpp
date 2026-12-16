@@ -549,10 +549,20 @@ dispatchScript:
         }
         case 310: vm.anchorFlags.visible = a.Raw(0); break;
         case 311: SetBits(vm.renderFlagsRaw, 0x2000, (unsigned int)a.Raw(0) << 13); break;
-        case 312:
-            SetBits(vm.renderFlagsRaw, 0xC, (unsigned int)a.Int(0) << 2);
-            SetBits(vm.renderFlagsRaw, 3, a.Int(1));
+        case 312: {
+            const unsigned int first = (unsigned int)a.Int(0);
+            unsigned int flags = vm.renderFlagsRaw;
+            flags ^= (flags ^ (first << 2)) & 0xCu;
+            vm.renderFlagsRaw = flags;
+
+            int second = a.Raw(1);
+            if (ins.variableMask & 2) {
+                second = vm.ReadIntOperand(second);
+                flags = vm.renderFlagsRaw;
+            }
+            vm.renderFlagsRaw = flags ^ ((flags ^ (unsigned int)second) & 3u);
             break;
+        }
         case 313: vm.renderFlags.resolutionMode = a.Int(0); break;
         case 314: vm.renderFlags.rotateWithParent = a.Int(0); break;
         case 315: vm.anchorFlags.hierarchyEnabled = 1; break;
