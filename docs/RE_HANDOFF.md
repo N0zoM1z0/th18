@@ -1767,3 +1767,13 @@ owners have canonical entries and pass scoped replay.
   (61 bytes, two fields) both passed twice in scoped strict replay.
   Three RGB-copy variants were also tried, but the previously checked
   235/222 and 264/251 candidates still have the fewest differences.
+
+## Interrupt label and callback snapshots
+
+- The entry callback uses the slot read before checking for zero. The
+  common interrupt scanner tests for a label first and only tests the
+  terminator for non-label instructions, matching 0x478823. Exact and
+  fallback labels still share the timer/offset restore path.
+- Same composed RunScript graph: 11742/14162 with 11807 masked
+  differences versus 11738 and 11824 before; 529/529 selectors match.
+  GetLoadedFile, GetScript and FrameTimer assignment replay strictly.

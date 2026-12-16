@@ -141,7 +141,8 @@ int AnmVm::RunScript()
         }
     }
 
-    if (vm.tickCallback != 0 && g_AnmTickCallbacks[vm.tickCallback](&vm)) {
+    const int tickCallback = vm.tickCallback;
+    if (tickCallback != 0 && g_AnmTickCallbacks[tickCallback](&vm)) {
         goto removeVm;
     }
     if (vm.instructionOffset < 0 || (vm.anchorFlagsRaw & 0x200000)) {
@@ -169,9 +170,10 @@ findInterrupt: {
         AnmInstruction* fallback = NULL;
         int restartOffset = 0;
         int fallbackOffset = 0;
-        while (marker->opcode != -1) {
-            if (marker->opcode == 5) {
-                int label = marker->arguments[0].integer;
+        for (;;) {
+            const short opcode = marker->opcode;
+            if (opcode == 5) {
+                const int label = marker->arguments[0].integer;
                 if (label == vm.interrupt) {
                     break;
                 }
@@ -179,6 +181,8 @@ findInterrupt: {
                     fallback = marker;
                     fallbackOffset = restartOffset;
                 }
+            } else if (opcode == -1) {
+                break;
             }
             restartOffset += marker->length;
             marker = marker->Next();
