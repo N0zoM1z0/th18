@@ -61,11 +61,11 @@ int AnmManager::DrawCircleFan(float x, float y, float radius, float angle,
         return 0;
     }
     FlushSprites();
+    vertices->color = center;
     vertices->position.x = x;
     vertices->position.y = y;
     vertices->z = 0.0f;
     vertices->rhw = 1.0f;
-    vertices->color = center;
     ++vertices;
     float step = 6.2831855f / (float)segments;
     for (int i = 0; i <= segments; ++i) {
@@ -73,6 +73,14 @@ int AnmManager::DrawCircleFan(float x, float y, float radius, float angle,
         ++vertices;
         angle = WrapCircleAngle(angle + step);
     }
+    if (g_Supervisor.zWriteEnabled != 0) {
+        g_AnmManager->FlushSprites();
+        IDirect3DDevice9* device = g_Supervisor.device;
+        g_Supervisor.zWriteEnabled = 0;
+        device->SetRenderState(D3DRS_ZWRITEENABLE, FALSE);
+    }
+    g_AnmManager->FlushSprites();
+    g_Supervisor.device->SetRenderState(D3DRS_ZFUNC, D3DCMP_ALWAYS);
     SubmitUntextured(this, D3DPT_TRIANGLEFAN, segments);
     otherVertices = static_cast<unsigned char*>(otherVertices) + bytes;
     ++spriteDrawCalls;

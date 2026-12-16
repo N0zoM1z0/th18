@@ -2052,3 +2052,15 @@ owners have canonical entries and pass scoped replay.
   masked differences move from 11812 to 11814. The existing compiler
   already shares four child-mode dispatches in one call and retains
   the separate positioned-child call. Whole-function exactness remains open.
+
+## DrawVm circle dispatch and fan depth state
+
+- DrawCircleFan publishes the center color before its coordinates.
+  Before submitting the untextured fan it flushes/disables cached Z
+  writes if needed, then independently flushes and sets ZFUNC to
+  ALWAYS. Native outline and band do not perform these extra steps.
+- With actual circle and vertex-polar support, the fan contains
+  three direct FlushSprites calls as native. It is 658/604 bytes
+  with 542 masked differences (580/604 and 517 before the missing
+  state transitions). DrawVm directly calls all three circle owners
+  and stays 2872/2824 bytes with 2240 differences in this graph.
