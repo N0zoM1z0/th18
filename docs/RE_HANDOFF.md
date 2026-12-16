@@ -2114,3 +2114,13 @@ owners have canonical entries and pass scoped replay.
   UpdateMenu 6044/5720 bytes and 4420 masked differences (6012/5720,
   4385 before). A separate shared-resume-label trial increased the
   difference further and was discarded. No whole match.
+
+- Name-entry states 12/15 now use one action read and separately
+  dispatch the literal space key. A full-name overwrite returns
+  through its own path; only character appends share the name-length
+  update and automatic OK selection. The linked UpdateMenu remains
+  a candidate (6060/5720, 4436 masked differences).
+- A separate MenuCursor::Move attempt with explicit count/wrap
+  snapshots and a local selected value produced 123/121 bytes with
+  111 differences. The smaller-difference member-based source is
+  retained; no cursor exactness is claimed for Move.

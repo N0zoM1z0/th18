@@ -394,8 +394,9 @@ void PauseController::UpdateMenu()
         if (MenuPressed(kInputLeft)) cursor.Move(cursor.selected % 13 == 0 ? 12 : -1);
         if (MenuPressed(kInputRight)) cursor.Move(cursor.selected % 13 == 12 ? -12 : 1);
         if (cursor.previous != cursor.selected) PlaySound(10, 0);
-        if (!ConfirmPressed()) {
-            if (CancelPressed()) {
+        const unsigned int actions = g_HardwareInput.rising;
+        if (!(actions & (kInputShot | kInputEnter))) {
+            if (actions & (kInputBomb | kInputMenu)) {
                 PlaySound(9, 0);
                 if (nameLength != 0) {
                     playerName[--nameLength] = ' ';
@@ -408,17 +409,26 @@ void PauseController::UpdateMenu()
         }
 
         const int key = cursor.selected;
-        if (key <= 88) {
-            const char ch = key < 88 ? kNameCharacters[key] : ' ';
-            if (nameLength >= 8) {
-                playerName[nameLength - 1] = ch;
-            } else {
-                playerName[nameLength] = ch;
-                ++nameLength;
-                if (nameLength >= 8) cursor.Select(90);
+        if (key < 88) {
+            const int length = nameLength;
+            const char ch = kNameCharacters[key];
+            if (length >= 8) {
+                playerName[length - 1] = ch;
+                PlaySound(7, 0);
+                return;
             }
-            PlaySound(7, 0);
-            return;
+            playerName[length] = ch;
+            goto AppendNameCharacter;
+        }
+        if (key == 88) {
+            const int length = nameLength;
+            if (length >= 8) {
+                playerName[length - 1] = ' ';
+                PlaySound(7, 0);
+                return;
+            }
+            playerName[length] = ' ';
+            goto AppendNameCharacter;
         }
         if (key == 89) {
             if (nameLength != 0) {
@@ -448,6 +458,12 @@ void PauseController::UpdateMenu()
             strcpy(g_ScoreData->status.name, playerName);
             goto OpenResultMenu;
         }
+        PlaySound(7, 0);
+        return;
+
+    AppendNameCharacter:
+        ++nameLength;
+        if (nameLength >= 8) cursor.Select(90);
         PlaySound(7, 0);
         return;
     }
