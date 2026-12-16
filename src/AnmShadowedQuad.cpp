@@ -2,7 +2,7 @@
 
 namespace th18 {
 
-int AnmManager::DrawShadowedQuad(float x, float y, float width, float height, float angle,
+__declspec(noinline) int AnmManager::DrawShadowedQuad(float x, float y, float width, float height, float angle,
                                  D3DCOLOR first, D3DCOLOR second, int anchorX, int anchorY)
 {
     D3DCOLOR firstShadow = (first & 0xffffff) | ((first >> 1) & 0x7f000000);

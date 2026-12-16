@@ -2078,3 +2078,16 @@ owners have canonical entries and pass scoped replay.
   improves from 658/604 and 542 masked differences to 624/604 and
   499. The real leaf is still 83/32 because the original uses x87
   FSINCOS, not two separate trigonometry calls.
+
+## Colored draw dispatch and shadow call boundary
+
+- DrawVm now reads primitive mode, anchors and color mode from one
+  packed snapshot after render-state setup. Modes 16/20 use the same
+  colored quad call and modes 21/22 use the same shadowed call.
+  Secondary color is loaded only on the paths that use it. The
+  original dispatcher has one call of each kind.
+- Keep DrawShadowedQuad out of line as it is in that dispatch. In
+  the added real colored+circle+world graph, the composed DrawVm
+  improves from 2892/2824 and 2290 masked differences to 2793/2824
+  and 2219. DrawVm is still a candidate. The separate shadow
+  contribution compares at 194/194 with zero masked differences.

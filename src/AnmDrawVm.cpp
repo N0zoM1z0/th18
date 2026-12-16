@@ -144,33 +144,37 @@ int AnmManager::DrawVm(AnmVm* vm)
             width = factor * width;
             height = factor * height;
         }
-        int anchorX = vm->anchorFlags.anchorX;
-        int anchorY = vm->anchorFlags.anchorY;
-        D3DCOLOR first = vm->color.packed;
-        D3DCOLOR second = vm->secondaryColor.packed;
-        switch (vm->anchorFlags.primitiveMode) {
+        const unsigned int flags = vm->anchorFlagsRaw;
+        const int anchorX = (flags >> 22) & 3;
+        const int anchorY = (flags >> 24) & 3;
+        const unsigned int primitiveMode = (flags >> 26) & 31;
+        const D3DCOLOR first = vm->color.packed;
+        switch (primitiveMode) {
         case 16:
-            DrawColoredQuad(center.x, center.y, width, height, angle, first, first, anchorX, anchorY);
-            break;
-        case 20:
+        case 20: {
+            const D3DCOLOR second = primitiveMode == 20 ? vm->secondaryColor.packed : first;
             DrawColoredQuad(center.x, center.y, width, height, angle, first, second, anchorX, anchorY);
             break;
+        }
         case 21:
-            DrawShadowedQuad(center.x, center.y, width, height, angle, first, first, anchorX, anchorY);
-            break;
-        case 22:
+        case 22: {
+            const D3DCOLOR second = primitiveMode == 22 ? vm->secondaryColor.packed : first;
             DrawShadowedQuad(center.x, center.y, width, height, angle, first, second, anchorX, anchorY);
             break;
-        case 26:
-            DrawColoredLine(center.x, center.y, width, angle, first,
-                            (vm->anchorFlagsRaw & 0xe0000) ? second : first, anchorX, first);
+        }
+        case 26: {
+            const D3DCOLOR second = flags & 0xe0000 ? vm->secondaryColor.packed : first;
+            DrawColoredLine(center.x, center.y, width, angle, first, second, anchorX, first);
             break;
-        case 27:
-            DrawColoredOutline(center.x, center.y, width, height, angle, first,
-                               (vm->anchorFlagsRaw & 0xe0000) ? second : first, anchorX, anchorY);
+        }
+        case 27: {
+            const D3DCOLOR second = flags & 0xe0000 ? vm->secondaryColor.packed : first;
+            DrawColoredOutline(center.x, center.y, width, height, angle, first, second, anchorX, anchorY);
             break;
+        }
         case 28:
-            DrawColoredTriangle(center.x, center.y, width, height, angle, first, second, anchorX, anchorY);
+            DrawColoredTriangle(center.x, center.y, width, height, angle, first,
+                                vm->secondaryColor.packed, anchorX, anchorY);
             break;
         }
         return 0;
