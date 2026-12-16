@@ -581,7 +581,8 @@ dispatchScript:
         }
         case 412: {
             Vec2 goal = a.Pair(2);
-            vm.StartScaleInterpolation(a.Int(0), (unsigned char)a.Raw(1), vm.scale, goal);
+            const int duration = a.Int(0);
+            vm.StartScaleInterpolation(duration, (unsigned char)a.Raw(1), vm.scale, goal);
             vm.anchorFlags.scaleDirty = 1;
             break;
         }
@@ -678,7 +679,8 @@ dispatchScript:
         }
         case 430: {
             Vec2 goal = a.Pair(2);
-            vm.StartUvScaleInterpolation(a.Int(0), (unsigned char)a.Raw(1), vm.uvScale, goal);
+            const int duration = a.Int(0);
+            vm.StartUvScaleInterpolation(duration, (unsigned char)a.Raw(1), vm.uvScale, goal);
             vm.anchorFlags.uvScaleDirty = 1;
             break;
         }
@@ -700,7 +702,8 @@ dispatchScript:
         }
         case 435: {
             Vec2 goal = a.Pair(2);
-            vm.StartSecondaryScaleInterpolation(a.Int(0), (unsigned char)a.Raw(1), vm.scale, goal);
+            const int duration = a.Int(0);
+            vm.StartSecondaryScaleInterpolation(duration, (unsigned char)a.Raw(1), vm.scale, goal);
             vm.anchorFlags.scaleDirty = 1;
             break;
         }

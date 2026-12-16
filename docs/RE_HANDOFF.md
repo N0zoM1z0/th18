@@ -1738,3 +1738,15 @@ owners have canonical entries and pass scoped replay.
   differences are 513 versus 508 before. Retain the original source
   update order, without an exact claim. Scoped InterpolationFactor
   matched all 1700 bytes with 132 address fields.
+
+## Scale and secondary alpha setup calls
+
+- Opcodes 412, 430 and 435 decode y, x and duration before calling
+  their scale setup owners, then publish the dirty flag. Opcode 435
+  takes its start value from the primary scale, as at 0x47AF24.
+  Opcode 414 uses the existing direct secondary-alpha setup.
+- With AnmScaleInterpolation added to the measured real RunScript graph,
+  there is one direct call to each of these four owners. RunScript
+  measures 11738/14162 with 11824 masked differences and 529/529 selector
+  bytes. Four scoped strict runs confirm the three 128-byte scale
+  owners and the 133-byte secondary alpha owner remain exact.

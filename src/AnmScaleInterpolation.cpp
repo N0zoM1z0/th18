@@ -2,7 +2,9 @@
 
 namespace th18 {
 
-void AnmVm::StartScaleInterpolation(int duration, int mode, const Vec2& start, const Vec2& end)
+// RunScript calls these setup routines after decoding the goal and duration.
+
+__declspec(noinline) void AnmVm::StartScaleInterpolation(int duration, int mode, const Vec2& start, const Vec2& end)
 {
     scaleInterpolation.duration = duration;
     scaleInterpolation.mode = mode;
@@ -11,7 +13,7 @@ void AnmVm::StartScaleInterpolation(int duration, int mode, const Vec2& start, c
     scaleInterpolation.timer.Reset();
 }
 
-void AnmVm::StartSecondaryScaleInterpolation(int duration, int mode, const Vec2& start, const Vec2& end)
+__declspec(noinline) void AnmVm::StartSecondaryScaleInterpolation(int duration, int mode, const Vec2& start, const Vec2& end)
 {
     secondaryScaleInterpolation.duration = duration;
     secondaryScaleInterpolation.mode = mode;
@@ -20,7 +22,7 @@ void AnmVm::StartSecondaryScaleInterpolation(int duration, int mode, const Vec2&
     secondaryScaleInterpolation.timer.Reset();
 }
 
-void AnmVm::StartUvScaleInterpolation(int duration, int mode, const Vec2& start, const Vec2& end)
+__declspec(noinline) void AnmVm::StartUvScaleInterpolation(int duration, int mode, const Vec2& start, const Vec2& end)
 {
     uvScaleInterpolation.duration = duration;
     uvScaleInterpolation.mode = mode;
@@ -29,7 +31,7 @@ void AnmVm::StartUvScaleInterpolation(int duration, int mode, const Vec2& start,
     uvScaleInterpolation.timer.Reset();
 }
 
-void AnmVm::StartSecondaryAlphaInterpolation(int duration, int mode, unsigned char start, unsigned char end)
+__declspec(noinline) void AnmVm::StartSecondaryAlphaInterpolation(int duration, int mode, unsigned char start, unsigned char end)
 {
     secondaryAlphaInterpolation.duration = duration;
     secondaryAlphaInterpolation.mode = mode;
