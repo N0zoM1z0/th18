@@ -137,12 +137,12 @@ int AnmManager::DrawVm(AnmVm* vm)
         const unsigned int resolutionMode = vm->renderFlags.resolutionMode;
         if (resolutionMode == 1) {
             const float factor = g_ResolutionScale;
-            width = factor * width;
             height = factor * height;
+            width = factor * width;
         } else if (resolutionMode == 2) {
             float factor = g_ResolutionScale * 0.5f;
-            width = factor * width;
             height = factor * height;
+            width = factor * width;
         }
         const unsigned int flags = vm->anchorFlagsRaw;
         const int anchorX = (flags >> 22) & 3;
@@ -193,24 +193,41 @@ int AnmManager::DrawVm(AnmVm* vm)
         vm->TransformPosition(&center);
         const AnmVm* parent = vm->parent;
         if (parent && !vm->renderFlags.ignoreParentScale) {
-            angle = parent->rotation.z + angle;
-            radius *= parent->scale.x;
-            width *= parent->scale.y;
+            const float parentAngle = parent->rotation.z + angle;
+            const float parentRadius = radius * parent->scale.x;
+            const float parentWidth = width * parent->scale.y;
+            radius = parentRadius;
+            angle = parentAngle;
+            width = parentWidth;
         }
         const unsigned int resolutionMode = vm->renderFlags.resolutionMode;
         if (resolutionMode == 1 || resolutionMode == 2) {
             const float scale = g_ResolutionScale;
             const float factor = resolutionMode == 1 ? scale : scale * 0.5f;
-            radius = factor * radius;
             width = factor * width;
+            radius = factor * radius;
         }
         ApplyRenderState(vm);
-        if (vm->anchorFlags.primitiveMode == 17) {
-            DrawCircleFan(center.x, center.y, radius, angle, vm->intVariables[0], vm->color.packed, vm->secondaryColor.packed);
-        } else if (vm->anchorFlags.primitiveMode == 18) {
-            DrawCircleOutline(center.x, center.y, radius, angle, vm->intVariables[0], vm->color.packed);
-        } else if (vm->anchorFlags.primitiveMode == 19) {
-            DrawCircleBand(center.x, center.y, radius, width, angle, vm->intVariables[0], vm->color.packed);
+        switch (vm->anchorFlags.primitiveMode) {
+        case 17: {
+            const D3DCOLOR secondary = vm->secondaryColor.packed;
+            const D3DCOLOR primary = vm->color.packed;
+            const int segments = vm->intVariables[0];
+            DrawCircleFan(center.x, center.y, radius, angle, segments, primary, secondary);
+            break;
+        }
+        case 18: {
+            const D3DCOLOR primary = vm->color.packed;
+            const int segments = vm->intVariables[0];
+            DrawCircleOutline(center.x, center.y, radius, angle, segments, primary);
+            break;
+        }
+        case 19: {
+            const D3DCOLOR primary = vm->color.packed;
+            const int segments = vm->intVariables[0];
+            DrawCircleBand(center.x, center.y, radius, width, angle, segments, primary);
+            break;
+        }
         }
         return 0;
     }

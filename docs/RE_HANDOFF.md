@@ -2286,3 +2286,8 @@ owners have canonical entries and pass scoped replay.
   and RHW in native order. In the real DrawVm graph the triangle
   candidate is 881/814 with 785 masked differences (868/814 and
   756 before). The root is unchanged; neither body is exact.
+- DrawVm publishes the scaled height before width for colored
+  rectangles and circles, uses one post-state circle mode read,
+  and loads each circle's colors before its segment count. The
+  real colored/circle graph moves from 2793/2824 and 2219 masked
+  differences to 2781/2824 and 2210. No whole match.
