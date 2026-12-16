@@ -20,9 +20,12 @@ __declspec(noinline) int AnmVm::InitializeRing()
     data->unknown4A8 = g_ReplayRng.NextSignedFloat() * (1.0f / 120.0f);
 
     float angle = -3.1415927f;
-    data->vertices[0].position.x = inheritedPosition.x + position.x;
-    data->vertices[0].position.y = inheritedPosition.y + position.y;
-    data->vertices[0].position.z = inheritedPosition.z + position.z;
+    const Vec3 center = {
+        inheritedPosition.x + position.x,
+        inheritedPosition.y + position.y,
+        inheritedPosition.z + position.z
+    };
+    data->vertices[0].position = center;
     data->vertices[0].rhw = 1.0f;
     data->vertices[0].u = 0.5f;
     data->vertices[0].v = 0.5f;
@@ -51,10 +54,17 @@ __declspec(noinline) int AnmVm::InitializeRing()
         }
 
         vertex.SetPolarPosition(angle, data->radii[i]);
-        vertex.position.y = (position.y + inheritedPosition.y) + vertex.position.y;
-        vertex.position.z = (position.z + inheritedPosition.z) + vertex.position.z;
-        vertex.position.x = (inheritedPosition.x + position.x) + vertex.position.x;
-        angle += 6.2831855f / 31.0f;
+        const float centerY = position.y + inheritedPosition.y;
+        const float centerZ = position.z + inheritedPosition.z;
+        const float centerX = inheritedPosition.x + position.x;
+        const float nextAngle = angle + 6.2831855f / 31.0f;
+        const float y = centerY + vertex.position.y;
+        const float z = centerZ + vertex.position.z;
+        const float x = centerX + vertex.position.x;
+        angle = nextAngle;
+        vertex.position.y = y;
+        vertex.position.z = z;
+        vertex.position.x = x;
     }
     return 0;
 }

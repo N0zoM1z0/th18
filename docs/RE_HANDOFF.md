@@ -2263,3 +2263,11 @@ owners have canonical entries and pass scoped replay.
   layout across the interpreter (622 linked fields versus 518), not
   just within opcode 400. Both selector banks remain identical and
   the graph still has 97 direct float-operand reads.
+
+## Ring center and render mode publication
+
+- InitializeRing computes the center before publishing its three
+  components. Each outer vertex snapshots its center addends and
+  computes the next angle before publishing Y/Z/X. In the same
+  RunScript graph, the ring owner is 670/620 and 412 masked
+  differences (673/620 and 446 before). No whole match.
