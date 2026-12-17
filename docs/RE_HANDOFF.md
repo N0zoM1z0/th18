@@ -2601,3 +2601,20 @@ registers `0x4645D0` and `0x4645E0` in the tick and draw lists, not
 the adjacent bodies. Both were missing from the function inventory;
 each owns five bytes and tail-jumps to its own body. The added ledger
 entries describe those original boundaries, not new exact units.
+
+### ASCII manager formatting and queueing (2026-12-17)
+
+The original replay FPS and card-shop draw paths call the variadic ASCII
+manager entry at `0x419CB0`. It formats first, draws a shadow with font
+8, 9, or 11 when the foreground font is 6, 7, or 10, restores foreground
+color and font, and queues the foreground. The separate owner at
+`0x419B90` only appends to the 320-entry queue and snapshots the scaled
+position and render state. Both source owners are recovered candidates
+with independently reviewed boundaries.
+
+In the real replay FPS graph the queue is 285/286 bytes, with a distinct
+schedule for the three coordinate multiplications. The formatting wrapper
+is 278/276 with the queue and 294/276 with both real providers; it does not
+match the native formatter call convention and frame. No exact credit.
+Replay FPS, card-shop draw callback and card-shop state passed strict
+scoped replay without the new providers in their canonical units.

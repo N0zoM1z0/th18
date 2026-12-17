@@ -495,7 +495,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00419690,0x004198A7,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004198B0,0x00419932,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00419B90,0x00419CAD,reviewed,high,ascii-text-queue-native-2026-12-17,Called from the formatting wrapper at 0x419DAE. Both full and available queue paths converge at the same tail; RET 8 ends at 0x419CAD.
-0x00419CB0,0x00419DC3,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00419CB0,0x00419DC3,reviewed,high,ascii-text-queue-native-2026-12-17,Direct native callers include CardShop Draw at 0x418A67 and replay FPS at 0x462CF1. Cookie check precedes the RET at 0x419DC3 and the INT3 gap.
 0x00419DD0,0x00419F23,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00419F30,0x0041A108,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x0041A110,0x0041A171,provisional,unknown,ghidra-12.1.3-initial-inventory,
