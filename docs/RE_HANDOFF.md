@@ -2456,3 +2456,14 @@ owners have canonical entries and pass scoped replay.
   an extra five-byte load making the RNG receiver constant.
   NextSignedAngle also has four native callsites inside 0x00430D30
   without source. The bounds are reviewed but neither is exact.
+
+## MSVC exception accessor attribution
+
+- 0x004710D0 returns the exception's message pointer or the
+  string "Unknown exception". It occupies slot 1 at four
+  vftables (0x004AD890, 0x004AD89C, 0x004AD964 and 0x004AD974).
+  The CompleteObjectLocator records resolve to std::exception,
+  std::bad_alloc, std::bad_array_new_length and std::bad_exception
+  respectively. This is their shared library what() owner,
+  ending at 0x004710DD before two INT3 bytes. Exclude only this
+  owner; the other table slots are a separate review.

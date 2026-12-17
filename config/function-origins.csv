@@ -1224,7 +1224,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00471030,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00471060,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004710A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004710D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004710D0,static_library,MSVC,exclude,high,msvc-exception-what-vftables-2026-12-17
 0x004710E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00471110,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00471120,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
