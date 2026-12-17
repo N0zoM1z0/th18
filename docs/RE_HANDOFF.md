@@ -2583,3 +2583,21 @@ The independently called CRT target `0x492E6E` is `__beginthreadex`,
 already bound by worker-start. The failure and success paths share cleanup;
 the final backedge fits through `0x492EF0` and the following hotpatch
 prologue begins at `0x492EF1`. Keep this CRT owner excluded.
+
+### Number popup ring and its live callbacks (2026-12-17)
+
+The power cards call `SpawnNumberPopup` at `0x4645F0`. Its ring wraps
+after ten slots; the writer preserves reverse decimal digits and uses
+glyph 10 (not a signed decimal rendering) for any negative value. A
+zero emits a single zero glyph. The original timer and position writes
+also have a natural source candidate. Locked linked builds return
+218/219 bytes isolated and 164/219 with the real power-card caller,
+which specializes the color and negative value. Neither is exact.
+Card refresh and both selected power units pass strict scoped replay.
+
+The same global owner is allocated and published at `0x463DD0` and
+cleared by the release path at `0x463F50`. The creator independently
+registers `0x4645D0` and `0x4645E0` in the tick and draw lists, not
+the adjacent bodies. Both were missing from the function inventory;
+each owns five bytes and tail-jumps to its own body. The added ledger
+entries describe those original boundaries, not new exact units.

@@ -1127,10 +1127,12 @@ address,span_end,state,confidence,evidence_id,notes
 0x004637D0,0x004639AC,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004639B0,0x00463B25,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00463B30,0x00463DCA,reviewed,high,score-image-writer-native-2026-12-17,"SaveCardHistory calls this writer for both the primary and backup score images. Writer internally handles checksums, compression and stream output; final RET 8 ends at 0x463DCA."
-0x00463DD0,0x00463F47,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00463F50,0x0046401C,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00463DD0,0x00463F47,reviewed,high,popup-owner-lifecycle-native-2026-12-17,Direct caller at 0x442E53; allocates and publishes the 0x1044-byte owner and registers its two callbacks. RET ends at 0x463F47.
+0x00463F50,0x0046401C,reviewed,high,popup-owner-lifecycle-native-2026-12-17,"Direct caller at 0x443507; unregisters both callbacks, clears the shared owner and frees 0x1044 bytes. RET 4 ends at 0x46401C."
 0x00464020,0x00464175,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00464180,0x004645CD,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x004645D0,0x004645D4,reviewed,high,popup-owner-lifecycle-native-2026-12-17,Registration loads this entry at 0x463ECE for Tick priority 0x15. A single JMP to 0x464020 precedes INT3.
+0x004645E0,0x004645E4,reviewed,high,popup-owner-lifecycle-native-2026-12-17,Registration loads this entry at 0x463EEC for Draw priority 0x30. A single JMP to 0x464180 precedes INT3.
 0x004645F0,0x004646CA,reviewed,high,number-popup-native-2026-12-17,Direct power-card calls at 0x40A100 and 0x40D3E0. RET 12 ends at 0x4646CA before the INT3 gap.
 0x004646D0,0x004646D5,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004646E0,0x00464734,provisional,unknown,ghidra-12.1.3-initial-inventory,

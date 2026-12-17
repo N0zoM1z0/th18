@@ -1127,10 +1127,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004637D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004639B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00463B30,authored,Score,include,high,score-image-writer-native-2026-12-17
-0x00463DD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00463F50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00463DD0,authored,NumberPopup,include,high,popup-owner-lifecycle-native-2026-12-17
+0x00463F50,authored,NumberPopup,include,high,popup-owner-lifecycle-native-2026-12-17
 0x00464020,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00464180,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004645D0,authored,NumberPopup,include,high,popup-owner-lifecycle-native-2026-12-17
+0x004645E0,authored,NumberPopup,include,high,popup-owner-lifecycle-native-2026-12-17
 0x004645F0,authored,NumberPopup,include,high,number-popup-native-2026-12-17
 0x004646D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004646E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
