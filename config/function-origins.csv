@@ -1131,7 +1131,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00463F50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00464020,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00464180,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004645F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004645F0,authored,NumberPopup,include,high,number-popup-native-2026-12-17
 0x004646D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004646E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00464740,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
