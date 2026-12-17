@@ -54,8 +54,14 @@ struct Operands {
 
     Vec2 Pair(int first) const
     {
-        float y = Float(first + 1);
-        float x = Float(first);
+        unsigned short mask = ins.variableMask;
+        float y = ins.arguments[first + 1].real;
+        if (mask & (1u << (first + 1))) {
+            y = vm.ReadFloatOperand(y);
+            mask = ins.variableMask;
+        }
+        float x = ins.arguments[first].real;
+        if (mask & (1u << first)) x = vm.ReadFloatOperand(x);
         Vec2 pair;
         pair.InitializeComponents(x, y);
         return pair;

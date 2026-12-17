@@ -2299,3 +2299,11 @@ owners have canonical entries and pass scoped replay.
   before decoding duration. The seven interpolation calls and live
   U/V arguments are unchanged. RunScript remains 13302/14162 with
   11274 masked differences (11278 before); both selector banks match.
+- The paired scale-goal decode in 412/430/435 now retains the
+  mask across immediate Y and reloads it only after resolving
+  a variable Y, before reading X. The two-component initializer
+  still precedes the duration read. RunScript is now 13298/14162
+  and 11253 masked differences, with all selectors matching.
+- A scalar-copy trial for the three scale Step results worsened
+  UpdateInterpolators from 524/517 and 282 masked differences to
+  548/517 and 314. The aggregate-copy implementation is retained.
