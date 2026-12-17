@@ -2326,3 +2326,11 @@ owners have canonical entries and pass scoped replay.
   (497 masked differences, previously 499), outline 517/490
   (433, previously 414), and band 654/612 (531, previously 513).
   These are candidates, not proof of identical render packets.
+
+## Replay save allocation and stream writes
+
+- The native sentinel path calls ReplayManager::NewChunk at
+  0x00461F55 rather than embedding allocation and list insertion.
+  Keep the observed owner out of line. In the real UpdateMenu
+  graph SaveReplay goes from 2084/2032 and 1641 masked differences
+  to 1940/2032 and 1564. NewChunk itself is not claimed exact.

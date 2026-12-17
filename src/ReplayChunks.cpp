@@ -14,7 +14,7 @@ int ReplayChunk::AppendFrame(unsigned short input, unsigned short rising, unsign
 }
 
 // 0x004630E0
-ReplayChunkNode* ReplayManager::NewChunk(int stage)
+__declspec(noinline) ReplayChunkNode* ReplayManager::NewChunk(int stage)
 {
     ReplayChunk* chunk = new ReplayChunk;
     memset(chunk, 0, sizeof(*chunk));
