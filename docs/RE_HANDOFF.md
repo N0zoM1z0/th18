@@ -2437,3 +2437,7 @@ owners have canonical entries and pass scoped replay.
   Its exact unit uses Archive::ReadEntry, whose native body calls
   it at 0x0046ED56 and 0x0046EE5E. The full 3-byte body passes
   twice in the actual linked owner; no archive I/O test is implied.
+- SoundLog (0x00477AF0) and BgmLog (0x0048B010) have the same
+  disabled-trace semantics. LoadBgmFile and BgmWaveReader::Open
+  retain their direct calls in separate scoped graphs; each
+  complete 3-byte owner passes two strict cold replays.

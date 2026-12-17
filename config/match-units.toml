@@ -5464,3 +5464,37 @@ target_address = 0x0046F1D0
 size = 3
 linkages = [
 ]
+
+[units.sound-log]
+artifact_kind = "linked-pe"
+source = "src/SoundBgmLoad.cpp"
+support_sources = ["src/SoundLog.cpp"]
+pdb_source = "src/SoundLog.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?LoadBgmFile@th18@@YGHHPBD@Z"
+output_dir = "build/match/sound-log"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::SoundLog"]
+symbol = "?SoundLog@th18@@YAXPBDZZ"
+target_address = 0x00477AF0
+size = 3
+linkages = [
+]
+
+[units.bgm-log]
+artifact_kind = "linked-pe"
+source = "src/SoundBgmOpen.cpp"
+support_sources = ["src/SoundLog.cpp"]
+pdb_source = "src/SoundLog.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?Open@BgmWaveReader@th18@@QAEJPBDPAUBgmFileEntry@2@K@Z"
+output_dir = "build/match/bgm-log"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::BgmLog"]
+symbol = "?BgmLog@th18@@YAXPBDZZ"
+target_address = 0x0048B010
+size = 3
+linkages = [
+]

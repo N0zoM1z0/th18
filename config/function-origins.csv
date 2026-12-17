@@ -1281,7 +1281,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004776F0,authored_game,Sound,authored,high,sound-wave-0x004776F0-2026-12-14
 0x004779A0,authored_game,Sound,authored,high,sound-bgm-0x004779A0-2026-12-14
 0x00477A50,authored_game,Sound,authored,high,sound-wave-0x00477A50-2026-12-14
-0x00477AF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00477AF0,authored_game,Sound,authored,high,native-release-trace-sound-log-2026-12-17
 0x00477B00,authored_game,AnmLoaded,authored,high,canonical-anm-set-sprite-2026-12-14
 0x00477D60,authored_game,AnmManager,authored,high,anm-script-entry-0x00477D60-2026-12-14
 0x00477EA0,authored_game,AnmManager,authored,high,anm-operands-0x00477EA0-2026-12-14
@@ -1467,7 +1467,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0048ADC0,authored_game,Sound,authored,high,sound-stream-0x0048ADC0-2026-12-14
 0x0048AE50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0048AF10,authored_game,Sound,authored,high,sound-tick-0x0048AF10-2026-12-14
-0x0048B010,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0048B010,authored_game,Sound,authored,high,native-release-trace-bgm-log-2026-12-17
 0x0048B020,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0048B030,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0048B3A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
