@@ -991,9 +991,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00453F40,authored_game,Screenshot,authored,high,screenshot-worker-00453F40-2026-12-14
 0x00454190,authored_game,Screenshot,authored,high,screenshot-worker-00454190-2026-12-14
 0x004543A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00454620,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004546A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004546F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00454620,authored,Sound,include,high,bgm-command-wrappers-native-2026-12-17
+0x004546A0,authored,Sound,include,high,bgm-command-wrappers-native-2026-12-17
+0x004546F0,authored,Sound,include,high,bgm-command-wrappers-native-2026-12-17
 0x00454720,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00454760,authored_game,Supervisor,authored,high,supervisor-state-0x00454760-2026-12-14
 0x004547A0,authored_game,Supervisor,authored,high,supervisor-state-0x004547A0-2026-12-14

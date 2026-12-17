@@ -233,6 +233,7 @@ double GetSoundTime(); // 0x00473390, private LTCG return ABI
 DWORD __stdcall SoundInitThreadProc(void* unused); // 0x004763D0
 DWORD __stdcall BgmThreadProc(void* unused); // 0x004779A0
 int __stdcall LoadBgmFile(int slot, const char* filename); // 0x00476970
+int __stdcall QueueBgmTrack(int slot, const char* name); // 0x00454620
 void BgmLog(const char* format, ...); // 0x0048B010
 void SoundLog(const char* format, ...); // 0x00477AF0
 
