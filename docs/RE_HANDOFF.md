@@ -2317,3 +2317,12 @@ owners have canonical entries and pass scoped replay.
   (905/981 and 852 before); DrawVm remains 2781/2824 and 2210.
   The shorter rectangle is not a closer byte match; the grouped
   vertex writes are independently visible in the original.
+- Circle fan, outline and band count down the observed segment
+  count plus one; angle advances after the last polar call of
+  an iteration, before publishing the final vertex. Write the
+  center translation and viewport translation as distinct stages,
+  with the depth, reciprocal W and color at each owner's native
+  boundary. In the same linked DrawVm graph, fan is 623/604
+  (497 masked differences, previously 499), outline 517/490
+  (433, previously 414), and band 654/612 (531, previously 513).
+  These are candidates, not proof of identical render packets.

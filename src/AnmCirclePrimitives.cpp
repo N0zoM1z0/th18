@@ -19,17 +19,18 @@ __forceinline float WrapCircleAngle(float angle)
     return angle;
 }
 
-__forceinline void SetCircleVertex(AnmColorVertex& vertex, float x, float y, float radius,
-                            float angle, D3DCOLOR color, const Vec2& offset)
+__forceinline void FinishCircleVertex(AnmColorVertex& vertex, float x, float y,
+                                      D3DCOLOR color, const Vec2& offset)
 {
-    vertex.SetPolar(angle, radius);
-    vertex.position.x += x;
-    vertex.position.y += y;
+    const float centeredX = vertex.position.x + x;
+    const float centeredY = vertex.position.y + y;
     vertex.z = 0.0f;
     vertex.rhw = 1.0f;
     vertex.color = color;
-    vertex.position.x += offset.x;
-    vertex.position.y += offset.y;
+    vertex.position.x = centeredX;
+    vertex.position.y = centeredY;
+    vertex.position.x = centeredX + offset.x;
+    vertex.position.y = centeredY + offset.y;
 }
 
 __forceinline void SubmitUntextured(AnmManager* manager, D3DPRIMITIVETYPE type, int primitives)
@@ -68,10 +69,12 @@ int AnmManager::DrawCircleFan(float x, float y, float radius, float angle,
     vertices->rhw = 1.0f;
     ++vertices;
     float step = 6.2831855f / (float)segments;
-    for (int i = 0; i <= segments; ++i) {
-        SetCircleVertex(*vertices, x, y, radius, angle, edge, viewportOffset);
+    for (int remaining = segments + 1; remaining > 0; --remaining) {
+        vertices->SetPolar(angle, radius);
+        angle += step;
+        FinishCircleVertex(*vertices, x, y, edge, viewportOffset);
         ++vertices;
-        angle = WrapCircleAngle(angle + step);
+        angle = WrapCircleAngle(angle);
     }
     if (g_Supervisor.zWriteEnabled != 0) {
         g_AnmManager->FlushSprites();
@@ -98,10 +101,20 @@ int AnmManager::DrawCircleOutline(float x, float y, float radius, float angle,
     FlushSprites();
     AnmColorVertex* vertices = static_cast<AnmColorVertex*>(otherVertices);
     float step = 6.2831855f / (float)segments;
-    for (int i = 0; i <= segments; ++i) {
-        SetCircleVertex(*vertices, x, y, radius, angle, color, viewportOffset);
+    for (int remaining = segments + 1; remaining > 0; --remaining) {
+        vertices->SetPolar(angle, radius);
+        angle += step;
+        const float centeredX = x + vertices->position.x;
+        const float centeredY = y + vertices->position.y;
+        vertices->z = 0.0f;
+        vertices->rhw = 1.0f;
+        vertices->position.x = centeredX;
+        vertices->color = color;
+        vertices->position.y = centeredY;
+        vertices->position.x = viewportOffset.x + centeredX;
+        vertices->position.y = viewportOffset.y + centeredY;
         ++vertices;
-        angle = WrapCircleAngle(angle + step);
+        angle = WrapCircleAngle(angle);
     }
     SubmitUntextured(this, D3DPT_LINESTRIP, segments);
     otherVertices = static_cast<unsigned char*>(otherVertices) + bytes + sizeof(AnmColorVertex);
@@ -122,11 +135,22 @@ int AnmManager::DrawCircleBand(float x, float y, float radius, float width,
     float outer = width * 0.5f + radius;
     float step = 6.2831855f / (float)segments;
     AnmColorVertex* vertices = static_cast<AnmColorVertex*>(otherVertices);
-    for (int i = 0; i <= segments; ++i) {
-        SetCircleVertex(vertices[0], x, y, inner, angle, color, viewportOffset);
-        SetCircleVertex(vertices[1], x, y, outer, angle, color, viewportOffset);
+    for (int remaining = segments + 1; remaining > 0; --remaining) {
+        vertices[0].SetPolar(angle, inner);
+        FinishCircleVertex(vertices[0], x, y, color, viewportOffset);
+        vertices[1].SetPolar(angle, outer);
+        angle += step;
+        const float centeredX = vertices[1].position.x + x;
+        const float centeredY = vertices[1].position.y + y;
+        vertices[1].z = 0.0f;
+        vertices[1].rhw = 1.0f;
+        vertices[1].position.x = centeredX;
+        vertices[1].position.y = centeredY;
+        vertices[1].color = color;
+        vertices[1].position.x = centeredX + viewportOffset.x;
+        vertices[1].position.y = centeredY + viewportOffset.y;
         vertices += 2;
-        angle = WrapCircleAngle(angle + step);
+        angle = WrapCircleAngle(angle);
     }
     SubmitUntextured(this, D3DPT_TRIANGLESTRIP, segments * 2);
     otherVertices = static_cast<unsigned char*>(otherVertices) + bytes + 2 * sizeof(AnmColorVertex);
