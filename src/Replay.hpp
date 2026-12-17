@@ -186,6 +186,7 @@ struct GameState {
     unsigned char unknown118[8];
     double playTimeStart; // +0x120
     void AccumulatePlayTime(); // 0x00443DC0
+    int GetChapter() const; // 0x00406AA0
     void SetMode(unsigned int mode); // 0x004630B0
 };
 

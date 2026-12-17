@@ -2495,3 +2495,18 @@ owners have canonical entries and pass scoped replay.
   whether to delete the 12-byte allocation. Remove two tail
   INT3 bytes from the first three extents. The last remains
   45 bytes. All four are library owners, not exact game code.
+
+## Run-state primitives used by ECL
+
+- The caller passes the GameState base to GetChapter (0x00406AA0),
+  and the run-state base to the increments at 0x00439EB0 and
+  0x00439EC0. The complete bodies read chapter or add the argument
+  to +0x90 and +0x8C respectively. Leave the counters' meanings
+  provisional. Each isolated contribution matches all of its
+  original bytes with no linkages, but the actual ECL caller
+  source has not been recovered, so the ledger gives no exact credit.
+- The two natural XOR spellings for UpdateGameInputRepeats produced
+  the same 3-byte discrepancy in the RecordReplayFrame graph.
+  Moving the manager cast after SetGameAreaCamera also left the same
+  3-byte difference in the native layer-registration graph.
+  Neither trial was retained.

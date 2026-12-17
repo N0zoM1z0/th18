@@ -64,6 +64,8 @@ struct GameRunState {
     int unknown0F4;
     int unknown0F8;
 
+    void AddCounter8C(int delta); // 0x00439EC0
+    void AddCounter90(int delta); // 0x00439EB0
     void SetBombs(int count); // 0x00457520
     void SetPower(int amount); // 0x00412FA0
     int AddPower(int amount); // 0x004573F0
