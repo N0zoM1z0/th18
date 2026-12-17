@@ -1219,11 +1219,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004704C0,authored_game,TextHelper,authored,high,font-initialization-2026-12-14
 0x00470A40,authored_game,TextHelper,authored,high,text-buffer-00470A40-2026-12-14
 0x00470F60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00470FC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00470FC0,static_library,MSVC,exclude,high,msvc-exception-deleting-vftables-2026-12-17
 0x00470FF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00471030,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00471030,static_library,MSVC,exclude,high,msvc-exception-deleting-vftables-2026-12-17
 0x00471060,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004710A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004710A0,static_library,MSVC,exclude,high,msvc-exception-deleting-vftables-2026-12-17
 0x004710D0,static_library,MSVC,exclude,high,msvc-exception-what-vftables-2026-12-17
 0x004710E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00471110,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -1594,7 +1594,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00490463,static_library,CRT,exclude,medium,static-library-boundary-2026-12-14
 0x0049047E,static_library,CRT,exclude,medium,static-library-boundary-2026-12-14
 0x004904A7,static_library,CRT,exclude,medium,static-library-boundary-2026-12-14
-0x004904C6,static_library,CRT,exclude,medium,static-library-boundary-2026-12-14
+0x004904C6,static_library,MSVC,exclude,high,msvc-exception-deleting-vftables-2026-12-17
 0x004904F3,static_library,CRT,exclude,medium,static-library-boundary-2026-12-14
 0x0049063B,static_library,CRT,exclude,medium,static-library-boundary-2026-12-14
 0x004906B7,static_library,CRT,exclude,medium,static-library-boundary-2026-12-14

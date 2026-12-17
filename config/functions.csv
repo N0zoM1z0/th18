@@ -1219,11 +1219,11 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x004704C0,1397,0x00470A34,FUN_004704c0,th18::InitializeTextFonts,TextHelper,unclassified,0.00,__cdecl / RET,void (),false,src/TextFonts.cpp,"Enumerates Meiryo, allocates 1024x128 DIB with fallback format, populates 256 random bytes and creates twelve fonts for both font environments.",authored,"1384-byte candidate vs 1397. The GDI enumeration prologue and RNG loop match operationally; actual allocation specialization removes two unused parameter slots, shifting subsequent instruction offsets."
 0x00470A40,1259,0x00470F2A,FUN_00470a40,th18::DrawTextToTexture,TextHelper,unclassified,0.00,"LTCG private (ECX, EDX) / RET 32","void (RECT*, int, int, COLORREF, COLORREF, const char*, IDirect3DTexture9*, int, int, int)",false,src/TextDraw.cpp,"Renders outlined or spaced GDI text, inverts alpha, blurs and bleeds edges, and copies the result to a texture.",authored,"1232-byte candidate versus 1308-byte target contribution including the 12-entry switch table and one alignment byte; real ANM caller graph now produces ECX/EDX private parameter convention. Stack realignment, registers and codegen remain."
 0x00470F60,24,0x00470F77,FUN_00470f60,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00470FC0,48,0x00470FEF,FUN_00470fc0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00470FC0,46,0x00470FED,FUN_00470fc0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00470FF0,51,0x00471022,FUN_00470ff0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00471030,48,0x0047105F,FUN_00471030,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00471030,46,0x0047105D,FUN_00471030,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00471060,51,0x00471092,FUN_00471060,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x004710A0,48,0x004710CF,FUN_004710a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x004710A0,46,0x004710CD,FUN_004710a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004710D0,14,0x004710DD,FUN_004710d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004710E0,45,0x0047110C,FUN_004710e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00471110,3,0x00471112,FUN_00471110,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

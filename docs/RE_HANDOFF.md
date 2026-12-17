@@ -2483,3 +2483,15 @@ owners have canonical entries and pass scoped replay.
   actual ReadGameFile body in the help tick graph inlines it,
   giving 281/67 bytes. The named-callee graph instead keeps
   68/67; the one-byte size gap is not an exact match.
+
+## Exception deleting-destructor boundaries
+
+- Slot zero of the four RTTI-identified exception vftables
+  is the scalar deleting destructor: std::exception at
+  0x004710A0, std::bad_alloc at 0x00471030,
+  std::bad_array_new_length at 0x00470FC0, and
+  std::bad_exception at 0x004904C6. Each resets the vptr to
+  std::exception and uses the low stack-flag bit to decide
+  whether to delete the 12-byte allocation. Remove two tail
+  INT3 bytes from the first three extents. The last remains
+  45 bytes. All four are library owners, not exact game code.
