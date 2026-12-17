@@ -999,7 +999,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004547A0,authored_game,Supervisor,authored,high,supervisor-state-0x004547A0-2026-12-14
 0x004547E0,authored_game,Supervisor,authored,high,supervisor-state-0x004547E0-2026-12-14
 0x00454820,authored_game,Supervisor,authored,high,supervisor-state-0x00454820-2026-12-14
-0x00454860,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00454860,authored,Pause,include,high,pause-menu-worker-start-native-2026-12-17
 0x004548E0,authored_game,AnmManager,authored,high,anm-world-fog-0x004548E0-2026-12-14
 0x00454950,authored_game,Supervisor,authored,high,anm-camera-init-0x00454950-2026-12-14
 0x00454B20,authored_game,Supervisor,authored,high,anm-camera-init-0x00454B20-2026-12-14
