@@ -2307,3 +2307,13 @@ owners have canonical entries and pass scoped replay.
 - A scalar-copy trial for the three scale Step results worsened
   UpdateInterpolators from 524/517 and 282 masked differences to
   548/517 and 314. The aggregate-copy implementation is retained.
+
+## Colored rectangle and circle vertex publication
+
+- DrawColoredQuad writes the four depth values before the last
+  rotated Y, applies viewport offsets, then publishes reciprocal
+  W before the last shifted Y and the two color pairs. In the
+  real DrawVm graph it is 877/981 with 864 masked differences
+  (905/981 and 852 before); DrawVm remains 2781/2824 and 2210.
+  The shorter rectangle is not a closer byte match; the grouped
+  vertex writes are independently visible in the original.

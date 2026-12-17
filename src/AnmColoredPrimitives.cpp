@@ -23,15 +23,6 @@ __forceinline void RotateVertex(AnmColorVertex& vertex, float x, float y,
     vertex.position.y = localX * sine + localY * cosine + y;
 }
 
-__forceinline void FinishVertex(AnmColorVertex& vertex, const Vec2& offset, D3DCOLOR color)
-{
-    vertex.position.x += offset.x;
-    vertex.position.y += offset.y;
-    vertex.z = 0.0f;
-    vertex.rhw = 1.0f;
-    vertex.color = color;
-}
-
 __forceinline void DrawUntextured(AnmManager* manager, D3DPRIMITIVETYPE type, int primitives, int vertices)
 {
     if (g_Supervisor.zWriteEnabled != 0) {
@@ -77,11 +68,24 @@ int AnmManager::DrawColoredQuad(float x, float y, float width, float height, flo
     RotateVertex(vertices[0], x, y, left, top, cosine, sine);
     RotateVertex(vertices[1], x, y, right, top, cosine, sine);
     RotateVertex(vertices[2], x, y, left, bottom, cosine, sine);
-    RotateVertex(vertices[3], x, y, right, bottom, cosine, sine);
-    FinishVertex(vertices[0], viewportOffset, first);
-    FinishVertex(vertices[1], viewportOffset, second);
-    FinishVertex(vertices[2], viewportOffset, first);
-    FinishVertex(vertices[3], viewportOffset, second);
+    vertices[3].position.x = right * cosine - bottom * sine + x;
+    for (int i = 3; i >= 0; --i) vertices[i].z = 0.0f;
+    vertices[3].position.y = bottom * cosine + right * sine + y;
+
+    vertices[0].position.x += viewportOffset.x;
+    vertices[0].position.y += viewportOffset.y;
+    vertices[1].position.x += viewportOffset.x;
+    vertices[1].position.y = viewportOffset.y + vertices[1].position.y;
+    vertices[2].position.x += viewportOffset.x;
+    vertices[2].position.y = viewportOffset.y + vertices[2].position.y;
+    vertices[3].position.x += viewportOffset.x;
+    const float lastY = vertices[3].position.y + viewportOffset.y;
+    for (int i = 3; i >= 0; --i) vertices[i].rhw = 1.0f;
+    vertices[3].position.y = lastY;
+    vertices[2].color = first;
+    vertices[0].color = first;
+    vertices[3].color = second;
+    vertices[1].color = second;
     DrawUntextured(this, D3DPT_TRIANGLESTRIP, 2, 4);
     return 0;
 }
