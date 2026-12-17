@@ -2441,3 +2441,18 @@ owners have canonical entries and pass scoped replay.
   disabled-trace semantics. LoadBgmFile and BgmWaveReader::Open
   retain their direct calls in separate scoped graphs; each
   complete 3-byte owner passes two strict cold replays.
+
+## UCRT option owners and RNG scaling boundaries
+
+- The CRT startup shim at 0x0048EB3B initializes both UCRT option
+  words. Its first getter (0x00404E30) is used by the printf path
+  in FormatTextV; the second (0x00456260) by the two scanf wrappers.
+  These are the noinline option-storage accessors defined by the
+  installed UCRT corecrt_stdio_config.h, not game owners. Both
+  six-byte extents end at RET before INT3.
+- The 27-byte NextSignedAngle and 29-byte NextScaledFloat bodies
+  are separate authored entries. Native RunScript reaches them
+  at 0x0047954D and 0x00479212. The current candidate graph emits
+  an extra five-byte load making the RNG receiver constant.
+  NextSignedAngle also has four native callsites inside 0x00430D30
+  without source. The bounds are reviewed but neither is exact.
