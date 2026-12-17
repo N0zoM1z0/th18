@@ -999,7 +999,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004547A0,0x004547D6,reviewed,high,supervisor-state-0x004547A0-2026-12-14,Complete 55-byte instruction extent including both return paths.
 0x004547E0,0x00454816,reviewed,high,supervisor-state-0x004547E0-2026-12-14,Complete 55-byte instruction extent including both return paths.
 0x00454820,0x00454856,reviewed,high,supervisor-state-0x00454820-2026-12-14,Complete 55-byte instruction extent including both return paths.
-0x00454860,0x004548DD,reviewed,high,pause-menu-worker-start-native-2026-12-17,Native callback pointers at 0x445063 and 0x44550D belong to two distinct help paths; RET 8 ends at 0x4548DD and the next owner starts after two INT3 bytes.
+0x00454860,0x004548DD,reviewed,high,pause-menu-worker-start-native-2026-12-17,Native callback pointers at 0x445063 and 0x445511 belong to two distinct help paths; RET 8 ends at 0x4548DD and the next owner starts after two INT3 bytes.
 0x004548E0,0x00454949,reviewed,high,anm-world-fog-0x004548E0-2026-12-14,Native instruction extent and return paths reviewed. Complete 106-byte instruction extent.
 0x00454950,0x00454B18,reviewed,high,anm-camera-init-0x00454950-2026-12-14,Complete native instruction extent and return paths reviewed.
 0x00454B20,0x00454F42,reviewed,high,anm-camera-init-0x00454B20-2026-12-14,Complete native instruction extent and return paths reviewed.
@@ -1680,7 +1680,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00492D90,0x00492DC6,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00492DC7,0x00492E1C,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00492E1E,0x00492E6D,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00492E6E,0x00492EF0,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00492E6E,0x00492EF0,reviewed,high,crt-beginthreadex-bindings-2026-12-17,Bound to __beginthreadex by exact worker-start and independently called by 0x4548B1. Two RET exits; the last backward jump ends at 0x492EF0 before the next hotpatch prologue.
 0x00492EF1,0x00492EFE,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00492EFF,0x00492F2F,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00492F30,0x00492F70,provisional,unknown,ghidra-12.1.3-initial-inventory,

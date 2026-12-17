@@ -2563,3 +2563,23 @@ destination/source/size order. The ANM leaf at `0x47D470` is a distinct
 authored opcode-130 helper, not a generic CRT entry: the opcode passes
 the resolved output pointers directly, and the 39-byte owner stores both
 scaled results before RET 8. Its natural C++ candidate is not claimed exact.
+
+### Help menu worker launch (2026-12-17)
+
+The help menu open path at `0x44506B` and page-change path at `0x445516`
+pass different native callbacks to the same start wrapper. The wrapper
+locks section 6 and inlines the existing `WorkerThread::Start` on the
+object at `0x4CD884`, passing null rather than forwarding its unused
+second parameter. The known loader flags at `0x4CD890` and `0x4CD894`
+are that worker's stop-request and running slots.
+
+An isolated link with the real Start provider matches all 126 bytes
+after masking 16 address fields. Including both recovered help callers
+produces a 122-byte private ABI body (callback in ECX, plain RET), so
+do not count this as an exact unit. Wait, Start and the help tick
+callback still pass strict scoped replay.
+
+The independently called CRT target `0x492E6E` is `__beginthreadex`,
+already bound by worker-start. The failure and success paths share cleanup;
+the final backedge fits through `0x492EF0` and the following hotpatch
+prologue begins at `0x492EF1`. Keep this CRT owner excluded.

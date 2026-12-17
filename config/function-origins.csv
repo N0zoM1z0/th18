@@ -1680,7 +1680,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00492D90,static_library,CRT,exclude,medium,static-library-boundary-2026-12-14
 0x00492DC7,static_library,CRT,exclude,medium,static-library-boundary-2026-12-14
 0x00492E1E,static_library,CRT,exclude,medium,static-library-boundary-2026-12-14
-0x00492E6E,static_library,CRT,exclude,medium,static-library-boundary-2026-12-14
+0x00492E6E,static_library,CRT,exclude,high,crt-beginthreadex-bindings-2026-12-17
 0x00492EF1,static_library,CRT,exclude,medium,static-library-boundary-2026-12-14
 0x00492EFF,static_library,CRT,exclude,medium,static-library-boundary-2026-12-14
 0x00492F30,static_library,CRT,exclude,medium,static-library-boundary-2026-12-14
