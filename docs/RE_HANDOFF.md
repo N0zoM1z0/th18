@@ -2368,3 +2368,8 @@ owners have canonical entries and pass scoped replay.
   confirm path returns immediately; the cancel mask is tested
   against the same action word only if confirm was not taken.
   UpdateMenu is 6092/5720 and 4481 masked differences (4478 before).
+- The rank-name save now reads difficulty and cursor slot before
+  resolving the character record. Backspace and cancel both use
+  a single observed length to publish the shorter length and blank
+  the same character. The scoped UpdateMenu comparison is unchanged
+  at 6092/5720 and 4481 masked differences.

@@ -400,8 +400,11 @@ void PauseController::UpdateMenu()
         if (!(actions & (kInputShot | kInputEnter))) {
             if (actions & (kInputBomb | kInputMenu)) {
                 PlaySound(9, 0);
-                if (nameLength != 0) {
-                    playerName[--nameLength] = ' ';
+                const int length = nameLength;
+                if (length != 0) {
+                    const int last = length - 1;
+                    nameLength = last;
+                    playerName[last] = ' ';
                 } else if (substate == 12) {
                     menuFlags = (menuFlags & ~2u) | 1;
                     SetSubstate(11);
@@ -433,8 +436,11 @@ void PauseController::UpdateMenu()
             goto AppendNameCharacter;
         }
         if (key == 89) {
-            if (nameLength != 0) {
-                playerName[--nameLength] = ' ';
+            const int length = nameLength;
+            if (length != 0) {
+                const int last = length - 1;
+                nameLength = last;
+                playerName[last] = ' ';
                 PlaySound(9, 0);
             }
             return;
@@ -456,7 +462,10 @@ void PauseController::UpdateMenu()
                 return;
             }
             PlaySound(7, 0);
-            strcpy(CurrentCharacterScores().scores[g_GameState.run.difficulty][commandCursor.selected].name, playerName);
+            const int difficulty = g_GameState.run.difficulty;
+            const int slot = commandCursor.selected;
+            const int character = g_GameState.run.character + g_GameState.run.unknown01C;
+            strcpy(g_ScoreData->characters[character].scores[difficulty][slot].name, playerName);
             strcpy(g_ScoreData->status.name, playerName);
             goto OpenResultMenu;
         }
