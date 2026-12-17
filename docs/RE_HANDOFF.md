@@ -2529,3 +2529,16 @@ string at `0x4B903C` and the unresolved name, pops both arguments and
 writes -1 to the two execution selectors before returning -1. The parent
 body at `0x48B030` has two RET 12 paths and ends before five alignment
 bytes. The trace has no recovered real caller and earns no exact credit.
+
+The pause-state-2 entry now has a natural C++ candidate. The replay branch
+changes pending mode and returns early; the regular path drains audio
+commands before capture, saves the BGM name and loop clock, queues
+`th128_08.wav`, and marks the score-status music byte. Its linked candidate
+is 709/415 bytes with both providers; it is not exact. The recovered BGM
+queue helper at `0x454620` has a 130/124-byte isolated candidate and becomes
+137 bytes after the pause caller specializes the constant arguments. Native
+callers outside pause pass other track names and slots; recover one of those
+rather than forcing the calling convention in C++. The adjacent BGM command
+wrappers at `0x4546A0` and `0x4546F0` have independently reviewed spans but
+are not implemented. The pause-state, pause-substate, score-status-init,
+sound-queue-command and sound-suspend strict scoped regressions passed.

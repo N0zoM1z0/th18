@@ -65,6 +65,7 @@ static_assert(offsetof(PauseController, frontAnm) == 0x3F4, "Pause front ANM");
 
 void HidePauseGui(); // 0x00457810
 void EndReplayPlayback(); // 0x004588F0
+void EnterPauseWithMusic(); // 0x00458A30
 extern PauseController* g_PauseController; // 0x004CF40C
 
 void __stdcall SetChapter(int chapter); // 0x00439E80

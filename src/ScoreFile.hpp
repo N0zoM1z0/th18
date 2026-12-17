@@ -52,7 +52,8 @@ struct CharacterScores {
 struct ScoreStatus {
     ScoreSectionHeader header;
     char name[9];
-    unsigned char unknown015[0x48 - 0x15];
+    unsigned char unknown015[0x26 - 0x15];
+    unsigned char musicSeen[0x48 - 0x26]; // +0x26, observed prefix
     int64_t playCentiseconds; // +0x48
     unsigned char unknown050[0xD0 - 0x50];
     unsigned char cardFlags[57]; // +0xD0
@@ -83,6 +84,7 @@ struct ScoreData {
     ScoreStatus status;
 };
 static_assert(offsetof(ScoreData, characters) + offsetof(CharacterScores, playCentiseconds) == 0x64D0, "Character play time");
+static_assert(offsetof(ScoreData, status) + offsetof(ScoreStatus, musicSeen) == 0x5F4DE, "Music flags");
 static_assert(offsetof(ScoreData, status) + offsetof(ScoreStatus, playCentiseconds) == 0x5F500, "Total play time");
 static_assert(offsetof(ScoreData, status) + offsetof(ScoreStatus, cardFlags) == 0x5F588, "Unlock table");
 extern ScoreData* g_ScoreData; // 0x004CF41C
