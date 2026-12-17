@@ -11,7 +11,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004010B0,0x004010BB,reviewed,high,atexit-thunk-inventory-2026-12-14,Linear decode to the first ret or external tail jump; int3 padding to the next 16-byte slot
 0x004010C0,0x004010F6,reviewed,high,atexit-thunk-inventory-2026-12-14,Linear decode to the first ret or external tail jump; int3 padding to the next 16-byte slot
 0x00401100,0x00401141,reviewed,high,atexit-thunk-inventory-2026-12-14,Linear decode to the first ret or external tail jump; int3 padding to the next 16-byte slot
-0x00401150,0x00401172,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00401150,0x00401172,reviewed,high,crt-array-lifetime-2026-12-17,Complete 35-byte constructor iteration through RET 8; INT3 before RegisterTick.
 0x00401180,0x0040122A,reviewed,high,update-registry-00401180-2026-12-14,171-byte candidate with 12 differing register operand bytes.
 0x00401230,0x004012DA,reviewed,high,update-registry-00401230-2026-12-14,171-byte candidate with 12 differing register operand bytes.
 0x004012E0,0x0040141B,reviewed,high,update-registry-004012E0-2026-12-14,"Complete 278-byte instruction body, 2-byte compiler alignment and nine-entry switch table; 28 link-resolved fields."

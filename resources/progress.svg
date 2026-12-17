@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="176" role="img" aria-label="TH18 reconstruction progress: non-excluded candidate bytes 7.50% exact, provisional inventory, origin and boundary review 19.66%">
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="176" role="img" aria-label="TH18 reconstruction progress: non-excluded candidate bytes 7.50% exact, provisional inventory, origin and boundary review 19.79%">
   <rect width="560" height="176" rx="8" fill="#1f2335"/>
   <text x="24" y="28" fill="#f4f4f5" font-family="sans-serif" font-size="16" font-weight="600">TH18 reconstruction progress</text>
   <text x="24" y="52" fill="#f4f4f5" font-family="sans-serif" font-size="13" font-weight="600">Exact candidate bytes</text>
   <text x="536" y="52" fill="#f4f4f5" text-anchor="end" font-family="monospace" font-size="13">7.50% · provisional</text>
   <rect x="24" y="60" width="512" height="12" rx="6" fill="#3b4058"/>
   <rect x="24" y="60" width="38.38" height="12" rx="6" fill="#9b6de3"/>
-  <text x="24" y="89" fill="#c8cad2" font-family="sans-serif" font-size="12">259 / 1,476 functions · 40,820 / 544,616 bytes</text>
+  <text x="24" y="89" fill="#c8cad2" font-family="sans-serif" font-size="12">259 / 1,473 functions · 40,820 / 544,535 bytes</text>
   <text x="24" y="116" fill="#f4f4f5" font-family="sans-serif" font-size="13" font-weight="600">Origin/boundary reviewed</text>
-  <text x="536" y="116" fill="#f4f4f5" text-anchor="end" font-family="monospace" font-size="13">19.66%</text>
+  <text x="536" y="116" fill="#f4f4f5" text-anchor="end" font-family="monospace" font-size="13">19.79%</text>
   <rect x="24" y="124" width="512" height="12" rx="6" fill="#3b4058"/>
-  <rect x="24" y="124" width="100.65" height="12" rx="6" fill="#9b6de3"/>
-  <text x="24" y="153" fill="#c8cad2" font-family="sans-serif" font-size="12">461 / 2,345 candidates · 1,884 pending</text>
+  <rect x="24" y="124" width="101.31" height="12" rx="6" fill="#9b6de3"/>
+  <text x="24" y="153" fill="#c8cad2" font-family="sans-serif" font-size="12">464 / 2,345 candidates · 1,881 pending</text>
 </svg>

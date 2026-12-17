@@ -2401,3 +2401,16 @@ owners have canonical entries and pass scoped replay.
   respectively. The three scoped units each passed two strict
   cold replays of the complete three-byte owner. Only the trace
   entries, not the caller bodies, receive exact credit.
+- Startup slots 0x004AD30C and 0x004AD310 contain 0x00401050
+  (sets the fixed global receiver, then tail-calls its constructor)
+  and 0x00401060 (passes a global array, stride 16, count 20 and
+  constructor/destructor entries to the CRT EH vector constructor,
+  then registers cleanup). Exclude the generated wrappers only;
+  this does not classify their constructor bodies.
+- The 35-byte helper at 0x00401150 is a non-EH constructor
+  iterator, ending at RET 8 before INT3 alignment. Both original
+  RunScript edges (0x0047B2C7 and 0x0047B7A4) pass an automatic
+  array, stride 12, count 4 and the constructor address 0x00404D00.
+  Its loop calls that constructor on each successive element.
+  Exclude the implementation helper; do not infer original
+  ownership for the constructor from this alone.
