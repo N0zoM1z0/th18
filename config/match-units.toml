@@ -5396,3 +5396,54 @@ linkages = [
   { offset = 0x7D, type = "REL32", symbol = "?DrawColoredQuad@AnmManager@th18@@QAEHMMMMMKKHH@Z", target = 0x00481D90 },
   { offset = 0xB4, type = "REL32", symbol = "?DrawColoredQuad@AnmManager@th18@@QAEHMMMMMKKHH@Z", target = 0x00481D90 },
 ]
+
+[units.screenshot-diagnostic]
+artifact_kind = "linked-pe"
+source = "src/Screenshot.cpp"
+support_sources = ["src/ScreenshotDiagnostic.cpp"]
+pdb_source = "src/ScreenshotDiagnostic.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?SaveScreenshot@th18@@YGHPBD@Z"
+output_dir = "build/match/screenshot-diagnostic"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::ScreenshotDiagnostic"]
+symbol = "?ScreenshotDiagnostic@th18@@YAXPBDZZ"
+target_address = 0x004562A0
+size = 3
+linkages = [
+]
+
+[units.file-diagnostic]
+artifact_kind = "linked-pe"
+source = "src/FileStream.cpp"
+support_sources = ["src/FileDiagnostic.cpp"]
+pdb_source = "src/FileDiagnostic.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?OpenFileStream@th18@@YAHPBD@Z"
+output_dir = "build/match/file-diagnostic"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::FileDiagnostic"]
+symbol = "?FileDiagnostic@th18@@YAXPBDZZ"
+target_address = 0x00404E80
+size = 3
+linkages = [
+]
+
+[units.anm-load-diagnostic]
+artifact_kind = "linked-pe"
+source = "src/AnmFileWait.cpp"
+support_sources = ["src/AnmLoadDiagnostic.cpp"]
+pdb_source = "src/AnmLoadDiagnostic.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?LoadFile@AnmManager@th18@@QAEPAUAnmLoaded@2@HPBD@Z"
+output_dir = "build/match/anm-load-diagnostic"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::AnmLoadDiagnostic"]
+symbol = "?AnmLoadDiagnostic@th18@@YAXPBDZZ"
+target_address = 0x00489590
+size = 3
+linkages = [
+]

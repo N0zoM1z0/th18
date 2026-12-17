@@ -255,3 +255,6 @@ address,name,size,status,match_percent,unit,evidence
 0x0047D4B0,th18::ScriptArcCos,14,exact,100.00,anm-script-acos,Two scoped strict cold replays in RunScript; all 14 bytes and original CRT call.
 0x0047D4C0,th18::ScriptRemainder,54,exact,100.00,anm-script-remainder,Two strict scoped cold replays of all 54 bytes and the native CRT call.
 0x00482B40,th18::AnmManager::DrawShadowedQuad,194,exact,100.00,anm-draw-shadowed-quad,Complete real DrawVm linked-PE contribution with four fields; both direct calls bind to DrawColoredQuad.
+0x004562A0,th18::ScreenshotDiagnostic,3,exact,100.00,screenshot-diagnostic,"Two strict cold replays in the real caller graph; complete 3-byte owner, no address fields."
+0x00404E80,th18::FileDiagnostic,3,exact,100.00,file-diagnostic,"Two strict cold replays in the real caller graph; complete 3-byte owner, no address fields."
+0x00489590,th18::AnmLoadDiagnostic,3,exact,100.00,anm-load-diagnostic,"Two strict cold replays in the real caller graph; complete 3-byte owner, no address fields."

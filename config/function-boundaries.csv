@@ -73,7 +73,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00404E10,0x00404E26,reviewed,high,collision-geometry-00404E10-2026-12-14,Complete 23-byte instruction extent and terminal return.
 0x00404E30,0x00404E35,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00404E40,0x00404E72,reviewed,high,pause-dispatch-0x00404E40-2026-12-14,Native instruction extent through RET. Complete owner extent reviewed.
-0x00404E80,0x00404E82,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00404E80,0x00404E82,reviewed,high,native-release-trace-file-diagnostic-2026-12-17,Complete three-byte RET 0 with INT3 padding outside the owner.
 0x00404E90,0x00404F10,reviewed,high,input-00404E90-2026-12-14,Complete 129-byte instruction extent and terminal return.
 0x00404F20,0x00404F48,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00404F50,0x00404F59,provisional,unknown,ghidra-12.1.3-initial-inventory,
@@ -1016,7 +1016,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00456240,0x00456256,reviewed,high,anm-camera-init-0x00456240-2026-12-14,Complete native instruction extent and return paths reviewed.
 0x00456260,0x00456265,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00456270,0x00456294,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x004562A0,0x004562A2,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x004562A0,0x004562A2,reviewed,high,native-release-trace-screenshot-diagnostic-2026-12-17,Complete three-byte RET 0 with INT3 padding outside the owner.
 0x00456390,0x0045649F,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004564B0,0x004567DF,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00456830,0x0045687A,provisional,unknown,ghidra-12.1.3-initial-inventory,
@@ -1446,7 +1446,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00489320,0x004894C3,reviewed,high,anm-allocator-lifetime-2026-12-14,Complete 420-byte native owner through both return paths.
 0x004894D0,0x004894DF,reviewed,high,anm-script-access-0x004894D0-2026-12-14,Complete 16-byte instruction extent through return.
 0x004894E0,0x0048958A,reviewed,high,anm-script-entry-0x004894E0-2026-12-14,Complete 171-byte instruction extent through all return paths.
-0x00489590,0x00489592,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00489590,0x00489592,reviewed,high,native-release-trace-anm-load-diagnostic-2026-12-17,Complete three-byte RET 0 with INT3 padding outside the owner.
 0x004895A0,0x004898A0,reviewed,high,sound-loader-0x004895A0-2026-12-14,Complete 769-byte instruction extent through return paths.
 0x004898B0,0x004898E2,reviewed,high,sound-lifetime-0x004898B0-2026-12-14,Complete 51-byte instruction extent and return paths.
 0x004898F0,0x00489BF2,reviewed,high,sound-lifetime-0x004898F0-2026-12-14,Complete 771-byte instruction extent and return paths.

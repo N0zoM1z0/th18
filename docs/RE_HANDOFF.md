@@ -2387,3 +2387,17 @@ owners have canonical entries and pass scoped replay.
   Exclude these registration wrappers from the game-source
   denominator; no exact claim is added. Leave startup entries
   with actual object initialization or other work for separate review.
+
+## Exact breadth: disabled release trace entries
+
+- ScreenshotDiagnostic (0x004562A0), FileDiagnostic (0x00404E80)
+  and AnmLoadDiagnostic (0x00489590) are authored variadic trace
+  channels that are disabled in this build. Native callers still
+  prepare their format and arguments. The bodies end at RET 0;
+  INT3 is outside each extent.
+- Natural empty definitions under the locked compiler preserve
+  RET 0 in the real SaveScreenshot, OpenFileStream and LoadFile
+  graphs, with one, two and two direct source-to-owner call edges
+  respectively. The three scoped units each passed two strict
+  cold replays of the complete three-byte owner. Only the trace
+  entries, not the caller bodies, receive exact credit.
