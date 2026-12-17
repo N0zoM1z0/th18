@@ -1126,7 +1126,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00463670,0x004637C3,reviewed,high,score-file-00463670-2026-12-14,Complete 340-byte instruction extent and terminal return.
 0x004637D0,0x004639AC,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004639B0,0x00463B25,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00463B30,0x00463DCA,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00463B30,0x00463DCA,reviewed,high,score-image-writer-native-2026-12-17,"SaveCardHistory calls this writer for both the primary and backup score images. Writer internally handles checksums, compression and stream output; final RET 8 ends at 0x463DCA."
 0x00463DD0,0x00463F47,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00463F50,0x0046401C,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x00464020,0x00464175,provisional,unknown,ghidra-12.1.3-initial-inventory,
@@ -1304,7 +1304,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0047CC50,0x0047CF32,reviewed,high,angle-0047CC50-2026-12-14,Dense decode 739/739; complete return.
 0x0047CF40,0x0047D11D,reviewed,high,interpolation-0047CF40-2026-12-14,Complete 478-byte instruction extent with terminal return.
 0x0047D120,0x0047D46C,reviewed,high,interpolation-layout-2026-12-14,Reviewed complete target instruction extent and return; linked contribution size checked against probe.
-0x0047D470,0x0047D496,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x0047D470,0x0047D496,reviewed,high,anm-polar-call-native-2026-12-17,ANM opcode 130 calls with resolved float output pointers in ECX and EDX. Paired x87 writes then RET 8 through 0x47D496.
 0x0047D4A0,0x0047D4AD,reviewed,high,anm-script-atan,Complete 14-byte owner with one resolved call.
 0x0047D4B0,0x0047D4BD,reviewed,high,anm-script-acos,Complete 14-byte owner with one resolved call.
 0x0047D4C0,0x0047D4F5,reviewed,high,anm-script-remainder,Complete 54-byte owner with one resolved call.

@@ -2542,3 +2542,24 @@ rather than forcing the calling convention in C++. The adjacent BGM command
 wrappers at `0x4546A0` and `0x4546F0` have independently reviewed spans but
 are not implemented. The pause-state, pause-substate, score-status-init,
 sound-queue-command and sound-suspend strict scoped regressions passed.
+
+### Score image snapshots and independent owner reviews (2026-12-17)
+
+`SaveCardHistory` now implements the calls at `0x413529` and
+`0x413536`, backup before primary, and ORs their status codes. After the
+calls it copies `0x5F4B0` bytes of character records and `0x3D0` bytes of
+status into the backup image. Both isolated and actual submenu-destruction
+builds produce a 90-byte candidate versus 97 original. The copy extents
+agree, but the original retains an EBP frame and a separate EBX restore.
+The score writer itself is still external. Score status, character
+initialization and pause-submenu C initialization pass strict scoped replay.
+
+`0x463B30` owns the score-image checksum, compression and output paths,
+rather than being part of the 97-byte coordinator. Its final RET 8 ends at
+`0x463DCA` before the five-byte INT3 gap. The copy target `0x4914C0`
+remains excluded as CRT: both existing resource block comparisons bind it
+to `_memcpy`, and the original score copy uses the same target and cdecl
+destination/source/size order. The ANM leaf at `0x47D470` is a distinct
+authored opcode-130 helper, not a generic CRT entry: the opcode passes
+the resolved output pointers directly, and the 39-byte owner stores both
+scaled results before RET 8. Its natural C++ candidate is not claimed exact.
