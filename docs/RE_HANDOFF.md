@@ -2414,3 +2414,21 @@ owners have canonical entries and pass scoped replay.
   Its loop calls that constructor on each successive element.
   Exclude the implementation helper; do not infer original
   ownership for the constructor from this alone.
+
+## Type-3 laser virtual boundaries
+
+- Allocation path 0x00448B94 installs the 0x004B679C vtable in
+  the object; table slot 3 already binds the exact type-3
+  Initialize at 0x004527D0. Seven local entries have complete
+  return-to-alignment boundaries: slots 1, 4–7, 10 and 12.
+  Slot 10 (0x00452BB0, 27 bytes) reads the second stack argument;
+  on zero it clears bit 2 and sets bit 1 at receiver +0xC. It
+  returns zero in both paths and is attributed to game code.
+  The original interface and provenance of the small immediate
+  return entries stay open; do not infer their signatures from
+  RET alone.
+- A short RegisterTick check using the real PauseSubmenuC
+  initialization graph found 162/171 bytes, 133 masked differences.
+  The explicit while variant emitted the same result, so the
+  pre-existing natural traversal was retained. Neither Register
+  entry is promoted from the isolated diagnostic.

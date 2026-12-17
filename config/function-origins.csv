@@ -973,7 +973,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00452B80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00452B90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00452BA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00452BB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00452BB0,authored_game,Laser,authored,high,laser-type3-vtable-boundaries-2026-12-17
 0x00452BD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00452BE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00452BF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
