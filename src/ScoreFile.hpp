@@ -82,11 +82,18 @@ struct ScoreData {
     unsigned char unknown000[8];
     CharacterScores characters[5];
     ScoreStatus status;
+    unsigned char backupHeader[8]; // +0x5F888, second score image prefix
+    CharacterScores backupCharacters[5];
+    ScoreStatus backupStatus;
 };
 static_assert(offsetof(ScoreData, characters) + offsetof(CharacterScores, playCentiseconds) == 0x64D0, "Character play time");
 static_assert(offsetof(ScoreData, status) + offsetof(ScoreStatus, musicSeen) == 0x5F4DE, "Music flags");
 static_assert(offsetof(ScoreData, status) + offsetof(ScoreStatus, playCentiseconds) == 0x5F500, "Total play time");
 static_assert(offsetof(ScoreData, status) + offsetof(ScoreStatus, cardFlags) == 0x5F588, "Unlock table");
+static_assert(offsetof(ScoreData, backupCharacters) == 0x5F890, "Backup character records");
+static_assert(offsetof(ScoreData, backupStatus) == 0xBED40, "Backup score status");
+
+int SaveCardHistory(); // 0x00413510
 extern ScoreData* g_ScoreData; // 0x004CF41C
 
 extern const signed char g_SpellDifficulty[97]; // 0x004B3F30

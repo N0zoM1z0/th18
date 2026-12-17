@@ -447,7 +447,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004133D0,0x00413461,reviewed,high,r9-004133D0-2026-12-14,Complete 146-byte instruction extent and return.
 0x00413470,0x004134C6,provisional,unknown,ghidra-12.1.3-initial-inventory,
 0x004134D0,0x0041350A,provisional,unknown,ghidra-12.1.3-initial-inventory,
-0x00413510,0x00413570,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x00413510,0x00413570,reviewed,high,score-primary-backup-native-2026-12-17,Caller at 0x413AB3; single RET at 0x413570 before the INT3 alignment bytes.
 0x00413580,0x004135CE,reviewed,high,r9-00413580-2026-12-14,Complete 79-byte instruction extent and return.
 0x004135D0,0x00413644,reviewed,high,r9-004135D0-2026-12-14,Complete 117-byte instruction extent and return.
 0x00413650,0x00413801,reviewed,high,pause-submenu-c-init-callsite,Direct factory call and complete body through RET 8.

@@ -447,7 +447,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004133D0,authored_game,AbilityCards,authored,high,r9-004133D0-2026-12-14
 0x00413470,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004134D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00413510,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00413510,authored,Score,include,high,score-primary-backup-native-2026-12-17
 0x00413580,authored_game,Text,authored,high,r9-00413580-2026-12-14
 0x004135D0,authored_game,Text,authored,high,r9-004135D0-2026-12-14
 0x00413650,authored_game,Pause,authored,high,pause-submenu-c-init-callsite

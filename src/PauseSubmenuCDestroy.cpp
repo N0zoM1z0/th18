@@ -5,7 +5,6 @@
 
 namespace th18 {
 
-int SaveCardHistory(); // 0x00413510
 
 PauseSubmenuC::~PauseSubmenuC() noexcept(false)
 {
