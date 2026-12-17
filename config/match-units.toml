@@ -5447,3 +5447,20 @@ target_address = 0x00489590
 size = 3
 linkages = [
 ]
+
+[units.archive-log]
+artifact_kind = "linked-pe"
+source = "src/ArchiveRead.cpp"
+support_sources = ["src/ArchiveLog.cpp"]
+pdb_source = "src/ArchiveLog.cpp"
+profile = ["/TP", "/O2", "/Oy-", "/GL", "/GS", "/MT", "/EHsc", "/DNDEBUG", "/Isrc"]
+entry_symbol = "?ReadEntry@Archive@th18@@QAEPAEPBDPAE@Z"
+output_dir = "build/match/archive-log"
+link_profile = ["/LTCG", "/NODEFAULTLIB", "/SUBSYSTEM:CONSOLE", "/MACHINE:X86", "/INCREMENTAL:NO", "/FIXED:NO", "/DYNAMICBASE:NO", "/BASE:0x00400000", "/DEBUG:FULL", "/OPT:NOREF", "/OPT:NOICF", "/SAFESEH:NO"]
+harness = "import-libraries-64k-anchors-v1"
+functions = ["th18::ArchiveLog"]
+symbol = "?ArchiveLog@th18@@YAXPBDZZ"
+target_address = 0x0046F1D0
+size = 3
+linkages = [
+]

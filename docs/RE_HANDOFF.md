@@ -2432,3 +2432,8 @@ owners have canonical entries and pass scoped replay.
   The explicit while variant emitted the same result, so the
   pre-existing natural traversal was retained. Neither Register
   entry is promoted from the isolated diagnostic.
+
+- ArchiveLog at 0x0046F1D0 is another disabled release trace.
+  Its exact unit uses Archive::ReadEntry, whose native body calls
+  it at 0x0046ED56 and 0x0046EE5E. The full 3-byte body passes
+  twice in the actual linked owner; no archive I/O test is implied.

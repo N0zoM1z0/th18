@@ -258,3 +258,4 @@ address,name,size,status,match_percent,unit,evidence
 0x004562A0,th18::ScreenshotDiagnostic,3,exact,100.00,screenshot-diagnostic,"Two strict cold replays in the real caller graph; complete 3-byte owner, no address fields."
 0x00404E80,th18::FileDiagnostic,3,exact,100.00,file-diagnostic,"Two strict cold replays in the real caller graph; complete 3-byte owner, no address fields."
 0x00489590,th18::AnmLoadDiagnostic,3,exact,100.00,anm-load-diagnostic,"Two strict cold replays in the real caller graph; complete 3-byte owner, no address fields."
+0x0046F1D0,th18::ArchiveLog,3,exact,100.00,archive-log,"Two strict cold replays in the real Archive::ReadEntry graph; complete 3-byte owner, no address fields."
