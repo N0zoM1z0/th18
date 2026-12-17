@@ -407,10 +407,20 @@ dispatchScript:
             break;
         }
         case 130: {
-            float radius = a.Float(3), angle = a.Float(2);
-            float& y = a.FloatRef(1);
-            float& x = a.FloatRef(0);
-            ScriptPolarComponents(&x, &y, angle, radius);
+            unsigned short mask = ins.variableMask;
+            float radius = ins.arguments[3].real;
+            if (mask & 8) {
+                radius = vm.ReadFloatOperand(radius);
+                mask = ins.variableMask;
+            }
+            float angle = ins.arguments[2].real;
+            if (mask & 4) {
+                angle = vm.ReadFloatOperand(angle);
+                mask = ins.variableMask;
+            }
+            float* y = vm.ResolveFloatOperand(&ins.arguments[1].real, mask, 1);
+            float* x = vm.ResolveFloatOperand(&ins.arguments[0].real, ins.variableMask, 0);
+            ScriptPolarComponents(x, y, angle, radius);
             break;
         }
         case 131: {

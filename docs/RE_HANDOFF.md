@@ -2352,3 +2352,11 @@ owners have canonical entries and pass scoped replay.
   the variable arm. RunScript is 13302/14162 with 11312 masked
   differences (13298 and 11253 before). Both selector banks
   still match and both creation owners retain two direct edges.
+- Opcode 130 keeps its variable mask through immediate radius
+  and angle reads, refreshing only after variable resolution.
+  Use that mask for the Y destination, then reread it for X
+  after the Y resolver. The polar helper still receives the
+  two actual output pointers. RunScript is 13310/14162 with
+  11337 masked differences; all 529 selectors match. The
+  operand sequencing is visible in the original but these
+  changes do not improve the whole-function byte comparison.
