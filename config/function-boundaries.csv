@@ -1465,7 +1465,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0048ABA0,0x0048ACB8,reviewed,high,sound-stream-0x0048ABA0-2026-12-14,Complete 281-byte instruction extent including return paths.
 0x0048ACC0,0x0048ADB3,reviewed,high,sound-stream-0x0048ACC0-2026-12-14,Complete 244-byte instruction extent including return paths.
 0x0048ADC0,0x0048AE48,reviewed,high,sound-stream-0x0048ADC0-2026-12-14,Complete 137-byte instruction extent including return paths.
-0x0048AE50,0x0048AF03,provisional,unknown,ghidra-12.1.3-initial-inventory,
+0x0048AE50,0x0048AF03,reviewed,high,pause-bgm-time-native-2026-12-17,Direct pause caller at 0x458B36; backedge wraps elapsed time and all paths return at 0x48AF03 before the INT3 gap.
 0x0048AF10,0x0048B000,reviewed,high,sound-tick-0x0048AF10-2026-12-14,Complete instruction extent through final return; all branches reviewed.
 0x0048B010,0x0048B012,reviewed,high,native-release-trace-bgm-log-2026-12-17,Complete three-byte RET 0 before INT3 alignment.
 0x0048B020,0x0048B022,provisional,unknown,ghidra-12.1.3-initial-inventory,

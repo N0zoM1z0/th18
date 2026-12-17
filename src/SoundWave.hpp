@@ -105,6 +105,7 @@ struct BgmStream : SoundBufferGroup {
     HRESULT PrepareTrack(BgmFileEntry* metadata); // 0x00489E90
     HRESULT Play(DWORD priority, DWORD flags, DWORD offset); // 0x0048A440
     void SeekSeconds(double seconds); // 0x0048AF10, private LTCG float ABI
+    double GetTrackTime(); // 0x0048AE50, private LTCG float return ABI
     HRESULT FillBuffer(IDirectSoundBuffer* buffer, int loop, DWORD offset); // 0x0048A1A0
     HRESULT SetVolume(LONG volume); // 0x0048A5A0
     HRESULT ChangeTrack(BgmFileEntry* metadata, DWORD offset); // 0x0048ADC0
