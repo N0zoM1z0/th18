@@ -38,11 +38,11 @@ inline int FpsBytes(const ReplayChunk* chunk)
     return chunk->nextFps - chunk->fpsSamples;
 }
 
-__forceinline void WriteStreamBytes(const void* data, DWORD size)
+__forceinline void WriteStreamBytes(HANDLE stream, const void* data, DWORD size)
 {
-    if (g_FileStreamHandle != INVALID_HANDLE_VALUE) {
+    if (stream != INVALID_HANDLE_VALUE) {
         DWORD written;
-        WriteFile(g_FileStreamHandle, data, size, &written, NULL);
+        WriteFile(stream, data, size, &written, NULL);
         if (size != written) {
             CloseHandle(g_FileStreamHandle);
             LeaveLock(kFileStreamLock);
@@ -57,8 +57,9 @@ __forceinline void WriteUserBlock(ReplayUserBlock* block, char* end)
     const int remainder = (int)(end - start) % 4;
     if (remainder != 0) end += 4 - remainder;
     const int size = (int)(end - start);
+    const HANDLE stream = g_FileStreamHandle;
     block->size = size;
-    WriteStreamBytes(block, size);
+    WriteStreamBytes(stream, block, size);
 }
 
 } // namespace
@@ -136,18 +137,18 @@ int __stdcall SaveReplay(const char* path, const char* playerName, int, int fini
     int compressedSize;
     unsigned char* compressed = CompressLzss(data, offset, &compressedSize);
     free(data);
-    EncodeResourceBlock(compressed, compressedSize, 0x7d, 0x3a, 0x100, compressedSize);
-    EncodeResourceBlock(compressed, compressedSize, 0x5c, 0xe1, 0x400, compressedSize);
+    const int encodedSize = compressedSize;
+    EncodeResourceBlock(compressed, encodedSize, 0x7d, 0x3a, 0x100, encodedSize);
+    EncodeResourceBlock(compressed, encodedSize, 0x5c, 0xe1, 0x400, encodedSize);
     replay->fileHeader->decompressedSize = offset;
-    replay->fileHeader->compressedSize = compressedSize;
-    replay->fileHeader->userDataOffset = replay->fileHeader->compressedSize + sizeof(ReplayFileHeader);
+    replay->fileHeader->compressedSize = encodedSize;
+    ReplayFileHeader* header = replay->fileHeader;
+    header->userDataOffset = header->compressedSize + sizeof(ReplayFileHeader);
 
     _chdir(g_SaveDirectory);
     OpenFileStream(fullPath);
-    if (g_FileStreamHandle != INVALID_HANDLE_VALUE) {
-        WriteStreamBytes(replay->fileHeader, sizeof(ReplayFileHeader));
-        WriteStreamBytes(compressed, compressedSize);
-    }
+    WriteStreamBytes(g_FileStreamHandle, replay->fileHeader, sizeof(ReplayFileHeader));
+    WriteStreamBytes(g_FileStreamHandle, compressed, compressedSize);
     if (compressed) free(compressed);
 
     ReplayUserBlock* block = static_cast<ReplayUserBlock*>(malloc(0xffff));

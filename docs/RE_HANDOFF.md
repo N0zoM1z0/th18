@@ -2334,3 +2334,11 @@ owners have canonical entries and pass scoped replay.
   Keep the observed owner out of line. In the real UpdateMenu
   graph SaveReplay goes from 2084/2032 and 1641 masked differences
   to 1940/2032 and 1564. NewChunk itself is not claimed exact.
+- Keep the compressed size snapshot shared by both encode calls
+  and the file-header update. Each WriteFile uses its own handle
+  snapshot; USER records take that snapshot before publishing
+  their size. The short-write close still reloads the global
+  handle as in the original. SaveReplay remains 1940/2032 with
+  1565 masked differences. NewChunk is 154/160 and 145 masked
+  differences in both graphs. The explicit name-copy scan trial
+  and typed header-copy trial were not retained.
