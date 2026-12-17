@@ -4,19 +4,48 @@
 
 namespace th18 {
 
+struct AsciiTextEntry {
+    char text[256];
+    Vec3 position;
+    D3DCOLOR color;
+    int style19230;
+    int style19234;
+    int unknown118;
+    int style19238;
+    int font;
+    int style19240;
+    int style19248;
+    int style1924C;
+    int horizontalAlignment;
+    int verticalAlignment;
+};
+
 struct AsciiManager {
-    unsigned char unknown00000[0x19228];
+    unsigned char unknown00000[0xC24];
+    AsciiTextEntry textQueue[320];
+    int textCount; // +0x19224
     D3DCOLOR color; // +0x19228
     D3DCOLOR shadow;
-    unsigned char unknown19230[0x14];
+    int style19230;
+    int style19234;
+    int style19238;
+    int unknown1923C;
+    int style19240;
     int font; // +0x19244
-    unsigned char unknown19248[8];
+    int style19248;
+    int style1924C;
     int horizontalAlignment; // +0x19250
     int verticalAlignment;
     unsigned char unknown19258[8];
     AnmLoaded* asciiAnm;
+    void QueueText(const Vec3* position, const char* text); // 0x00419B90
     void DrawText(const Vec3* position, const char* format, ...); // 0x00419CB0
 };
+
+static_assert(sizeof(AsciiTextEntry) == 0x138, "ASCII queue stride");
+static_assert(offsetof(AsciiManager, textCount) == 0x19224, "ASCII text count");
+static_assert(offsetof(AsciiManager, font) == 0x19244, "ASCII font");
+static_assert(offsetof(AsciiManager, asciiAnm) == 0x19260, "ASCII animation");
 extern AsciiManager* g_AsciiManager; // 0x004CF2AC
 
 struct GuiDialogue;
