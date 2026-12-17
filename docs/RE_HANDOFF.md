@@ -2342,3 +2342,13 @@ owners have canonical entries and pass scoped replay.
   1565 masked differences. NewChunk is 154/160 and 145 masked
   differences in both graphs. The explicit name-copy scan trial
   and typed header-copy trial were not retained.
+
+## ANM child dispatch slot and creation state
+
+- Each of 500–506 carries the slot already used to fetch the
+  instruction for an immediate script ID, but reloads the slot
+  if the ID was resolved by ReadIntOperand. The native dispatch
+  enters with the slot register live and refreshes it only on
+  the variable arm. RunScript is 13302/14162 with 11312 masked
+  differences (13298 and 11253 before). Both selector banks
+  still match and both creation owners retain two direct edges.

@@ -36,6 +36,16 @@ struct Operands {
         return (ins.variableMask & (1u << index)) ? vm.ReadIntOperand(value) : value;
     }
 
+    __forceinline int ChildScript(int& slot) const
+    {
+        int script = Raw(0);
+        if (ins.variableMask & 1) {
+            script = vm.ReadIntOperand(script);
+            slot = vm.anmSlot;
+        }
+        return script;
+    }
+
     float Float(int index) const
     {
         float value = ins.arguments[index].real;
@@ -244,7 +254,8 @@ findInterrupt: {
 
 dispatchScript:
     for (;;) {
-        AnmInstruction* stream = g_AnmManager->loaded[vm.anmSlot]->scripts[vm.scriptIndex];
+        int slot = vm.anmSlot;
+        AnmInstruction* stream = g_AnmManager->loaded[slot]->scripts[vm.scriptIndex];
         current = reinterpret_cast<AnmInstruction*>(
             reinterpret_cast<char*>(stream) + vm.instructionOffset);
         AnmInstruction& ins = *current;
@@ -438,41 +449,41 @@ dispatchScript:
         case 432: SetBits(vm.renderFlagsRaw, 0x800, (unsigned int)a.Int(0) << 11); break;
 
         case 500: {
-            int script = a.Int(0);
-            g_AnmManager->loaded[vm.anmSlot]->CreateChild(script, &vm, 0);
+            int script = a.ChildScript(slot);
+            g_AnmManager->loaded[slot]->CreateChild(script, &vm, 0);
             break;
         }
         case 502: {
-            int script = a.Int(0);
-            g_AnmManager->loaded[vm.anmSlot]->CreateChild(script, &vm, 2);
+            int script = a.ChildScript(slot);
+            g_AnmManager->loaded[slot]->CreateChild(script, &vm, 2);
             break;
         }
         case 501: {
-            int script = a.Int(0);
-            g_AnmManager->loaded[vm.anmSlot]->CreateChild(script, &vm, 4);
+            int script = a.ChildScript(slot);
+            g_AnmManager->loaded[slot]->CreateChild(script, &vm, 4);
             break;
         }
         case 503: {
-            int script = a.Int(0);
-            g_AnmManager->loaded[vm.anmSlot]->CreateChild(script, &vm, 6);
+            int script = a.ChildScript(slot);
+            g_AnmManager->loaded[slot]->CreateChild(script, &vm, 6);
             break;
         }
         case 504: {
-            int script = a.Int(0);
-            g_AnmManager->loaded[vm.anmSlot]->CreateFromVm(script, &vm, 0);
+            int script = a.ChildScript(slot);
+            g_AnmManager->loaded[slot]->CreateFromVm(script, &vm, 0);
             break;
         }
         case 505: {
             AnmVm* child;
             {
-                int script = a.Int(0);
-                AnmId id = g_AnmManager->loaded[vm.anmSlot]->CreateChild(script, &vm, 0);
+                int script = a.ChildScript(slot);
+                AnmId id = g_AnmManager->loaded[slot]->CreateChild(script, &vm, 0);
                 child = id.Resolve();
             }
             goto setChildPosition;
         case 506: {
-            int script = a.Int(0);
-            AnmId id = g_AnmManager->loaded[vm.anmSlot]->CreateFromVm(script, &vm, 0);
+            int script = a.ChildScript(slot);
+            AnmId id = g_AnmManager->loaded[slot]->CreateFromVm(script, &vm, 0);
             child = id.Resolve();
         }
         setChildPosition:
