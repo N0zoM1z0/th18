@@ -2510,3 +2510,22 @@ owners have canonical entries and pass scoped replay.
   Moving the manager cast after SetGameAreaCamera also left the same
   3-byte difference in the native layer-registration graph.
   Neither trial was retained.
+
+### Pause loop time and the ECL error trace (2026-12-17)
+
+The pause-state entry at `0x458A30` saves the current BGM name and
+calls `BgmStream::GetTrackTime` with the live stream at `0x458B36`, storing
+its XMM0 result in `savedBgmTime`. The 180-byte owner subtracts start and
+paused time from the sound clock. Loop end and loop duration use different
+parenthesizations of the PCM byte-to-second conversion; preserve those
+rather than reducing them to one bytes-per-second denominator. An isolated
+locked build is 202 bytes; adding SoundClock inlines the clock, producing
+489 bytes. Neither is a match. The actual pause-state-2 caller is not yet
+recovered. Targeted BGM rewind, reset, constructor and log exact units pass.
+
+The three-byte trace at `0x48B020` belongs to the ECL undefined-function
+failure, not BgmWaveReader. Its caller at `0x48B379` supplies the format
+string at `0x4B903C` and the unresolved name, pops both arguments and
+writes -1 to the two execution selectors before returning -1. The parent
+body at `0x48B030` has two RET 12 paths and ends before five alignment
+bytes. The trace has no recovered real caller and earns no exact credit.
