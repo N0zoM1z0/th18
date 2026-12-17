@@ -2467,3 +2467,19 @@ owners have canonical entries and pass scoped replay.
   respectively. This is their shared library what() owner,
   ending at 0x004710DD before two INT3 bytes. Exclude only this
   owner; the other table slots are a separate review.
+
+## Scaled sprite dimensions from ECL callers
+
+- After resolving the animation ID, the native ECL paths at
+  0x0043160C/0x0043161F, 0x00431761/0x00431774, and
+  0x00431834/0x00431847 read height and width respectively.
+  Each owner is eleven bytes and multiplies its spriteSize
+  component by the corresponding primary scale component.
+  The separate natural C++ definitions compile to seven bytes
+  in isolation, returning via x87 rather than native XMM0.
+  Keep the candidates; the unrecovered actual ECL caller is
+  needed before claiming exactness.
+- LoadPauseHelpPage retains its existing source. Linking the
+  actual ReadGameFile body in the help tick graph inlines it,
+  giving 281/67 bytes. The named-callee graph instead keeps
+  68/67; the one-byte size gap is not an exact match.
