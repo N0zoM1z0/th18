@@ -349,9 +349,10 @@ void PauseController::UpdateMenu()
             menuFlags = (menuFlags & ~1u) | 2;
             SetSubstate(12);
             nameCursor.Select(0);
+            const int cleared = stageCleared;
             nameCursor.count = 91;
             nameCursor.wrap = 1;
-            if (!stageCleared || g_GameState.mode != 0) {
+            if (!cleared || g_GameState.mode != 0) {
                 ReplayManager* replay = g_ReplayManager;
                 _time64(&replay->dataHeader->timestamp);
                 replay->dataHeader->completionStage = g_GameState.run.stage;
@@ -360,27 +361,28 @@ void PauseController::UpdateMenu()
             }
             LoadPlayerName(*this);
             PlaySound(7, 0);
-        } else if (actions & (kInputBomb | kInputMenu)) {
-            menuFlags &= ~3u;
-            commandCursor.Pop();
-            const short interrupt = static_cast<short>(commandCursor.selected + 7);
-            commandCursor.count = 7;
-            commandCursor.wrap = 1;
-            InterruptAnm(menuAnmId.value, interrupt);
-            ClearReplaySlots(*this);
-            if (paused != 1) {
-                SetSubstate(6);
-                menuAnmId.EnableHierarchy();
-                if (g_GameState.mode != 0) {
-                    commandCursor.Disable(0);
-                    commandCursor.Disable(4);
-                }
-            } else {
-                SetSubstate(18);
-                commandCursor.Select(1);
-            }
-            PlaySound(9, 0);
+            return;
         }
+        if (!(actions & (kInputBomb | kInputMenu))) return;
+        menuFlags &= ~3u;
+        commandCursor.Pop();
+        const short interrupt = static_cast<short>(commandCursor.selected + 7);
+        commandCursor.count = 7;
+        commandCursor.wrap = 1;
+        InterruptAnm(menuAnmId.value, interrupt);
+        ClearReplaySlots(*this);
+        if (paused != 1) {
+            SetSubstate(6);
+            menuAnmId.EnableHierarchy();
+            if (g_GameState.mode != 0) {
+                commandCursor.Disable(0);
+                commandCursor.Disable(4);
+            }
+        } else {
+            SetSubstate(18);
+            commandCursor.Select(1);
+        }
+        PlaySound(9, 0);
         return;
     }
 

@@ -2360,3 +2360,11 @@ owners have canonical entries and pass scoped replay.
   11337 masked differences; all 529 selectors match. The
   operand sequencing is visible in the original but these
   changes do not improve the whole-function byte comparison.
+
+## Pause replay confirmation and ranked name publication
+
+- State 11 takes the stage-clear value after selecting the first
+  name key but before publishing the new keyboard bounds. The
+  confirm path returns immediately; the cancel mask is tested
+  against the same action word only if confirm was not taken.
+  UpdateMenu is 6092/5720 and 4481 masked differences (4478 before).
