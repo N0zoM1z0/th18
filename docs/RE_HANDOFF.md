@@ -2373,3 +2373,17 @@ owners have canonical entries and pass scoped replay.
   a single observed length to publish the shorter length and blank
   the same character. The scoped UpdateMenu comparison is unchanged
   at 6092/5720 and 4481 masked differences.
+
+## Origin review: first CRT static-lifetime registrars
+
+- Eight simple entries (0x00401000–0x00401040 at 16-byte intervals,
+  plus 0x00401090, 0x004010A0 and 0x004010B0) are compiler-generated
+  cleanup registrations. Startup at 0x0048E4BA passes the table
+  bounds [0x004AD2F0, 0x004AD328) to the pointer walker at 0x0049CCF0.
+  The eight entries appear in slots 0x004AD2F8–0x004AD308 and
+  0x004AD314–0x004AD31C. Each body pushes its own cleanup callback,
+  calls the common atexit wrapper at 0x0048DEEB, then pops and
+  returns at offset 0xB. Four INT3 bytes separate the next entry.
+  Exclude these registration wrappers from the game-source
+  denominator; no exact claim is added. Leave startup entries
+  with actual object initialization or other work for separate review.
