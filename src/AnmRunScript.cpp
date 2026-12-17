@@ -103,9 +103,16 @@ void SetBits(unsigned int& flags, unsigned int mask, unsigned int value)
 __forceinline void BeginScrollInterpolation(const Operands& args, FloatInterpolator& interpolation,
                                             const float& initial)
 {
-    const float goal = args.Float(2);
+    unsigned short mask = args.ins.variableMask;
+    float goal = args.ins.arguments[2].real;
+    if (mask & 4) {
+        goal = args.vm.ReadFloatOperand(goal);
+        mask = args.ins.variableMask;
+    }
+    int duration = args.Raw(0);
     const float zero = 0.0f;
-    interpolation.SetDuration(args.Int(0));
+    if (mask & 1) duration = args.vm.ReadIntOperand(duration);
+    interpolation.SetDuration(duration);
     interpolation.SetTangentStart(zero);
     interpolation.SetTangentEnd(zero);
     interpolation.SetMode(args.Raw(1));

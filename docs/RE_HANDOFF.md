@@ -2291,3 +2291,11 @@ owners have canonical entries and pass scoped replay.
   and loads each circle's colors before its segment count. The
   real colored/circle graph moves from 2793/2824 and 2219 masked
   differences to 2781/2824 and 2210. No whole match.
+
+## UV interpolation operand and component sequencing
+
+- In opcodes 427/428 keep the goal's variable-mask snapshot for an
+  immediate goal; when resolving a variable goal, reload the mask
+  before decoding duration. The seven interpolation calls and live
+  U/V arguments are unchanged. RunScript remains 13302/14162 with
+  11274 masked differences (11278 before); both selector banks match.
